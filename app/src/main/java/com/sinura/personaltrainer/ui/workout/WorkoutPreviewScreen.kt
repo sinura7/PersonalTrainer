@@ -59,6 +59,8 @@ object WorkoutPreviewTags {
 sealed interface PreviewHint {
     data object FirstTime : PreviewHint
     data class Last(val weightKg: Double) : PreviewHint
+    /** Machine is new at this gym and has a number somewhere else. */
+    data class NewHere(val gymShortName: String, val weightKg: Double) : PreviewHint
 }
 
 data class PreviewLift(
@@ -75,6 +77,7 @@ data class PreviewLift(
 data class PreviewWeights(
     val lastKg: Map<String, Double>,
     val suggestedKg: Map<String, Double>,
+    val otherGymHint: Map<String, Pair<String, Double>> = emptyMap(),
 )
 
 data class WorkoutPreviewModel(
@@ -97,12 +100,15 @@ object WorkoutPreview {
         lastWeightKg: Map<String, Double>?,
         unit: WeightUnit,
         suggestedWeightKg: Map<String, Double> = emptyMap(),
+        otherGymHint: Map<String, Pair<String, Double>> = emptyMap(),
     ): WorkoutPreviewModel {
         val lifts = routine?.exercises.orEmpty().sortedBy { it.sortOrder }.map { planned ->
             val last = lastWeightKg?.get(planned.exercise.id)
+            val elsewhere = otherGymHint[planned.exercise.id]
             val hint = when {
                 lastWeightKg == null -> null
                 last != null && last > 0.0 -> PreviewHint.Last(last)
+                elsewhere != null -> PreviewHint.NewHere(elsewhere.first, elsewhere.second)
                 else -> PreviewHint.FirstTime
             }
             // The live Log's own prefill order (spec section 6): the suggestion, then the
@@ -337,6 +343,14 @@ private fun PreviewLiftCard(number: Int, lift: PreviewLift, unit: WeightUnit) {
             when (val hint = lift.hint) {
                 is PreviewHint.Last -> Text(
                     stringResource(R.string.preview_last, hint.weightKg.toWeightLabel(unit)),
+                    style = InstrumentType.caption, color = TextSecondary,
+                )
+                is PreviewHint.NewHere -> Text(
+                    stringResource(
+                        R.string.gym_new_here_elsewhere,
+                        hint.gymShortName,
+                        hint.weightKg.toWeightLabel(unit),
+                    ),
                     style = InstrumentType.caption, color = TextSecondary,
                 )
                 PreviewHint.FirstTime -> Text(

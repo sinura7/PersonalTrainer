@@ -27,7 +27,7 @@ suspend fun seedTestWorkout(
     loggedSets: List<TestSetInput> = emptyList(),
     finish: Boolean = false,
     notes: String = "",
-    gymId: String? = TestGymIds.WESTON,
+    gymId: String = TestGymIds.WESTON,
 ): TestWorkoutFixture {
     deps.database.exerciseDao().insertAll(
         listOf(

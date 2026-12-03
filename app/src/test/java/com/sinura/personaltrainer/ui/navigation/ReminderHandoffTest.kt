@@ -100,7 +100,7 @@ class ReminderHandoffTest {
     }
 
     private suspend fun startWorkout(graph: FakeAppDependencies): String =
-        (graph.workoutRepository.startFreeWorkoutSafely("Legs") as StartSessionOutcome.Started).session.id
+        (graph.workoutRepository.startFreeWorkoutSafely("Legs", gymId = "gym-af-weston") as StartSessionOutcome.Started).session.id
 
     private class UnreadableInProgress(delegate: WorkoutDao) : WorkoutDao by delegate {
         override suspend fun getInProgressSession(): WorkoutSessionEntity? = error("boom: Room could not read")

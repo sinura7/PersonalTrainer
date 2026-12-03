@@ -530,6 +530,9 @@ fun HomeScreen(
             val plannedDay = heldPlanned?.plannedEpochDay ?: pendingItem?.occurrence?.localEpochDay ?: today
             val previewRoutine = heldPlanned?.routineId?.let { id -> state.routines.firstOrNull { it.id == id } }
                 ?: pendingItem?.let { HomeToday.previewRoutine(it, state.routines) }
+            val plannedNeedsGym = previewRoutine != null || pendingItem?.let {
+                com.sinura.personaltrainer.domain.GymAdmission.plannedNeedsGym(it.rule?.modality, it.rule?.templateId)
+            } != false
             LaunchedEffect(plannedOwner.requestId) { plannedPreviewGymId = null }
             HomeStartPrompt(
                 routine = previewRoutine,
@@ -550,14 +553,18 @@ fun HomeScreen(
                     starting.error != null -> "Start unavailable"
                     else -> confirm.confirmLabel
                 },
+                requiresGym = plannedNeedsGym,
                 onConfirm = {
-                    val gymId = plannedPreviewGymId ?: return@HomeStartPrompt
+                    if (plannedNeedsGym && plannedPreviewGymId == null) return@HomeStartPrompt
                     if (plannedStartPending?.requestId == plannedOwner.requestId &&
                         viewModel.startState.value.attemptId == renderedStartAttemptId
                     ) {
                         val accepted = if (renderedCanRetry && renderedOccurrenceId == plannedOwner.occurrenceId) {
                             viewModel.retryStart(expectedAttemptId = renderedStartAttemptId)
-                        } else viewModel.startOccurrence(plannedOwner.occurrenceId, gymId = gymId)
+                        } else viewModel.startOccurrence(
+                            plannedOwner.occurrenceId,
+                            gymId = plannedPreviewGymId.takeIf { plannedNeedsGym },
+                        )
                         if (accepted && plannedStartPending?.requestId == plannedOwner.requestId) {
                             plannedStartPending = plannedOwner.copy(
                                 accepted = true, confirm = confirm, plannedEpochDay = plannedDay,
@@ -594,9 +601,11 @@ fun HomeScreen(
     }
     if (confirmFallback != null) {
         val confirm = confirmFallback.confirm ?: HomeToday.fallbackStartConfirm(confirmFallback.day, state.routines)
+        val fallbackRoutine = HomeToday.previewRoutine(confirmFallback.day, state.routines)
+        val fallbackNeedsGym = fallbackRoutine != null || confirmFallback.day.routineId != null || !confirmFallback.day.isRest
         LaunchedEffect(confirmFallback.requestId) { fallbackPreviewGymId = null }
         HomeStartPrompt(
-            routine = HomeToday.previewRoutine(confirmFallback.day, state.routines),
+            routine = fallbackRoutine,
             unit = unit,
             loadWeights = viewModel::previewWeights,
             gyms = gyms,
@@ -614,15 +623,17 @@ fun HomeScreen(
                 starting.error != null -> "Start unavailable"
                 else -> confirm.confirmLabel
             },
+            requiresGym = fallbackNeedsGym,
             onConfirm = {
-                val gymId = fallbackPreviewGymId ?: return@HomeStartPrompt
+                if (fallbackNeedsGym && fallbackPreviewGymId == null) return@HomeStartPrompt
                 if (fallbackStartPending?.requestId == confirmFallback.requestId &&
                     viewModel.startState.value.attemptId == renderedStartAttemptId
                 ) {
+                    val gymForStart = fallbackPreviewGymId ?: return@HomeStartPrompt
                     val accepted = if (confirmFallback.accepted && renderedCanRetry) {
                         viewModel.retryStart(expectedAttemptId = renderedStartAttemptId)
                     } else if (fallbackTargetMatches(state = viewModel.uiState.value, day = confirmFallback.day, today = today)) {
-                        viewModel.startSuggestedDay(confirmFallback.day, gymId = gymId)
+                        viewModel.startSuggestedDay(confirmFallback.day, gymId = gymForStart)
                     } else false
                     if (accepted && fallbackStartPending?.requestId == confirmFallback.requestId) {
                         fallbackStartPending = confirmFallback.copy(accepted = true, confirm = confirm)

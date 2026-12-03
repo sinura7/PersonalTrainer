@@ -6,6 +6,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import com.sinura.personaltrainer.R
 import com.sinura.personaltrainer.domain.Gym
 import com.sinura.personaltrainer.domain.GymVisit
 import com.sinura.personaltrainer.domain.Routine
@@ -47,12 +49,29 @@ internal fun HomeStartPrompt(
     contextContent: @Composable () -> Unit,
     actionKey: Any?,
     labelOverridden: Boolean,
+    /** Strength, including a day with no routine yet. Cardio, warm-up, and stretch pass false. */
+    requiresGym: Boolean = routine != null,
 ) {
     if (routine == null) {
+        val gymReady = !requiresGym || pickedGymId != null
         ConfirmActionDialog(
             title = title, body = body, confirmLabel = confirmLabel, onConfirm = onConfirm,
-            onDismiss = onDismiss, confirmEnabled = confirmEnabled, dismissEnabled = dismissEnabled,
-            canDismiss = canDismiss, canConfirm = canConfirm, contextContent = contextContent,
+            onDismiss = onDismiss,
+            confirmEnabled = confirmEnabled && gymReady,
+            dismissEnabled = dismissEnabled,
+            canDismiss = canDismiss,
+            canConfirm = { canConfirm() && gymReady },
+            contextContent = {
+                contextContent()
+                if (requiresGym) {
+                    GymPickerList(
+                        gyms = gyms.filterNot { it.archived },
+                        visits = gymVisits,
+                        selectedId = pickedGymId,
+                        onPick = onPickGym,
+                    )
+                }
+            },
             actionKey = actionKey,
         )
         return
@@ -70,6 +89,7 @@ internal fun HomeStartPrompt(
         lastWeightKg = weights?.lastKg,
         unit = unit,
         suggestedWeightKg = weights?.suggestedKg.orEmpty(),
+        otherGymHint = weights?.otherGymHint.orEmpty(),
     )
     val leave = { if (canDismiss()) onDismiss() }
     val edit = {
@@ -92,7 +112,11 @@ internal fun HomeStartPrompt(
             !confirmEnabled || !gymReady -> ActionState.Disabled
             else -> ActionState.Enabled
         },
-        beginLabel = confirmLabel.takeIf { labelOverridden },
+        beginLabel = when {
+            labelOverridden -> confirmLabel
+            pickedGym != null -> stringResource(R.string.preview_begin_at, pickedGym.shortName)
+            else -> null
+        },
         contextContent = {
             contextContent()
             if (pickedGym == null) {

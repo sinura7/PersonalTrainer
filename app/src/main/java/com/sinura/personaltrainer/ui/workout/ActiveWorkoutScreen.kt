@@ -1446,14 +1446,22 @@ private fun ActiveWorkoutContent(
         cancelLabel = stringResource(R.string.gym_upgrade_decide_later),
     )
     gymMovePrompt?.let { prompt ->
+        val lifts = prompt.liftNames.joinToString(", ")
+        val liftLine = if (lifts.isBlank()) "" else stringResource(R.string.gym_move_lifts, lifts) + "\n"
+        val kept = session?.gymId?.let { id -> gyms.firstOrNull { it.id == id }?.shortName }
+            ?: stringResource(R.string.gym_unassigned_label)
         ConfirmActionDialog(
-            title = "Move this workout to ${prompt.targetShortName}?",
-            body = "${prompt.machineSets} machine ${if (prompt.machineSets == 1) "set" else "sets"} " +
-                "already logged will count for ${prompt.targetShortName}.",
-            confirmLabel = "Move to ${prompt.targetShortName}",
+            title = stringResource(R.string.gym_move_confirm_title, prompt.targetShortName),
+            body = liftLine +
+                stringResource(R.string.gym_move_machines, prompt.machineSets, prompt.targetShortName) +
+                "\n" + stringResource(R.string.gym_move_free_weights),
+            confirmLabel = stringResource(R.string.gym_move_confirm, prompt.targetShortName),
+            dismissLabel = stringResource(R.string.gym_move_keep, kept),
             destructive = false,
             onConfirm = viewModel::confirmGymMove,
             onDismiss = viewModel::dismissGymMoveConfirm,
+            confirmTag = com.sinura.personaltrainer.ui.components.GymTags.MOVE_CONFIRM,
+            dismissTag = com.sinura.personaltrainer.ui.components.GymTags.MOVE_KEEP,
         )
     }
 

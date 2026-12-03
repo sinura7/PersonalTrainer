@@ -197,7 +197,7 @@ class HomeReadRecoveryTest {
         }
         occurrence = graph.plannerRepository.occurrencesBetween(today, today).single()
         leftover = graph.plannerRepository.occurrencesBetween(today - 1, today - 1).single()
-        val live = graph.workoutRepository.startFreeWorkout("Existing workout")
+        val live = graph.workoutRepository.startFreeWorkout("Existing workout", gymId = "gym-af-weston")
         liveId = live.id
         graph.workoutRepository.addExerciseToSession(liveId, exercise, 3, 8, 75.0, 90)
         graph.workoutRepository.logSet(liveId, exercise.id, 77.5, 9, 8, false)

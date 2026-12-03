@@ -26,6 +26,7 @@ object StartTags {
     const val CARDIO_PAGE = "start-cardio-page"
     const val EXTRA = "start-extra"
     const val EXTRA_PAGE = "start-extra-page"
+    const val EXTRA_NEEDS_GYM = "start-extra-needs-gym"
     const val START_PENDING = "start-pending"
     const val START_BLOCKED = "start-blocked"
     const val CANCEL = "start-cancel"

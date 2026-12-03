@@ -21,6 +21,7 @@ import com.sinura.personaltrainer.domain.DayBlockOrder
 import com.sinura.personaltrainer.domain.DailyAgenda
 import com.sinura.personaltrainer.domain.ExtraEquipment
 import com.sinura.personaltrainer.domain.Gym
+import com.sinura.personaltrainer.domain.GymAdmission
 import com.sinura.personaltrainer.domain.GymVisit
 import com.sinura.personaltrainer.domain.HomeLogged
 import com.sinura.personaltrainer.domain.MissedWorkChoice
@@ -170,6 +171,7 @@ class HomeViewModel @JvmOverloads constructor(
         }
         val last = mutableMapOf<String, Double>()
         val suggested = mutableMapOf<String, Double>()
+        val elsewhere = mutableMapOf<String, Pair<String, Double>>()
         for (planned in routine.exercises) {
             val id = planned.exercise.id
             perLift {
@@ -179,6 +181,16 @@ class HomeViewModel @JvmOverloads constructor(
                     gymId = gymId,
                 )?.topSet?.weightKg
             }?.let { last[id] = it }
+            if (last[id] == null) {
+                val hint = try {
+                    container.workoutRepository.otherGymHint(id, gymId)
+                } catch (thrown: CancellationException) {
+                    throw thrown
+                } catch (_: Exception) {
+                    null
+                }
+                if (hint != null) elsewhere[id] = hint.gymShortName to hint.weightKg
+            }
             if (settings != null) {
                 perLift {
                     container.workoutRepository.progressionFor(
@@ -195,7 +207,7 @@ class HomeViewModel @JvmOverloads constructor(
                 }?.let { suggested[id] = it }
             }
         }
-        return PreviewWeights(lastKg = last, suggestedKg = suggested)
+        return PreviewWeights(lastKg = last, suggestedKg = suggested, otherGymHint = elsewhere)
     }
 
     override fun onChooserOpened() {
@@ -710,10 +722,13 @@ class HomeViewModel @JvmOverloads constructor(
 
     private suspend fun executeStart(command: StartCommand) {
         when (command) {
-            is StartCommand.Free -> openWorkout(
-                outcome = container.workoutRepository.startFreeWorkoutSafely(gymId = command.gymId),
-                blockedDay = freeDay(),
-            )
+            is StartCommand.Free -> {
+                val gym = command.gymId ?: return failStart(message = "Pick a gym first", canRetry = false)
+                openWorkout(
+                    outcome = container.workoutRepository.startFreeWorkoutSafely(gymId = gym),
+                    blockedDay = freeDay(),
+                )
+            }
             is StartCommand.Routine -> startRoutineCommand(routineId = command.routineId, gymId = command.gymId)
             is StartCommand.Cardio -> startCardioCommand(type = command.type)
             is StartCommand.Aux -> startAuxCommand(packId = command.packId, gymId = command.gymId)
@@ -780,8 +795,9 @@ class HomeViewModel @JvmOverloads constructor(
             failStart(message = SessionOrderCopy.NEED_A_LIFT, canRetry = false)
             return
         }
+        val gym = gymId ?: return failStart(message = "Pick a gym first", canRetry = false)
         openWorkout(
-            outcome = container.workoutRepository.startRoutineSafely(routine = routine, gymId = gymId),
+            outcome = container.workoutRepository.startRoutineSafely(routine = routine, gymId = gym),
             blockedDay = freeDay(title = routine.name, routineId = routine.id),
         )
     }
@@ -807,7 +823,7 @@ class HomeViewModel @JvmOverloads constructor(
         }
     }
 
-    override fun startAux(packId: String, gymId: String): Boolean {
+    override fun startAux(packId: String, gymId: String?): Boolean {
         return requestStart(StartCommand.Aux(packId = packId, gymId = gymId))
     }
 
@@ -833,8 +849,14 @@ class HomeViewModel @JvmOverloads constructor(
             failStart(message = SessionOrderCopy.NEED_A_LIFT, canRetry = false)
             return
         }
+        val outcome = if (GymAdmission.packSkipsGym(packId)) {
+            container.workoutRepository.startUngymedRoutine(routine)
+        } else {
+            val gym = gymId ?: return failStart(message = "Pick a gym first", canRetry = false)
+            container.workoutRepository.startRoutineSafely(routine = routine, gymId = gym)
+        }
         openWorkout(
-            outcome = container.workoutRepository.startRoutineSafely(routine = routine, gymId = gymId),
+            outcome = outcome,
             blockedDay = freeDay(title = pack.title, routineId = routine.id),
         )
     }
@@ -890,10 +912,23 @@ class HomeViewModel @JvmOverloads constructor(
      * (audit UI-1). A refused or failed start leaves the reminder as it was, except for a
      * leftover from an earlier day: moving it to today already cancels its reminders.
      */
-    override fun startOccurrence(occurrenceId: String, gymId: String, deliveryId: String?): Boolean {
+    override fun startOccurrence(occurrenceId: String, gymId: String?, deliveryId: String?): Boolean {
         return requestStart(
-            StartCommand.Occurrence(occurrenceId = occurrenceId, deliveryId = deliveryId, gymId = gymId),
+            StartCommand.Occurrence(
+                occurrenceId = occurrenceId,
+                deliveryId = deliveryId,
+                gymId = gymId,
+                needsGym = occurrenceNeedsGym(occurrenceId),
+            ),
         )
+    }
+
+    /** Cardio, warm-up, and stretch do not ask. Strength does, even with no routine. */
+    private fun occurrenceNeedsGym(occurrenceId: String): Boolean {
+        val state = board.value
+        val occurrence = state.occurrences.firstOrNull { it.id == occurrenceId } ?: return true
+        val rule = state.rules.firstOrNull { it.id == occurrence.ruleId }
+        return GymAdmission.plannedNeedsGym(rule?.modality, rule?.templateId)
     }
 
     private suspend fun startOccurrenceCommand(command: StartCommand.Occurrence) {
@@ -961,7 +996,14 @@ class HomeViewModel @JvmOverloads constructor(
         if (_startState.value.error != null && retained == requested) {
             retryStart()
         } else {
-            requestStart(StartCommand.Occurrence(occurrenceId = occurrenceId, deliveryId = deliveryId, gymId = null))
+            requestStart(
+                StartCommand.Occurrence(
+                    occurrenceId = occurrenceId,
+                    deliveryId = deliveryId,
+                    gymId = null,
+                    needsGym = occurrenceNeedsGym(occurrenceId),
+                ),
+            )
         }
         return true
     }
@@ -1029,7 +1071,8 @@ class HomeViewModel @JvmOverloads constructor(
         occurrenceId: String? = null,
         reminder: ReminderTap? = null,
     ) {
-        when (val outcome = container.startTrainingDay(day = day, gymId = gymId)) {
+        val gym = gymId ?: return failStart(message = "Pick a gym first", canRetry = false)
+        when (val outcome = container.startTrainingDay(day = day, gymId = gym)) {
             is StartDayOutcome.Open -> {
                 // The binding is armed only now, for exactly this session. Arming
                 // before the outcome let a Blocked start leave the intent live, so

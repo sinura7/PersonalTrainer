@@ -262,7 +262,7 @@ class HomeDayContinuityInstrumentedTest {
     private suspend fun seedCompleted() {
         val exercise = container.exerciseRepository.observeAll().first { it.isNotEmpty() }
             .first { !HoldWork.isHold(it) && LoadClass.of(it.loadType) == LoadClass.LOADED }
-        val strength = container.workoutRepository.startFreeWorkout("Synthetic P05 completed strength")
+        val strength = container.workoutRepository.startFreeWorkout("Synthetic P05 completed strength", gymId = "gym-af-weston")
         completedStrength = strength.id
         container.workoutRepository.addExerciseToSession(strength.id, exercise, 1, 8, 40.0, 90)
         container.workoutRepository.logSet(strength.id, exercise.id, 40.0, 8, 8, false)

@@ -4,6 +4,7 @@ import com.sinura.personaltrainer.data.repository.PlannerRepository
 import com.sinura.personaltrainer.data.repository.RoutineRepository
 import com.sinura.personaltrainer.domain.AgendaItem
 import com.sinura.personaltrainer.domain.ScheduleConfidence
+import com.sinura.personaltrainer.domain.GymAdmission
 import com.sinura.personaltrainer.domain.ScheduleKind
 import com.sinura.personaltrainer.domain.ScheduleModality
 import com.sinura.personaltrainer.domain.ScheduleOccurrence
@@ -76,7 +77,16 @@ class StartOccurrence(
                     StartOccurrenceOutcome.OpenComposer(occurrence.id).also { dismissShownReminder(occurrence.id) }
                 ScheduleModality.STRENGTH -> {
                     val day = plannedDay(occurrence, rule)
-                    when (val outcome = startTrainingDay(day, gymId = gymId)) {
+                    val packId = ScheduleKind.auxPackId(rule?.templateId)
+                    val outcome = if (packId != null && GymAdmission.packSkipsGym(packId)) {
+                        startTrainingDay.startWithoutGym(day)
+                    } else {
+                        val gym = gymId ?: return@runCatchingCancellable StartOccurrenceOutcome.Failed(
+                            "Pick a gym first",
+                        )
+                        startTrainingDay(day, gymId = gym)
+                    }
+                    when (outcome) {
                         is StartDayOutcome.Open -> StartOccurrenceOutcome.OpenWorkout(
                             sessionId = outcome.sessionId,
                             occurrenceId = occurrence.id,

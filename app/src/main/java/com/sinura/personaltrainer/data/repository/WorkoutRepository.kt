@@ -354,14 +354,22 @@ class WorkoutRepository(
 
     suspend fun getSession(id: String): WorkoutSession? = workoutDao.getSession(id)?.toDomain()
 
-    suspend fun startRoutine(routine: Routine): WorkoutSession =
-        when (val outcome = startRoutineSafely(routine)) {
+    suspend fun startRoutine(routine: Routine, gymId: String): WorkoutSession =
+        when (val outcome = startRoutineSafely(routine, gymId)) {
             is StartSessionOutcome.Started -> outcome.session
             is StartSessionOutcome.Blocked -> outcome.inProgress
             is StartSessionOutcome.Unavailable -> error(outcome.message)
         }
 
-    suspend fun startRoutineSafely(routine: Routine, gymId: String? = null): StartSessionOutcome {
+    suspend fun startRoutineSafely(routine: Routine, gymId: String): StartSessionOutcome {
+        return startRoutineAt(routine, gymId)
+    }
+
+    /** Warm-up and stretch packs are not strength starts and do not name a gym. */
+    internal suspend fun startUngymedRoutine(routine: Routine): StartSessionOutcome =
+        startRoutineAt(routine, gymId = null)
+
+    private suspend fun startRoutineAt(routine: Routine, gymId: String?): StartSessionOutcome {
         return try {
             serialized {
             refuseIfRestoreOpen()?.let { return@serialized it }
@@ -417,14 +425,14 @@ class WorkoutRepository(
         }
     }
 
-    suspend fun startFreeWorkout(focusTitle: String? = null): WorkoutSession =
-        when (val outcome = startFreeWorkoutSafely(focusTitle)) {
+    suspend fun startFreeWorkout(focusTitle: String? = null, gymId: String): WorkoutSession =
+        when (val outcome = startFreeWorkoutSafely(focusTitle, gymId)) {
             is StartSessionOutcome.Started -> outcome.session
             is StartSessionOutcome.Blocked -> outcome.inProgress
             is StartSessionOutcome.Unavailable -> error(outcome.message)
         }
 
-    suspend fun startFreeWorkoutSafely(focusTitle: String? = null, gymId: String? = null): StartSessionOutcome {
+    suspend fun startFreeWorkoutSafely(focusTitle: String? = null, gymId: String): StartSessionOutcome {
         return try {
             serialized {
             refuseIfRestoreOpen()?.let { return@serialized it }
@@ -460,7 +468,7 @@ class WorkoutRepository(
      * already running — silently resuming a different workout than the one tapped is the
      * behaviour this app is trying to get rid of.
      */
-    suspend fun repeatSession(sourceSessionId: String, gymId: String? = null): RepeatOutcome {
+    suspend fun repeatSession(sourceSessionId: String, gymId: String): RepeatOutcome {
         val source = workoutDao.getSession(sourceSessionId)?.toDomain()
             ?: return RepeatOutcome.Failed("That session is no longer available.")
         if (!source.isFinished) {

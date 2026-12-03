@@ -86,9 +86,9 @@ class HistoryViewModelTest {
             ApplicationProvider.getApplicationContext(),
             scheduler = dispatcher,
         )
-        val finished = deps.workoutRepository.startFreeWorkout("Push")
+        val finished = deps.workoutRepository.startFreeWorkout("Push", gymId = "gym-af-weston")
         deps.workoutRepository.finishSession(finished.id, notes = "")
-        val live = deps.workoutRepository.startFreeWorkout("Legs")
+        val live = deps.workoutRepository.startFreeWorkout("Legs", gymId = "gym-af-weston")
 
         viewModel = HistoryViewModel(ApplicationProvider.getApplicationContext<Application>(), deps)
         viewModel!!.repeatSession(finished.id)
@@ -129,7 +129,7 @@ class HistoryViewModelTest {
             context = ApplicationProvider.getApplicationContext(),
             scheduler = dispatcher,
         )
-        val finished = deps.workoutRepository.startFreeWorkout("Push")
+        val finished = deps.workoutRepository.startFreeWorkout("Push", gymId = "gym-af-weston")
         deps.workoutRepository.finishSession(finished.id, notes = "")
 
         viewModel = HistoryViewModel(ApplicationProvider.getApplicationContext<Application>(), deps)
@@ -164,7 +164,7 @@ class HistoryViewModelTest {
             loggedSets = listOf(TestSetInput(weightKg = 100.0, reps = 5)),
             finish = true,
         )
-        val later = deps.workoutRepository.startRoutine(fixture.routine)
+        val later = deps.workoutRepository.startRoutine(fixture.routine, gymId = "gym-af-weston")
         val logged = deps.workoutRepository.logSet(
             sessionId = later.id,
             exerciseId = fixture.exercise.id,

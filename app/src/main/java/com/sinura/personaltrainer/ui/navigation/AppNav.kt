@@ -890,8 +890,21 @@ fun PersonalTrainerNav(
                             }
                         },
                         onStartToday = { start ->
-                            val gymId = summaryState.sessionGymId ?: return@WorkoutSummaryScreen
-                            if (startGate.startToday(start, gymId)) {
+                            val gymId = summaryState.sessionGymId
+                            val admitted = when {
+                                start.occurrenceId != null -> startGate.requestStart(
+                                    StartCommand.Occurrence(
+                                        occurrenceId = start.occurrenceId,
+                                        gymId = gymId,
+                                        needsGym = true,
+                                    ),
+                                )
+                                start.leftover != null -> startGate.requestStart(
+                                    StartCommand.Suggested(day = start.leftover, gymId = gymId, needsGym = true),
+                                )
+                                else -> false
+                            }
+                            if (admitted) {
                                 navController.popBackStack(Route.Home.path, inclusive = false)
                             }
                         },
@@ -994,11 +1007,16 @@ fun PersonalTrainerNav(
             )
         }
         if (showStartSheet) {
+            var gymsSeen by rememberSaveable { mutableStateOf(false) }
+            if (gateGyms.isNotEmpty() && !gymsSeen) gymsSeen = true
             StartChooser(
                 onDismiss = { showStartSheet = false },
                 gate = startGate,
                 startsNowFrom = startsNowFrom,
                 suggestedKit = startGateUi.suggestedExtraEquipment,
+                gyms = gateGyms,
+                gymVisits = gateGymVisits,
+                gymsLoading = !gymsSeen && gateGyms.isEmpty(),
                 onEditRoutine = { navController.navigate(Route.RoutineEditor.create(it)) },
                 onOpenPlan = { goToTab(Route.Routines.path) },
                 onOpenRoutines = { navController.navigate(Route.RoutineLibrary.create()) },

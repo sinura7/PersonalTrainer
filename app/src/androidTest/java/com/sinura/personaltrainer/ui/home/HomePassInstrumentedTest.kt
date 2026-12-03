@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.sinura.personaltrainer.data.local.GymSeed
+import com.sinura.personaltrainer.domain.Gym
 import com.sinura.personaltrainer.domain.AgendaItem
 import com.sinura.personaltrainer.domain.CapturedCivilTime
 import com.sinura.personaltrainer.domain.Exercise
@@ -245,7 +246,12 @@ class HomePassInstrumentedTest {
     fun startSheetOffersFreeRoutinesCardioAndExtra() {
         val gate = RecordingStartGate()
         setConstrainedContent(fontScale = 1f) {
-            StartChooser(onDismiss = {}, onWorkoutStarted = {}, gate = gate)
+            StartChooser(
+                onDismiss = {},
+                onWorkoutStarted = {},
+                gate = gate,
+                gyms = SEEDED_GYMS,
+            )
         }
         compose.onNodeWithTag(StartTags.SHEET).assertIsDisplayed()
         // Strength and Other stay shut until the chooser records a gym. Cardio on the
@@ -263,7 +269,12 @@ class HomePassInstrumentedTest {
     fun startSheetFreeStartsImmediately() {
         val gate = RecordingStartGate()
         setConstrainedContent(fontScale = 1f) {
-            StartChooser(onDismiss = {}, onWorkoutStarted = {}, gate = gate)
+            StartChooser(
+                onDismiss = {},
+                onWorkoutStarted = {},
+                gate = gate,
+                gyms = SEEDED_GYMS,
+            )
         }
         pickRequiredGym(gate)
         org.junit.Assert.assertTrue(gate.starts.isEmpty())
@@ -275,7 +286,12 @@ class HomePassInstrumentedTest {
     fun startSheetExtraShowsPackPictures() {
         val gate = RecordingStartGate()
         setConstrainedContent(fontScale = 1f) {
-            StartChooser(onDismiss = {}, onWorkoutStarted = {}, gate = gate)
+            StartChooser(
+                onDismiss = {},
+                onWorkoutStarted = {},
+                gate = gate,
+                gyms = SEEDED_GYMS,
+            )
         }
         pickRequiredGym(gate)
         compose.onNodeWithTag(StartTags.START_OTHER).performScrollTo().performClick()
@@ -298,7 +314,12 @@ class HomePassInstrumentedTest {
     fun startSheetExtraNoneHidesMachineCore() {
         val gate = RecordingStartGate()
         setConstrainedContent(fontScale = 1f) {
-            StartChooser(onDismiss = {}, onWorkoutStarted = {}, gate = gate)
+            StartChooser(
+                onDismiss = {},
+                onWorkoutStarted = {},
+                gate = gate,
+                gyms = SEEDED_GYMS,
+            )
         }
         pickRequiredGym(gate)
         compose.onNodeWithTag(StartTags.START_OTHER).performScrollTo().performClick()
@@ -709,6 +730,9 @@ class HomePassInstrumentedTest {
     private companion object {
         const val TODAY = 20_000L
         val westonId: String = GymSeed.ROWS.first { it.id == "gym-af-weston" }.id
+        val SEEDED_GYMS = GymSeed.ROWS.map {
+            Gym(id = it.id, name = it.name, shortName = it.shortName, badge = it.badge, sortOrder = it.sortOrder, archived = false)
+        }
         val OFF_PLAN_SUMMARY = SessionSummary(
             id = "session-off-plan",
             routineId = "r-push",

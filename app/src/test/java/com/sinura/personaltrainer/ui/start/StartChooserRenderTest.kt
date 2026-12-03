@@ -153,6 +153,7 @@ class StartChooserRenderTest {
                         onCardio = { taps += "cardio" },
                         onWarmup = { taps += "warmup" },
                         onLogPast = { taps += "log-past" },
+                        onLogMixed = { taps += "mixed" },
                         onMoreLogging = { taps += "more" },
                         onOpenPlan = { taps += "plan" },
                         onOpenRoutines = { taps += "routines" },

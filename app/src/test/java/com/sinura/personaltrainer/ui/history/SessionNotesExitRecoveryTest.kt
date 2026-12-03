@@ -222,7 +222,7 @@ class SessionNotesExitRecoveryTest {
     @Test
     fun failedResumeDoesNotNavigateOrCreateAnythingAndRetryReturnsToTheExactLiveSession() = runBlocking {
         val original = finishedWithNotes()
-        val live = deps.workoutRepository.startFreeWorkout()
+        val live = deps.workoutRepository.startFreeWorkout(gymId = "gym-af-weston")
         withControlledModel(original.id) { model ->
             model.pickRepeatGym(com.sinura.personaltrainer.testutil.TestGymIds.WESTON)
             model.repeatSession()
@@ -336,7 +336,7 @@ class SessionNotesExitRecoveryTest {
     @Test
     fun explicitDiscardForResumeKeepsTheLiveRowAndReturningToHistoryCanSaveAndLeaveAgain() = runBlocking {
         val original = finishedWithNotes()
-        val live = deps.workoutRepository.startFreeWorkout()
+        val live = deps.workoutRepository.startFreeWorkout(gymId = "gym-af-weston")
         withControlledModel(original.id) { model ->
             model.pickRepeatGym(com.sinura.personaltrainer.testutil.TestGymIds.WESTON)
             model.repeatSession()

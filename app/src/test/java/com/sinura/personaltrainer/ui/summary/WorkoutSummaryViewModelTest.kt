@@ -320,7 +320,7 @@ class WorkoutSummaryViewModelTest {
                 ),
             ),
         )
-        val live = deps.workoutRepository.startFreeWorkout()
+        val live = deps.workoutRepository.startFreeWorkout(gymId = "gym-af-weston")
         val worked = listOf(
             Triple(squatId, 100.0, 5),
             Triple(frontSquatId, 90.0, 4),

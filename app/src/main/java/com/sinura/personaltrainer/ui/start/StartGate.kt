@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.StateFlow
 /**
  * The one start admission every Start surface goes through (blueprint V2, rule 6.1).
  *
- * Strength starts require a non-null [gymId] (D5). Cardio and Extra warm-up packs skip the pick.
+ * Strength starts require a non-null gym (D5). Cardio, warm-up packs, and stretch packs do not.
  */
 interface StartGate {
     val startState: StateFlow<HomeStartState>
@@ -50,8 +50,8 @@ interface StartGate {
     fun startFreeWorkout(gymId: String): Boolean
     fun startRoutine(routineId: String, gymId: String): Boolean
     fun startCardio(type: CardioType): Boolean
-    fun startAux(packId: String, gymId: String): Boolean
-    fun startOccurrence(occurrenceId: String, gymId: String, deliveryId: String? = null): Boolean
+    fun startAux(packId: String, gymId: String?): Boolean
+    fun startOccurrence(occurrenceId: String, gymId: String?, deliveryId: String? = null): Boolean
     fun startSuggestedDay(day: SuggestedTrainingDay, gymId: String): Boolean
 
     fun resumeBlocked(expectedBlocked: HomeViewModel.BlockedStart? = null, expectedAttemptId: Long? = null)

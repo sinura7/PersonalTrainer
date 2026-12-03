@@ -166,7 +166,8 @@ fun GymChip(
 ) {
     val shape = RoundedCornerShape(Radius.xs)
     val border = if (missingGym) Warn else SectionEdge
-    val spoken = labelOverride ?: gym?.shortName ?: stringResource(R.string.gym_pick_gym)
+    val visible = labelOverride ?: gym?.shortName ?: stringResource(R.string.gym_pick_gym)
+    val spoken = labelOverride ?: gym?.name ?: visible
     Row(
         modifier = modifier
             .heightIn(min = GymBadgeSize.Small.box)
@@ -196,7 +197,7 @@ fun GymChip(
             },
         )
         Text(
-            spoken,
+            visible,
             style = InstrumentType.caption,
             color = TextPrimary,
             maxLines = 1,

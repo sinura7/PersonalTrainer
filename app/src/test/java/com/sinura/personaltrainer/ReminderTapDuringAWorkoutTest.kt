@@ -308,7 +308,7 @@ class ReminderTapDuringAWorkoutTest {
     }
 
     private fun startAWorkout(): String = runBlocking {
-        (app.container.workoutRepository.startFreeWorkoutSafely("Legs") as StartSessionOutcome.Started).session.id
+        (app.container.workoutRepository.startFreeWorkoutSafely("Legs", gymId = "gym-af-weston") as StartSessionOutcome.Started).session.id
     }
 
     /** A plan reminder in the shade, as the worker posts it. */

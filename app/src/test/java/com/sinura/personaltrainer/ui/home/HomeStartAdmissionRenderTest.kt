@@ -316,7 +316,7 @@ class HomeStartAdmissionRenderTest {
         openRoutinePage()
         // V2: the routine's preview is open when the blocker appears; its Begin is the start.
         val routineStart = previewBegin(routineId)
-        val blocker = runBlocking { base.workoutRepository.startFreeWorkout() }
+        val blocker = runBlocking { base.workoutRepository.startFreeWorkout(gymId = "gym-af-weston") }
         await("Home observes the real workout that blocks the open routine choice") {
             vm.uiState.value.inProgress?.id == blocker.id
         }
@@ -518,7 +518,7 @@ class HomeStartAdmissionRenderTest {
         show()
         openRoutinePage()
         val startA = previewBegin(routineId)
-        val blockerA = runBlocking { base.workoutRepository.startFreeWorkout() }
+        val blockerA = runBlocking { base.workoutRepository.startFreeWorkout(gymId = "gym-af-weston") }
         await("Home observes the first real in-progress blocker") { vm.uiState.value.inProgress?.id == blockerA.id }
         compose.runOnUiThread { startA() }
         await("the chosen routine is blocked by the first workout") {
@@ -532,7 +532,7 @@ class HomeStartAdmissionRenderTest {
         runBlocking { base.workoutRepository.finishSession(blockerA.id, "Retained finished blocker A") }
         await("Home observes the finished blocker before a new deliberate choice") { vm.uiState.value.inProgress == null }
         openRoutinePage()
-        val blockerB = runBlocking { base.workoutRepository.startFreeWorkout() }
+        val blockerB = runBlocking { base.workoutRepository.startFreeWorkout(gymId = "gym-af-weston") }
         assertNotEquals(blockerA.id, blockerB.id)
         await("Home observes the replacement in-progress workout") { vm.uiState.value.inProgress?.id == blockerB.id }
         val startB = previewBegin(routineId)

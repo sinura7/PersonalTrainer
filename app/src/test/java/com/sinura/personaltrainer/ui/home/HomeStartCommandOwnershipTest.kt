@@ -159,7 +159,7 @@ class HomeStartCommandOwnershipTest {
 
     @Test fun actionsCapturedForBlockerACannotActOnTheNewBlockerB() = runBlocking {
         createGraph()
-        val originalA = base.workoutRepository.startFreeWorkout(focusTitle = "Original A")
+        val originalA = base.workoutRepository.startFreeWorkout(focusTitle = "Original A", gymId = "gym-af-weston")
         assertTrue(vm.startRoutine(routineId = selected.id, gymId = TestGymIds.WESTON))
         awaitBlocked(sessionId = originalA.id)
         val blockerA = checkNotNull(vm.blockedByInProgress.value)
@@ -172,7 +172,7 @@ class HomeStartCommandOwnershipTest {
         assertNull(vm.blockedByInProgress.value)
         assertEquals(HomeStartState(attemptId = attemptA), vm.startState.value)
         assertEquals(1, base.database.workoutDao().deleteInProgressSession(id = originalA.id))
-        val originalB = base.workoutRepository.startFreeWorkout(focusTitle = "Original B")
+        val originalB = base.workoutRepository.startFreeWorkout(focusTitle = "Original B", gymId = "gym-af-weston")
         assertTrue(vm.startRoutine(routineId = other.id, gymId = TestGymIds.WESTON))
         awaitBlocked(sessionId = originalB.id)
         val blockerB = checkNotNull(vm.blockedByInProgress.value)
@@ -206,7 +206,7 @@ class HomeStartCommandOwnershipTest {
 
     @Test fun anAcknowledgedDiscardRetriesOnlyTheFailedReplacementAndCannotResume() = runBlocking {
         createGraph()
-        val original = base.workoutRepository.startFreeWorkout(focusTitle = "Original workout")
+        val original = base.workoutRepository.startFreeWorkout(focusTitle = "Original workout", gymId = "gym-af-weston")
         val before = inventory()
         assertTrue(vm.startRoutine(routineId = selected.id, gymId = TestGymIds.WESTON))
         awaitBlocked(sessionId = original.id)
@@ -251,7 +251,7 @@ class HomeStartCommandOwnershipTest {
 
     @Test fun aBlockedFreeWorkoutStaysEmptyFreeWorkAfterDiscardRatherThanSuggestedFocus() = runBlocking {
         createGraph()
-        val original = base.workoutRepository.startFreeWorkout(focusTitle = "Original workout")
+        val original = base.workoutRepository.startFreeWorkout(focusTitle = "Original workout", gymId = "gym-af-weston")
         assertTrue(vm.startFreeWorkout(TestGymIds.WESTON))
         awaitBlocked(sessionId = original.id)
         assertTrue(vm.discardBlockedAndStart())
@@ -277,7 +277,7 @@ class HomeStartCommandOwnershipTest {
 
     @Test fun aFailedDiscardKeepsTheOriginalResumeChoiceUntilDiscardIsAcknowledged() = runBlocking {
         createGraph()
-        val original = base.workoutRepository.startFreeWorkout(focusTitle = "Original workout")
+        val original = base.workoutRepository.startFreeWorkout(focusTitle = "Original workout", gymId = "gym-af-weston")
         assertTrue(vm.startRoutine(routineId = selected.id, gymId = TestGymIds.WESTON))
         awaitBlocked(sessionId = original.id)
         val before = inventory()
@@ -303,7 +303,7 @@ class HomeStartCommandOwnershipTest {
 
     @Test fun aRejectedCardioStartRetriesTheSelectedRideExplicitlyAfterTheBlockerLeaves() = runBlocking {
         createGraph()
-        val original = base.workoutRepository.startFreeWorkout(focusTitle = "Original workout")
+        val original = base.workoutRepository.startFreeWorkout(focusTitle = "Original workout", gymId = "gym-af-weston")
         val before = inventory()
         assertTrue(vm.startCardio(type = CardioType.RIDE))
         awaitFailed()
@@ -444,7 +444,7 @@ class HomeStartCommandOwnershipTest {
             val originalOccurrence = base.plannerRepository.occurrencesBetween(
                 startEpochDay = yesterday, endEpochDay = yesterday,
             ).single()
-            val originalWorkout = base.workoutRepository.startFreeWorkout(focusTitle = "Original workout")
+            val originalWorkout = base.workoutRepository.startFreeWorkout(focusTitle = "Original workout", gymId = "gym-af-weston")
             val workBefore = inventory()
             assertTrue(vm.startOccurrence(occurrenceId = originalOccurrence.id, gymId = TestGymIds.WESTON))
             awaitBlocked(sessionId = originalWorkout.id)

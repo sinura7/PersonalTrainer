@@ -138,7 +138,7 @@ class EmptySessionFloorRenderTest {
 
     /** A free workout with no lift yet, on screen once its entry takes taps (there is no lift to wait for). */
     private fun openEmptyFreeWorkout(): ActiveWorkoutViewModel {
-        val sessionId = runBlocking { deps.workoutRepository.startFreeWorkout(focusTitle = "Arms") }.id
+        val sessionId = runBlocking { deps.workoutRepository.startFreeWorkout(focusTitle = "Arms", gymId = "gym-af-weston") }.id
         val vm = floorViewModel(deps = deps, sessionId = sessionId).also(viewModels::add)
         val unlocked: (ActiveWorkoutUiState) -> Boolean = { state -> !state.entryLocked }
         compose.showWorkoutScreen(vm, ready = unlocked)

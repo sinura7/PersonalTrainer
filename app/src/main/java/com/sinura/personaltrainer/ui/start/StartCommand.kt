@@ -1,10 +1,11 @@
 package com.sinura.personaltrainer.ui.start
 
 import com.sinura.personaltrainer.domain.CardioType
+import com.sinura.personaltrainer.domain.GymAdmission
 import com.sinura.personaltrainer.domain.SuggestedTrainingDay
 import com.sinura.personaltrainer.ui.home.HomeViewModel
 
-/** Every strength start the gate admits, with an optional gym until the user picks one. */
+/** Every start the gate admits. Strength keeps [gymId] empty until the user picks one. */
 sealed interface StartCommand {
     val gymId: String?
 
@@ -17,6 +18,10 @@ sealed interface StartCommand {
 
     fun requiresGym(): Boolean = when (this) {
         is Cardio -> false
+        is Aux -> !GymAdmission.packSkipsGym(packId)
+        is Occurrence -> needsGym
+        is Suggested -> needsGym
+        is Discard -> requested.requiresGym()
         else -> true
     }
 
@@ -25,7 +30,7 @@ sealed interface StartCommand {
         is Routine -> copy(gymId = id)
         is Suggested -> copy(gymId = id)
         is Occurrence -> copy(gymId = id)
-        is Aux -> copy(gymId = id)
+        is Aux -> if (requiresGym()) copy(gymId = id) else this
         is Discard -> copy(requested = requested.withGym(id))
         is Cardio -> this
     }
@@ -36,11 +41,16 @@ sealed interface StartCommand {
         override val gymId: String? get() = null
     }
     data class Aux(val packId: String, override val gymId: String? = null) : StartCommand
-    data class Suggested(val day: SuggestedTrainingDay, override val gymId: String? = null) : StartCommand
+    data class Suggested(
+        val day: SuggestedTrainingDay,
+        override val gymId: String? = null,
+        val needsGym: Boolean = true,
+    ) : StartCommand
     data class Occurrence(
         val occurrenceId: String,
         val deliveryId: String? = null,
         override val gymId: String? = null,
+        val needsGym: Boolean = true,
     ) : StartCommand
     data class Discard(
         val blocked: HomeViewModel.BlockedStart,

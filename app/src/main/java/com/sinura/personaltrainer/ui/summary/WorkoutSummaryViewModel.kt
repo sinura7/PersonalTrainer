@@ -261,7 +261,7 @@ class WorkoutSummaryViewModel @JvmOverloads constructor(
                 }
             }.onSuccess { built ->
                 val gymShortName = session.gymId?.let { gymId ->
-                    container.gymRepository.observeActiveGyms().first()
+                    container.gymRepository.observeGyms().first()
                         .firstOrNull { it.id == gymId }?.shortName
                 }
                 val summary = built.copy(gymShortName = gymShortName)

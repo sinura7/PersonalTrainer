@@ -348,7 +348,7 @@ class LogNextCardInputsTest {
         }
         val routine = checkNotNull(deps.routineRepository.getById(ROUTINE))
         if (priorSquatKg != null) {
-            val prior = deps.workoutRepository.startRoutine(routine)
+            val prior = deps.workoutRepository.startRoutine(routine, gymId = "gym-af-weston")
             deps.workoutRepository.logSet(
                 sessionId = prior.id,
                 exerciseId = SQUAT,
@@ -359,7 +359,7 @@ class LogNextCardInputsTest {
             )
             deps.workoutRepository.finishSession(prior.id, notes = "")
         }
-        return SeededWorkout(deps.workoutRepository.startRoutine(routine))
+        return SeededWorkout(deps.workoutRepository.startRoutine(routine, gymId = "gym-af-weston"))
     }
 
     private data class PlannedLift(val id: String, val name: String, val reps: Int, val weightKg: Double)

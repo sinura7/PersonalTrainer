@@ -18,7 +18,8 @@ class UpgradeLiveSessionGymTest {
     @Test
     fun legacySessionStartsUnassignedUntilGymAssigned() = runBlocking {
         val deps = FakeAppDependencies(ApplicationProvider.getApplicationContext())
-        val outcome = deps.workoutRepository.startFreeWorkoutSafely(gymId = null)
+        val routine = deps.routineRepository.create("Legacy")
+        val outcome = deps.workoutRepository.startUngymedRoutine(checkNotNull(deps.routineRepository.getById(routine.id)))
         val sessionId = (outcome as StartSessionOutcome.Started).session.id
         assertNull(deps.workoutRepository.getSession(sessionId)!!.gymId)
         deps.workoutRepository.moveSessionToGym(sessionId, "gym-af-weston")

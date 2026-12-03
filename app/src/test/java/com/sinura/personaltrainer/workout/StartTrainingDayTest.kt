@@ -39,7 +39,7 @@ class StartTrainingDayTest {
         val fixture = seedTestWorkout(deps)
         deps.workoutRepository.discardSession(fixture.session.id)
 
-        val outcome = deps.startTrainingDay(day(routineId = fixture.routine.id))
+        val outcome = deps.startTrainingDay(day(routineId = fixture.routine.id), gymId = "gym-af-weston")
 
         assertTrue(outcome is StartDayOutcome.Open)
         val id = (outcome as StartDayOutcome.Open).sessionId
@@ -50,6 +50,7 @@ class StartTrainingDayTest {
     fun focusOnlyDayStartsNamedFreeWorkout() = runBlocking {
         val outcome = deps.startTrainingDay(
             day(routineId = null, routineName = null, focusTitle = "Pull"),
+            gymId = "gym-af-weston",
         )
 
         val id = (outcome as StartDayOutcome.Open).sessionId
@@ -58,7 +59,7 @@ class StartTrainingDayTest {
 
     @Test
     fun restDayIsIgnoredWithoutWriting() = runBlocking {
-        val outcome = deps.startTrainingDay(day(isRest = true))
+        val outcome = deps.startTrainingDay(day(isRest = true), gymId = "gym-af-weston")
         assertEquals(StartDayOutcome.Ignored, outcome)
         assertNull(deps.workoutRepository.getInProgress())
     }
@@ -67,7 +68,7 @@ class StartTrainingDayTest {
     fun liveSessionBlocksInsteadOfSilentResume() = runBlocking {
         val fixture = seedTestWorkout(deps)
 
-        val outcome = deps.startTrainingDay(day(routineId = fixture.routine.id))
+        val outcome = deps.startTrainingDay(day(routineId = fixture.routine.id), gymId = "gym-af-weston")
 
         assertEquals(StartDayOutcome.Blocked(fixture.session.id), outcome)
         assertEquals(fixture.session.id, deps.workoutRepository.getInProgress()?.id)
@@ -75,12 +76,13 @@ class StartTrainingDayTest {
 
     @Test
     fun deletedOrEmptyPinnedRoutineFailsExplicitly() = runBlocking {
-        val missing = deps.startTrainingDay(day(routineId = "gone", routineName = "Gone"))
+        val missing = deps.startTrainingDay(day(routineId = "gone", routineName = "Gone"), gymId = "gym-af-weston")
         assertTrue(missing is StartDayOutcome.Failed)
 
         val empty = deps.routineRepository.create("Empty routine")
         val emptyOutcome = deps.startTrainingDay(
             day(routineId = empty.id, routineName = empty.name),
+            gymId = "gym-af-weston",
         )
         assertTrue(emptyOutcome is StartDayOutcome.Failed)
         assertTrue((emptyOutcome as StartDayOutcome.Failed).message.contains("no lifts"))

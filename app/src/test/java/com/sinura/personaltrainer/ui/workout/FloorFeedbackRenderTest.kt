@@ -197,7 +197,7 @@ class FloorFeedbackRenderTest {
                     loggedSets = loggedToday,
                 ).session.id
             } else {
-                val today = deps.workoutRepository.startRoutine(prior.routine)
+                val today = deps.workoutRepository.startRoutine(prior.routine, gymId = "gym-af-weston")
                 loggedToday.forEach { set ->
                     deps.workoutRepository.logSet(
                         sessionId = today.id,

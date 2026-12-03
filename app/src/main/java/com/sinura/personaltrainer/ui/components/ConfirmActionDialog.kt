@@ -42,6 +42,8 @@ fun GymDialog(
     canConfirm: () -> Boolean = { confirmEnabled },
     contextContent: (@Composable () -> Unit)? = null,
     actionKey: Any? = null,
+    confirmTag: String = ConfirmActionTags.CONFIRM,
+    dismissTag: String = ConfirmActionTags.CANCEL,
 ) {
     val view = LocalView.current
     val dismiss = dismissLabel
@@ -76,7 +78,7 @@ fun GymDialog(
                     },
                     modifier = Modifier
                         .sizeIn(minWidth = Metrics.touchMin, minHeight = Metrics.touchMin)
-                        .testTag(ConfirmActionTags.CONFIRM),
+                        .testTag(confirmTag),
                 ) {
                     Text(
                         confirmLabel,
@@ -100,7 +102,7 @@ fun GymDialog(
                         enabled = dismissEnabled,
                         modifier = Modifier
                             .sizeIn(minWidth = Metrics.touchMin, minHeight = Metrics.touchMin)
-                            .testTag(ConfirmActionTags.CANCEL),
+                            .testTag(dismissTag),
                     ) {
                         Text(
                             dismiss,
@@ -130,6 +132,8 @@ fun ConfirmActionDialog(
     canConfirm: () -> Boolean = { confirmEnabled },
     contextContent: (@Composable () -> Unit)? = null,
     actionKey: Any? = null,
+    confirmTag: String = ConfirmActionTags.CONFIRM,
+    dismissTag: String = ConfirmActionTags.CANCEL,
 ) = GymDialog(
     title = title,
     body = body,
@@ -145,6 +149,8 @@ fun ConfirmActionDialog(
     canConfirm = canConfirm,
     contextContent = contextContent,
     actionKey = actionKey,
+    confirmTag = confirmTag,
+    dismissTag = dismissTag,
 )
 
 object ConfirmActionTags {

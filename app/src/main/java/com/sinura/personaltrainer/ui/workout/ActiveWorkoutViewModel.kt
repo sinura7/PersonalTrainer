@@ -11,6 +11,7 @@ import com.sinura.personaltrainer.data.repository.WorkoutPickerSwap
 import com.sinura.personaltrainer.ui.components.OwnedPickerRecovery
 
 import android.app.Application
+import com.sinura.personaltrainer.R
 import androidx.annotation.VisibleForTesting
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
@@ -691,6 +692,7 @@ class ActiveWorkoutViewModel internal constructor(
     private val otherGymHint = MutableStateFlow<OtherGymHint?>(null)
     private val machineWeightUnset = MutableStateFlow(false)
     val gymMovePrompt = MutableStateFlow<GymMovePrompt?>(null)
+    val gymMoveUndo = MutableStateFlow<GymMoveUndo?>(null)
     val showGymMovePicker = MutableStateFlow(false)
     val showGymUpgrade = MutableStateFlow(false)
     private var emptyPickerOffered = false
@@ -699,7 +701,11 @@ class ActiveWorkoutViewModel internal constructor(
         val targetGymId: String,
         val targetShortName: String,
         val machineSets: Int,
+        val previousGymId: String? = null,
+        val liftNames: List<String> = emptyList(),
     )
+
+    data class GymMoveUndo(val previousGymId: String?)
 
     /** The unit and the week's mark, as they change. The hint is read under them (W2e). */
     private val hintSettings: StateFlow<HintSettings?> =
@@ -1303,7 +1309,7 @@ class ActiveWorkoutViewModel internal constructor(
             // decision of 25 September 2026).
             if (keepDraft) followSuggestion(exerciseId)
             lastPerformance.value = hintLoader.lastPerformance(exerciseId, planned)
-            val gymId = current.gymId
+            val gymId = container.workoutRepository.getSession(sessionId)?.gymId
             val equipment = planned?.exercise?.equipment
             val newAtGym = gymId != null && equipment != null &&
                 GymScope.isGymSpecific(equipment) && lastPerformance.value == null
@@ -3416,32 +3422,59 @@ class ActiveWorkoutViewModel internal constructor(
     }
 
     fun requestGymMove(targetGymId: String) {
-        val currentGym = session.value?.gymId
-        if (targetGymId == currentGym) {
-            showGymMovePicker.value = false
-            return
-        }
         viewModelScope.launch {
-            val count = container.workoutRepository.machineSetCountForSession(sessionId)
-            val short = container.gymRepository.observeActiveGyms().first()
-                .firstOrNull { it.id == targetGymId }?.shortName ?: return@launch
-            showGymMovePicker.value = false
-            if (count == 0) {
-                applyGymMove(targetGymId)
-            } else {
-                gymMovePrompt.value = GymMovePrompt(
-                    targetGymId = targetGymId,
-                    targetShortName = short,
-                    machineSets = count,
-                )
+            val current = container.workoutRepository.getSession(sessionId)
+            if (targetGymId == current?.gymId) {
+                showGymMovePicker.value = false
+                return@launch
             }
+            val target = container.gymRepository.observeGyms().first()
+                .firstOrNull { it.id == targetGymId && !it.archived }
+            if (target == null) {
+                showGymMovePicker.value = false
+                error.fail(
+                    source = ERR_LOAD,
+                    message = getApplication<Application>().getString(R.string.gym_move_refused),
+                )
+                return@launch
+            }
+            showGymMovePicker.value = false
+            gymMovePrompt.value = GymMovePrompt(
+                targetGymId = target.id,
+                targetShortName = target.shortName,
+                previousGymId = current?.gymId,
+                machineSets = container.workoutRepository.machineSetCountForSession(sessionId),
+                liftNames = current?.exercises?.map { it.exercise.name }.orEmpty(),
+            )
         }
     }
 
     fun confirmGymMove() {
         val prompt = gymMovePrompt.value ?: return
-        gymMovePrompt.value = null
-        viewModelScope.launch { applyGymMove(prompt.targetGymId) }
+        viewModelScope.launch {
+            val count = container.workoutRepository.machineSetCountForSession(sessionId)
+            gymMovePrompt.value = prompt.copy(machineSets = count)
+            gymMovePrompt.value = null
+            when (container.workoutRepository.moveSessionToGym(sessionId, prompt.targetGymId)) {
+                WorkoutRepository.MoveGymOutcome.Moved -> {
+                    gymMoveUndo.value = GymMoveUndo(prompt.previousGymId)
+                    prefillGeneration++
+                    selectedExerciseId.value?.let { prefill(it) }
+                }
+                is WorkoutRepository.MoveGymOutcome.Refused ->
+                    error.fail(source = ERR_LOAD, message = getApplication<Application>().getString(R.string.gym_move_refused))
+            }
+        }
+    }
+
+    fun undoGymMove() {
+        val previous = gymMoveUndo.value ?: return
+        gymMoveUndo.value = null
+        viewModelScope.launch {
+            container.workoutRepository.moveSessionToGym(sessionId, previous.previousGymId)
+            prefillGeneration++
+            selectedExerciseId.value?.let { prefill(it) }
+        }
     }
 
     fun dismissGymMoveConfirm() {

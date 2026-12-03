@@ -399,7 +399,7 @@ class SessionDetailViewModelTest {
     @Test
     fun repeatWhileLiveSurfacesBlockedAndResumeNavigatesToLive() = runBlocking {
         val fixture = seedFinished()
-        val live = deps.workoutRepository.startFreeWorkout()
+        val live = deps.workoutRepository.startFreeWorkout(gymId = "gym-af-weston")
         val vm = createViewModel(fixture.id)
         vm.uiState.awaitFirst { !it.isLoading }
 
@@ -476,7 +476,7 @@ class SessionDetailViewModelTest {
     @Test
     fun dismissBlockedRepeatClearsTheOfferWithoutNavigating() = runBlocking {
         val fixture = seedFinished()
-        val live = deps.workoutRepository.startFreeWorkout()
+        val live = deps.workoutRepository.startFreeWorkout(gymId = "gym-af-weston")
         val vm = createViewModel(fixture.id)
         vm.uiState.awaitFirst { !it.isLoading }
 

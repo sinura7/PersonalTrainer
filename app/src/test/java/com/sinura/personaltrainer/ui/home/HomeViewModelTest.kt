@@ -537,7 +537,7 @@ class HomeViewModelTest {
     private suspend fun deliveryStatus(id: String): String? = deps.database.plannerDao().getDelivery(id)?.status
 
     private suspend fun startAnotherSession(): String =
-        (deps.workoutRepository.startFreeWorkoutSafely("Already going") as StartSessionOutcome.Started).session.id
+        (deps.workoutRepository.startFreeWorkoutSafely("Already going", gymId = "gym-af-weston") as StartSessionOutcome.Started).session.id
 
     private suspend fun seedTodayStrength(
         built: FakeAppDependencies = graph(),

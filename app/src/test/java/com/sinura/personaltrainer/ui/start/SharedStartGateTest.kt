@@ -87,7 +87,7 @@ class SharedStartGateTest {
 
     @Test
     fun aStartDuringALiveWorkoutFromANonHomeTabIsBlocked() {
-        val live = runBlocking { deps.workoutRepository.startFreeWorkout(TestGymIds.WESTON) }
+        val live = runBlocking { deps.workoutRepository.startFreeWorkout(TestGymIds.WESTON, gymId = "gym-af-weston") }
         showOffHome()
         compose.runOnUiThread { gate.startFreeWorkout(TestGymIds.WESTON) }
         compose.awaitThat("the live workout blocks the start", { gate.blockedByInProgress.value }) {

@@ -522,7 +522,10 @@ class ConnectedWorkoutJourneyInstrumentedTest {
         for (exercise in listOf(first, second)) {
             container.routineRepository.addExercise(routine.id, exercise, TARGET_SETS, 5, 140.0, 120)
         }
-        val prior = container.workoutRepository.startRoutine(checkNotNull(container.routineRepository.getById(routine.id)))
+        val prior = container.workoutRepository.startRoutine(
+            checkNotNull(container.routineRepository.getById(routine.id)),
+            gymId = "gym-af-weston",
+        )
         container.workoutRepository.logSet(prior.id, first.id, 200.0, 5, null, false)
         container.workoutRepository.finishSession(prior.id, notes = "Synthetic prior record only")
         val name = "$PREFIX workout $suffix"
