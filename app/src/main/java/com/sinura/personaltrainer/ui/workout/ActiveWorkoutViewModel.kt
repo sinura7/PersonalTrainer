@@ -830,8 +830,7 @@ class ActiveWorkoutViewModel internal constructor(
                     if (read.loadState == SessionLoadState.MISSING) sessionNotes.sessionMissing()
                     val current = read.session ?: return@collect
                     if (packSkipsGym == null && read.loadState == SessionLoadState.FOUND) {
-                        val routine = current.routineId?.let { container.routineRepository.getById(it) }
-                        packSkipsGym = GymAdmission.sessionSkipsGym(current, routine)
+                        packSkipsGym = GymAdmission.sessionSkipsGym(current, null)
                     }
                     val skipsGym = packSkipsGym == true
                     if (skipsGym) {
