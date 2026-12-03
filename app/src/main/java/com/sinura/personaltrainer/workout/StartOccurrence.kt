@@ -4,6 +4,7 @@ import com.sinura.personaltrainer.data.repository.PlannerRepository
 import com.sinura.personaltrainer.data.repository.RoutineRepository
 import com.sinura.personaltrainer.domain.AgendaItem
 import com.sinura.personaltrainer.domain.ScheduleConfidence
+import com.sinura.personaltrainer.domain.GymAdmission
 import com.sinura.personaltrainer.domain.ScheduleKind
 import com.sinura.personaltrainer.domain.ScheduleModality
 import com.sinura.personaltrainer.domain.ScheduleOccurrence
@@ -52,7 +53,7 @@ class StartOccurrence(
     private val startTrainingDay: StartTrainingDay,
     private val startLiveCardio: StartLiveCardio,
 ) {
-    suspend operator fun invoke(occurrenceId: String): StartOccurrenceOutcome {
+    suspend operator fun invoke(occurrenceId: String, gymId: String? = null): StartOccurrenceOutcome {
         return runCatchingCancellable {
             val occurrence = plannerRepository.getOccurrence(occurrenceId)
                 ?: return@runCatchingCancellable StartOccurrenceOutcome.Missing
@@ -76,7 +77,16 @@ class StartOccurrence(
                     StartOccurrenceOutcome.OpenComposer(occurrence.id).also { dismissShownReminder(occurrence.id) }
                 ScheduleModality.STRENGTH -> {
                     val day = plannedDay(occurrence, rule)
-                    when (val outcome = startTrainingDay(day)) {
+                    val packId = ScheduleKind.auxPackId(rule?.templateId)
+                    val outcome = if (packId != null && GymAdmission.packSkipsGym(packId)) {
+                        startTrainingDay.startWithoutGym(day)
+                    } else {
+                        val gym = gymId ?: return@runCatchingCancellable StartOccurrenceOutcome.Failed(
+                            "Pick a gym first",
+                        )
+                        startTrainingDay(day, gymId = gym)
+                    }
+                    when (outcome) {
                         is StartDayOutcome.Open -> StartOccurrenceOutcome.OpenWorkout(
                             sessionId = outcome.sessionId,
                             occurrenceId = occurrence.id,

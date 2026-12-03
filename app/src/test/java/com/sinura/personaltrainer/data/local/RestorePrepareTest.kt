@@ -232,7 +232,7 @@ class RestorePrepareTest {
             }
         }
         holding.await()
-        val started = async { deps.workoutRepository.startFreeWorkoutSafely() }
+        val started = async { deps.workoutRepository.startFreeWorkoutSafely(gymId = "gym-af-weston") }
         // Still a real wait, and deliberately so: this asserts a negative — that start has
         // *not* completed — and nothing observable says "is now blocked on the lock".
         // Proving that needs a waiter seam on DbMaintenance, which is production code and
@@ -250,14 +250,14 @@ class RestorePrepareTest {
     fun startRefusesWhileRestoreIsAboutToWipe() = runBlocking {
         stageEmptyJournal()
         // stage() writes STAGED; a start would land on tables about to be replaced.
-        var outcome = deps.workoutRepository.startFreeWorkoutSafely()
+        var outcome = deps.workoutRepository.startFreeWorkoutSafely(gymId = "gym-af-weston")
         assertTrue(outcome is com.sinura.personaltrainer.data.repository.StartSessionOutcome.Unavailable)
         assertEquals(
             com.sinura.personaltrainer.data.backup.RestoreJournal.INTERRUPTED,
             (outcome as com.sinura.personaltrainer.data.repository.StartSessionOutcome.Unavailable).message,
         )
         deps.restoreJournal.mark(com.sinura.personaltrainer.data.backup.RestoreJournal.WIPING)
-        outcome = deps.workoutRepository.startFreeWorkoutSafely()
+        outcome = deps.workoutRepository.startFreeWorkoutSafely(gymId = "gym-af-weston")
         assertTrue(outcome is com.sinura.personaltrainer.data.repository.StartSessionOutcome.Unavailable)
     }
 
@@ -270,7 +270,7 @@ class RestorePrepareTest {
         deps.restoreJournal.mark(com.sinura.personaltrainer.data.backup.RestoreJournal.ROOM)
         assertTrue(deps.backupService.restoreInProgress())
         assertFalse(deps.backupService.restoreBlocksStart())
-        val outcome = deps.workoutRepository.startFreeWorkoutSafely()
+        val outcome = deps.workoutRepository.startFreeWorkoutSafely(gymId = "gym-af-weston")
         assertTrue(outcome is com.sinura.personaltrainer.data.repository.StartSessionOutcome.Started)
     }
 
@@ -302,7 +302,7 @@ class RestorePrepareTest {
     fun prepareRestoreRefusesWhileAStrengthSessionIsLive() = runBlocking {
         seedTestWorkout(deps, finish = true, loggedSets = listOf(TestSetInput(100.0, 5)))
         val json = deps.backupService.exportJson()
-        deps.workoutRepository.startFreeWorkout("Legs")
+        deps.workoutRepository.startFreeWorkout("Legs", gymId = "gym-af-weston")
         try {
             deps.backupService.prepareRestore(json, sourceName = "phone.json")
             fail("restore must refuse a live strength session")

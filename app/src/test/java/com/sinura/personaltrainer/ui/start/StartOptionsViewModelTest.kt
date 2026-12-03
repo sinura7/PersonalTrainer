@@ -95,7 +95,7 @@ class StartOptionsViewModelTest {
         val vm = createViewModel()
         vm.uiState.awaitFirst { !it.isLoading }
 
-        vm.startRoutine(fixture.routine.id)
+        vm.startRoutine(fixture.routine.id, "gym-af-weston")
 
         val id = checkNotNull(vm.navigateToSession.awaitFirst { it != null })
         val session = checkNotNull(deps.workoutRepository.getSession(id))
@@ -111,14 +111,14 @@ class StartOptionsViewModelTest {
         val vm = createViewModel()
         vm.uiState.awaitFirst { !it.isLoading }
 
-        vm.startRoutine("missing")
+        vm.startRoutine("missing", "gym-af-weston")
         assertEquals(
             "That routine is no longer available.",
             vm.uiState.awaitFirst { it.error != null }.error,
         )
 
         val empty = deps.routineRepository.create("Empty")
-        vm.startRoutine(empty.id)
+        vm.startRoutine(empty.id, "gym-af-weston")
         assertEquals(
             SessionOrderCopy.NEED_A_LIFT,
             vm.uiState.awaitFirst { it.error?.startsWith("Add at least") == true }.error,
@@ -133,7 +133,7 @@ class StartOptionsViewModelTest {
         val vm = createViewModel()
         vm.uiState.awaitFirst { !it.isLoading }
 
-        vm.startFree()
+        vm.startFree("gym-af-weston")
 
         val id = checkNotNull(vm.navigateToSession.awaitFirst { it != null })
         val session = checkNotNull(deps.workoutRepository.getSession(id))
@@ -162,7 +162,7 @@ class StartOptionsViewModelTest {
         val vm = createViewModel()
         vm.uiState.awaitFirst { it.suggestion?.id == exercise.id }
 
-        vm.startSuggested()
+        vm.startSuggested("gym-af-weston")
 
         val id = checkNotNull(vm.navigateToSession.awaitFirst { it != null })
         val session = checkNotNull(deps.workoutRepository.getSession(id))
@@ -177,7 +177,7 @@ class StartOptionsViewModelTest {
         val vm = createViewModel()
         vm.uiState.awaitFirst { it.inProgress?.id == fixture.session.id }
 
-        vm.startFree()
+        vm.startFree("gym-af-weston")
 
         val state = vm.uiState.awaitFirst { it.error != null }
         assertEquals("A workout is already in progress.", state.error)
@@ -192,7 +192,7 @@ class StartOptionsViewModelTest {
         val vm = createViewModel()
         vm.uiState.awaitFirst { it.inProgress?.id == fixture.session.id }
 
-        vm.startRoutine(fixture.routine.id)
+        vm.startRoutine(fixture.routine.id, "gym-af-weston")
 
         val state = vm.uiState.awaitFirst { it.error != null }
         assertEquals("A workout is already in progress.", state.error)
@@ -222,7 +222,7 @@ class StartOptionsViewModelTest {
         val vm = createViewModel()
         vm.uiState.awaitFirst { it.inProgress?.id == fixture.session.id && it.suggestion?.id == exercise.id }
 
-        vm.startSuggested()
+        vm.startSuggested("gym-af-weston")
 
         val state = vm.uiState.awaitFirst { it.error != null }
         assertEquals("A workout is already in progress.", state.error)
@@ -242,7 +242,7 @@ class StartOptionsViewModelTest {
         vm.uiState.awaitFirst { !it.isLoading }
         assertNull(vm.uiState.value.suggestion)
 
-        vm.startSuggested()
+        vm.startSuggested("gym-af-weston")
 
         assertNull(vm.navigateToSession.value)
         assertNull(deps.workoutRepository.getInProgress())

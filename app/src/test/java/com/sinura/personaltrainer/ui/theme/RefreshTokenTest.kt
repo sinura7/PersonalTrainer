@@ -34,7 +34,6 @@ class RefreshTokenTest {
         assertEquals(72.dp, Metrics.commit)
         assertEquals(3.dp, Metrics.restBarAccent)
         assertEquals(18.dp, Metrics.heroCardPadding)
-        assertEquals(44.dp, Metrics.gymPlateBadge)
         assertEquals(96.dp, Metrics.gymPlateMinHeight)
         assertEquals(8.dp, Metrics.gymPlateGap)
         assertEquals(72.dp, Metrics.statStripMin)

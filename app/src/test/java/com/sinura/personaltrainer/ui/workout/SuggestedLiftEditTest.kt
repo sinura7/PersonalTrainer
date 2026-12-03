@@ -220,7 +220,10 @@ class SuggestedLiftEditTest {
                 restSeconds = 90,
             ),
         )
-        return deps.workoutRepository.startRoutine(checkNotNull(deps.routineRepository.getById(ROUTINE)))
+        return deps.workoutRepository.startRoutine(
+            checkNotNull(deps.routineRepository.getById(ROUTINE)),
+            gymId = "gym-af-weston",
+        )
     }
 
     private companion object {

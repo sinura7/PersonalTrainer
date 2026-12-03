@@ -753,7 +753,7 @@ class FloorRestAndCoachWiringRenderTest {
             if (heldLastTime) {
                 logHold(session.id)
                 deps.workoutRepository.finishSession(session.id, notes = "")
-                session = deps.workoutRepository.startRoutine(seeded.routine)
+                session = deps.workoutRepository.startRoutine(seeded.routine, gymId = "gym-af-weston")
             }
             if (loggedHold) logHold(session.id)
             session.id

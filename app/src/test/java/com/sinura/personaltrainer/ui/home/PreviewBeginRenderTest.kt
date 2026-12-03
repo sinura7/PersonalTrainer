@@ -1,6 +1,7 @@
 package com.sinura.personaltrainer.ui.home
 
 import com.sinura.personaltrainer.ui.start.HomeWithStartChooser
+import com.sinura.personaltrainer.ui.start.StartChooserTestKit
 import com.sinura.personaltrainer.ui.start.StartTags
 import android.app.Application
 import androidx.activity.ComponentActivity
@@ -116,7 +117,7 @@ class PreviewBeginRenderTest {
         openPreview()
         val begin = compose.onNodeWithTag(WorkoutPreviewTags.BEGIN)
             .assertIsDisplayed().assertIsEnabled()
-            .assertTextContains("Begin with Bench Press", substring = true)
+            .assertTextContains("Begin at", substring = true)
         assertEquals(0, sessions())
         val action = begin.fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
         compose.runOnUiThread { action(); action() }
@@ -149,15 +150,10 @@ class PreviewBeginRenderTest {
     }
 
     @Test
-    fun todayPrimaryIsStartWorkoutWithDayAndLiftCountAndStartsDirectlyThroughTheGate() {
-        // V2 decision: the chooser's Today row starts the planned day directly, with no preview.
-        openPreview(viaAgendaRow = false, expectPreview = false)
-        compose.onNodeWithTag(WorkoutPreviewTags.ROOT).assertDoesNotExist()
-        await("Today's row started the planned routine through the gate") { opened.isNotEmpty() }
-        assertEquals(1, sessions())
-        val saved = runBlocking { deps.database.workoutDao().getAllSessions().single() }
-        assertEquals(ROUTINE, saved.routineName)
-        assertEquals(saved.id, opened.single())
+    fun todayPrimaryOpensThePreviewInsteadOfStartingImmediately() {
+        openPreview(viaAgendaRow = false, expectPreview = true)
+        assertEquals(0, sessions())
+        assertTrue(opened.isEmpty())
     }
 
     private fun await(what: String, condition: () -> Boolean) {
@@ -196,6 +192,7 @@ class PreviewBeginRenderTest {
         compose.settle()
         if (!expectPreview) return
         compose.onNodeWithTag(WorkoutPreviewTags.ROOT).assertExists()
+        StartChooserTestKit.pickWestonOnStrengthPreview(compose)
     }
 
     private companion object {

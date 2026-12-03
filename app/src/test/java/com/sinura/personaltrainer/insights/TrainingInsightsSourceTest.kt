@@ -422,7 +422,7 @@ class TrainingInsightsSourceTest {
             beforeFailure = held(inputs.last())
             reads.shouldFail = true
             // Another finished lift moves every finished-work read, so the failing one runs.
-            val another = deps.workoutRepository.startFreeWorkout("Push")
+            val another = deps.workoutRepository.startFreeWorkout("Push", gymId = "gym-af-weston")
             deps.workoutRepository.logSet(
                 sessionId = another.id,
                 exerciseId = seeded.exercise.id,
@@ -632,7 +632,7 @@ class TrainingInsightsSourceTest {
         awaitUntil { seen.lastOrNull() is DataHealth.Available }
         val summaries = checkNotNull(seen.last().presentValue()).summaries
         reads.shouldFail = true
-        val extra = deps.workoutRepository.startFreeWorkout("Trigger history read")
+        val extra = deps.workoutRepository.startFreeWorkout("Trigger history read", gymId = "gym-af-weston")
         deps.workoutRepository.logSet(extra.id, seeded.exercise.id, 80.0, 6, 8, false)
         deps.workoutRepository.finishSession(extra.id, "")
         awaitUntil { seen.lastOrNull() is DataHealth.Degraded }
@@ -811,7 +811,10 @@ class TrainingInsightsSourceTest {
             assertFalse("failure was hidden until cleanup released", releaseCleanup.isCompleted)
             assertEquals(oldBoard.routines, home.uiState.value.routines)
             assertFalse(home.uiState.value.mutationEnabled)
-            assertFalse("a known insight-only read fault admitted a workout", home.startFreeWorkout())
+            assertFalse(
+                "a known insight-only read fault admitted a workout",
+                home.startFreeWorkout(com.sinura.personaltrainer.testutil.TestGymIds.WESTON),
+            )
             val failureAt = seen.lastIndex
             releaseCleanup.complete(Unit)
             settle()

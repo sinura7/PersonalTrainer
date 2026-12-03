@@ -231,7 +231,7 @@ class ReminderReceiversAndWorkerTest {
     @Test
     fun theWorkersPassHoldsTheReminderOfADayBeingTrained() = runBlocking {
         seed(occurrenceStatus = OccurrenceStatus.PLANNED, deliveryStatus = ReminderDeliveryStatus.PENDING)
-        val live = (deps.workoutRepository.startFreeWorkoutSafely("Legs") as StartSessionOutcome.Started).session.id
+        val live = (deps.workoutRepository.startFreeWorkoutSafely("Legs", gymId = "gym-af-weston") as StartSessionOutcome.Started).session.id
         PendingOccurrence.bindForSession(deps, OCCURRENCE, live)
         val shown = mutableListOf<String>()
         val notify: (ScheduleOccurrence, String, String) -> Unit = { occurrence, _, _ -> shown.add(occurrence.id) }

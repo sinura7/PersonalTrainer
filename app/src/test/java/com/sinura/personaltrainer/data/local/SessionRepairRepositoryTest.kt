@@ -143,13 +143,13 @@ class SessionRepairRepositoryTest {
     fun startRoutineSafelyStartsWhenIdleAndBlocksWhenLive() = runBlocking {
         val routine = insertExercisePlan()
 
-        val first = repository.startRoutineSafely(routine)
+        val first = repository.startRoutineSafely(routine, gymId = "gym-af-weston")
         assertTrue(first is StartSessionOutcome.Started)
         val started = (first as StartSessionOutcome.Started).session
         assertEquals(ROUTINE, started.routineId)
         assertEquals(1, started.exercises.size)
 
-        val second = repository.startRoutineSafely(routine)
+        val second = repository.startRoutineSafely(routine, gymId = "gym-af-weston")
         assertTrue(second is StartSessionOutcome.Blocked)
         assertEquals(started.id, (second as StartSessionOutcome.Blocked).inProgress.id)
         assertEquals(started.id, repository.getInProgress()?.id)
@@ -157,13 +157,13 @@ class SessionRepairRepositoryTest {
 
     @Test
     fun startFreeWorkoutSafelyStartsWhenIdleAndBlocksWhenLive() = runBlocking {
-        val first = repository.startFreeWorkoutSafely("Pull")
+        val first = repository.startFreeWorkoutSafely("Pull", gymId = "gym-af-weston")
         assertTrue(first is StartSessionOutcome.Started)
         val started = (first as StartSessionOutcome.Started).session
         assertEquals("Pull", started.routineName)
         assertTrue(started.exercises.isEmpty())
 
-        val second = repository.startFreeWorkoutSafely("Push")
+        val second = repository.startFreeWorkoutSafely("Push", gymId = "gym-af-weston")
         assertTrue(second is StartSessionOutcome.Blocked)
         assertEquals(started.id, (second as StartSessionOutcome.Blocked).inProgress.id)
         assertEquals("Pull", repository.getInProgress()?.routineName)
@@ -172,8 +172,8 @@ class SessionRepairRepositoryTest {
     @Test
     fun legacyStartReturnsTheLiveSessionWithoutSayingItWasBlocked() = runBlocking {
         val routine = insertExercisePlan()
-        val live = repository.startRoutine(routine)
-        val compat = repository.startRoutine(routine)
+        val live = repository.startRoutine(routine, gymId = "gym-af-weston")
+        val compat = repository.startRoutine(routine, gymId = "gym-af-weston")
         assertEquals(live.id, compat.id)
     }
 
@@ -189,7 +189,7 @@ class SessionRepairRepositoryTest {
         insertSet(id = "s1", sessionId = SESSION, exerciseId = SQUAT, setNumber = 1, completedAt = START + 1)
         insertSet(id = "s2", sessionId = SESSION, exerciseId = SQUAT, setNumber = 2, completedAt = START + 2)
 
-        val outcome = repository.repeatSession(SESSION)
+        val outcome = repository.repeatSession(SESSION, gymId = "gym-af-weston")
 
         assertTrue(outcome.toString(), outcome is RepeatOutcome.Started)
         val newId = (outcome as RepeatOutcome.Started).sessionId
@@ -211,7 +211,7 @@ class SessionRepairRepositoryTest {
         insertSessionExercise(id = "x1", sessionId = SESSION, exerciseId = SQUAT, sortOrder = 0)
         insertSession(LIVE_SESSION, startedAt = FINISH + 1, finishedAt = null)
 
-        val outcome = repository.repeatSession(SESSION)
+        val outcome = repository.repeatSession(SESSION, gymId = "gym-af-weston")
 
         assertTrue(outcome.toString(), outcome is RepeatOutcome.Blocked)
         assertEquals(LIVE_SESSION, (outcome as RepeatOutcome.Blocked).inProgressSessionId)

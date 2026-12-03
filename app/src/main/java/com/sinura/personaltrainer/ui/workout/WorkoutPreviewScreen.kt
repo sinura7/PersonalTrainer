@@ -52,12 +52,15 @@ object WorkoutPreviewTags {
     const val BACK = "preview_back"
     const val LOADING = "preview_loading"
     const val LIFT = "preview_lift"
+    const val GYM_CHANGE = "preview_gym_change"
 }
 
 /** What each lift last looked like. Null map: still loading. A missing id: first time. */
 sealed interface PreviewHint {
     data object FirstTime : PreviewHint
     data class Last(val weightKg: Double) : PreviewHint
+    /** Machine is new at this gym and has a number somewhere else. */
+    data class NewHere(val gymShortName: String, val weightKg: Double) : PreviewHint
 }
 
 data class PreviewLift(
@@ -74,6 +77,7 @@ data class PreviewLift(
 data class PreviewWeights(
     val lastKg: Map<String, Double>,
     val suggestedKg: Map<String, Double>,
+    val otherGymHint: Map<String, Pair<String, Double>> = emptyMap(),
 )
 
 data class WorkoutPreviewModel(
@@ -96,12 +100,15 @@ object WorkoutPreview {
         lastWeightKg: Map<String, Double>?,
         unit: WeightUnit,
         suggestedWeightKg: Map<String, Double> = emptyMap(),
+        otherGymHint: Map<String, Pair<String, Double>> = emptyMap(),
     ): WorkoutPreviewModel {
         val lifts = routine?.exercises.orEmpty().sortedBy { it.sortOrder }.map { planned ->
             val last = lastWeightKg?.get(planned.exercise.id)
+            val elsewhere = otherGymHint[planned.exercise.id]
             val hint = when {
                 lastWeightKg == null -> null
                 last != null && last > 0.0 -> PreviewHint.Last(last)
+                elsewhere != null -> PreviewHint.NewHere(elsewhere.first, elsewhere.second)
                 else -> PreviewHint.FirstTime
             }
             // The live Log's own prefill order (spec section 6): the suggestion, then the
@@ -181,6 +188,8 @@ fun WorkoutPreviewScreen(
     backEnabled: Boolean = true,
     /** False hides Reorder, for a preview whose order is not editable (History Repeat). */
     showReorder: Boolean = true,
+    gymShortName: String? = null,
+    onChangeGym: (() -> Unit)? = null,
 ) {
     Dialog(
         onDismissRequest = { if (backEnabled) onBack() },
@@ -190,6 +199,7 @@ fun WorkoutPreviewScreen(
             model = model, unit = unit, onBegin = onBegin, onBack = onBack, onReorder = onReorder,
             onAddLift = onAddLift, beginState = beginState, beginLabel = beginLabel, showReorder = showReorder,
             contextContent = contextContent, actionKey = actionKey, backEnabled = backEnabled,
+            gymShortName = gymShortName, onChangeGym = onChangeGym,
         )
     }
 }
@@ -208,6 +218,8 @@ internal fun WorkoutPreviewContent(
     actionKey: Any? = null,
     backEnabled: Boolean = true,
     showReorder: Boolean = true,
+    gymShortName: String? = null,
+    onChangeGym: (() -> Unit)? = null,
 ) {
     Column(
         modifier = Modifier
@@ -235,6 +247,26 @@ internal fun WorkoutPreviewContent(
                         style = InstrumentType.caption, color = TextSecondary,
                     )
                 }
+            }
+        }
+        if (gymShortName != null && onChangeGym != null) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = Metrics.gutter),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    stringResource(R.string.gym_at_preview, gymShortName),
+                    style = InstrumentType.caption,
+                    color = TextSecondary,
+                    modifier = Modifier.weight(1f),
+                )
+                GhostButton(
+                    label = stringResource(R.string.gym_change),
+                    onClick = onChangeGym,
+                    modifier = Modifier.testTag(WorkoutPreviewTags.GYM_CHANGE),
+                )
             }
         }
         Column(
@@ -311,6 +343,14 @@ private fun PreviewLiftCard(number: Int, lift: PreviewLift, unit: WeightUnit) {
             when (val hint = lift.hint) {
                 is PreviewHint.Last -> Text(
                     stringResource(R.string.preview_last, hint.weightKg.toWeightLabel(unit)),
+                    style = InstrumentType.caption, color = TextSecondary,
+                )
+                is PreviewHint.NewHere -> Text(
+                    stringResource(
+                        R.string.gym_new_here_elsewhere,
+                        hint.gymShortName,
+                        hint.weightKg.toWeightLabel(unit),
+                    ),
                     style = InstrumentType.caption, color = TextSecondary,
                 )
                 PreviewHint.FirstTime -> Text(

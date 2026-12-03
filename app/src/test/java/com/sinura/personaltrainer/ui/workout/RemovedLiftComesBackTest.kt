@@ -240,7 +240,7 @@ class RemovedLiftComesBackTest {
      * no plan.
      */
     private fun aLiftWithOnlyASetLoggedElsewhereLoads(warmUp: Boolean) = runBlocking<Unit> {
-        val sessionId = unheld.startFreeWorkout().id
+        val sessionId = unheld.startFreeWorkout(gymId = "gym-af-weston").id
         insertTestExercise(deps = deps, id = SQUAT, name = "Squat", muscleGroup = "Legs")
         val vm = viewModel(sessionId)
         vm.awaitState { it.loadState == SessionLoadState.FOUND && it.selectedExerciseId == null && !it.entryLocked }
@@ -416,7 +416,7 @@ class RemovedLiftComesBackTest {
         val squat = insertTestExercise(deps = deps, id = SQUAT, name = "Squat", muscleGroup = "Legs")
         val bench = insertTestExercise(deps = deps, id = BENCH, name = "Bench Press", muscleGroup = "Chest")
         if (priorBench || priorSquat) {
-            val prior = unheld.startFreeWorkout().id
+            val prior = unheld.startFreeWorkout(gymId = "gym-af-weston").id
             if (priorSquat) {
                 unheld.logSet(sessionId = prior, exerciseId = SQUAT, weightKg = SQUAT_PRIOR_KG, reps = 5, rpe = null, isWarmup = false)
             }
@@ -425,7 +425,7 @@ class RemovedLiftComesBackTest {
             }
             unheld.finishSession(prior, "")
         }
-        val live = unheld.startFreeWorkout().id
+        val live = unheld.startFreeWorkout(gymId = "gym-af-weston").id
         unheld.addExerciseToSession(
             sessionId = live,
             exercise = squat,

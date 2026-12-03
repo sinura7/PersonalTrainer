@@ -385,7 +385,7 @@ class ReopenFollowsSettingsTest {
             )
         }
         val routine = checkNotNull(deps.routineRepository.getById(ROUTINE)) { "the routine is not stored" }
-        val prior = deps.workoutRepository.startRoutine(routine)
+        val prior = deps.workoutRepository.startRoutine(routine, gymId = "gym-af-weston")
         deps.workoutRepository.logSet(
             sessionId = prior.id,
             exerciseId = SQUAT,
@@ -395,7 +395,7 @@ class ReopenFollowsSettingsTest {
             isWarmup = false,
         )
         deps.workoutRepository.finishSession(prior.id, notes = "")
-        return deps.workoutRepository.startRoutine(routine).id
+        return deps.workoutRepository.startRoutine(routine, gymId = "gym-af-weston").id
     }
 
     private companion object {

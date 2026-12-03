@@ -65,7 +65,7 @@ internal class WorkoutEntryFixture {
             )
             if (startSession) {
                 val planned = checkNotNull(container.routineRepository.getById(routine.id))
-                sessionId = container.workoutRepository.startRoutine(planned).id
+                sessionId = container.workoutRepository.startRoutine(planned, gymId = "gym-af-weston").id
             }
         }
         if (startViewModel && startSession) vm = ActiveWorkoutViewModel(

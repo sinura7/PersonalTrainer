@@ -37,6 +37,8 @@ import com.sinura.personaltrainer.data.draft.RememberedHomeDay
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.sinura.personaltrainer.domain.DailyAgenda
+import com.sinura.personaltrainer.domain.GymAdmission
+import com.sinura.personaltrainer.domain.ScheduleModality
 import com.sinura.personaltrainer.domain.CanonicalMuscle
 import com.sinura.personaltrainer.domain.DayRelation
 import com.sinura.personaltrainer.domain.HomeToday
@@ -397,6 +399,10 @@ fun HomeScreen(
             names,
         )
     }
+    var plannedPreviewGymId by rememberSaveable { mutableStateOf<String?>(null) }
+    var fallbackPreviewGymId by rememberSaveable { mutableStateOf<String?>(null) }
+    val gyms by viewModel.activeGyms.collectAsStateWithLifecycle()
+    val gymVisits by viewModel.gymVisits.collectAsStateWithLifecycle()
     val leftoverSlot = plan?.dayOn(selectedEpochDay)
     val leftoverBelongs = remember(selectedEpochDay, leftoverSlot, state.occurrences, state.rules) {
         WeekBoard.leftoverBelongsOn(
@@ -526,10 +532,22 @@ fun HomeScreen(
             val plannedDay = heldPlanned?.plannedEpochDay ?: pendingItem?.occurrence?.localEpochDay ?: today
             val previewRoutine = heldPlanned?.routineId?.let { id -> state.routines.firstOrNull { it.id == id } }
                 ?: pendingItem?.let { HomeToday.previewRoutine(it, state.routines) }
+            val plannedNeedsGym = plannedConfirmNeedsGym(
+                heldNeedsGym = heldPlanned?.needsGym,
+                hasPreviewRoutine = previewRoutine != null,
+                pendingPresent = pendingItem != null,
+                pendingModality = pendingItem?.rule?.modality,
+                pendingTemplateId = pendingItem?.rule?.templateId,
+            )
+            LaunchedEffect(plannedOwner.requestId) { plannedPreviewGymId = null }
             HomeStartPrompt(
                 routine = previewRoutine,
                 unit = unit,
                 loadWeights = viewModel::previewWeights,
+                gyms = gyms,
+                gymVisits = gymVisits,
+                pickedGymId = plannedPreviewGymId,
+                onPickGym = { plannedPreviewGymId = it },
                 onEditRoutine = onOpenRoutine,
                 pending = starting.pending,
                 labelOverridden = starting.pending || starting.error != null,
@@ -541,17 +559,23 @@ fun HomeScreen(
                     starting.error != null -> "Start unavailable"
                     else -> confirm.confirmLabel
                 },
+                requiresGym = plannedNeedsGym,
                 onConfirm = {
+                    if (plannedNeedsGym && plannedPreviewGymId == null) return@HomeStartPrompt
                     if (plannedStartPending?.requestId == plannedOwner.requestId &&
                         viewModel.startState.value.attemptId == renderedStartAttemptId
                     ) {
                         val accepted = if (renderedCanRetry && renderedOccurrenceId == plannedOwner.occurrenceId) {
                             viewModel.retryStart(expectedAttemptId = renderedStartAttemptId)
-                        } else viewModel.startOccurrence(plannedOwner.occurrenceId)
+                        } else viewModel.startOccurrence(
+                            plannedOwner.occurrenceId,
+                            gymId = plannedPreviewGymId.takeIf { plannedNeedsGym },
+                        )
                         if (accepted && plannedStartPending?.requestId == plannedOwner.requestId) {
                             plannedStartPending = plannedOwner.copy(
                                 accepted = true, confirm = confirm, plannedEpochDay = plannedDay,
                                 routineId = previewRoutine?.id,
+                                needsGym = plannedNeedsGym,
                             )
                         }
                     }
@@ -584,10 +608,17 @@ fun HomeScreen(
     }
     if (confirmFallback != null) {
         val confirm = confirmFallback.confirm ?: HomeToday.fallbackStartConfirm(confirmFallback.day, state.routines)
+        val fallbackRoutine = HomeToday.previewRoutine(confirmFallback.day, state.routines)
+        val fallbackNeedsGym = fallbackRoutine != null || confirmFallback.day.routineId != null || !confirmFallback.day.isRest
+        LaunchedEffect(confirmFallback.requestId) { fallbackPreviewGymId = null }
         HomeStartPrompt(
-            routine = HomeToday.previewRoutine(confirmFallback.day, state.routines),
+            routine = fallbackRoutine,
             unit = unit,
             loadWeights = viewModel::previewWeights,
+            gyms = gyms,
+            gymVisits = gymVisits,
+            pickedGymId = fallbackPreviewGymId,
+            onPickGym = { fallbackPreviewGymId = it },
             onEditRoutine = onOpenRoutine,
             pending = starting.pending,
             labelOverridden = starting.pending || starting.error != null,
@@ -599,16 +630,17 @@ fun HomeScreen(
                 starting.error != null -> "Start unavailable"
                 else -> confirm.confirmLabel
             },
+            requiresGym = fallbackNeedsGym,
             onConfirm = {
-                // The selected cell and a new healthy plan may change behind this modal.
-                // A queued callback must still belong to the exact authored target and owner.
+                if (fallbackNeedsGym && fallbackPreviewGymId == null) return@HomeStartPrompt
                 if (fallbackStartPending?.requestId == confirmFallback.requestId &&
                     viewModel.startState.value.attemptId == renderedStartAttemptId
                 ) {
+                    val gymForStart = fallbackPreviewGymId ?: return@HomeStartPrompt
                     val accepted = if (confirmFallback.accepted && renderedCanRetry) {
                         viewModel.retryStart(expectedAttemptId = renderedStartAttemptId)
                     } else if (fallbackTargetMatches(state = viewModel.uiState.value, day = confirmFallback.day, today = today)) {
-                        viewModel.startSuggestedDay(confirmFallback.day)
+                        viewModel.startSuggestedDay(confirmFallback.day, gymId = gymForStart)
                     } else false
                     if (accepted && fallbackStartPending?.requestId == confirmFallback.requestId) {
                         fallbackStartPending = confirmFallback.copy(accepted = true, confirm = confirm)
@@ -822,8 +854,26 @@ fun HomeScreen(
                     HomeToday.Surface.AGENDA -> DailyAgendaCard(
                         items = selectedAgenda,
                         sessionLive = sessionLive,
-                        onStartOccurrence = { viewModel.startOccurrence(it) },
-                        onStartOccurrenceAccepted = { viewModel.startOccurrence(it) },
+                        onStartOccurrence = { id ->
+                            if (viewModel.canEditStartChoice() && viewModel.dismissStart()) {
+                                fallbackStartPending = null
+                                plannedStartPending = HomePlannedStart(
+                                    requestId = UUID.randomUUID().toString(),
+                                    occurrenceId = id,
+                                )
+                                true
+                            } else false
+                        },
+                        onStartOccurrenceAccepted = { id ->
+                            if (viewModel.canEditStartChoice() && viewModel.dismissStart()) {
+                                fallbackStartPending = null
+                                plannedStartPending = HomePlannedStart(
+                                    requestId = UUID.randomUUID().toString(),
+                                    occurrenceId = id,
+                                )
+                                true
+                            } else false
+                        },
                         mutationEnabled = state.mutationEnabled,
                         recoveryContent = recoveryContent,
                         onOpenStartConfirm = { id ->
@@ -861,11 +911,17 @@ fun HomeScreen(
                         quietStart = state.missedWorkPrompt,
                         setupComplete = state.setupComplete,
                         onPrimary = {
-                            leftoverDay?.takeUnless { it.isRest }?.let(viewModel::startSuggestedDay)
+                            leftoverDay?.takeUnless { it.isRest }?.let { day ->
+                                if (viewModel.canEditStartChoice() && viewModel.dismissStart()) {
+                                    plannedStartPending = null
+                                    fallbackStartPending = HomeFallbackStart(
+                                        requestId = UUID.randomUUID().toString(),
+                                        day = day,
+                                    )
+                                }
+                            }
                         },
-                        onPrimaryAccepted = {
-                            leftoverDay?.takeUnless { it.isRest }?.let(viewModel::startSuggestedDay) ?: false
-                        },
+                        onPrimaryAccepted = { false },
                         mutationEnabled = state.mutationEnabled,
                         recoveryContent = recoveryContent,
                         onOpenStartConfirm = {
@@ -916,6 +972,22 @@ fun HomeScreen(
         routines = state.routines, onReviewCurrent = viewModel::reviewMissedWork)
 }
 
+/**
+ * A held retry has no agenda row left to read. The gym need is the one Confirm
+ * already used. A fresh row uses the day's rule, and a routine preview is strength.
+ */
+internal fun plannedConfirmNeedsGym(
+    heldNeedsGym: Boolean?,
+    hasPreviewRoutine: Boolean,
+    pendingPresent: Boolean,
+    pendingModality: ScheduleModality?,
+    pendingTemplateId: String?,
+): Boolean = when {
+    heldNeedsGym != null -> heldNeedsGym
+    !pendingPresent -> false
+    else -> hasPreviewRoutine || GymAdmission.plannedNeedsGym(pendingModality, pendingTemplateId)
+}
+
 /** An explicit target and owner token prevent a selected day or refreshed plan retargeting a modal. */
 private data class HomeFallbackStart(
     val requestId: String,
@@ -932,6 +1004,8 @@ private data class HomePlannedStart(
     val plannedEpochDay: Long? = null,
     /** The routine the preview showed when Begin was accepted; kept through a held Retry. */
     val routineId: String? = null,
+    /** Whether Confirm still needs a gym after a failed start. Cardio and stretch stay false. */
+    val needsGym: Boolean = true,
 )
 
 private val HomePlannedStartSaver = mapSaver<HomePlannedStart?>(
@@ -942,6 +1016,7 @@ private val HomePlannedStartSaver = mapSaver<HomePlannedStart?>(
             "accepted" to pending.accepted,
             "plannedEpochDay" to pending.plannedEpochDay,
             "routineId" to pending.routineId,
+            "needsGym" to pending.needsGym,
         ) + saveStartConfirm(pending.confirm)
     },
     restore = { saved ->
@@ -952,6 +1027,7 @@ private val HomePlannedStartSaver = mapSaver<HomePlannedStart?>(
             confirm = restoreStartConfirm(saved),
             plannedEpochDay = saved["plannedEpochDay"] as? Long,
             routineId = saved["routineId"] as? String,
+            needsGym = saved["needsGym"] as? Boolean ?: true,
         )
     },
 )

@@ -41,7 +41,12 @@ class StartTrainingDay(
     private val workoutRepository: WorkoutRepository,
     private val routineRepository: RoutineRepository,
 ) {
-    suspend operator fun invoke(day: SuggestedTrainingDay): StartDayOutcome {
+    /** Warm-up and stretch packs. A free strength day still has to go through [invoke]. */
+    suspend fun startWithoutGym(day: SuggestedTrainingDay): StartDayOutcome = open(day, gymId = null)
+
+    suspend operator fun invoke(day: SuggestedTrainingDay, gymId: String): StartDayOutcome = open(day, gymId)
+
+    private suspend fun open(day: SuggestedTrainingDay, gymId: String?): StartDayOutcome {
         if (day.isRest) return StartDayOutcome.Ignored
 
         return runCatchingCancellable {
@@ -54,7 +59,11 @@ class StartTrainingDay(
                 // The read above gives the immediate message. The transactional outcome still
                 // owns the race where another start lands between that read and this write.
                 is StartDayDecision.StartRoutine -> when (
-                    val outcome = workoutRepository.startRoutineSafely(decision.routine)
+                    val outcome = if (gymId == null) {
+                        workoutRepository.startUngymedRoutine(decision.routine)
+                    } else {
+                        workoutRepository.startRoutineSafely(decision.routine, gymId = gymId)
+                    }
                 ) {
                     is StartSessionOutcome.Started -> StartDayOutcome.Open(outcome.session.id)
                     is StartSessionOutcome.Blocked ->
@@ -62,7 +71,10 @@ class StartTrainingDay(
                     is StartSessionOutcome.Unavailable -> StartDayOutcome.Failed(outcome.message)
                 }
                 is StartDayDecision.StartFree -> when (
-                    val outcome = workoutRepository.startFreeWorkoutSafely(decision.focusTitle)
+                    val outcome = workoutRepository.startFreeWorkoutSafely(
+                        decision.focusTitle,
+                        gymId = gymId ?: return StartDayOutcome.Failed("Pick a gym first"),
+                    )
                 ) {
                     is StartSessionOutcome.Started -> StartDayOutcome.Open(outcome.session.id)
                     is StartSessionOutcome.Blocked ->
