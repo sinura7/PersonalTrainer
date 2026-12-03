@@ -36,6 +36,7 @@ import com.sinura.personaltrainer.data.repository.SaveExerciseResult
 import com.sinura.personaltrainer.data.repository.WorkoutRepository
 import com.sinura.personaltrainer.ui.library.DUPLICATE_NAME_MESSAGE
 import com.sinura.personaltrainer.domain.AddDefaults
+import com.sinura.personaltrainer.domain.GymAdmission
 import com.sinura.personaltrainer.workout.PlanCreditOnFinish
 import com.sinura.personaltrainer.domain.CoachPreferences
 import com.sinura.personaltrainer.domain.EffortPrefillPolicy
@@ -821,18 +822,28 @@ class ActiveWorkoutViewModel internal constructor(
         viewModelScope.launch {
             // The flow is guarded at the repository, but the body below is not — a failure
             // here would otherwise kill the collector and freeze the screen silently.
+            var packSkipsGym: Boolean? = null
             runCatchingCancellable {
                 combine(sessionReader.observations, privateDrafts.recovery) { read, recovery -> read to recovery }.collect { (read, recovery) ->
                     if (!recovery.canEnter) return@collect
                     if (durability?.ownsEntry(sessionId) == false) { privateDrafts.ownershipLost(); return@collect }
                     if (read.loadState == SessionLoadState.MISSING) sessionNotes.sessionMissing()
                     val current = read.session ?: return@collect
-                    if (!current.isFinished && current.gymId == null &&
+                    if (packSkipsGym == null && read.loadState == SessionLoadState.FOUND) {
+                        val routine = current.routineId?.let { container.routineRepository.getById(it) }
+                        packSkipsGym = GymAdmission.sessionSkipsGym(current, routine)
+                    }
+                    val skipsGym = packSkipsGym == true
+                    if (skipsGym) {
+                        showGymUpgrade.value = false
+                    } else if (!current.isFinished && current.gymId == null &&
                         savedStateHandle.get<Boolean>("gym-upgrade-deferred") != true
                     ) {
                         showGymUpgrade.value = true
                     }
-                    if (!emptyPickerOffered && !current.isFinished && !current.hasLifts() && current.gymId != null) {
+                    if (!emptyPickerOffered && !current.isFinished && !current.hasLifts() &&
+                        (skipsGym || current.gymId != null)
+                    ) {
                         emptyPickerOffered = true
                         showPicker.value = true
                     }

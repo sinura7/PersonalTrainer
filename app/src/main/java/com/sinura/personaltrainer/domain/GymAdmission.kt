@@ -18,4 +18,30 @@ object GymAdmission {
         if (packId != null) return !packSkipsGym(packId)
         return true
     }
+
+    /** A live warm-up or stretch pack. Those sessions stay unassigned on purpose. */
+    fun sessionSkipsGym(session: WorkoutSession, routine: Routine?): Boolean {
+        val pack = packFor(session, routine) ?: return false
+        return packSkipsGym(pack.id)
+    }
+
+    private fun packFor(session: WorkoutSession, routine: Routine?): AuxiliaryPack? {
+        val name = (routine?.name ?: session.routineName)?.trim().orEmpty()
+        if (name.isEmpty()) return null
+        val ids = when {
+            routine != null && routine.exercises.isNotEmpty() ->
+                routine.exercises.sortedBy { it.sortOrder }.map { it.exercise.id }
+            session.exercises.isNotEmpty() ->
+                session.exercises.sortedBy { it.sortOrder }.map { it.exercise.id }
+            else -> emptyList()
+        }
+        return if (ids.isEmpty()) {
+            AuxiliaryPacks.all.firstOrNull { it.title.equals(name, ignoreCase = true) }
+        } else {
+            AuxiliaryPacks.all.firstOrNull { pack ->
+                pack.title.equals(name, ignoreCase = true) &&
+                    AuxiliaryRoutineMatch.packExerciseIds(pack) == ids
+            }
+        }
+    }
 }

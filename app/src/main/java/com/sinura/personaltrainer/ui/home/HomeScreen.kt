@@ -37,6 +37,8 @@ import com.sinura.personaltrainer.data.draft.RememberedHomeDay
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.sinura.personaltrainer.domain.DailyAgenda
+import com.sinura.personaltrainer.domain.GymAdmission
+import com.sinura.personaltrainer.domain.ScheduleModality
 import com.sinura.personaltrainer.domain.CanonicalMuscle
 import com.sinura.personaltrainer.domain.DayRelation
 import com.sinura.personaltrainer.domain.HomeToday
@@ -530,9 +532,13 @@ fun HomeScreen(
             val plannedDay = heldPlanned?.plannedEpochDay ?: pendingItem?.occurrence?.localEpochDay ?: today
             val previewRoutine = heldPlanned?.routineId?.let { id -> state.routines.firstOrNull { it.id == id } }
                 ?: pendingItem?.let { HomeToday.previewRoutine(it, state.routines) }
-            val plannedNeedsGym = previewRoutine != null || pendingItem?.let {
-                com.sinura.personaltrainer.domain.GymAdmission.plannedNeedsGym(it.rule?.modality, it.rule?.templateId)
-            } != false
+            val plannedNeedsGym = plannedConfirmNeedsGym(
+                heldNeedsGym = heldPlanned?.needsGym,
+                hasPreviewRoutine = previewRoutine != null,
+                pendingPresent = pendingItem != null,
+                pendingModality = pendingItem?.rule?.modality,
+                pendingTemplateId = pendingItem?.rule?.templateId,
+            )
             LaunchedEffect(plannedOwner.requestId) { plannedPreviewGymId = null }
             HomeStartPrompt(
                 routine = previewRoutine,
@@ -569,6 +575,7 @@ fun HomeScreen(
                             plannedStartPending = plannedOwner.copy(
                                 accepted = true, confirm = confirm, plannedEpochDay = plannedDay,
                                 routineId = previewRoutine?.id,
+                                needsGym = plannedNeedsGym,
                             )
                         }
                     }
@@ -965,6 +972,22 @@ fun HomeScreen(
         routines = state.routines, onReviewCurrent = viewModel::reviewMissedWork)
 }
 
+/**
+ * A held retry has no agenda row left to read. The gym need is the one Confirm
+ * already used. A fresh row uses the day's rule, and a routine preview is strength.
+ */
+internal fun plannedConfirmNeedsGym(
+    heldNeedsGym: Boolean?,
+    hasPreviewRoutine: Boolean,
+    pendingPresent: Boolean,
+    pendingModality: ScheduleModality?,
+    pendingTemplateId: String?,
+): Boolean = when {
+    heldNeedsGym != null -> heldNeedsGym
+    !pendingPresent -> false
+    else -> hasPreviewRoutine || GymAdmission.plannedNeedsGym(pendingModality, pendingTemplateId)
+}
+
 /** An explicit target and owner token prevent a selected day or refreshed plan retargeting a modal. */
 private data class HomeFallbackStart(
     val requestId: String,
@@ -981,6 +1004,8 @@ private data class HomePlannedStart(
     val plannedEpochDay: Long? = null,
     /** The routine the preview showed when Begin was accepted; kept through a held Retry. */
     val routineId: String? = null,
+    /** Whether Confirm still needs a gym after a failed start. Cardio and stretch stay false. */
+    val needsGym: Boolean = true,
 )
 
 private val HomePlannedStartSaver = mapSaver<HomePlannedStart?>(
@@ -991,6 +1016,7 @@ private val HomePlannedStartSaver = mapSaver<HomePlannedStart?>(
             "accepted" to pending.accepted,
             "plannedEpochDay" to pending.plannedEpochDay,
             "routineId" to pending.routineId,
+            "needsGym" to pending.needsGym,
         ) + saveStartConfirm(pending.confirm)
     },
     restore = { saved ->
@@ -1001,6 +1027,7 @@ private val HomePlannedStartSaver = mapSaver<HomePlannedStart?>(
             confirm = restoreStartConfirm(saved),
             plannedEpochDay = saved["plannedEpochDay"] as? Long,
             routineId = saved["routineId"] as? String,
+            needsGym = saved["needsGym"] as? Boolean ?: true,
         )
     },
 )
