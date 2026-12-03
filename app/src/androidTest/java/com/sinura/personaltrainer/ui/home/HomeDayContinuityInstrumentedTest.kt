@@ -5,6 +5,7 @@ import android.content.Intent
 import com.google.gson.JsonParser
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasTestTag
@@ -27,6 +28,7 @@ import com.sinura.personaltrainer.data.draft.DraftOwner
 import com.sinura.personaltrainer.data.draft.DraftRead
 import com.sinura.personaltrainer.data.draft.HomeDayCodec
 import com.sinura.personaltrainer.data.draft.RememberedHomeDay
+import com.sinura.personaltrainer.data.local.GymSeed
 import com.sinura.personaltrainer.domain.SavePosture
 import com.sinura.personaltrainer.domain.ActivityDraft
 import com.sinura.personaltrainer.domain.ActivityOrigin
@@ -36,6 +38,7 @@ import com.sinura.personaltrainer.domain.CardioType
 import com.sinura.personaltrainer.domain.HoldWork
 import com.sinura.personaltrainer.domain.LoadClass
 import com.sinura.personaltrainer.ui.components.ConfirmActionTags
+import com.sinura.personaltrainer.ui.components.GymTags
 import com.sinura.personaltrainer.ui.history.SessionDetailTestTags
 import com.sinura.personaltrainer.ui.activity.ActivityDetailTags
 import com.sinura.personaltrainer.util.JvmTime
@@ -193,6 +196,7 @@ class HomeDayContinuityInstrumentedTest {
         compose.onNodeWithTag(HomeTags.START).assertIsDisplayed().performClick()
         await(HomeStartTags.DATE)
         compose.onNodeWithTag(HomeStartTags.DATE).assertTextEquals("Planned: ${DateCopy.civilDate(selected)}\nStarts now · ${DateCopy.civilDate(today)}")
+        pickWestonOnStartSheet()
         compose.onNodeWithTag(StartTags.START_EMPTY).performScrollTo().performClick()
         compose.waitUntil(30000) {
             read { container.workoutRepository.getInProgress()?.also { sessionId = it.id } } != null
@@ -210,6 +214,19 @@ class HomeDayContinuityInstrumentedTest {
         assertEquals(sessionId, read { container.workoutRepository.getInProgress()?.id })
         assertTrue(read { container.workoutRepository.getSession(checkNotNull(sessionId))!!.sets.isEmpty() })
         capture("same-live-workout")
+    }
+
+    /** Empty workout stays shut until the Start sheet records a seeded gym. */
+    private fun pickWestonOnStartSheet() {
+        val weston = GymSeed.ROWS.first { it.id == "gym-af-weston" }.id
+        compose.waitUntil(30_000) {
+            compose.onAllNodes(hasTestTag(GymTags.row(weston)) and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag(StartTags.START_EMPTY).performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag(GymTags.row(weston)).performScrollTo().performClick()
+        compose.waitUntil(30_000) {
+            compose.onAllNodes(hasTestTag(StartTags.START_EMPTY) and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+        }
     }
 
     private fun remembered(): RememberedHomeDay? = read {

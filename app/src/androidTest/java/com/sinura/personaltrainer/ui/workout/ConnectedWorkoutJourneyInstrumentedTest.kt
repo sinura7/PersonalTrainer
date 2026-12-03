@@ -52,6 +52,8 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.Lifecycle
 import com.sinura.personaltrainer.AppContainer
+import com.sinura.personaltrainer.data.local.GymSeed
+import com.sinura.personaltrainer.ui.components.GymTags
 import com.sinura.personaltrainer.MainActivity
 import com.sinura.personaltrainer.PersonalTrainerApp
 import com.sinura.personaltrainer.R
@@ -168,11 +170,7 @@ class ConnectedWorkoutJourneyInstrumentedTest {
         compose.onNodeWithTag(StartTags.START_TITLE).assertIsDisplayed()
         compose.onNodeWithTag(StartTags.routine(fixture.routineId)).performScrollTo().assertIsDisplayed()
         captureWindow("home-routine")
-        compose.onNodeWithTag(StartTags.routine(fixture.routineId)).performClick()
-        awaitCondition("the routine pick opens the preview") {
-            compose.onAllNodes(hasTestTag(WorkoutPreviewTags.BEGIN)).fetchSemanticsNodes().isNotEmpty()
-        }
-        compose.onNodeWithTag(WorkoutPreviewTags.BEGIN).performClick()
+        openRoutineAfterGymPick(fixture.routineId)
 
         awaitCondition("Home creates the live session") {
             runBlocking(Dispatchers.IO) {
@@ -459,11 +457,7 @@ class ConnectedWorkoutJourneyInstrumentedTest {
         awaitScrollableContent()
         compose.onNodeWithTag(HomeTags.START).performClick()
         compose.onNodeWithTag(StartTags.START_TITLE).assertIsDisplayed()
-        compose.onNodeWithTag(StartTags.routine(fixture.routineId)).performScrollTo().performClick()
-        awaitCondition("the routine pick opens the preview") {
-            compose.onAllNodes(hasTestTag(WorkoutPreviewTags.BEGIN)).fetchSemanticsNodes().isNotEmpty()
-        }
-        compose.onNodeWithTag(WorkoutPreviewTags.BEGIN).performClick()
+        openRoutineAfterGymPick(fixture.routineId)
         awaitCondition("Home creates the synthetic swap session") {
             runBlocking(Dispatchers.IO) { container.workoutRepository.getInProgress()?.let {
                 if (it.routineId == fixture.routineId) sessionId = it.id
@@ -471,6 +465,24 @@ class ConnectedWorkoutJourneyInstrumentedTest {
             } == true }
         }
         awaitEntryWithoutEffort()
+    }
+
+    /**
+     * A routine row stays disabled until the chooser records a gym. Begin stays
+     * disabled until that same gym is on the preview.
+     */
+    private fun openRoutineAfterGymPick(routineId: String) {
+        val weston = GymSeed.ROWS.first { it.id == "gym-af-weston" }.id
+        compose.waitUntil(30_000) {
+            compose.onAllNodes(hasTestTag(GymTags.row(weston)) and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag(StartTags.routine(routineId)).performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag(GymTags.row(weston)).performScrollTo().performClick()
+        compose.onNodeWithTag(StartTags.routine(routineId)).performScrollTo().assertIsEnabled().performClick()
+        awaitCondition("the routine pick opens the preview") {
+            compose.onAllNodes(hasTestTag(WorkoutPreviewTags.BEGIN) and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag(WorkoutPreviewTags.BEGIN).performClick()
     }
 
     private fun openNativeSwap() {
