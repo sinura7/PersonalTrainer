@@ -284,8 +284,6 @@
     <string name="start_log_mixed">Mixed session</string>
     <string name="start_log_cardio">Cardio</string>
     <string name="start_log_cardio_sub">Typed time and distance.</string>
-    <string name="start_more_logging">More logging</string>
-    <string name="start_more_logging_sub">Mixed session, cardio log, and more.</string>
     <string name="start_live_cardio_kicker">Live cardio</string>
     <string name="start_live_cardio">Start cardio</string>
     <string name="start_retry">Retry</string>
@@ -346,7 +344,10 @@
     <string name="gym_move_confirm_title">Move this workout to %1$s?</string>
     <string name="gym_move_confirm">Move to %1$s</string>
     <string name="gym_move_keep">Keep %1$s</string>
-    <string name="gym_move_machines">%1$d machine sets already logged will count for %2$s.</string>
+    <plurals name="gym_move_machines">
+        <item quantity="one">%1$d machine set already logged will count for %2$s.</item>
+        <item quantity="other">%1$d machine sets already logged will count for %2$s.</item>
+    </plurals>
     <string name="gym_move_free_weights">Free weights stay the same at every gym.</string>
     <string name="gym_move_lifts">Lifts in this workout: %1$s</string>
     <string name="gym_move_refused">That gym is not available.</string>

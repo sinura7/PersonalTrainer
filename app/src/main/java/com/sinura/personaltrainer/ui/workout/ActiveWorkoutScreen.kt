@@ -39,6 +39,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -1453,7 +1454,12 @@ private fun ActiveWorkoutContent(
         ConfirmActionDialog(
             title = stringResource(R.string.gym_move_confirm_title, prompt.targetShortName),
             body = liftLine +
-                stringResource(R.string.gym_move_machines, prompt.machineSets, prompt.targetShortName) +
+                pluralStringResource(
+                    R.plurals.gym_move_machines,
+                    prompt.machineSets,
+                    prompt.machineSets,
+                    prompt.targetShortName,
+                ) +
                 "\n" + stringResource(R.string.gym_move_free_weights),
             confirmLabel = stringResource(R.string.gym_move_confirm, prompt.targetShortName),
             dismissLabel = stringResource(R.string.gym_move_keep, kept),
