@@ -31,6 +31,7 @@ import com.sinura.personaltrainer.domain.TrainingBlock
 import com.sinura.personaltrainer.domain.TrainingMonth
 import com.sinura.personaltrainer.domain.Weekday
 import com.sinura.personaltrainer.domain.Gym
+import com.sinura.personaltrainer.domain.WorkoutSession
 import com.sinura.personaltrainer.domain.GymVisit
 import com.sinura.personaltrainer.domain.WeightUnit
 import com.sinura.personaltrainer.domain.groupHistoryByMonth
@@ -137,6 +138,15 @@ class HistoryViewModel internal constructor(
     val gymsForRepeat: StateFlow<List<Gym>> = repeatGyms.asStateFlow()
     private val repeatGymVisits = MutableStateFlow<Map<String?, GymVisit>>(emptyMap())
     val gymVisitsForRepeat: StateFlow<Map<String?, GymVisit>> = repeatGymVisits.asStateFlow()
+
+    /** The finished session behind a list Repeat, so the preview can show before Begin. */
+    val repeatPreviewSession: StateFlow<WorkoutSession?> = _repeatGymPick
+        .flatMapLatest { id ->
+            flow {
+                emit(if (id == null) null else container.workoutRepository.getSession(id))
+            }
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     init {
         // A provisional fallback is not an authored or restored selection. Recording it

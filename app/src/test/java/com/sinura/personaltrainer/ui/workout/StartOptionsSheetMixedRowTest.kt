@@ -108,7 +108,7 @@ class StartOptionsSheetMixedRowTest {
             }
         }
 
-        openOther()
+        compose.waitForIdle()
         compose.onNodeWithTag(StartTags.LOG_MIXED).performScrollTo().performClick()
         compose.waitForIdle()
 
@@ -144,7 +144,7 @@ class StartOptionsSheetMixedRowTest {
             }
         }
 
-        openOther()
+        compose.waitForIdle()
         compose.onNodeWithTag(StartTags.LOG_MIXED).performScrollTo().performClick()
         compose.waitForIdle()
         assertEquals(1, mixedOpened)
@@ -192,7 +192,7 @@ class StartOptionsSheetMixedRowTest {
 
         visible = true
         compose.waitForIdle()
-        openOther()
+        compose.waitForIdle()
         compose.onNodeWithText("Past workout").performScrollTo().performClick()
         compose.waitForIdle()
         assertEquals(1, past)
@@ -200,15 +200,16 @@ class StartOptionsSheetMixedRowTest {
 
         visible = true
         compose.waitForIdle()
-        openOther()
-        compose.onNodeWithText("Cardio").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag(StartTags.START_TILE_CARDIO).performScrollTo().performClick()
+        compose.onNodeWithTag(StartTags.LOG_CARDIO).performScrollTo().performClick()
         compose.waitForIdle()
         assertEquals(1, cardio)
         assertNothingWritten()
 
         visible = true
         compose.waitForIdle()
-        openOther()
+        compose.waitForIdle()
         compose.onNodeWithTag(StartTags.LOG_MIXED).performScrollTo().performClick()
         compose.waitForIdle()
         assertEquals(1, mixed)
@@ -249,24 +250,18 @@ class StartOptionsSheetMixedRowTest {
         assertLogEntries()
     }
 
-    private fun openOther() {
-        compose.waitForIdle()
-        compose.runOnIdle { gate.setChooserGym(TestGymIds.WESTON) }
-        StartChooserTestKit.pickWestonIfShown(compose)
-        compose.onNodeWithTag(StartTags.START_OTHER).performScrollTo().performClick()
-        compose.waitForIdle()
-    }
-
     private fun assertLogEntries() {
-        openOther()
+        compose.waitForIdle()
         listOf(
             StartTags.LOG_PAST,
             StartTags.LOG_MIXED,
-            StartTags.LOG_CARDIO,
-            StartTags.LIVE_CARDIO,
+            StartTags.START_TILE_CARDIO,
+            StartTags.START_TILE_WARMUP,
         ).forEach { tag ->
             compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed()
         }
+        compose.onNodeWithTag(StartTags.START_TILE_CARDIO).performScrollTo().performClick()
+        compose.onNodeWithTag(StartTags.LOG_CARDIO).performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag(StartTags.OTHER_BACK).performScrollTo().performClick()
         compose.waitForIdle()
     }

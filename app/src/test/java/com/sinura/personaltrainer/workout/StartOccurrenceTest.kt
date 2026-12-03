@@ -57,7 +57,7 @@ class StartOccurrenceTest {
         deps.plannerRepository.ensureWeek(weekStart)
         val occurrence = deps.plannerRepository.occurrencesBetween(today, today).single()
 
-        val outcome = deps.startOccurrence(occurrence.id)
+        val outcome = deps.startOccurrence(occurrence.id, com.sinura.personaltrainer.testutil.TestGymIds.WESTON)
 
         val open = outcome as StartOccurrenceOutcome.OpenWorkout
         assertEquals(occurrence.id, open.occurrenceId)
@@ -205,7 +205,7 @@ class StartOccurrenceTest {
         deps.plannerRepository.ensureWeek(weekStart)
         val occurrence = deps.plannerRepository.occurrencesBetween(today, today).single()
 
-        val outcome = deps.startOccurrence(occurrence.id)
+        val outcome = deps.startOccurrence(occurrence.id, com.sinura.personaltrainer.testutil.TestGymIds.WESTON)
 
         val blocked = outcome as StartOccurrenceOutcome.Blocked
         assertEquals(fixture.session.id, blocked.inProgressSessionId)

@@ -293,11 +293,9 @@ fun StartChooser(
                     onStartToday = {
                         val today = state.todayStart ?: return@MainPage
                         val gymNow = chooserGymId
-                        val routineId = state.routines.firstOrNull { it.name == today.title }?.id
-                            ?: state.routines.firstOrNull { it.id == today.leftover?.routineId }?.id
-                        if (routineId != null && mayOpenStart()) {
-                            previewRoutineId = routineId
-                        } else if (mayStart() && gymNow != null) {
+                        if (today.routineId != null && mayOpenStart()) {
+                            previewRoutineId = today.routineId
+                        } else if (mayStart() && (!today.needsGym || gymNow != null)) {
                             gate.startToday(start = today, gymId = gymNow)
                         }
                     },
@@ -316,7 +314,6 @@ fun StartChooser(
                         onDismiss()
                         onLogMixed()
                     },
-                    onMoreLogging = { if (mayOpenStart()) pageName = StartPage.OTHER_PAGE.name },
                     gymsLoading = gymsLoading,
                     gymsError = gymsError,
                     onRetryGyms = onRetryGyms,
@@ -352,6 +349,10 @@ fun StartChooser(
                     enabled = startsEnabled,
                     onBack = { pageName = StartPage.CHOOSER_PAGE.name },
                     onStartCardio = { if (mayStart()) gate.startCardio(type = it) },
+                    onLogCardio = {
+                        onDismiss()
+                        onLogCardio()
+                    },
                 )
                 StartPage.EXTRA_PAGE -> Column(verticalArrangement = Arrangement.spacedBy(Metrics.space2)) {
                 if (extraNeedsGym) {
@@ -512,7 +513,6 @@ internal fun MainPage(
     onWarmup: () -> Unit,
     onLogPast: () -> Unit,
     onLogMixed: () -> Unit,
-    onMoreLogging: () -> Unit,
     gymsLoading: Boolean = false,
     gymsError: String? = null,
     onRetryGyms: () -> Unit = {},
@@ -545,13 +545,22 @@ internal fun MainPage(
         )
     }
     }
+    val todayNeedsGym = state.todayStart?.needsGym != false
     Group(kicker = stringResource(R.string.start_group_today)) {
-        Column(Modifier.alpha(if (gymPicked) 1f else 0.38f)) {
+        Column(Modifier.alpha(if (!todayNeedsGym || gymPicked) 1f else 0.38f)) {
         if (state.isLoading) {
             // Never blank: a quiet placeholder holds the row's place until the plan is read.
             Column(modifier = Modifier.fillMaxWidth().height(Metrics.commit).background(Surface2)) {}
         } else {
-            TodayRow(state, groupsEnabled, onResume, onResumeActivity, onDiscard, onStartToday, onOpenPlan)
+            TodayRow(
+                state,
+                if (todayNeedsGym) groupsEnabled else enabled,
+                onResume,
+                onResumeActivity,
+                onDiscard,
+                onStartToday,
+                onOpenPlan,
+            )
         }
         }
     }
@@ -642,14 +651,6 @@ internal fun MainPage(
         onClick = onLogPast,
         enabled = enabled,
         modifier = Modifier.testTag(StartTags.LOG_PAST),
-    )
-    // Other stays reachable for typed cardio without a gym gate. The row is not the More-logging lock.
-    InstrumentRow(
-        title = stringResource(R.string.start_log_cardio),
-        subtitle = stringResource(R.string.start_log_cardio_sub),
-        onClick = onMoreLogging,
-        enabled = enabled,
-        modifier = Modifier.heightIn(min = Metrics.rowMin).testTag(StartTags.START_OTHER),
     )
 }
 
@@ -804,11 +805,19 @@ private fun CardioPage(
     enabled: Boolean,
     onBack: () -> Unit,
     onStartCardio: (CardioType) -> Unit,
+    onLogCardio: () -> Unit,
 ) {
     GhostButton(
         label = stringResource(R.string.start_other_back),
         onClick = onBack,
         modifier = Modifier.testTag(StartTags.OTHER_BACK),
+    )
+    InstrumentRow(
+        title = stringResource(R.string.start_log_cardio),
+        subtitle = stringResource(R.string.start_log_cardio_sub),
+        onClick = onLogCardio,
+        enabled = enabled,
+        modifier = Modifier.heightIn(min = Metrics.rowMin).testTag(StartTags.LOG_CARDIO),
     )
     Group(kicker = HomeStartCopy.CARDIO) {
         LazyRow(

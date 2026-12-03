@@ -63,10 +63,14 @@ interface StartGate {
 
     suspend fun previewWeights(routine: Routine, gymId: String): PreviewWeights
 
-    fun startToday(start: TodaySheetStart, gymId: String): Boolean =
-        start.occurrenceId?.let { startOccurrence(occurrenceId = it, gymId = gymId) }
-            ?: start.leftover?.let { startSuggestedDay(day = it, gymId = gymId) }
-            ?: false
+    fun startToday(start: TodaySheetStart, gymId: String?): Boolean =
+        start.occurrenceId?.let { id ->
+            if (start.needsGym && gymId == null) false
+            else startOccurrence(occurrenceId = id, gymId = gymId)
+        } ?: start.leftover?.let { day ->
+            val gym = gymId ?: return@let false
+            startSuggestedDay(day = day, gymId = gym)
+        } ?: false
 
     /** Central admission: refuses strength commands without [StartCommand.gymId]. */
     fun requestStart(command: StartCommand, expectedAttemptId: Long? = null): Boolean

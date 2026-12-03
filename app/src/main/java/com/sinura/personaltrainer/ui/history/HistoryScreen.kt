@@ -50,6 +50,8 @@ import com.sinura.personaltrainer.R
 import com.sinura.personaltrainer.domain.AnalyticsHorizon
 import com.sinura.personaltrainer.ui.start.GymPickSheet
 import com.sinura.personaltrainer.ui.start.GymPickMode
+import com.sinura.personaltrainer.ui.workout.WorkoutPreview
+import com.sinura.personaltrainer.ui.workout.WorkoutPreviewScreen
 import com.sinura.personaltrainer.domain.CivilYearMonth
 import com.sinura.personaltrainer.domain.DataHealthCopy
 import com.sinura.personaltrainer.domain.EmptyScene
@@ -63,9 +65,12 @@ import com.sinura.personaltrainer.domain.LiveBarCopy
 import com.sinura.personaltrainer.domain.LiveBarKind
 import com.sinura.personaltrainer.domain.SetCopy
 import com.sinura.personaltrainer.domain.WeightUnit
+import com.sinura.personaltrainer.ui.components.ActionState
 import com.sinura.personaltrainer.ui.components.ConfirmActionDialog
 import com.sinura.personaltrainer.ui.components.EmptyState
+import com.sinura.personaltrainer.ui.components.GymChip
 import com.sinura.personaltrainer.ui.components.GymErrorBanner
+import com.sinura.personaltrainer.ui.components.GymPickerList
 import com.sinura.personaltrainer.ui.components.HairlineDivider
 import com.sinura.personaltrainer.ui.components.Kicker
 import com.sinura.personaltrainer.ui.components.QuietButton
@@ -113,6 +118,15 @@ fun HistoryScreen(
     val repeatGymPick by viewModel.repeatGymPick.collectAsStateWithLifecycle()
     val repeatGyms by viewModel.gymsForRepeat.collectAsStateWithLifecycle()
     val repeatGymVisits by viewModel.gymVisitsForRepeat.collectAsStateWithLifecycle()
+    val repeatPreview by viewModel.repeatPreviewSession.collectAsStateWithLifecycle()
+    var pickedRepeatGymId by rememberSaveable { mutableStateOf<String?>(null) }
+    var showRepeatGymSheet by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(repeatGymPick) {
+        if (repeatGymPick == null) {
+            pickedRepeatGymId = null
+            showRepeatGymSheet = false
+        }
+    }
     val error by viewModel.error.collectAsStateWithLifecycle()
     val unit = state.unit
     val today = LocalTodayEpochDay.current
@@ -337,20 +351,57 @@ fun HistoryScreen(
             items(state.pastBlocks, key = { it.block.startEpochDay }) { FinishedBlockCard(it, unit) }
         }
     }
+    val previewSession = repeatPreview?.takeIf { it.id == repeatGymPick }
+    if (previewSession != null) {
+        val pickedGym = repeatGyms.firstOrNull { it.id == pickedRepeatGymId }
+        WorkoutPreviewScreen(
+            model = WorkoutPreview.fromSession(
+                session = previewSession,
+                fallbackTitle = stringResource(R.string.preview_workout_title),
+            ),
+            unit = unit,
+            onBegin = {
+                val gym = pickedRepeatGymId ?: return@WorkoutPreviewScreen
+                viewModel.fulfillRepeatGym(gym)
+            },
+            onBack = viewModel::dismissRepeatGymPick,
+            onReorder = {},
+            onAddLift = viewModel::dismissRepeatGymPick,
+            showReorder = false,
+            beginState = if (pickedRepeatGymId == null) ActionState.Disabled else ActionState.Enabled,
+            gymShortName = pickedGym?.shortName,
+            onChangeGym = { showRepeatGymSheet = true },
+            contextContent = {
+                if (pickedGym == null) {
+                    GymPickerList(
+                        gyms = repeatGyms,
+                        visits = repeatGymVisits,
+                        selectedId = null,
+                        onPick = { pickedRepeatGymId = it },
+                    )
+                } else {
+                    GymChip(gym = pickedGym, onClick = { showRepeatGymSheet = true })
+                }
+            },
+        )
+    }
     GymPickSheet(
-        visible = repeatGymPick != null,
-        mode = GymPickMode.START,
+        visible = showRepeatGymSheet,
+        mode = GymPickMode.SELECT_ONLY,
         title = stringResource(R.string.gym_pick_sheet_title),
         caption = stringResource(R.string.gym_step_caption),
         gyms = repeatGyms,
         visits = repeatGymVisits,
-        selectedId = null,
+        selectedId = pickedRepeatGymId,
         pendingGymId = null,
         loading = false,
         error = null,
         onRetry = {},
-        onPick = viewModel::fulfillRepeatGym,
-        onCancel = viewModel::dismissRepeatGymPick,
+        onPick = { id ->
+            showRepeatGymSheet = false
+            pickedRepeatGymId = id
+        },
+        onCancel = { showRepeatGymSheet = false },
     )
     if (blockedRepeat != null) {
         ConfirmActionDialog(

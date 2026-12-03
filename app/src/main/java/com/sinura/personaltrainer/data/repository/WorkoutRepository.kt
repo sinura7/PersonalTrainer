@@ -432,7 +432,13 @@ class WorkoutRepository(
             is StartSessionOutcome.Unavailable -> error(outcome.message)
         }
 
-    suspend fun startFreeWorkoutSafely(focusTitle: String? = null, gymId: String): StartSessionOutcome {
+    internal suspend fun startUnassignedFree(focusTitle: String? = null): StartSessionOutcome =
+        insertFreeWorkout(focusTitle, gymId = null)
+
+    suspend fun startFreeWorkoutSafely(focusTitle: String? = null, gymId: String): StartSessionOutcome =
+        insertFreeWorkout(focusTitle, gymId)
+
+    private suspend fun insertFreeWorkout(focusTitle: String?, gymId: String?): StartSessionOutcome {
         return try {
             serialized {
             refuseIfRestoreOpen()?.let { return@serialized it }

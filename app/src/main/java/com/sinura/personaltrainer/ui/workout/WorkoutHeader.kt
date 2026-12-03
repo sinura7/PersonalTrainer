@@ -91,7 +91,16 @@ internal fun WorkoutHeader(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = Metrics.control),
-            trailing = { overflow?.invoke() },
+            trailing = {
+                if (onGymChip != null) {
+                    GymChip(
+                        gym = sessionGym,
+                        onClick = onGymChip,
+                        missingGym = gymMissing,
+                    )
+                }
+                overflow?.invoke()
+            },
         )
         if (headline.isNotBlank() && !planAsTitle) {
             if (focused && !largeText) {
@@ -101,13 +110,6 @@ internal fun WorkoutHeader(
                         .padding(start = Metrics.space2 + Metrics.touchMin, end = Metrics.gutter),
                     verticalArrangement = Arrangement.spacedBy(Metrics.space2),
                 ) {
-                    if (onGymChip != null) {
-                        GymChip(
-                            gym = sessionGym,
-                            onClick = onGymChip,
-                            missingGym = gymMissing,
-                        )
-                    }
                     WorkoutProgressBar(segments = progress.segments)
                 }
             } else {
@@ -117,13 +119,6 @@ internal fun WorkoutHeader(
                         .padding(start = if (focused) Metrics.gutter else Metrics.space2 + Metrics.touchMin, end = Metrics.gutter),
                     verticalArrangement = Arrangement.spacedBy(Metrics.space2),
                 ) {
-                    if (onGymChip != null) {
-                        GymChip(
-                            gym = sessionGym,
-                            onClick = onGymChip,
-                            missingGym = gymMissing,
-                        )
-                    }
                     Text(
                         if (focused) headline else headline.uppercase(),
                         modifier = progressLine(spoken),

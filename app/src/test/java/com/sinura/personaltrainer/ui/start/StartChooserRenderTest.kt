@@ -56,7 +56,7 @@ class StartChooserRenderTest {
         val b = top(StartTags.routine("b"))
         assertTrue(a < b)
         assertTrue("Empty follows routines", b < top(StartTags.START_EMPTY))
-        assertTrue("Other is last", top(StartTags.START_EMPTY) < top(StartTags.START_OTHER))
+        assertTrue("past log follows the tiles", top(StartTags.START_EMPTY) < top(StartTags.LOG_PAST))
     }
 
     @Test
@@ -154,7 +154,6 @@ class StartChooserRenderTest {
                         onWarmup = { taps += "warmup" },
                         onLogPast = { taps += "log-past" },
                         onLogMixed = { taps += "mixed" },
-                        onMoreLogging = { taps += "more" },
                         onOpenPlan = { taps += "plan" },
                         onOpenRoutines = { taps += "routines" },
                     )

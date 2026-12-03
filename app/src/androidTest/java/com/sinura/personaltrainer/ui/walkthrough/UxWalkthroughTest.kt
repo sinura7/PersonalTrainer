@@ -713,7 +713,6 @@ class UxWalkthroughTest {
         compose.onNodeWithTag(StartTags.START_TITLE).assertIsDisplayed()
         compose.onNodeWithTag(com.sinura.personaltrainer.ui.components.GymTags.row("gym-af-weston"))
             .performScrollTo().performClick()
-        compose.onNodeWithTag(StartTags.START_OTHER).performScrollTo().performClick()
         compose.onNodeWithTag(StartTags.LOG_MIXED).performScrollTo().performClick()
         harnessWaitUntil(30_000) {
             compose.onAllNodes(hasTestTag("composer-title") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
@@ -915,11 +914,11 @@ class UxWalkthroughTest {
             hasAnyAncestor(hasTestTag(com.sinura.personaltrainer.ui.components.GymTags.MOVE_SHEET))
         compose.onNode(contrelleInMoveSheet, useUnmergedTree = true).performClick()
         harnessWaitUntil(10_000) {
-            compose.onAllNodes(hasTestTag(com.sinura.personaltrainer.ui.components.ConfirmActionTags.CONFIRM))
+            compose.onAllNodes(hasTestTag(com.sinura.personaltrainer.ui.components.GymTags.MOVE_CONFIRM))
                 .fetchSemanticsNodes().isNotEmpty()
         }
         shot("gym-move-confirm")
-        compose.onNodeWithTag(com.sinura.personaltrainer.ui.components.ConfirmActionTags.CONFIRM).performClick()
+        compose.onNodeWithTag(com.sinura.personaltrainer.ui.components.GymTags.MOVE_CONFIRM).performClick()
         harnessWaitUntil(15_000) {
             compose.onAllNodes(hasTestTag(WorkoutTestTags.SET_ENTRY)).fetchSemanticsNodes().isNotEmpty()
         }

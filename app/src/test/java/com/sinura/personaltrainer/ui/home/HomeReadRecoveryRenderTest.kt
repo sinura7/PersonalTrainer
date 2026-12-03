@@ -446,8 +446,7 @@ class HomeReadRecoveryRenderTest {
         retry()
         StartChooserTestKit.pickWestonIfShown(compose)
         StartChooserTestKit.waitForRoutineEnabled(compose, routineId)
-        reachable(compose.onNodeWithTag(StartTags.START_OTHER)).performClick()
-        compose.onNodeWithTag(StartTags.LIVE_CARDIO).performClick()
+        reachable(compose.onNodeWithTag(StartTags.START_TILE_CARDIO)).performClick()
         val oldCardio = compose.onNodeWithTag(CardioPickTags.card(CardioType.WALK))
             .assertIsEnabled().fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
         failRead()
@@ -495,8 +494,8 @@ class HomeReadRecoveryRenderTest {
         compose.runOnUiThread { oldFree() }
         compose.onNodeWithTag(StartTags.SHEET).assertExists()
         compose.onNodeWithTag(StartTags.START_EMPTY).assertIsNotEnabled()
-        // No start of any kind over a failed or stale read: Other is closed too.
-        compose.onNodeWithTag(StartTags.START_OTHER).assertIsNotEnabled()
+        // No start of any kind over a failed or stale read: cardio is closed too.
+        compose.onNodeWithTag(StartTags.START_TILE_CARDIO).assertIsNotEnabled()
         assertEquals(before, inventory())
         assertNull(openedSession)
     }
@@ -860,7 +859,7 @@ class HomeReadRecoveryRenderTest {
         compose.onNodeWithTag(HomeTags.BACK_TO_TODAY).assertDoesNotExist()
         scrollTo(HomeTags.START).assertIsEnabled().performClick()
         compose.onNodeWithTag(StartTags.START_EMPTY).assertIsNotEnabled()
-        reachable(compose.onNodeWithTag(StartTags.START_OTHER)).assertIsNotEnabled()
+        reachable(compose.onNodeWithTag(StartTags.START_TILE_CARDIO)).assertIsNotEnabled()
         proveRecovery("sheet-rtl")
     }
 

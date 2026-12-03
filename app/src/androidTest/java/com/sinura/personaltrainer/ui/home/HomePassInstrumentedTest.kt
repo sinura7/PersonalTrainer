@@ -254,14 +254,18 @@ class HomePassInstrumentedTest {
             )
         }
         compose.onNodeWithTag(StartTags.SHEET).assertIsDisplayed()
-        // Strength and Other stay shut until the chooser records a gym. Cardio on the
-        // Other page is reached only after that pick.
+        // Empty stays shut until a gym. Cardio, Extra, and Mixed are tiles and do not wait.
+        compose.onNodeWithTag(StartTags.START_EMPTY).performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag(StartTags.START_TILE_CARDIO).performScrollTo().assertIsEnabled()
+        compose.onNodeWithTag(StartTags.START_TILE_WARMUP).performScrollTo().assertIsEnabled()
+        compose.onNodeWithTag(StartTags.LOG_MIXED).performScrollTo().assertIsEnabled()
         pickRequiredGym(gate)
         compose.onNodeWithTag(StartTags.START_EMPTY).performScrollTo().assertIsDisplayed()
         compose.onAllNodesWithText("Routine", ignoreCase = true).onFirst().performScrollTo().assertIsDisplayed()
-        compose.onNodeWithTag(StartTags.START_OTHER).performScrollTo().performClick()
-        compose.onNodeWithTag(StartTags.LIVE_CARDIO).performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText(HomeStartCopy.EXTRA).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag(StartTags.START_TILE_CARDIO).performScrollTo().performClick()
+        compose.onNodeWithTag(StartTags.CARDIO_PAGE).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag(StartTags.OTHER_BACK).performScrollTo().performClick()
+        compose.onNodeWithTag(StartTags.START_TILE_WARMUP).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText(PlanDayCopy.ADD).assertDoesNotExist()
     }
 
@@ -293,9 +297,7 @@ class HomePassInstrumentedTest {
                 gyms = SEEDED_GYMS,
             )
         }
-        pickRequiredGym(gate)
-        compose.onNodeWithTag(StartTags.START_OTHER).performScrollTo().performClick()
-        compose.onNodeWithTag(StartTags.EXTRA).performScrollTo().performClick()
+        compose.onNodeWithTag(StartTags.START_TILE_WARMUP).performScrollTo().assertIsEnabled().performClick()
         compose.onNodeWithText(ExtraEquipment.PICK.uppercase()).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText(ExtraEquipment.NONE.label).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText(ExtraEquipment.MACHINES.label).performScrollTo().assertIsDisplayed()
@@ -321,9 +323,7 @@ class HomePassInstrumentedTest {
                 gyms = SEEDED_GYMS,
             )
         }
-        pickRequiredGym(gate)
-        compose.onNodeWithTag(StartTags.START_OTHER).performScrollTo().performClick()
-        compose.onNodeWithTag(StartTags.EXTRA).performScrollTo().performClick()
+        compose.onNodeWithTag(StartTags.START_TILE_WARMUP).performScrollTo().assertIsEnabled().performClick()
         compose.onNodeWithTag(ExtraEquipmentTags.choice(ExtraEquipment.NONE)).performClick()
         compose.onNodeWithText("Dead bugs, planks, an ab wheel. No machine.")
             .performScrollTo().assertIsDisplayed()
@@ -680,8 +680,8 @@ class HomePassInstrumentedTest {
     }
 
     /**
-     * Empty workout and Other stay disabled until the sheet's gym list calls
-     * [RecordingStartGate.setChooserGym]. The pick is the seeded Weston row.
+     * Empty workout stays disabled until the sheet's gym list calls
+     * [RecordingStartGate.setChooserGym]. Cardio does not. The pick is the seeded Weston row.
      */
     private fun pickRequiredGym(gate: RecordingStartGate) {
         compose.onNodeWithTag(StartTags.GYM_GROUP).performScrollTo().assertIsDisplayed()
@@ -689,14 +689,13 @@ class HomePassInstrumentedTest {
             compose.onAllNodes(hasTestTag(GymTags.row(westonId)) and isEnabled()).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag(StartTags.START_EMPTY).performScrollTo().assertIsNotEnabled()
-        compose.onNodeWithTag(StartTags.START_OTHER).performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag(StartTags.START_TILE_CARDIO).performScrollTo().assertIsEnabled()
         org.junit.Assert.assertNull(gate.chooserGymId.value)
         compose.onNodeWithTag(GymTags.row(westonId)).performScrollTo().performClick()
         compose.waitForIdle()
         org.junit.Assert.assertEquals(westonId, gate.chooserGymId.value)
         compose.waitUntil(10_000) {
-            compose.onAllNodes(hasTestTag(StartTags.START_EMPTY) and isEnabled()).fetchSemanticsNodes().isNotEmpty() &&
-                compose.onAllNodes(hasTestTag(StartTags.START_OTHER) and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodes(hasTestTag(StartTags.START_EMPTY) and isEnabled()).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag(StartTags.START_EMPTY).performScrollTo().assertIsEnabled()
     }
