@@ -369,7 +369,7 @@ class ReopenMidPrefillTest {
 
     @Test
     fun notesTypedWithNoLiftSelectedSurviveAnExitThatDoesNotFlush() = runBlocking {
-        val sessionId = deps.workoutRepository.startFreeWorkout().id
+        val sessionId = deps.workoutRepository.startFreeWorkout(gymId = "gym-af-weston").id
         val vm = viewModel(sessionId)
         vm.awaitState { it.loadState == SessionLoadState.FOUND && it.selectedExerciseId == null && !it.entryLocked }
         vm.setNotes(NEWEST_NOTES)
@@ -519,7 +519,7 @@ class ReopenMidPrefillTest {
             )
         }
         val routine = checkNotNull(deps.routineRepository.getById(ROUTINE)) { "the routine is not stored" }
-        return deps.workoutRepository.startRoutine(routine).id
+        return deps.workoutRepository.startRoutine(routine, gymId = "gym-af-weston").id
     }
 
     private suspend fun insertExercise(id: String, name: String) {

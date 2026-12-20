@@ -336,7 +336,7 @@ class PlanRoutineActionsInstrumentedTest {
         container.routineRepository.addExercise(created.id, exercise, 3, 8, 72.5, 90)
         routine = checkNotNull(container.routineRepository.getById(created.id))
         other = container.routineRepository.create(name)
-        val session = container.workoutRepository.startRoutine(routine)
+        val session = container.workoutRepository.startRoutine(routine, gymId = "gym-af-weston")
         savedId = session.id
         container.workoutRepository.logSet(session.id, exercise.id, 72.5, 9, 8, false)
         container.workoutRepository.finishSession(session.id, "Synthetic preserved result")

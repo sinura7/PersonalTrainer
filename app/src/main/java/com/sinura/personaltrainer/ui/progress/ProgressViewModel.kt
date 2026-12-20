@@ -20,6 +20,8 @@ import com.sinura.personaltrainer.domain.CivilDate
 import com.sinura.personaltrainer.domain.Gym
 import com.sinura.personaltrainer.domain.GymFilter
 import com.sinura.personaltrainer.data.repository.GymFilters
+import com.sinura.personaltrainer.domain.BodyWeekActivity
+import com.sinura.personaltrainer.domain.BodyWeekActivityMath
 import com.sinura.personaltrainer.domain.RecordsCalculator
 import com.sinura.personaltrainer.util.runCatchingCancellable
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -206,37 +208,56 @@ class ProgressViewModel @JvmOverloads constructor(
             val volume = combine(
                 container.workoutRepository.observeFinishedWorkRevisionHealth(),
                 container.exerciseRepository.observeAllHealth(),
+                container.activityRepository.observeCompletedSummariesHealth(),
+                container.workoutRepository.observeSessionSummariesHealth(),
                 gymFilter,
-            ) { revision, catalog, scoped -> Triple(revision, catalog, scoped) }
-                .mapLatest { (revision, catalog, scoped) ->
-                    readVolume(first, revision, catalog, scoped)
-                }
-            combine(records, bodyweight, volume) { (recordRows, recordsRead), weights, (weeks, volumeRead) ->
+            ) { revision, catalog, activities, workouts, filter ->
+                Quad(revision, catalog, activities, workouts, filter)
+            }.mapLatest { (revision, catalog, activities, workouts, filter) ->
+                readVolume(first, today, revision, catalog, activities, workouts, filter)
+            }
+            combine(records, bodyweight, volume) { (recordRows, recordsRead), weights, volumeResult ->
                 BodyTrends(
                     bodyweight = weights.presentValue().orEmpty(),
                     bodyweightRead = cardRead(weights),
                     records = recordRows,
                     recordsRead = recordsRead,
-                    weeklySets = weeks,
-                    volumeRead = volumeRead,
+                    weeklySets = volumeResult.weeks,
+                    volumeRead = volumeResult.read,
+                    weekActivity = volumeResult.weekActivity,
                     firstWeekStartEpochDay = first,
                 )
             }
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), BodyTrends())
 
+    private data class VolumeRead(
+        val weeks: List<MuscleWeeks>,
+        val read: CardRead,
+        val weekActivity: BodyWeekActivity,
+    )
+
+    private var lastWeekActivity: BodyWeekActivity? = null
+
+    private data class Quad<A, B, C, D, E>(val first: A, val second: B, val third: C, val fourth: D, val fifth: E)
+
     private suspend fun readVolume(
         first: Long,
+        todayEpochDay: Long,
         revision: DataHealth<*>,
         catalog: DataHealth<List<Exercise>>,
+        activities: DataHealth<List<com.sinura.personaltrainer.domain.SessionSummary>>,
+        workouts: DataHealth<List<com.sinura.personaltrainer.domain.SessionSummary>>,
         filter: GymFilter,
-    ): Pair<List<MuscleWeeks>, CardRead> {
+    ): VolumeRead {
         val lifts = catalog.presentValue()
         val failedSource = revision.isUnavailable || lifts == null
+        val activityFailed = activities.isUnavailable
         if (!failedSource) {
             val sinceMs = time.startOfDayMillis(CivilDate.fromEpochDay(first), time.defaultZoneId())
             val rows = runCatchingCancellable {
-                val raw = container.workoutRepository.workingSetCountsSince(sinceMs)
+                val raw = container.workoutRepository.workingSetCountsSince(sinceMs) +
+                    container.activityRepository.workingSetCountsSince(sinceMs)
                 GymFilters.workingSetCounts(raw, filter)
             }
             rows.getOrNull()?.let { read ->
@@ -244,11 +265,42 @@ class ProgressViewModel @JvmOverloads constructor(
                     time.capture(ms, time.defaultZoneId()).localEpochDay
                 }
                 lastVolume = weeks
-                return weeks to cardRead(revision, catalog)
+                val weekStart = java.time.LocalDate.ofEpochDay(todayEpochDay)
+                    .with(java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY))
+                    .toEpochDay()
+                val weekEnd = weekStart + 6
+                var auxMinutes = 0
+                workouts.presentValue().orEmpty()
+                    .filter { it.localEpochDay in weekStart..weekEnd }
+                    .forEach { summary ->
+                        if (container.workoutRepository.excludeAuxiliaryVolume(
+                                summary.routineId,
+                                summary.routineName,
+                            )
+                        ) {
+                            auxMinutes += summary.durationMinutes
+                        }
+                    }
+                val weekActivity = if (!activityFailed) {
+                    BodyWeekActivityMath.forWeek(
+                        weekStartEpochDay = weekStart,
+                        weekEndEpochDay = weekEnd,
+                        activitySummaries = activities.presentValue().orEmpty(),
+                        auxiliaryWorkoutMinutes = auxMinutes,
+                    ).also { lastWeekActivity = it }
+                } else {
+                    lastWeekActivity ?: BodyWeekActivity()
+                }
+                return VolumeRead(weeks, cardRead(revision, catalog, activities), weekActivity)
             }
         }
         val held = lastVolume
-        return if (held != null) held to CardRead.STALE else emptyList<MuscleWeeks>() to CardRead.FAILED
+        val activityHeld = lastWeekActivity ?: BodyWeekActivity()
+        return if (held != null) {
+            VolumeRead(held, CardRead.STALE, activityHeld)
+        } else {
+            VolumeRead(emptyList(), CardRead.FAILED, activityHeld)
+        }
     }
 
     fun setWindow(value: HeatWindow) {

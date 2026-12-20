@@ -425,7 +425,7 @@ class ActiveWorkoutJourneyInstrumentedTest {
                 val planned = checkNotNull(container.routineRepository.getById(routine.id))
 
                 // Suppress the first-ever PR overlay; each journey checks its own live result.
-                val prior = container.workoutRepository.startRoutine(planned)
+                val prior = container.workoutRepository.startRoutine(planned, gymId = "gym-af-weston")
                 container.workoutRepository.logSet(
                     sessionId = prior.id,
                     exerciseId = exercise.id,
@@ -436,7 +436,7 @@ class ActiveWorkoutJourneyInstrumentedTest {
                 )
                 container.workoutRepository.finishSession(prior.id, notes = "")
 
-                val live = container.workoutRepository.startRoutine(planned)
+                val live = container.workoutRepository.startRoutine(planned, gymId = "gym-af-weston")
                 JourneyFixture(
                     sessionId = live.id,
                     priorSessionId = prior.id,

@@ -109,7 +109,7 @@ class LandscapeChromeRenderTest {
 
     @Test
     fun onItsSideASessionWithNoLiftYetKeepsTheRoutinesNameAsItsTitle() {
-        val sessionId = runBlocking { deps.workoutRepository.startFreeWorkout(focusTitle = "Arms") }.id
+        val sessionId = runBlocking { deps.workoutRepository.startFreeWorkout(focusTitle = "Arms", gymId = "gym-af-weston") }.id
         val vm = floorViewModel(deps = deps, sessionId = sessionId).also(viewModels::add)
         // No lift to wait for: the screen is ready once the entry takes taps.
         val unlocked: (ActiveWorkoutUiState) -> Boolean = { state -> !state.entryLocked }

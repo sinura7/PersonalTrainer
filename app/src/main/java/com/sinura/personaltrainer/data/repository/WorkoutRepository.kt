@@ -111,6 +111,8 @@ class WorkoutRepository(
     private val time: TimePort = JvmTime,
     private val ids: IdPort = IdFactory.Uuid,
 ) {
+    private val auxiliaryResolver = AuxiliaryRoutineResolver(database)
+
     /** JVM tests only: runs after [removeExerciseFromSession] commits, before its caller resumes. */
     internal var afterRemoveExerciseCommitForTest: (suspend () -> Unit)? = null
     /** Private draft fences precede destructive changes; no portable/schema contract changes. */
@@ -251,7 +253,14 @@ class WorkoutRepository(
         observeFinishedWorkRevision()
             .distinctUntilChanged()
             .mapLatest {
-                workoutDao.finishedWorkingSetRecords().mapNotNull { it.toRecordSet() }
+                workoutDao.finishedWorkingSetRecords()
+                    .filterNot { row ->
+                        auxiliaryResolver.excludeFromAuxiliaryVolume(
+                            row.sessionRoutineId,
+                            row.sessionRoutineName,
+                        )
+                    }
+                    .mapNotNull { it.toRecordSet() }
             }
             .observeHealth("standing records")
 
@@ -345,14 +354,22 @@ class WorkoutRepository(
 
     suspend fun getSession(id: String): WorkoutSession? = workoutDao.getSession(id)?.toDomain()
 
-    suspend fun startRoutine(routine: Routine): WorkoutSession =
-        when (val outcome = startRoutineSafely(routine)) {
+    suspend fun startRoutine(routine: Routine, gymId: String): WorkoutSession =
+        when (val outcome = startRoutineSafely(routine, gymId)) {
             is StartSessionOutcome.Started -> outcome.session
             is StartSessionOutcome.Blocked -> outcome.inProgress
             is StartSessionOutcome.Unavailable -> error(outcome.message)
         }
 
-    suspend fun startRoutineSafely(routine: Routine, gymId: String? = null): StartSessionOutcome {
+    suspend fun startRoutineSafely(routine: Routine, gymId: String): StartSessionOutcome {
+        return startRoutineAt(routine, gymId)
+    }
+
+    /** Warm-up and stretch packs are not strength starts and do not name a gym. */
+    internal suspend fun startUngymedRoutine(routine: Routine): StartSessionOutcome =
+        startRoutineAt(routine, gymId = null)
+
+    private suspend fun startRoutineAt(routine: Routine, gymId: String?): StartSessionOutcome {
         return try {
             serialized {
             refuseIfRestoreOpen()?.let { return@serialized it }
@@ -408,14 +425,20 @@ class WorkoutRepository(
         }
     }
 
-    suspend fun startFreeWorkout(focusTitle: String? = null): WorkoutSession =
-        when (val outcome = startFreeWorkoutSafely(focusTitle)) {
+    suspend fun startFreeWorkout(focusTitle: String? = null, gymId: String): WorkoutSession =
+        when (val outcome = startFreeWorkoutSafely(focusTitle, gymId)) {
             is StartSessionOutcome.Started -> outcome.session
             is StartSessionOutcome.Blocked -> outcome.inProgress
             is StartSessionOutcome.Unavailable -> error(outcome.message)
         }
 
-    suspend fun startFreeWorkoutSafely(focusTitle: String? = null, gymId: String? = null): StartSessionOutcome {
+    internal suspend fun startUnassignedFree(focusTitle: String? = null): StartSessionOutcome =
+        insertFreeWorkout(focusTitle, gymId = null)
+
+    suspend fun startFreeWorkoutSafely(focusTitle: String? = null, gymId: String): StartSessionOutcome =
+        insertFreeWorkout(focusTitle, gymId)
+
+    private suspend fun insertFreeWorkout(focusTitle: String?, gymId: String?): StartSessionOutcome {
         return try {
             serialized {
             refuseIfRestoreOpen()?.let { return@serialized it }
@@ -451,7 +474,7 @@ class WorkoutRepository(
      * already running — silently resuming a different workout than the one tapped is the
      * behaviour this app is trying to get rid of.
      */
-    suspend fun repeatSession(sourceSessionId: String, gymId: String? = null): RepeatOutcome {
+    suspend fun repeatSession(sourceSessionId: String, gymId: String): RepeatOutcome {
         val source = workoutDao.getSession(sourceSessionId)?.toDomain()
             ?: return RepeatOutcome.Failed("That session is no longer available.")
         if (!source.isFinished) {
@@ -1538,19 +1561,36 @@ class WorkoutRepository(
         completedAt: Long,
         setNumber: Int,
     ): Set<PersonalRecordKind> {
+        val sessionRow = workoutDao.getSession(sessionId) ?: return emptySet()
+        val session = sessionRow.toDomain()
+        if (auxiliaryResolver.isAuxiliarySession(session)) return emptySet()
         val equipment = database.exerciseDao().getById(exerciseId)?.equipment
             ?.let(EquipmentType::fromStorage) ?: EquipmentType.OTHER
-        val sessionGym = workoutDao.getSession(sessionId)?.session?.gymId
+        val sessionGym = sessionRow.session.gymId
         val (scopeShared, scopeGymId) = GymScope.run { GymScope.of(equipment, sessionGym).sqlArgs() }
-        val row = workoutDao.recordPriorsBefore(
-            exerciseId = exerciseId,
-            sessionId = sessionId,
-            weightKg = weightKg,
-            completedAt = completedAt,
-            setNumber = setNumber,
-            scopeShared = scopeShared,
-            scopeGymId = scopeGymId,
-        )
+        val auxIds = auxiliaryResolver.auxiliaryRoutineIds().toList()
+        val row = if (auxIds.isEmpty()) {
+            workoutDao.recordPriorsBefore(
+                exerciseId = exerciseId,
+                sessionId = sessionId,
+                weightKg = weightKg,
+                completedAt = completedAt,
+                setNumber = setNumber,
+                scopeShared = scopeShared,
+                scopeGymId = scopeGymId,
+            )
+        } else {
+            workoutDao.recordPriorsBeforeExcludingAuxiliary(
+                exerciseId = exerciseId,
+                sessionId = sessionId,
+                weightKg = weightKg,
+                completedAt = completedAt,
+                setNumber = setNumber,
+                scopeShared = scopeShared,
+                scopeGymId = scopeGymId,
+                excludeRoutineIds = auxIds,
+            )
+        }
         return RecordsCalculator.detect(
             candidate = ExerciseSetRecord(
                 setId = "",
@@ -1734,6 +1774,14 @@ class WorkoutRepository(
     /** v4 V7: per-session working-set counts since [sinceMs], for Body's weekly sets per muscle. */
     suspend fun workingSetCountsSince(sinceMs: Long): List<WorkingSetCountRow> =
         workoutDao.workingSetCountsSince(sinceMs)
+            .filterNot { row ->
+                auxiliaryResolver.excludeFromAuxiliaryVolume(row.routineId, row.routineName)
+            }
+
+    suspend fun excludeAuxiliaryVolume(routineId: String?, routineName: String?): Boolean =
+        auxiliaryResolver.excludeFromAuxiliaryVolume(routineId, routineName)
+
+    suspend fun auxiliaryRoutineIds(): Set<String> = auxiliaryResolver.auxiliaryRoutineIds()
 
     suspend fun otherGymHint(exerciseId: String, gymId: String): OtherGymHint? {
         val equipment = database.exerciseDao().getById(exerciseId)?.equipment
@@ -1762,6 +1810,12 @@ class WorkoutRepository(
         workoutDao.setSessionGym(sessionId, gymId)
         MoveGymOutcome.Moved
     }
+
+    suspend fun machineSetCountForSession(sessionId: String): Int =
+        workoutDao.machineSetCountForSession(
+            sessionId = sessionId,
+            gymSpecificEquipment = GymScope.GYM_SPECIFIC.map { it.name },
+        )
 }
 
 private const val TAG = "PT/WorkoutRepository"

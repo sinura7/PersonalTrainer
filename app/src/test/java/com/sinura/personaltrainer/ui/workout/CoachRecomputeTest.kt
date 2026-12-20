@@ -254,7 +254,7 @@ class CoachRecomputeTest {
             ),
         )
         val routine = checkNotNull(deps.routineRepository.getById(ROUTINE))
-        return SeededWorkout(deps.workoutRepository.startRoutine(routine))
+        return SeededWorkout(deps.workoutRepository.startRoutine(routine, gymId = "gym-af-weston"))
     }
 
     private data class SeededWorkout(val session: WorkoutSession)

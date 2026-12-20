@@ -54,8 +54,8 @@ class WorkoutRepositoryInstrumentedTest {
     fun startRoutineCopiesThePlanAndIsTheOnlyLiveSession() = runBlocking {
         val routine = insertRoutineWithSquat()
 
-        val session = repository.startRoutine(routine)
-        val secondStart = repository.startRoutine(routine)
+        val session = repository.startRoutine(routine, gymId = "gym-af-weston")
+        val secondStart = repository.startRoutine(routine, gymId = "gym-af-weston")
 
         assertEquals(session.id, secondStart.id)
         assertNull(session.finishedAt)
@@ -70,11 +70,11 @@ class WorkoutRepositoryInstrumentedTest {
     fun startRoutineSafelyReportsBlockedInsteadOfResuming() = runBlocking {
         val routine = insertRoutineWithSquat()
 
-        val first = repository.startRoutineSafely(routine)
+        val first = repository.startRoutineSafely(routine, gymId = "gym-af-weston")
         assertTrue(first is StartSessionOutcome.Started)
         val started = (first as StartSessionOutcome.Started).session
 
-        val second = repository.startRoutineSafely(routine)
+        val second = repository.startRoutineSafely(routine, gymId = "gym-af-weston")
         assertTrue(second is StartSessionOutcome.Blocked)
         assertEquals(started.id, (second as StartSessionOutcome.Blocked).inProgress.id)
         assertEquals(started.id, repository.getInProgress()?.id)
@@ -83,7 +83,7 @@ class WorkoutRepositoryInstrumentedTest {
     @Test
     fun loggedSetSurvivesFinishIntoHistory() = runBlocking {
         val routine = insertRoutineWithSquat()
-        val live = repository.startRoutine(routine)
+        val live = repository.startRoutine(routine, gymId = "gym-af-weston")
 
         val logged = repository.logSet(
             sessionId = live.id,
@@ -111,12 +111,12 @@ class WorkoutRepositoryInstrumentedTest {
     @Test
     fun repeatSessionIsBlockedWhileAnotherWorkoutIsLive() = runBlocking {
         val routine = insertRoutineWithSquat()
-        val first = repository.startRoutine(routine)
+        val first = repository.startRoutine(routine, gymId = "gym-af-weston")
         repository.logSet(first.id, SQUAT, 100.0, 5, rpe = null, isWarmup = false)
         repository.finishSession(first.id, notes = "")
 
-        val live = repository.startFreeWorkout()
-        val outcome = repository.repeatSession(first.id)
+        val live = repository.startFreeWorkout(gymId = "gym-af-weston")
+        val outcome = repository.repeatSession(first.id, gymId = "gym-af-weston")
 
         assertTrue(outcome is RepeatOutcome.Blocked)
         val blocked = outcome as RepeatOutcome.Blocked
@@ -128,7 +128,7 @@ class WorkoutRepositoryInstrumentedTest {
     @Test
     fun deleteFinishedSessionCascadesExercisesAndSets() = runBlocking {
         val routine = insertRoutineWithSquat()
-        val session = repository.startRoutine(routine)
+        val session = repository.startRoutine(routine, gymId = "gym-af-weston")
         repository.logSet(session.id, SQUAT, 100.0, 5, rpe = null, isWarmup = false)
         repository.finishSession(session.id, notes = "")
 
@@ -141,7 +141,7 @@ class WorkoutRepositoryInstrumentedTest {
 
     @Test
     fun deleteFinishedSessionRefusesALiveSession() = runBlocking {
-        val live = repository.startFreeWorkout()
+        val live = repository.startFreeWorkout(gymId = "gym-af-weston")
         val thrown = runCatching { repository.deleteFinishedSession(live.id) }.exceptionOrNull()
 
         assertNotNull(thrown)

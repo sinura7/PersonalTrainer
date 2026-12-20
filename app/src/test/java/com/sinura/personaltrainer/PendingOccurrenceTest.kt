@@ -359,7 +359,7 @@ class PendingOccurrenceTest {
     }
 
     private suspend fun startAWorkout(): String =
-        (deps.workoutRepository.startFreeWorkoutSafely("Legs") as StartSessionOutcome.Started).session.id
+        (deps.workoutRepository.startFreeWorkoutSafely("Legs", gymId = "gym-af-weston") as StartSessionOutcome.Started).session.id
 
     /** The live workout cannot be read, as a failing disk would leave it. */
     private class ThrowingInProgressReads(delegate: WorkoutDao) : WorkoutDao by delegate {

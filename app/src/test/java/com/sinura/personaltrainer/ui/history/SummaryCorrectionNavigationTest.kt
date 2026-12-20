@@ -224,7 +224,7 @@ class SummaryCorrectionNavigationTest {
                 targetWeightKg = 100.0, restSeconds = 120,
             )
             val planned = checkNotNull(app.container.routineRepository.getById(id = routine.id))
-            val session = app.container.workoutRepository.startRoutine(routine = planned)
+            val session = app.container.workoutRepository.startRoutine(routine = planned, gymId = "gym-af-weston")
             app.container.workoutRepository.logSet(
                 sessionId = session.id, exerciseId = exercise.id, weightKg = 100.0,
                 reps = 5, rpe = 8, isWarmup = false,

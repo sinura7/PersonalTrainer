@@ -8,6 +8,7 @@ import com.sinura.personaltrainer.PendingOccurrence
 import com.sinura.personaltrainer.appContainer
 import com.sinura.personaltrainer.domain.CompleteTrainingOutcome
 import com.sinura.personaltrainer.domain.EndWorkoutCopy
+import com.sinura.personaltrainer.workout.PlanCreditOnFinish
 import com.sinura.personaltrainer.domain.LiveBarKind
 import com.sinura.personaltrainer.domain.LiveSessionRules
 import com.sinura.personaltrainer.logging.AppLog
@@ -104,15 +105,19 @@ class LiveSessionBarViewModel @JvmOverloads constructor(
                         routeHidesBar.flatMapLatest { hidden ->
                             if (hidden) flowOf(0) else container.restTimerController.remainingSeconds
                         },
+                        container.gymRepository.observeActiveGyms(),
                         ticker,
-                    ) { activity, restSeconds, now ->
+                    ) { activity, restSeconds, gyms, now ->
                         val lastActivity = LiveSessionRules.lastActivityMs(
                             startedAt = session.startedAt,
                             lastSetCompletedAt = activity.lastCompletedAt,
                         )
+                        val gymShort = session.gymId?.let { id -> gyms.firstOrNull { it.id == id }?.shortName }
+                        val base = session.routineName ?: "Workout"
+                        val title = if (gymShort != null) "$base · $gymShort" else base
                         LiveSessionBarUiState(
                             sessionId = session.id,
-                            title = session.routineName ?: "Workout",
+                            title = title,
                             elapsedLabel = LiveSessionRules.formatElapsed(
                                 (now - session.startedAt) / 1_000,
                             ),
@@ -250,7 +255,16 @@ class LiveSessionBarViewModel @JvmOverloads constructor(
         when (outcome) {
             is CompleteTrainingOutcome.Written -> {
                 if (!activity) {
+                    val bound = PendingOccurrence.followedBy(container, outcome.id)
                     PendingOccurrence.complete(container, outcome.id)
+                    container.workoutRepository.getSession(outcome.id)?.let { finished ->
+                        PlanCreditOnFinish.afterFinish(
+                            deps = container,
+                            session = finished,
+                            boundOccurrenceId = bound,
+                            todayEpochDay = todayEpochDay(),
+                        )
+                    }
                     _finishedNavigation.value = outcome.id
                 } else {
                     _finishedActivityNavigation.value = outcome.id

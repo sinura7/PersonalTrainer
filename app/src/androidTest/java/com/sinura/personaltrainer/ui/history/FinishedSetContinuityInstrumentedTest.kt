@@ -97,7 +97,10 @@ class FinishedSetContinuityInstrumentedTest {
                     val routine = container.routineRepository.create("Synthetic P07 set ${UUID.randomUUID()}")
                     routineId = routine.id
                     container.routineRepository.addExercise(routine.id, exercise, 1, 5, 100.0, 120)
-                    val started = container.workoutRepository.startRoutine(checkNotNull(container.routineRepository.getById(routine.id)))
+                    val started = container.workoutRepository.startRoutine(
+                        checkNotNull(container.routineRepository.getById(routine.id)),
+                        gymId = "gym-af-weston",
+                    )
                     sessionId = started.id
                     container.workoutRepository.logSet(sessionId, exercise.id, 100.0, 5, 8, false)
                     container.workoutRepository.finishSession(sessionId, "Synthetic retained correction")

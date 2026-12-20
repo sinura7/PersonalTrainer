@@ -9,4 +9,6 @@ object GymCopy {
     const val VALIDATION_NAME_TAKEN = "Another gym is called that"
     const val VALIDATION_BADGE_TAKEN = "Another gym uses that badge"
     const val VALIDATION_BADGE_INVALID = "Badge needs two letters or digits"
+
+    fun startsOnPick(sessionName: String): String = "$sessionName starts as soon as you pick."
 }
