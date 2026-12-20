@@ -149,10 +149,13 @@ object HomeToday {
         if (tag != null) {
             val item = agenda.first { it.occurrence.id == tag }
             val names = sessionLiftNames(item.rule?.routineId, routines)
+            val needsGym = GymAdmission.plannedNeedsGym(item.rule?.modality, item.rule?.templateId)
             return TodaySheetStart(
                 title = item.title,
                 preview = names.takeIf { it.isNotEmpty() }?.let { SessionOrderCopy.numberedPreview(it) },
                 occurrenceId = tag,
+                routineId = item.rule?.routineId.takeIf { needsGym },
+                needsGym = needsGym,
             )
         }
         val day = leftoverDay?.takeUnless { it.isRest } ?: return null
@@ -161,6 +164,8 @@ object HomeToday {
             title = day.routineName ?: day.focusTitle,
             preview = names.takeIf { it.isNotEmpty() }?.let { SessionOrderCopy.numberedPreview(it) },
             leftover = day,
+            routineId = day.routineId,
+            needsGym = true,
         )
     }
 
@@ -198,6 +203,8 @@ data class TodaySheetStart(
     val preview: String? = null,
     val occurrenceId: String? = null,
     val leftover: SuggestedTrainingDay? = null,
+    val routineId: String? = null,
+    val needsGym: Boolean = true,
 )
 
 /**

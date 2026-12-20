@@ -70,7 +70,7 @@ class SettingsViewModelTest {
         val idle = withTimeout(TestWaits.FLOW_MS) { viewModel!!.backup.uiState.first() }
         assertFalse(idle.sessionLive)
 
-        deps.workoutRepository.startFreeWorkout("Legs")
+        deps.workoutRepository.startFreeWorkout("Legs", gymId = "gym-af-weston")
         val live = withTimeout(TestWaits.FLOW_MS) {
             viewModel!!.backup.uiState.first { it.sessionLive }
         }

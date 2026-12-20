@@ -325,7 +325,7 @@ class WorkoutPickerSourcesTest {
         insertExercise(BENCH, "Barbell Bench Press", movementKey = "bench")
         insertExercise(ROW, "Row", movementKey = "row")
         val prior = routine(PRIOR, GOBLET)
-        val last = deps.workoutRepository.startRoutine(prior)
+        val last = deps.workoutRepository.startRoutine(prior, gymId = "gym-af-weston")
         deps.workoutRepository.logSet(
             sessionId = last.id,
             exerciseId = GOBLET,
@@ -335,7 +335,7 @@ class WorkoutPickerSourcesTest {
             isWarmup = false,
         )
         deps.workoutRepository.finishSession(last.id, notes = "")
-        return SeededWorkout(deps.workoutRepository.startRoutine(routine(LOWER, SQUAT)))
+        return SeededWorkout(deps.workoutRepository.startRoutine(routine(LOWER, SQUAT), gymId = "gym-af-weston"))
     }
 
     private suspend fun routine(id: String, exerciseId: String) = run {

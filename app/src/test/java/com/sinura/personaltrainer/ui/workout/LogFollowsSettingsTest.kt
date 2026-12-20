@@ -1050,7 +1050,7 @@ class LogFollowsSettingsTest {
         }
         val routine = checkNotNull(deps.routineRepository.getById(ROUTINE))
         if (priorSquatKg != null) {
-            val prior = deps.workoutRepository.startRoutine(routine)
+            val prior = deps.workoutRepository.startRoutine(routine, gymId = "gym-af-weston")
             deps.workoutRepository.logSet(
                 sessionId = prior.id,
                 exerciseId = SQUAT,
@@ -1061,7 +1061,7 @@ class LogFollowsSettingsTest {
             )
             deps.workoutRepository.finishSession(prior.id, notes = "")
         }
-        val live = deps.workoutRepository.startRoutine(routine)
+        val live = deps.workoutRepository.startRoutine(routine, gymId = "gym-af-weston")
         val warmUpId = warmUpTodayKg?.let { kg ->
             deps.workoutRepository.logSet(
                 sessionId = live.id,
@@ -1101,7 +1101,7 @@ class LogFollowsSettingsTest {
             ),
         )
         val routine = checkNotNull(deps.routineRepository.getById(ROUTINE))
-        val prior = deps.workoutRepository.startRoutine(routine)
+        val prior = deps.workoutRepository.startRoutine(routine, gymId = "gym-af-weston")
         deps.database.workoutDao().insertSet(
             SetLogEntity(
                 id = "prior-plank-hold",
@@ -1117,7 +1117,7 @@ class LogFollowsSettingsTest {
             ),
         )
         deps.workoutRepository.finishSession(prior.id, notes = "")
-        return SeededWorkout(session = deps.workoutRepository.startRoutine(routine), warmUpId = null)
+        return SeededWorkout(session = deps.workoutRepository.startRoutine(routine, gymId = "gym-af-weston"), warmUpId = null)
     }
 
     private fun exerciseEntity(id: String, name: String) = ExerciseEntity(

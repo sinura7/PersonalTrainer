@@ -1514,7 +1514,7 @@ class FloorWorkClocksCharacterisationTest {
             )
         }
         val routine = checkNotNull(deps.routineRepository.getById(ROUTINE))
-        return deps.workoutRepository.startRoutine(routine).id
+        return deps.workoutRepository.startRoutine(routine, gymId = "gym-af-weston").id
     }
 
     private data class Lift(

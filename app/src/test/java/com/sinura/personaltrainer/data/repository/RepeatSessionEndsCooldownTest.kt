@@ -41,7 +41,7 @@ class RepeatSessionEndsCooldownTest {
         deps.restTimerController.startCooldown()
         assertTrue(RestTimerMarkers.isCooldown(deps.restTimerStore.current()))
 
-        val outcome = deps.workoutRepository.repeatSession(finished.session.id)
+        val outcome = deps.workoutRepository.repeatSession(finished.session.id, gymId = "gym-af-weston")
         assertTrue(outcome is RepeatOutcome.Started)
         assertFalse(deps.restTimerStore.current().running)
     }

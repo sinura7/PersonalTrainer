@@ -153,7 +153,7 @@ class PlannedDayReminderWhileTrainingTest {
     }
 
     private suspend fun startAWorkout(): String =
-        (app.container.workoutRepository.startFreeWorkoutSafely("Legs") as StartSessionOutcome.Started).session.id
+        (app.container.workoutRepository.startFreeWorkoutSafely("Legs", gymId = "gym-af-weston") as StartSessionOutcome.Started).session.id
 
     private fun reminderShown(occurrenceId: String): Boolean =
         app.getSystemService(NotificationManager::class.java)

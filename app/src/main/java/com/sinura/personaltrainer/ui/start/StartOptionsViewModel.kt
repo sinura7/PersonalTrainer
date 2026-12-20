@@ -244,7 +244,7 @@ class StartOptionsViewModel @JvmOverloads constructor(
         }
     }
 
-    fun startRoutine(routineId: String) {
+    fun startRoutine(routineId: String, gymId: String) {
         viewModelScope.launch {
             val routine = container.routineRepository.getById(routineId)
             if (routine == null) {
@@ -256,7 +256,7 @@ class StartOptionsViewModel @JvmOverloads constructor(
                 return@launch
             }
             try {
-                handleStart(container.workoutRepository.startRoutineSafely(routine))
+                handleStart(container.workoutRepository.startRoutineSafely(routine, gymId))
             } catch (thrown: kotlinx.coroutines.CancellationException) {
                 throw thrown
             } catch (thrown: Exception) {
@@ -273,13 +273,13 @@ class StartOptionsViewModel @JvmOverloads constructor(
      * a picker so you could find the lift it had just named would be a worse version of
      * scrolling the routines list.
      */
-    fun startSuggested() {
+    fun startSuggested(gymId: String) {
         val started = error.mark()
         val exercise = uiState.value.suggestion ?: return
         viewModelScope.launch {
             try {
                 val focus = OwnedLiftResolver.primaryMuscleOf(exercise)?.displayName
-                val outcome = container.workoutRepository.startFreeWorkoutSafely(focusTitle = focus)
+                val outcome = container.workoutRepository.startFreeWorkoutSafely(focusTitle = focus, gymId = gymId)
                 if (outcome is StartSessionOutcome.Blocked) {
                     error.fail(source = ERR_START, message = START_BLOCKED_MESSAGE)
                     return@launch
@@ -355,10 +355,10 @@ class StartOptionsViewModel @JvmOverloads constructor(
         }
     }
 
-    fun startFree() {
+    fun startFree(gymId: String) {
         viewModelScope.launch {
             try {
-                handleStart(container.workoutRepository.startFreeWorkoutSafely())
+                handleStart(container.workoutRepository.startFreeWorkoutSafely(gymId = gymId))
             } catch (thrown: kotlinx.coroutines.CancellationException) {
                 throw thrown
             } catch (thrown: Exception) {
@@ -375,19 +375,19 @@ class StartOptionsViewModel @JvmOverloads constructor(
      * Today's plan from this sheet — occurrence when the agenda owns
      * the day, leftover slot week otherwise. Same binding Home uses.
      */
-    fun startToday() {
+    fun startToday(gymId: String) {
         val started = error.mark()
         val start = uiState.value.todayStart ?: return
         viewModelScope.launch {
             try {
                 val occurrenceId = start.occurrenceId
                 if (occurrenceId != null) {
-                    startOccurrence(occurrenceId)
+                    startOccurrence(occurrenceId, gymId)
                     return@launch
                 }
                 val day = start.leftover ?: return@launch
                 val plannedId = PendingOccurrence.plannedOccurrenceId(container, day)
-                when (val outcome = container.startTrainingDay(day)) {
+                when (val outcome = container.startTrainingDay(day, gymId = gymId)) {
                     is StartDayOutcome.Open -> {
                         if (plannedId != null) {
                             PendingOccurrence.bindForSession(container, plannedId, outcome.sessionId)
@@ -415,9 +415,9 @@ class StartOptionsViewModel @JvmOverloads constructor(
         }
     }
 
-    private suspend fun startOccurrence(occurrenceId: String) {
+    private suspend fun startOccurrence(occurrenceId: String, gymId: String) {
         val started = error.mark()
-        when (val outcome = container.startOccurrence(occurrenceId)) {
+        when (val outcome = container.startOccurrence(occurrenceId, gymId)) {
             is StartOccurrenceOutcome.OpenWorkout -> {
                 PendingOccurrence.bindForSession(
                     container,

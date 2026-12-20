@@ -203,7 +203,7 @@ class RestoreRecoveryTest {
 
         assertEquals(RestoreRecovery.Finished("same-shape.json"), deps.backupService.recoverInterruptedRestore())
         assertFalse(deps.restoreJournal.isOpen())
-        assertTrue(deps.workoutRepository.startFreeWorkoutSafely() is StartSessionOutcome.Started)
+        assertTrue(deps.workoutRepository.startFreeWorkoutSafely(gymId = "gym-af-weston") is StartSessionOutcome.Started)
     }
 
     @Test

@@ -145,6 +145,7 @@ class FrontendBaselineCaptureTest {
             }
             val session = container.workoutRepository.startRoutine(
                 checkNotNull(container.routineRepository.getById(routine.id)),
+                gymId = "gym-af-weston",
             )
             container.workoutRepository.logSet(session.id, squat.id, 60.0, 8, null, false)
             if (index == 0) container.workoutRepository.finishSession(session.id, "")

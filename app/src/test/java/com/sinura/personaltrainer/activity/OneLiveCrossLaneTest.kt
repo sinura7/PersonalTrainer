@@ -38,7 +38,7 @@ class OneLiveCrossLaneTest {
         val now = JvmTime.captureNow()
         val started = deps.startLiveActivity("Cardio", listOf(cardioBlock()), now)
         assertTrue(started is ActivityWrite.Accepted)
-        val outcome = deps.workoutRepository.startFreeWorkoutSafely("Push")
+        val outcome = deps.workoutRepository.startFreeWorkoutSafely("Push", gymId = "gym-af-weston")
         assertTrue(outcome is StartSessionOutcome.Unavailable)
         assertEquals(
             "One live activity at a time.",
@@ -48,7 +48,7 @@ class OneLiveCrossLaneTest {
 
     @Test
     fun inProgressWorkoutBlocksLiveCardio() = runBlocking {
-        deps.workoutRepository.startFreeWorkout("Legs")
+        deps.workoutRepository.startFreeWorkout("Legs", gymId = "gym-af-weston")
         val now = JvmTime.captureNow()
         val write = deps.startLiveActivity("Cardio", listOf(cardioBlock()), now)
         assertEquals(ActivityWrite.Rejected("One live activity at a time."), write)
@@ -61,7 +61,7 @@ class OneLiveCrossLaneTest {
             deps.startLiveActivity("Cardio", listOf(cardioBlock()), now)
         }
         val strength = async(Dispatchers.IO) {
-            deps.workoutRepository.startFreeWorkoutSafely("Push")
+            deps.workoutRepository.startFreeWorkoutSafely("Push", gymId = "gym-af-weston")
         }
         val liveWrite = cardio.await()
         val workout = strength.await()

@@ -136,7 +136,7 @@ class ActiveWorkoutNotificationDenialInstrumentedTest {
                 restSeconds = 90,
             )
             val planned = checkNotNull(container.routineRepository.getById(routine.id))
-            val live = container.workoutRepository.startRoutine(planned)
+            val live = container.workoutRepository.startRoutine(planned, gymId = "gym-af-weston")
             sessionId = live.id
             live.id
         }

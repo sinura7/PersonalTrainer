@@ -117,6 +117,7 @@
         <item quantity="other">%1$d lifts · about %2$d min</item>
     </plurals>
     <string name="preview_begin">Begin with %1$s</string>
+    <string name="preview_begin_at">Begin at %1$s</string>
     <string name="preview_begin_sub">Warm-up 1 · %1$s</string>
     <string name="preview_begin_sub_working">Set 1 · %1$s</string>
     <string name="preview_reorder">Reorder or swap</string>
@@ -252,7 +253,6 @@
     <string name="start_group_today">Today</string>
     <string name="start_group_routine">Routine</string>
     <string name="start_group_empty">Empty</string>
-    <string name="start_group_other">Other</string>
     <string name="start_today">Start %1$s</string>
     <string name="start_resume">Resume %1$s</string>
     <string name="start_free_workout">free workout</string>
@@ -273,7 +273,6 @@
     <string name="start_no_routines">No routines yet</string>
     <string name="start_make_routine">Make one</string>
     <string name="start_empty">Empty workout</string>
-    <string name="start_other">Cardio or log past</string>
     <string name="start_blocked">Finish or discard the live workout first</string>
     <string name="start_go_to_live">Go to the live workout</string>
     <string name="start_discard_workout">Discard workout</string>
@@ -329,4 +328,41 @@
     <string name="body_record_line">%1$s %2$s × %3$d · %4$s · %5$s</string>
     <string name="body_volume_spoken">%1$s working sets. This week: %2$d. Last 8 weeks: %3$d.</string>
     <string name="history_records_on_body">See records on Body</string>
+    <!-- Gym profiles (packet G2) -->
+    <string name="gym_step_kicker">Step 1 · Where are you training?</string>
+    <string name="gym_step_caption">Machines keep their own numbers at each gym. Free weights are shared.</string>
+    <string name="gym_change">Change</string>
+    <string name="gym_pick_first">Pick a gym first</string>
+    <string name="gym_pick_sheet_title">Where are you training?</string>
+    <string name="gym_pick_gym">Pick gym</string>
+    <string name="gym_picker_retry">Try again</string>
+    <string name="gym_unassigned_label">Unassigned</string>
+    <string name="gym_unassigned_caption">Machine history from before gyms</string>
+    <string name="gym_archived_suffix"> · archived</string>
+    <string name="gym_filter_all">All</string>
+    <string name="gym_move_title">Move this workout</string>
+    <string name="gym_move_confirm_title">Move this workout to %1$s?</string>
+    <string name="gym_move_confirm">Move to %1$s</string>
+    <string name="gym_move_keep">Keep %1$s</string>
+    <plurals name="gym_move_machines">
+        <item quantity="one">%1$d machine set already logged will count for %2$s.</item>
+        <item quantity="other">%1$d machine sets already logged will count for %2$s.</item>
+    </plurals>
+    <string name="gym_move_free_weights">Free weights stay the same at every gym.</string>
+    <string name="gym_move_lifts">Lifts in this workout: %1$s</string>
+    <string name="gym_move_refused">That gym is not available.</string>
+    <string name="gym_move_caption">Machine numbers and hints refresh from the gym you pick.</string>
+    <string name="gym_new_here_lead">New here</string>
+    <string name="gym_new_here_elsewhere">New here · At %1$s: %2$s</string>
+    <string name="gym_new_here_short">New here</string>
+    <string name="gym_new_here_body">No %1$s history at %2$s yet.</string>
+    <string name="gym_new_here_no_history">No history for this machine yet.</string>
+    <string name="gym_at_preview">At %1$s</string>
+    <string name="gym_composer_field">Gym</string>
+    <string name="gym_composer_not_sure">Not sure (Unassigned)</string>
+    <string name="gym_composer_pick_required">Pick a gym</string>
+    <string name="gym_upgrade_sheet_title">Which gym is this workout at?</string>
+    <string name="gym_upgrade_decide_later">Decide later</string>
+    <string name="gym_summary_at">at %1$s</string>
+    <string name="gym_pr_at">PR at %1$s</string>
 </resources>

@@ -13,7 +13,11 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.filterToOne
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.isDialog
@@ -29,6 +33,8 @@ import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.sinura.personaltrainer.data.local.GymSeed
+import com.sinura.personaltrainer.domain.Gym
 import com.sinura.personaltrainer.domain.AgendaItem
 import com.sinura.personaltrainer.domain.CapturedCivilTime
 import com.sinura.personaltrainer.domain.Exercise
@@ -52,6 +58,7 @@ import com.sinura.personaltrainer.domain.WeekTwoCopy
 import com.sinura.personaltrainer.domain.Weekday
 import com.sinura.personaltrainer.domain.WeightUnit
 import com.sinura.personaltrainer.ui.components.ConfirmActionTags
+import com.sinura.personaltrainer.ui.components.GymTags
 import com.sinura.personaltrainer.ui.plan.ExtraEquipmentTags
 import com.sinura.personaltrainer.ui.theme.PersonalTrainerTheme
 import com.sinura.personaltrainer.ui.units.LocalWeightUnit
@@ -239,14 +246,26 @@ class HomePassInstrumentedTest {
     fun startSheetOffersFreeRoutinesCardioAndExtra() {
         val gate = RecordingStartGate()
         setConstrainedContent(fontScale = 1f) {
-            StartChooser(onDismiss = {}, onWorkoutStarted = {}, gate = gate)
+            StartChooser(
+                onDismiss = {},
+                onWorkoutStarted = {},
+                gate = gate,
+                gyms = SEEDED_GYMS,
+            )
         }
         compose.onNodeWithTag(StartTags.SHEET).assertIsDisplayed()
+        // Empty stays shut until a gym. Cardio, Extra, and Mixed are tiles and do not wait.
+        compose.onNodeWithTag(StartTags.START_EMPTY).performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag(StartTags.START_TILE_CARDIO).performScrollTo().assertIsEnabled()
+        compose.onNodeWithTag(StartTags.START_TILE_WARMUP).performScrollTo().assertIsEnabled()
+        compose.onNodeWithTag(StartTags.LOG_MIXED).performScrollTo().assertIsEnabled()
+        pickRequiredGym(gate)
         compose.onNodeWithTag(StartTags.START_EMPTY).performScrollTo().assertIsDisplayed()
         compose.onAllNodesWithText("Routine", ignoreCase = true).onFirst().performScrollTo().assertIsDisplayed()
-        compose.onNodeWithTag(StartTags.START_OTHER).performScrollTo().performClick()
-        compose.onNodeWithTag(StartTags.LIVE_CARDIO).performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText(HomeStartCopy.EXTRA).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag(StartTags.START_TILE_CARDIO).performScrollTo().performClick()
+        compose.onNodeWithTag(StartTags.CARDIO_PAGE).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag(StartTags.OTHER_BACK).performScrollTo().performClick()
+        compose.onNodeWithTag(StartTags.START_TILE_WARMUP).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText(PlanDayCopy.ADD).assertDoesNotExist()
     }
 
@@ -254,20 +273,31 @@ class HomePassInstrumentedTest {
     fun startSheetFreeStartsImmediately() {
         val gate = RecordingStartGate()
         setConstrainedContent(fontScale = 1f) {
-            StartChooser(onDismiss = {}, onWorkoutStarted = {}, gate = gate)
+            StartChooser(
+                onDismiss = {},
+                onWorkoutStarted = {},
+                gate = gate,
+                gyms = SEEDED_GYMS,
+            )
         }
+        pickRequiredGym(gate)
+        org.junit.Assert.assertTrue(gate.starts.isEmpty())
         compose.onNodeWithTag(StartTags.START_EMPTY).performScrollTo().performClick()
-        org.junit.Assert.assertEquals(listOf("free"), gate.starts)
+        org.junit.Assert.assertEquals(listOf("free:$westonId"), gate.starts)
     }
 
     @Test
     fun startSheetExtraShowsPackPictures() {
         val gate = RecordingStartGate()
         setConstrainedContent(fontScale = 1f) {
-            StartChooser(onDismiss = {}, onWorkoutStarted = {}, gate = gate)
+            StartChooser(
+                onDismiss = {},
+                onWorkoutStarted = {},
+                gate = gate,
+                gyms = SEEDED_GYMS,
+            )
         }
-        compose.onNodeWithTag(StartTags.START_OTHER).performScrollTo().performClick()
-        compose.onNodeWithTag(StartTags.EXTRA).performScrollTo().performClick()
+        compose.onNodeWithTag(StartTags.START_TILE_WARMUP).performScrollTo().assertIsEnabled().performClick()
         compose.onNodeWithText(ExtraEquipment.PICK.uppercase()).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText(ExtraEquipment.NONE.label).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText(ExtraEquipment.MACHINES.label).performScrollTo().assertIsDisplayed()
@@ -286,10 +316,14 @@ class HomePassInstrumentedTest {
     fun startSheetExtraNoneHidesMachineCore() {
         val gate = RecordingStartGate()
         setConstrainedContent(fontScale = 1f) {
-            StartChooser(onDismiss = {}, onWorkoutStarted = {}, gate = gate)
+            StartChooser(
+                onDismiss = {},
+                onWorkoutStarted = {},
+                gate = gate,
+                gyms = SEEDED_GYMS,
+            )
         }
-        compose.onNodeWithTag(StartTags.START_OTHER).performScrollTo().performClick()
-        compose.onNodeWithTag(StartTags.EXTRA).performScrollTo().performClick()
+        compose.onNodeWithTag(StartTags.START_TILE_WARMUP).performScrollTo().assertIsEnabled().performClick()
         compose.onNodeWithTag(ExtraEquipmentTags.choice(ExtraEquipment.NONE)).performClick()
         compose.onNodeWithText("Dead bugs, planks, an ab wheel. No machine.")
             .performScrollTo().assertIsDisplayed()
@@ -645,6 +679,27 @@ class HomePassInstrumentedTest {
             .assertIsDisplayed()
     }
 
+    /**
+     * Empty workout stays disabled until the sheet's gym list calls
+     * [RecordingStartGate.setChooserGym]. Cardio does not. The pick is the seeded Weston row.
+     */
+    private fun pickRequiredGym(gate: RecordingStartGate) {
+        compose.onNodeWithTag(StartTags.GYM_GROUP).performScrollTo().assertIsDisplayed()
+        compose.waitUntil(10_000) {
+            compose.onAllNodes(hasTestTag(GymTags.row(westonId)) and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag(StartTags.START_EMPTY).performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag(StartTags.START_TILE_CARDIO).performScrollTo().assertIsEnabled()
+        org.junit.Assert.assertNull(gate.chooserGymId.value)
+        compose.onNodeWithTag(GymTags.row(westonId)).performScrollTo().performClick()
+        compose.waitForIdle()
+        org.junit.Assert.assertEquals(westonId, gate.chooserGymId.value)
+        compose.waitUntil(10_000) {
+            compose.onAllNodes(hasTestTag(StartTags.START_EMPTY) and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag(StartTags.START_EMPTY).performScrollTo().assertIsEnabled()
+    }
+
     private fun assertLiftLineVisible(line: String) {
         org.junit.Assert.assertTrue(
             "$line missing from confirm",
@@ -673,6 +728,10 @@ class HomePassInstrumentedTest {
 
     private companion object {
         const val TODAY = 20_000L
+        val westonId: String = GymSeed.ROWS.first { it.id == "gym-af-weston" }.id
+        val SEEDED_GYMS = GymSeed.ROWS.map {
+            Gym(id = it.id, name = it.name, shortName = it.shortName, badge = it.badge, sortOrder = it.sortOrder, archived = false)
+        }
         val OFF_PLAN_SUMMARY = SessionSummary(
             id = "session-off-plan",
             routineId = "r-push",

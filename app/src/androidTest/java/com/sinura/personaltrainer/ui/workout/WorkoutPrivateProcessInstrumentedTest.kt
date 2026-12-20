@@ -80,7 +80,10 @@ class WorkoutPrivateProcessInstrumentedTest {
                     val routine = container.routineRepository.create(PREFIX)
                     routineId = routine.id
                     container.routineRepository.addExercise(routine.id, exercise, 3, 5, 100.0, 90)
-                    sessionId = container.workoutRepository.startRoutine(checkNotNull(container.routineRepository.getById(routine.id))).id
+                    sessionId = container.workoutRepository.startRoutine(
+                        checkNotNull(container.routineRepository.getById(routine.id)),
+                        gymId = "gym-af-weston",
+                    ).id
                     container.workoutRepository.updateSessionNotes(sessionId, "Synthetic notes retained")
                 }
             } } catch (failure: Throwable) { try { cleanup() } catch (second: Throwable) { failure.addSuppressed(second) }; throw failure }

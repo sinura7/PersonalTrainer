@@ -46,6 +46,9 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import com.sinura.personaltrainer.domain.CardioType
 import com.sinura.personaltrainer.domain.ExtraEquipment
+import com.sinura.personaltrainer.domain.Gym
+import com.sinura.personaltrainer.domain.GymAdmission
+import com.sinura.personaltrainer.domain.GymVisit
 import com.sinura.personaltrainer.domain.HomeStartCopy
 import com.sinura.personaltrainer.domain.ScheduleKind
 import com.sinura.personaltrainer.ui.home.HomeStartPrompt
@@ -57,11 +60,12 @@ import com.sinura.personaltrainer.domain.LiveBarCopy
 import com.sinura.personaltrainer.domain.LiveBarKind
 import com.sinura.personaltrainer.ui.components.ConfirmActionDialog
 import com.sinura.personaltrainer.ui.components.GhostButton
+import com.sinura.personaltrainer.ui.components.GymPickerList
 import com.sinura.personaltrainer.ui.components.GroupedList
+import com.sinura.personaltrainer.ui.components.Kicker
 import com.sinura.personaltrainer.ui.components.GymErrorBanner
 import com.sinura.personaltrainer.ui.components.HairlineDivider
 import com.sinura.personaltrainer.ui.components.InstrumentRow
-import com.sinura.personaltrainer.ui.components.Kicker
 import com.sinura.personaltrainer.ui.components.PrimaryGymButton
 import com.sinura.personaltrainer.ui.components.SecondaryGymButton
 import com.sinura.personaltrainer.ui.theme.InstrumentType
@@ -71,6 +75,8 @@ import com.sinura.personaltrainer.ui.theme.Surface3
 import com.sinura.personaltrainer.ui.theme.TextPrimary
 import com.sinura.personaltrainer.ui.theme.TextSecondary
 import com.sinura.personaltrainer.ui.theme.TextTertiary
+import com.sinura.personaltrainer.ui.theme.Volt
+import androidx.compose.ui.draw.alpha
 import java.time.LocalDate
 import java.time.format.TextStyle
 
@@ -105,6 +111,11 @@ fun StartChooser(
     onOpenRoutines: () -> Unit = {},
     onEditRoutine: (String) -> Unit = {},
     suggestedKit: ExtraEquipment = ExtraEquipment.MIXED,
+    gyms: List<Gym> = emptyList(),
+    gymVisits: Map<String?, GymVisit> = emptyMap(),
+    gymsLoading: Boolean = false,
+    gymsError: String? = null,
+    onRetryGyms: () -> Unit = {},
     viewModel: StartOptionsViewModel = viewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -120,6 +131,22 @@ fun StartChooser(
     val page = runCatching { StartPage.valueOf(pageName) }.getOrDefault(StartPage.CHOOSER_PAGE)
     var kitName by rememberSaveable { mutableStateOf<String?>(null) }
     var previewRoutineId by rememberSaveable { mutableStateOf<String?>(null) }
+    var previewGymId by rememberSaveable { mutableStateOf<String?>(null) }
+    var freshOpen by rememberSaveable { mutableStateOf(true) }
+    var extraNeedsGym by rememberSaveable { mutableStateOf(false) }
+    val chooserGymId by gate.chooserGymId.collectAsStateWithLifecycle()
+    LaunchedEffect(freshOpen) {
+        if (freshOpen) {
+            gate.onChooserOpened()
+            freshOpen = false
+        }
+    }
+    LaunchedEffect(previewRoutineId, chooserGymId) {
+        val gym = chooserGymId
+        if (previewRoutineId != null && gym != null && previewGymId == null) {
+            previewGymId = gym
+        }
+    }
     var confirmDiscard by rememberSaveable { mutableStateOf(false) }
     // Capture the attempt this frame presents: a callback from an older frame acts on nothing.
     val renderedAttemptId = starting.attemptId
@@ -250,6 +277,10 @@ fun StartChooser(
                 StartPage.CHOOSER_PAGE -> MainPage(
                     state = state,
                     enabled = startsEnabled,
+                    chooserGymId = chooserGymId,
+                    gyms = gyms,
+                    gymVisits = gymVisits,
+                    onPickGym = { gate.setChooserGym(it) },
                     onResume = {
                         onDismiss()
                         onWorkoutStarted(it)
@@ -260,12 +291,32 @@ fun StartChooser(
                     },
                     onDiscard = { confirmDiscard = true },
                     onStartToday = {
-                        val today = state.todayStart
-                        if (today != null && mayStart()) gate.startToday(start = today)
+                        val today = state.todayStart ?: return@MainPage
+                        val gymNow = chooserGymId
+                        if (today.routineId != null && mayOpenStart()) {
+                            previewRoutineId = today.routineId
+                        } else if (mayStart() && (!today.needsGym || gymNow != null)) {
+                            gate.startToday(start = today, gymId = gymNow)
+                        }
                     },
                     onStartRoutine = { if (mayOpenStart()) previewRoutineId = it },
-                    onStartEmpty = { if (mayStart()) gate.startFreeWorkout() },
-                    onOther = { if (mayOpenStart()) pageName = StartPage.OTHER_PAGE.name },
+                    onStartEmpty = {
+                        val gym = chooserGymId
+                        if (gym != null && mayStart()) gate.startFreeWorkout(gymId = gym)
+                    },
+                    onCardio = { if (mayOpenStart()) pageName = StartPage.CARDIO_PAGE.name },
+                    onWarmup = { if (mayOpenStart()) pageName = StartPage.EXTRA_PAGE.name },
+                    onLogPast = {
+                        onDismiss()
+                        onLogPast()
+                    },
+                    onLogMixed = {
+                        onDismiss()
+                        onLogMixed()
+                    },
+                    gymsLoading = gymsLoading,
+                    gymsError = gymsError,
+                    onRetryGyms = onRetryGyms,
                     onOpenPlan = {
                         onDismiss()
                         onOpenPlan()
@@ -296,13 +347,39 @@ fun StartChooser(
                 )
                 StartPage.CARDIO_PAGE -> CardioPage(
                     enabled = startsEnabled,
-                    onBack = { pageName = StartPage.OTHER_PAGE.name },
+                    onBack = { pageName = StartPage.CHOOSER_PAGE.name },
                     onStartCardio = { if (mayStart()) gate.startCardio(type = it) },
+                    onLogCardio = {
+                        onDismiss()
+                        onLogCardio()
+                    },
                 )
-                StartPage.EXTRA_PAGE -> AuxiliaryPackList(
+                StartPage.EXTRA_PAGE -> Column(verticalArrangement = Arrangement.spacedBy(Metrics.space2)) {
+                if (extraNeedsGym) {
+                    Text(
+                        stringResource(R.string.gym_pick_first),
+                        style = InstrumentType.body,
+                        color = TextSecondary,
+                        modifier = Modifier.testTag(StartTags.EXTRA_NEEDS_GYM),
+                    )
+                }
+                AuxiliaryPackList(
                     usedPackIds = emptySet(),
-                    onPick = { if (mayStart()) gate.startAux(packId = it) },
-                    onCancel = { pageName = StartPage.OTHER_PAGE.name },
+                    onPick = { packId ->
+                        if (GymAdmission.packSkipsGym(packId)) {
+                            extraNeedsGym = false
+                            if (mayStart()) gate.requestStart(StartCommand.Aux(packId = packId, gymId = null))
+                            return@AuxiliaryPackList
+                        }
+                        val gym = chooserGymId
+                        if (gym == null) {
+                            extraNeedsGym = true
+                            return@AuxiliaryPackList
+                        }
+                        extraNeedsGym = false
+                        if (mayStart()) gate.requestStart(StartCommand.Aux(packId = packId, gymId = gym))
+                    },
+                    onCancel = { pageName = StartPage.CHOOSER_PAGE.name },
                     suggestedKit = suggestedKit,
                     modifier = Modifier.testTag(StartTags.EXTRA_PAGE),
                     pickEnabled = startsEnabled,
@@ -310,6 +387,7 @@ fun StartChooser(
                     onEquipmentChanged = { kitName = it?.name },
                     navigationEnabled = !starting.pending,
                 )
+                }
             }
         }
     }
@@ -319,7 +397,11 @@ fun StartChooser(
         HomeStartPrompt(
             routine = previewRoutine,
             unit = LocalWeightUnit.current,
-            loadWeights = gate::previewWeights,
+            loadWeights = { routine, gymId -> gate.previewWeights(routine, gymId) },
+            gyms = gyms,
+            gymVisits = gymVisits,
+            pickedGymId = previewGymId,
+            onPickGym = { previewGymId = it },
             onEditRoutine = { id ->
                 previewRoutineId = null
                 onDismiss()
@@ -335,10 +417,13 @@ fun StartChooser(
                 else -> stringResource(R.string.home_preview_begin)
             },
             onConfirm = {
-                if (previewRoutineId == previewRoutine.id && owns()) gate.startRoutine(routineId = previewRoutine.id)
+                val gym = previewGymId ?: return@HomeStartPrompt
+                if (previewRoutineId == previewRoutine.id && owns()) {
+                    gate.startRoutine(routineId = previewRoutine.id, gymId = gym)
+                }
             },
             onDismiss = { previewRoutineId = null },
-            confirmEnabled = !starting.pending && starting.error == null && blocked == null,
+            confirmEnabled = !starting.pending && starting.error == null && blocked == null && previewGymId != null,
             dismissEnabled = !starting.pending,
             canDismiss = { !gate.startState.value.pending },
             canConfirm = owns,
@@ -414,25 +499,73 @@ private fun GateStatus(
 internal fun MainPage(
     state: StartOptionsUiState,
     enabled: Boolean,
+    chooserGymId: String?,
+    gyms: List<com.sinura.personaltrainer.domain.Gym>,
+    gymVisits: Map<String?, GymVisit>,
+    onPickGym: (String) -> Unit,
     onResume: (String) -> Unit,
     onResumeActivity: (String) -> Unit,
     onDiscard: () -> Unit,
     onStartToday: () -> Unit,
     onStartRoutine: (String) -> Unit,
     onStartEmpty: () -> Unit,
-    onOther: () -> Unit,
+    onCardio: () -> Unit,
+    onWarmup: () -> Unit,
+    onLogPast: () -> Unit,
+    onLogMixed: () -> Unit,
+    gymsLoading: Boolean = false,
+    gymsError: String? = null,
+    onRetryGyms: () -> Unit = {},
     onOpenPlan: () -> Unit,
     onOpenRoutines: () -> Unit,
 ) {
+    val live = state.inProgress != null || state.liveActivity != null
+    val gymPicked = chooserGymId != null
+    val groupsEnabled = enabled && gymPicked
+    if (!live) {
+    Column(modifier = Modifier.testTag(StartTags.GYM_GROUP)) {
+        Kicker(
+            stringResource(R.string.gym_step_kicker),
+            color = if (gymPicked) TextTertiary else Volt,
+        )
+        GymPickerList(
+            gyms = gyms,
+            visits = gymVisits,
+            selectedId = chooserGymId,
+            onPick = onPickGym,
+            enabled = enabled,
+            loading = gymsLoading,
+            error = gymsError,
+            onRetry = onRetryGyms,
+        )
+        Text(
+            stringResource(R.string.gym_step_caption),
+            style = InstrumentType.caption,
+            color = TextTertiary,
+        )
+    }
+    }
+    val todayNeedsGym = state.todayStart?.needsGym != false
     Group(kicker = stringResource(R.string.start_group_today)) {
+        Column(Modifier.alpha(if (!todayNeedsGym || gymPicked) 1f else 0.38f)) {
         if (state.isLoading) {
             // Never blank: a quiet placeholder holds the row's place until the plan is read.
             Column(modifier = Modifier.fillMaxWidth().height(Metrics.commit).background(Surface2)) {}
         } else {
-            TodayRow(state, enabled, onResume, onResumeActivity, onDiscard, onStartToday, onOpenPlan)
+            TodayRow(
+                state,
+                if (todayNeedsGym) groupsEnabled else enabled,
+                onResume,
+                onResumeActivity,
+                onDiscard,
+                onStartToday,
+                onOpenPlan,
+            )
+        }
         }
     }
     Group(kicker = stringResource(R.string.start_group_routine)) {
+        Column(Modifier.alpha(if (gymPicked) 1f else 0.38f)) {
         val routines = StartGroups.routines(state.routines)
         if (routines.isEmpty()) {
             Text(
@@ -454,7 +587,7 @@ internal fun MainPage(
                             routine.exercises.size,
                         ),
                         onClick = { onStartRoutine(routine.id) },
-                        enabled = enabled && routine.exercises.isNotEmpty(),
+                        enabled = groupsEnabled && routine.exercises.isNotEmpty(),
                         modifier = Modifier.heightIn(min = Metrics.rowMin).testTag(StartTags.routine(routine.id)),
                     )
                 }
@@ -468,26 +601,57 @@ internal fun MainPage(
                 }
             }
         }
-    }
-    Group(kicker = stringResource(R.string.start_group_empty)) {
-        SecondaryGymButton(
-            text = stringResource(R.string.start_empty),
-            onClick = onStartEmpty,
-            enabled = enabled,
-            height = Metrics.rowMin,
-            modifier = Modifier.fillMaxWidth().testTag(StartTags.START_EMPTY),
-        )
-    }
-    Group(kicker = stringResource(R.string.start_group_other)) {
-        GroupedList {
-            InstrumentRow(
-                title = stringResource(R.string.start_other),
-                onClick = onOther,
-                enabled = enabled,
-                modifier = Modifier.heightIn(min = Metrics.rowMin).testTag(StartTags.START_OTHER),
-            )
         }
     }
+    Group(kicker = stringResource(R.string.start_group_empty)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Metrics.space2)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(Metrics.space2),
+            ) {
+                SecondaryGymButton(
+                    text = stringResource(R.string.start_empty),
+                    onClick = onStartEmpty,
+                    enabled = groupsEnabled,
+                    height = Metrics.rowMin,
+                    modifier = Modifier.weight(1f).testTag(StartTags.START_EMPTY),
+                )
+                SecondaryGymButton(
+                    text = stringResource(R.string.start_live_cardio),
+                    onClick = onCardio,
+                    enabled = enabled,
+                    height = Metrics.rowMin,
+                    modifier = Modifier.weight(1f).testTag(StartTags.START_TILE_CARDIO),
+                )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(Metrics.space2),
+            ) {
+                SecondaryGymButton(
+                    text = HomeStartCopy.EXTRA,
+                    onClick = onWarmup,
+                    enabled = enabled,
+                    height = Metrics.rowMin,
+                    modifier = Modifier.weight(1f).testTag(StartTags.START_TILE_WARMUP),
+                )
+                SecondaryGymButton(
+                    text = stringResource(R.string.start_log_mixed),
+                    onClick = onLogMixed,
+                    enabled = enabled,
+                    height = Metrics.rowMin,
+                    modifier = Modifier.weight(1f).testTag(StartTags.LOG_MIXED),
+                )
+            }
+        }
+    }
+    InstrumentRow(
+        title = stringResource(R.string.start_log_past),
+        subtitle = stringResource(R.string.start_log_past_sub),
+        onClick = onLogPast,
+        enabled = enabled,
+        modifier = Modifier.testTag(StartTags.LOG_PAST),
+    )
 }
 
 @Composable
@@ -641,11 +805,19 @@ private fun CardioPage(
     enabled: Boolean,
     onBack: () -> Unit,
     onStartCardio: (CardioType) -> Unit,
+    onLogCardio: () -> Unit,
 ) {
     GhostButton(
         label = stringResource(R.string.start_other_back),
         onClick = onBack,
         modifier = Modifier.testTag(StartTags.OTHER_BACK),
+    )
+    InstrumentRow(
+        title = stringResource(R.string.start_log_cardio),
+        subtitle = stringResource(R.string.start_log_cardio_sub),
+        onClick = onLogCardio,
+        enabled = enabled,
+        modifier = Modifier.heightIn(min = Metrics.rowMin).testTag(StartTags.LOG_CARDIO),
     )
     Group(kicker = HomeStartCopy.CARDIO) {
         LazyRow(

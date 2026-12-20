@@ -2594,7 +2594,7 @@ class ActiveWorkoutViewModelTest {
 
     @Test
     fun emptySessionHidesRestAndOffersDiscard() = runBlocking {
-        val session = deps.workoutRepository.startFreeWorkout()
+        val session = deps.workoutRepository.startFreeWorkout(gymId = "gym-af-weston")
         val vm = createViewModel(session.id)
         val state = vm.awaitFound()
         assertFalse(state.showRest)
@@ -3098,7 +3098,7 @@ class ActiveWorkoutViewModelTest {
         )
         val routine = checkNotNull(deps.routineRepository.getById(ROUTINE))
         if (priorWeightKg != null) {
-            val prior = deps.workoutRepository.startRoutine(routine)
+            val prior = deps.workoutRepository.startRoutine(routine, gymId = "gym-af-weston")
             deps.workoutRepository.logSet(
                 sessionId = prior.id,
                 exerciseId = SQUAT,
@@ -3109,7 +3109,7 @@ class ActiveWorkoutViewModelTest {
             )
             deps.workoutRepository.finishSession(prior.id, notes = "")
         }
-        return SeededWorkout(deps.workoutRepository.startRoutine(routine))
+        return SeededWorkout(deps.workoutRepository.startRoutine(routine, gymId = "gym-af-weston"))
     }
 
     private suspend fun seedTwoLifts(targetSets: Int = 1): SeededWorkout {
@@ -3149,7 +3149,7 @@ class ActiveWorkoutViewModelTest {
             ),
         )
         val routine = checkNotNull(deps.routineRepository.getById(ROUTINE))
-        return SeededWorkout(deps.workoutRepository.startRoutine(routine))
+        return SeededWorkout(deps.workoutRepository.startRoutine(routine, gymId = "gym-af-weston"))
     }
 
     private suspend fun insertExercise(
@@ -3200,7 +3200,7 @@ class ActiveWorkoutViewModelTest {
             ),
         )
         val routine = checkNotNull(deps.routineRepository.getById(ROUTINE))
-        return SeededWorkout(deps.workoutRepository.startRoutine(routine))
+        return SeededWorkout(deps.workoutRepository.startRoutine(routine, gymId = "gym-af-weston"))
     }
 
     private fun handleFor(sessionId: String): SavedStateHandle =

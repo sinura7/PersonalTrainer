@@ -385,6 +385,7 @@ class SessionDetailViewModelTest {
         val vm = createViewModel(fixture.id)
         vm.uiState.awaitFirst { !it.isLoading }
 
+        vm.pickRepeatGym(com.sinura.personaltrainer.testutil.TestGymIds.WESTON)
         vm.repeatSession()
 
         val newId = checkNotNull(vm.navigateToSession.awaitFirst { it != null })
@@ -398,10 +399,11 @@ class SessionDetailViewModelTest {
     @Test
     fun repeatWhileLiveSurfacesBlockedAndResumeNavigatesToLive() = runBlocking {
         val fixture = seedFinished()
-        val live = deps.workoutRepository.startFreeWorkout()
+        val live = deps.workoutRepository.startFreeWorkout(gymId = "gym-af-weston")
         val vm = createViewModel(fixture.id)
         vm.uiState.awaitFirst { !it.isLoading }
 
+        vm.pickRepeatGym(com.sinura.personaltrainer.testutil.TestGymIds.WESTON)
         vm.repeatSession()
 
         val blocked = checkNotNull(vm.blockedRepeat.awaitFirst { it != null })
@@ -459,6 +461,7 @@ class SessionDetailViewModelTest {
         val vm = createViewModel("missing")
         vm.uiState.awaitFirst { !it.isLoading }
 
+        vm.pickRepeatGym(com.sinura.personaltrainer.testutil.TestGymIds.WESTON)
         vm.repeatSession()
 
         assertEquals(
@@ -473,10 +476,11 @@ class SessionDetailViewModelTest {
     @Test
     fun dismissBlockedRepeatClearsTheOfferWithoutNavigating() = runBlocking {
         val fixture = seedFinished()
-        val live = deps.workoutRepository.startFreeWorkout()
+        val live = deps.workoutRepository.startFreeWorkout(gymId = "gym-af-weston")
         val vm = createViewModel(fixture.id)
         vm.uiState.awaitFirst { !it.isLoading }
 
+        vm.pickRepeatGym(com.sinura.personaltrainer.testutil.TestGymIds.WESTON)
         vm.repeatSession()
         vm.blockedRepeat.awaitFirst { it != null }
 

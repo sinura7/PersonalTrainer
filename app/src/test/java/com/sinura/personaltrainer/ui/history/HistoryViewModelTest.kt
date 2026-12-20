@@ -26,6 +26,7 @@ import com.sinura.personaltrainer.testutil.FailingWeighInsDao
 import com.sinura.personaltrainer.testutil.FrozenTime
 import com.sinura.personaltrainer.testutil.ReadGate
 import com.sinura.personaltrainer.testutil.TestSetInput
+import com.sinura.personaltrainer.testutil.TestGymIds
 import com.sinura.personaltrainer.testutil.TestWaits
 import com.sinura.personaltrainer.testutil.TEST_STAMP
 import com.sinura.personaltrainer.testutil.awaitFirst
@@ -85,12 +86,13 @@ class HistoryViewModelTest {
             ApplicationProvider.getApplicationContext(),
             scheduler = dispatcher,
         )
-        val finished = deps.workoutRepository.startFreeWorkout("Push")
+        val finished = deps.workoutRepository.startFreeWorkout("Push", gymId = "gym-af-weston")
         deps.workoutRepository.finishSession(finished.id, notes = "")
-        val live = deps.workoutRepository.startFreeWorkout("Legs")
+        val live = deps.workoutRepository.startFreeWorkout("Legs", gymId = "gym-af-weston")
 
         viewModel = HistoryViewModel(ApplicationProvider.getApplicationContext<Application>(), deps)
         viewModel!!.repeatSession(finished.id)
+        viewModel!!.fulfillRepeatGym(TestGymIds.WESTON)
 
         val blocked = withTimeout(TestWaits.FLOW_MS) {
             viewModel!!.blockedRepeat.first { it != null }
@@ -109,6 +111,7 @@ class HistoryViewModelTest {
         )
         viewModel = HistoryViewModel(ApplicationProvider.getApplicationContext<Application>(), deps)
         viewModel!!.repeatSession("missing")
+        viewModel!!.fulfillRepeatGym(TestGymIds.WESTON)
 
         val message = withTimeout(TestWaits.FLOW_MS) {
             viewModel!!.error.first { it == "That session is no longer available." }
@@ -126,16 +129,18 @@ class HistoryViewModelTest {
             context = ApplicationProvider.getApplicationContext(),
             scheduler = dispatcher,
         )
-        val finished = deps.workoutRepository.startFreeWorkout("Push")
+        val finished = deps.workoutRepository.startFreeWorkout("Push", gymId = "gym-af-weston")
         deps.workoutRepository.finishSession(finished.id, notes = "")
 
         viewModel = HistoryViewModel(ApplicationProvider.getApplicationContext<Application>(), deps)
         viewModel!!.repeatSession("missing")
+        viewModel!!.fulfillRepeatGym(TestGymIds.WESTON)
         withTimeout(TestWaits.FLOW_MS) {
             viewModel!!.error.first { it == "That session is no longer available." }
         }
 
         viewModel!!.repeatSession(finished.id)
+        viewModel!!.fulfillRepeatGym(TestGymIds.WESTON)
 
         val newId = withTimeout(TestWaits.FLOW_MS) {
             viewModel!!.navigateToSession.first { it != null }
@@ -159,7 +164,7 @@ class HistoryViewModelTest {
             loggedSets = listOf(TestSetInput(weightKg = 100.0, reps = 5)),
             finish = true,
         )
-        val later = deps.workoutRepository.startRoutine(fixture.routine)
+        val later = deps.workoutRepository.startRoutine(fixture.routine, gymId = "gym-af-weston")
         val logged = deps.workoutRepository.logSet(
             sessionId = later.id,
             exerciseId = fixture.exercise.id,
