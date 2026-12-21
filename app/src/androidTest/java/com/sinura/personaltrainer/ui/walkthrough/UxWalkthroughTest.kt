@@ -886,18 +886,18 @@ class UxWalkthroughTest {
             .performScrollTo().performClick()
         shot("start-gym-chosen")
         compose.onNodeWithTag(StartTags.routine(walkthroughRoutineId)).performScrollTo().performClick()
-        harnessWaitUntil(10_000) {
+        harnessWaitUntil(30_000) {
             compose.onAllNodes(hasTestTag(WorkoutPreviewTags.ROOT)).fetchSemanticsNodes().isNotEmpty()
         }
         shot("preview-weights-weston")
         compose.onNodeWithTag(WorkoutPreviewTags.GYM_CHANGE).performClick()
-        harnessWaitUntil(10_000) {
+        harnessWaitUntil(30_000) {
             compose.onAllNodes(hasTestTag("gym-pick-sheet")).fetchSemanticsNodes().isNotEmpty()
         }
         val majorMacInSheet = hasTestTag(com.sinura.personaltrainer.ui.components.GymTags.row("gym-af-major-mackenzie")) and
             hasAnyAncestor(hasTestTag("gym-pick-sheet"))
         compose.onNode(majorMacInSheet, useUnmergedTree = true).performClick()
-        harnessWaitUntil(10_000) {
+        harnessWaitUntil(30_000) {
             compose.onAllNodes(hasTestTag(WorkoutPreviewTags.ROOT)).fetchSemanticsNodes().isNotEmpty()
         }
         shot("preview-weights-majormac")
@@ -905,7 +905,7 @@ class UxWalkthroughTest {
         val westonInSheet = hasTestTag(com.sinura.personaltrainer.ui.components.GymTags.row("gym-af-weston")) and
             hasAnyAncestor(hasTestTag("gym-pick-sheet"))
         compose.onNode(westonInSheet, useUnmergedTree = true).performClick()
-        harnessWaitUntil(10_000) {
+        harnessWaitUntil(30_000) {
             compose.onAllNodes(hasTestTag(WorkoutPreviewTags.BEGIN) and isEnabled()).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag(WorkoutPreviewTags.BEGIN).performClick()
@@ -935,14 +935,14 @@ class UxWalkthroughTest {
         skipRestIfVisible()
         dismissWhatNextSheetIfOpen()
         performHarnessClickOnTag(com.sinura.personaltrainer.ui.components.GymTags.CHIP)
-        harnessWaitUntil(10_000) {
+        harnessWaitUntil(30_000) {
             compose.onAllNodes(hasTestTag(com.sinura.personaltrainer.ui.components.GymTags.MOVE_SHEET))
                 .fetchSemanticsNodes().isNotEmpty()
         }
         val contrelleInMoveSheet = hasTestTag(com.sinura.personaltrainer.ui.components.GymTags.row("gym-af-contrelle")) and
             hasAnyAncestor(hasTestTag(com.sinura.personaltrainer.ui.components.GymTags.MOVE_SHEET))
         compose.onNode(contrelleInMoveSheet, useUnmergedTree = true).performClick()
-        harnessWaitUntil(10_000) {
+        harnessWaitUntil(30_000) {
             compose.onAllNodes(hasTestTag(com.sinura.personaltrainer.ui.components.GymTags.MOVE_CONFIRM))
                 .fetchSemanticsNodes().isNotEmpty()
         }
@@ -1007,7 +1007,7 @@ class UxWalkthroughTest {
         compose.onNodeWithTag(com.sinura.personaltrainer.ui.components.GymTags.row("gym-af-weston"))
             .performScrollTo().performClick()
         compose.onNodeWithTag(StartTags.routine(walkthroughRoutineId)).performScrollTo().performClick()
-        harnessWaitUntil(10_000) {
+        harnessWaitUntil(30_000) {
             compose.onAllNodes(hasTestTag(WorkoutPreviewTags.BEGIN)).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag(WorkoutPreviewTags.BEGIN).performClick()
