@@ -1,7 +1,8 @@
 package com.sinura.personaltrainer.ui.workout
 
-import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import android.app.Application
 import android.database.sqlite.SQLiteFullException
 import android.graphics.Bitmap
@@ -265,8 +266,9 @@ class NotesTruthMatrixRenderTest {
             compose.awaitThat("hydrated matrix History", detail.uiState::value) {
                 detail.uiState.value.session?.id == sessionId && detail.uiState.value.notesSave.status == NotesSaveStatus.SAVED
             }
-            action(node = compose.onNodeWithText("Session notes"), modal = false).performTouchInput { click() }
-            compose.settle()
+            compose.awaitThat("history notes recovery", detail.notesRecovery::value) {
+                detail.notesRecovery.value.ready
+            }
             exerciseFailureAndRetry(
                 draft = "  Seat 7  ", state = { detail.uiState.value.notesSave },
                 flush = detail::persistNotesForExit, prefix = "history",
@@ -312,17 +314,87 @@ class NotesTruthMatrixRenderTest {
         verifyIsolatedGuard(live = false)
     }
 
+    private fun historyNotesToggle() = compose.onNode(
+        hasText("Session notes") and hasAnyAncestor(hasTestTag(SessionDetailTestTags.CONTENT)),
+        useUnmergedTree = true,
+    )
+
+    private fun historyNotesExpanded() = compose.onNode(
+        hasText("Hide notes") and hasAnyAncestor(hasTestTag(SessionDetailTestTags.CONTENT)),
+        useUnmergedTree = true,
+    )
+
+    private fun revealHistoryNotesEditor() {
+        scrollSessionDetailTo(
+            (hasText("Session notes") or hasText("Hide notes")) and hasAnyAncestor(hasTestTag(SessionDetailTestTags.CONTENT)),
+        )
+        if (compose.onAllNodes(
+                hasText("Hide notes") and hasAnyAncestor(hasTestTag(SessionDetailTestTags.CONTENT)),
+                useUnmergedTree = true,
+            ).fetchSemanticsNodes().isEmpty()
+        ) {
+            reachWithFrames(historyNotesToggle(), whole = false)
+            historyNotesToggle().performTouchInput { click() }
+            compose.settle()
+        }
+        historyNotesExpanded().assertIsDisplayed()
+        reachWithFrames(noteField(), whole = false)
+    }
+
+    /** Bounded Session detail scroll: the toggle can sit below the G3 gym row in compact landscape. */
+    private fun scrollSessionDetailTo(matcher: SemanticsMatcher) {
+        repeat(MAX_SCROLL_STEPS + 1) {
+            if (compose.onAllNodes(matcher, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()) return
+            if (!scrollSessionDetailDown()) {
+                assertTrue(
+                    "$profile cannot reach $matcher in session detail after $it scrolls",
+                    compose.onAllNodes(matcher, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty(),
+                )
+                return
+            }
+            compose.settle()
+        }
+        assertTrue(
+            "$profile cannot reach $matcher in session detail after $MAX_SCROLL_STEPS scrolls",
+            compose.onAllNodes(matcher, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty(),
+        )
+    }
+
+    private fun scrollSessionDetailDown(): Boolean {
+        val content = compose.onNodeWithTag(SessionDetailTestTags.CONTENT).fetchSemanticsNode()
+        val window = compose.runOnUiThread {
+            val decor = compose.activity.window.decorView
+            NotesReachRect(0f, 0f, decor.width.toFloat(), decor.height.toFloat())
+        }
+        var ancestor: androidx.compose.ui.semantics.SemanticsNode? = content
+        while (ancestor != null) {
+            val axis = ancestor.config.getOrNull(SemanticsProperties.VerticalScrollAxisRange)
+            val scroll = ancestor.config.getOrNull(SemanticsActions.ScrollBy)?.action
+            if (axis != null && scroll != null) {
+                val viewport = ancestor.boundsInWindow.intersect(window)
+                val maximum = axis.maxValue()
+                if (maximum > axis.value() + 1f && viewport.height > 0f) {
+                    val delta = minOf(viewport.height * 0.85f, maximum - axis.value())
+                    val accepted = compose.runOnUiThread { scroll(0f, if (axis.reverseScrolling) -delta else delta) }
+                    if (accepted) return true
+                }
+            }
+            ancestor = ancestor.parent
+        }
+        return false
+    }
+
     /** Real VM/Room pending -> held SQL -> failure -> touch Retry -> confirmed saved. */
     private fun exerciseFailureAndRetry(draft: String, state: () -> NotesSaveState, flush: () -> Unit, prefix: String) {
         val before = runBlocking { checkNotNull(deps.workoutRepository.getSession(workoutId)) }
         failures.set(1)
         heldWrite = CompletableDeferred()
-        // History detail is a lazy list: bring the notes field into composition first
-        // (landscape fonts 1.0-2.0 start with it below the fold).
+        // History detail is a lazy list. Scroll to the receipt toggle first — the editor only
+        // exists after expand, so scrolling for SetText spins Espresso.onIdle until the JVM
+        // heap is gone (landscape 2.0 with the gym header made that loop show up on CI).
         val fieldComposed = compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty()
         if (!fieldComposed && compose.onAllNodes(hasTestTag(SessionDetailTestTags.CONTENT)).fetchSemanticsNodes().isNotEmpty()) {
-            compose.onNodeWithTag(SessionDetailTestTags.CONTENT).performScrollToNode(hasSetTextAction())
-            compose.settle()
+            revealHistoryNotesEditor()
         }
         noteField().performTextReplacement(draft)
         compose.settle()
