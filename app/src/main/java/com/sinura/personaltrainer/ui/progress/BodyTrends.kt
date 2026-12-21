@@ -31,6 +31,7 @@ import com.sinura.personaltrainer.domain.CanonicalMuscle
 import com.sinura.personaltrainer.domain.Exercise
 import com.sinura.personaltrainer.domain.MuscleNormalizer
 import com.sinura.personaltrainer.domain.Gym
+import com.sinura.personaltrainer.domain.GymScope
 import com.sinura.personaltrainer.domain.PrSummaryRow
 import com.sinura.personaltrainer.ui.components.GymTag
 import com.sinura.personaltrainer.domain.WeightConverter
@@ -255,9 +256,10 @@ internal fun RecordsCard(
                         .testTag(BodyTrendTags.record(record.exerciseId)),
                 ) {
                     Text(record.exerciseName, style = InstrumentType.bodyStrong, color = TextPrimary)
-                    when (val gymId = record.gymId) {
-                        null -> GymTag(gym = null)
-                        else -> gyms.firstOrNull { it.id == gymId }?.let { gym -> GymTag(gym = gym) }
+                    when {
+                        record.recordBucket == GymScope.RECORD_BUCKET_SHARED -> Unit
+                        record.recordBucket == null -> GymTag(gym = null)
+                        else -> gyms.firstOrNull { it.id == record.gymId }?.let { gym -> GymTag(gym = gym) }
                     }
                     Text(recordLine(record, unit, DateCopy.dateTime(record.achievedAt, clock)),
                         style = InstrumentType.caption, color = TextSecondary)
