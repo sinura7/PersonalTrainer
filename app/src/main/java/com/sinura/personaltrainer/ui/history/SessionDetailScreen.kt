@@ -385,7 +385,7 @@ fun SessionDetailScreen(
                         verticalArrangement = Arrangement.spacedBy(Metrics.cardGap),
                     ) {
                         item(key = "gym") {
-                            val effectiveId = state.pendingGymId ?: session.gymId
+                            val effectiveId = effectiveSessionGymId(session.gymId, state.pendingGymEdit)
                             val gym = gyms.firstOrNull { it.id == effectiveId }
                             if (editMode) {
                                 GroupedList {
@@ -723,10 +723,13 @@ fun SessionDetailScreen(
     if (gymPickerOpen && session != null) {
         val visits = emptyMap<String?, com.sinura.personaltrainer.domain.GymVisit>()
         val pickerState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-        val effectiveId = state.pendingGymId ?: session.gymId
+        val effectiveId = effectiveSessionGymId(session.gymId, state.pendingGymEdit)
+        val activePickerGyms = gyms.filterNot { it.archived }
+        val archivedPickerGyms = gyms.filter { it.archived }
         ModalBottomSheet(onDismissRequest = { gymPickerOpen = false }, sheetState = pickerState) {
             GymPickerList(
-                gyms = gyms.filterNot { it.archived },
+                gyms = activePickerGyms,
+                archivedGyms = archivedPickerGyms,
                 visits = visits,
                 selectedId = effectiveId,
                 onPick = { picked ->

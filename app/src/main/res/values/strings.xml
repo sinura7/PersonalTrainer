@@ -378,6 +378,8 @@
     <string name="gym_edit_archive">Archive gym</string>
     <string name="gym_edit_restore">Restore gym</string>
     <string name="gym_edit_name_required">Name is required</string>
+    <string name="gym_edit_name_too_long">Name can be at most 60 characters</string>
+    <string name="gym_edit_short_too_long">Short name can be at most 12 characters</string>
     <string name="gym_edit_name_taken">Another gym is called that</string>
     <string name="gym_edit_badge_taken">Another gym uses that badge</string>
     <string name="gym_edit_badge_invalid">Badge needs two letters or digits</string>

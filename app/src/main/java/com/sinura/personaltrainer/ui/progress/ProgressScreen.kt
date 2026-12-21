@@ -48,6 +48,7 @@ import com.sinura.personaltrainer.domain.BodyHeatCopy
 import com.sinura.personaltrainer.domain.BodyHeatSnapshot
 import com.sinura.personaltrainer.domain.CanonicalMuscle
 import com.sinura.personaltrainer.domain.Exercise
+import com.sinura.personaltrainer.domain.GymFilter
 import com.sinura.personaltrainer.domain.HeatWindow
 import com.sinura.personaltrainer.domain.MuscleLoadSummary
 import com.sinura.personaltrainer.domain.RecommendationIntent
@@ -94,6 +95,7 @@ fun ProgressScreen(
     val trends by viewModel.trends.collectAsStateWithLifecycle()
     val gymFilter by viewModel.gymFilterState.collectAsStateWithLifecycle()
     val activeGyms by viewModel.activeGyms.collectAsStateWithLifecycle()
+    val allGyms by viewModel.gyms.collectAsStateWithLifecycle()
     val unit = LocalWeightUnit.current
     val today = LocalTodayEpochDay.current
     LaunchedEffect(today) { viewModel.setTrendsToday(today) }
@@ -185,12 +187,14 @@ fun ProgressScreen(
             onSelect = viewModel::setGymFilter,
             modifier = Modifier.padding(horizontal = Metrics.gutter),
         )
-        Text(
-            stringResource(R.string.gym_records_filter_caption),
-            modifier = Modifier.padding(horizontal = Metrics.gutter),
-            style = InstrumentType.caption,
-            color = TextSecondary,
-        )
+        if (gymFilter !is GymFilter.All) {
+            Text(
+                stringResource(R.string.gym_records_filter_caption),
+                modifier = Modifier.padding(horizontal = Metrics.gutter),
+                style = InstrumentType.caption,
+                color = TextSecondary,
+            )
+        }
 
         when {
             state.isLoading -> {
@@ -319,7 +323,7 @@ fun ProgressScreen(
                         RecordsCard(
                             records = trends.records, unit = unit, onOpenExercise = onOpenExercise,
                             read = trends.recordsRead, onRetry = viewModel::retryTrends,
-                            gyms = activeGyms,
+                            gyms = allGyms,
                         )
                     }
                     item(key = "trend-volume") {

@@ -131,6 +131,9 @@ class ProgressViewModel @JvmOverloads constructor(
     val activeGyms: StateFlow<List<Gym>> = container.gymRepository.observeActiveGyms()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
+    val gyms: StateFlow<List<Gym>> = container.gymRepository.observeGyms()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
     fun setGymFilter(filter: GymFilter) {
         gymFilter.value = filter
     }
@@ -190,8 +193,8 @@ class ProgressViewModel @JvmOverloads constructor(
      * Records are the union of workout and activity sets, like History's.
      */
     @OptIn(ExperimentalCoroutinesApi::class)
-    val trends: StateFlow<BodyTrends> = combine(trendsToday, trendsRetry, gymFilter) { today, _, filter -> today to filter }
-        .flatMapLatest { (today, filter) ->
+    val trends: StateFlow<BodyTrends> = combine(trendsToday, trendsRetry) { today, _ -> today }
+        .flatMapLatest { today ->
             val first = BodyTrendsMath.firstWeekStart(today)
             val records = combine(
                 container.workoutRepository.observeRecordSetsHealth(),

@@ -39,6 +39,9 @@ import com.sinura.personaltrainer.ui.theme.InstrumentType
 import com.sinura.personaltrainer.ui.theme.Metrics
 import kotlinx.coroutines.launch
 
+private const val MAX_GYM_NAME_LEN = 60
+private const val MAX_GYM_SHORT_LEN = 12
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun GymEditSheet(
@@ -53,11 +56,12 @@ internal fun GymEditSheet(
     var badge by rememberSaveable(gym?.id) {
         mutableStateOf(gym?.badge ?: GymBadge.defaultForShortName(shortName))
     }
+    var badgeEdited by rememberSaveable(gym?.id) { mutableStateOf(gym != null) }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
     var pendingArchive by rememberSaveable { mutableStateOf(false) }
 
-    LaunchedEffect(shortName, gym) {
-        if (gym == null && badge == GymBadge.defaultForShortName("")) {
+    LaunchedEffect(shortName) {
+        if (!badgeEdited) {
             badge = GymBadge.defaultForShortName(shortName)
         }
     }
@@ -65,11 +69,17 @@ internal fun GymEditSheet(
     val baseline = remember(gym) {
         Triple(gym?.name ?: "", gym?.shortName ?: "", gym?.badge ?: "")
     }
-    val changed = name.trim() != baseline.first.trim() ||
-        shortName.trim() != baseline.second.trim() ||
+    val nameTrim = name.trim()
+    val shortTrim = shortName.trim()
+    val changed = nameTrim != baseline.first.trim() ||
+        shortTrim != baseline.second.trim() ||
         badge.trim().uppercase() != baseline.third.trim().uppercase()
-    val valid = name.trim().isNotEmpty() && shortName.trim().isNotEmpty() && GymBadge.isValid(badge)
+    val valid = nameTrim.isNotEmpty() && nameTrim.length <= MAX_GYM_NAME_LEN &&
+        shortTrim.isNotEmpty() && shortTrim.length <= MAX_GYM_SHORT_LEN &&
+        GymBadge.isValid(badge)
     val msgNameRequired = stringResource(R.string.gym_edit_name_required)
+    val msgNameTooLong = stringResource(R.string.gym_edit_name_too_long)
+    val msgShortTooLong = stringResource(R.string.gym_edit_short_too_long)
     val msgBadgeInvalid = stringResource(R.string.gym_edit_badge_invalid)
     val msgNameTaken = stringResource(R.string.gym_edit_name_taken)
     val msgBadgeTaken = stringResource(R.string.gym_edit_badge_taken)
@@ -97,6 +107,11 @@ internal fun GymEditSheet(
                     .testTag(GymSettingsTags.editField("name")),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
                 singleLine = true,
+                supportingText = if (nameTrim.length > MAX_GYM_NAME_LEN) {
+                    { Text(msgNameTooLong, color = Danger) }
+                } else {
+                    null
+                },
             )
             OutlinedTextField(
                 value = shortName,
@@ -106,10 +121,19 @@ internal fun GymEditSheet(
                     .fillMaxWidth()
                     .testTag(GymSettingsTags.editField("short")),
                 singleLine = true,
+                supportingText = if (shortTrim.length > MAX_GYM_SHORT_LEN) {
+                    { Text(msgShortTooLong, color = Danger) }
+                } else {
+                    null
+                },
             )
             OutlinedTextField(
                 value = badge,
-                onValueChange = { badge = it.take(2).uppercase(); error = null },
+                onValueChange = {
+                    badge = it.take(2).uppercase()
+                    badgeEdited = true
+                    error = null
+                },
                 label = { Text(stringResource(R.string.gym_edit_badge)) },
                 modifier = Modifier
                     .fillMaxWidth()
@@ -135,7 +159,10 @@ internal fun GymEditSheet(
                         when (outcome) {
                             is GymSaveOutcome.Saved -> onDismiss()
                             GymSaveOutcome.Invalid -> error = when {
-                                name.trim().isEmpty() -> msgNameRequired
+                                nameTrim.isEmpty() -> msgNameRequired
+                                nameTrim.length > MAX_GYM_NAME_LEN -> msgNameTooLong
+                                shortTrim.isEmpty() -> msgNameRequired
+                                shortTrim.length > MAX_GYM_SHORT_LEN -> msgShortTooLong
                                 !GymBadge.isValid(badge) -> msgBadgeInvalid
                                 else -> msgNameRequired
                             }
@@ -155,9 +182,8 @@ internal fun GymEditSheet(
                         scope.launch {
                             when (viewModel.restore(gym.id)) {
                                 GymRestoreOutcome.Restored -> onDismiss()
-                                is GymRestoreOutcome.NameTaken,
-                                is GymRestoreOutcome.BadgeTaken,
-                                -> error = msgNameTaken
+                                is GymRestoreOutcome.NameTaken -> error = msgNameTaken
+                                is GymRestoreOutcome.BadgeTaken -> error = msgBadgeTaken
                             }
                         }
                     },

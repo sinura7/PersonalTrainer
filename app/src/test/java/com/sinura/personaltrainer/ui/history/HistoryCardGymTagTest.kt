@@ -15,6 +15,10 @@ class HistoryCardGymTagTest {
         val gym = Gym("id", "Anytime Weston", "Weston", "WS", 0, false)
         assertEquals("Weston", HistoryCardCopy.metaPrefix(gym, workingSets = 5, showGym = true))
         assertNull(HistoryCardCopy.metaPrefix(gym, workingSets = 0, showGym = false))
+        assertEquals(
+            com.sinura.personaltrainer.domain.GymCopy.UNASSIGNED_TAG,
+            HistoryCardCopy.metaPrefix(null, workingSets = 5, showGym = true),
+        )
     }
 
     @Test

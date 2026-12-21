@@ -216,7 +216,7 @@ fun SettingsScreen(
                         )
                     }
                     SettingsHome(
-                        gymsSummary = stringResource(R.string.gym_settings_subtitle, gymCount),
+                        gymsSummary = SettingsHomeCopy.gymsSummary(gymCount),
                         displaySummary = SettingsHomeCopy.displaySummary(
                             unit = selectedUnit,
                             clock = clockFormat,

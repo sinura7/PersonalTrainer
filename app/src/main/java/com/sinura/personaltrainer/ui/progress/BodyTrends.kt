@@ -255,8 +255,9 @@ internal fun RecordsCard(
                         .testTag(BodyTrendTags.record(record.exerciseId)),
                 ) {
                     Text(record.exerciseName, style = InstrumentType.bodyStrong, color = TextPrimary)
-                    record.gymId?.let { gymId ->
-                        gyms.firstOrNull { it.id == gymId }?.let { gym -> GymTag(gym = gym) }
+                    when (val gymId = record.gymId) {
+                        null -> GymTag(gym = null)
+                        else -> gyms.firstOrNull { it.id == gymId }?.let { gym -> GymTag(gym = gym) }
                     }
                     Text(recordLine(record, unit, DateCopy.dateTime(record.achievedAt, clock)),
                         style = InstrumentType.caption, color = TextSecondary)

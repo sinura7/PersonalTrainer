@@ -202,8 +202,9 @@ class ExerciseRepository(
             }
             val group = muscleGroup.trim().ifBlank { existing.muscleGroup }
             val nextLoad = loadType ?: LoadType.fromStorage(existing.loadType)
-            val nextEquipment = equipment
-                ?: nextLoad.kitFor(EquipmentType.fromStorage(existing.equipment))
+            val nextEquipment = nextLoad.kitFor(
+                equipment ?: EquipmentType.fromStorage(existing.equipment),
+            )
             val updated = existing.copy(
                 name = trimmedName,
                 muscleGroup = group,

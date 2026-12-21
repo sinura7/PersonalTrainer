@@ -45,8 +45,9 @@ internal fun GymsSection(
     viewModel: GymsViewModel = viewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    var editing by rememberSaveable { mutableStateOf<Gym?>(null) }
+    var editingGymId by rememberSaveable { mutableStateOf<String?>(null) }
     var adding by rememberSaveable { mutableStateOf(false) }
+    val editing = editingGymId?.let { id -> state.gyms.firstOrNull { it.id == id } }
     var showUnassignedInfo by rememberSaveable { mutableStateOf(false) }
 
     val active = state.gyms.filterNot { it.archived }.sortedBy { it.sortOrder }
@@ -71,7 +72,7 @@ internal fun GymsSection(
                 GymManageRow(
                     gym = gym,
                     caption = gymVisitCaption(visit),
-                    onClick = { editing = gym },
+                    onClick = { editingGymId = gym.id },
                     trailing = {
                         ReorderRow(
                             title = gym.name,
@@ -121,7 +122,7 @@ internal fun GymsSection(
                     GymManageRow(
                         gym = gym,
                         caption = "Archived · ${visit?.sessions ?: 0} workouts",
-                        onClick = { editing = gym },
+                        onClick = { editingGymId = gym.id },
                         archived = true,
                         modifier = Modifier.testTag(GymSettingsTags.settingsArchivedRow(gym.id)),
                     )
@@ -135,7 +136,7 @@ internal fun GymsSection(
         GymEditSheet(gym = null, viewModel = viewModel, onDismiss = { adding = false })
     }
     editing?.let { gym ->
-        GymEditSheet(gym = gym, viewModel = viewModel, onDismiss = { editing = null })
+        GymEditSheet(gym = gym, viewModel = viewModel, onDismiss = { editingGymId = null })
     }
     if (showUnassignedInfo) {
         ConfirmActionDialog(

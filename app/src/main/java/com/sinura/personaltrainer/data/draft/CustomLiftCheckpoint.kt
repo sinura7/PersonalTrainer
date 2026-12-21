@@ -51,7 +51,7 @@ internal object CustomLiftCodec : DraftCodec<CustomLiftDraft, CustomLiftCommand>
             createId = item.text("createId"), editId = item.nullableText("editId"),
             name = item.text("name"), muscle = item.text("muscle"), notes = item.text("notes"),
             loadType = LoadType.valueOf(item.text("loadType")),
-            equipment = item.get("equipment").takeUnless { it.isJsonNull }?.asString?.let(EquipmentType::valueOf),
+            equipment = item.get("equipment")?.takeUnless { it.isJsonNull }?.asString?.let(EquipmentType::valueOf),
             before = item.get("before").takeUnless { it.isJsonNull }?.let(::decodeRecord),
         )
         require(draft.createId.startsWith("ex-custom-"))

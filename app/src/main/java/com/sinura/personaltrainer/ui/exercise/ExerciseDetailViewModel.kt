@@ -43,6 +43,7 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.util.concurrent.atomic.AtomicBoolean
 
 private const val TAG = "PT/ExerciseDetailVM"
 
@@ -101,11 +102,18 @@ class ExerciseDetailViewModel @JvmOverloads constructor(
 
     private val notice = MutableStateFlow<String?>(null)
     private val gymFilter = MutableStateFlow<GymFilter>(GymFilter.All)
+    private val userPickedGymFilter = AtomicBoolean(false)
     val gymFilterState: StateFlow<GymFilter> = gymFilter.asStateFlow()
-    val activeGyms: StateFlow<List<Gym>> = container.gymRepository.observeActiveGyms()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    val historyGyms: StateFlow<List<Gym>> = combine(
+        container.completedTrainingRepository.observeExerciseSets(exerciseId),
+        container.gymRepository.observeGyms(),
+    ) { entries, gyms ->
+        val ids = entries.mapNotNull { it.sessionGymId }.toSet()
+        gyms.filter { it.id in ids }.sortedBy { it.sortOrder }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     fun setGymFilter(filter: GymFilter) {
+        userPickedGymFilter.set(true)
         gymFilter.value = filter
     }
 
@@ -121,8 +129,10 @@ class ExerciseDetailViewModel @JvmOverloads constructor(
                     exercise != null && rows.isNotEmpty() &&
                         GymScope.isGymSpecific(exercise.equipment)
                 }
-            entries.maxByOrNull { it.sessionPerformedAtMs }?.sessionGymId?.let { gymId ->
-                gymFilter.value = GymFilter.One(gymId)
+            if (!userPickedGymFilter.get()) {
+                entries.maxByOrNull { it.sessionPerformedAtMs }?.sessionGymId?.let { gymId ->
+                    gymFilter.value = GymFilter.One(gymId)
+                }
             }
         }
     }

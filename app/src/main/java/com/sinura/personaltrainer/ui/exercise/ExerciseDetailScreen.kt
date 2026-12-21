@@ -113,7 +113,7 @@ fun ExerciseDetailScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val gymFilter by viewModel.gymFilterState.collectAsStateWithLifecycle()
-    val activeGyms by viewModel.activeGyms.collectAsStateWithLifecycle()
+    val historyGyms by viewModel.historyGyms.collectAsStateWithLifecycle()
     var routinePickerOpen by rememberSaveable { mutableStateOf(false) }
     val unit = LocalWeightUnit.current
     val history = state.history
@@ -201,7 +201,7 @@ fun ExerciseDetailScreen(
                     color = TextSecondary,
                 )
                 GymFilterRow(
-                    gyms = activeGyms,
+                    gyms = historyGyms,
                     selected = gymFilter,
                     onSelect = viewModel::setGymFilter,
                 )

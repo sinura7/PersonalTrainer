@@ -220,6 +220,7 @@ fun GymPickerList(
     error: String? = null,
     onRetry: (() -> Unit)? = null,
     includeUnassigned: Boolean = false,
+    archivedGyms: List<Gym> = emptyList(),
     pendingId: String? = null,
     enabled: Boolean = true,
 ) {
@@ -235,31 +236,52 @@ fun GymPickerList(
                 )
             }
         }
-        else -> GroupedList(modifier = modifier) {
-            gyms.forEachIndexed { index, gym ->
-                val visit = visits[gym.id]
-                val selected = gym.id == selectedId
-                val rowEnabled = enabled && (pendingId == null || pendingId == gym.id)
-                GymPickerRow(
-                    gym = gym,
-                    caption = DateCopy.gymLastHere(visit?.lastAtMs),
-                    selected = selected,
-                    enabled = rowEnabled,
-                    pending = pendingId == gym.id,
-                    onClick = { if (rowEnabled) onPick(gym.id) },
-                )
-                if (index < gyms.lastIndex || includeUnassigned) HairlineDivider()
+        else -> Column(
+            modifier = modifier,
+            verticalArrangement = Arrangement.spacedBy(Metrics.space3),
+        ) {
+            GroupedList {
+                gyms.forEachIndexed { index, gym ->
+                    val visit = visits[gym.id]
+                    val selected = gym.id == selectedId
+                    val rowEnabled = enabled && (pendingId == null || pendingId == gym.id)
+                    GymPickerRow(
+                        gym = gym,
+                        caption = DateCopy.gymLastHere(visit?.lastAtMs),
+                        selected = selected,
+                        enabled = rowEnabled,
+                        pending = pendingId == gym.id,
+                        onClick = { if (rowEnabled) onPick(gym.id) },
+                    )
+                    if (index < gyms.lastIndex || includeUnassigned) HairlineDivider()
+                }
+                if (includeUnassigned) {
+                    GymPickerRow(
+                        gym = null,
+                        caption = stringResource(R.string.gym_unassigned_caption),
+                        selected = selectedId == null && includeUnassigned,
+                        enabled = enabled,
+                        pending = false,
+                        onClick = { onPick(GymTags.UNASSIGNED_PICK) },
+                        unassigned = true,
+                    )
+                }
             }
-            if (includeUnassigned) {
-                GymPickerRow(
-                    gym = null,
-                    caption = stringResource(R.string.gym_unassigned_caption),
-                    selected = selectedId == null && includeUnassigned,
-                    enabled = enabled,
-                    pending = false,
-                    onClick = { onPick(GymTags.UNASSIGNED_PICK) },
-                    unassigned = true,
-                )
+            if (archivedGyms.isNotEmpty()) {
+                Kicker(text = stringResource(R.string.gym_settings_archived_kicker))
+                GroupedList {
+                    archivedGyms.forEachIndexed { index, gym ->
+                        GymPickerRow(
+                            gym = gym,
+                            caption = "Archived",
+                            selected = gym.id == selectedId,
+                            enabled = enabled,
+                            pending = pendingId == gym.id,
+                            onClick = { if (enabled) onPick(gym.id) },
+                        )
+                        if (index < archivedGyms.lastIndex) HairlineDivider()
+                    }
+                }
             }
         }
     }
