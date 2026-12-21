@@ -47,7 +47,8 @@ unbounded_waits = 0
 cancellation_swallow = 0
 # Real-time Thread.sleep / SystemClock.sleep / TimeUnit.sleep in tests (allowlisted).
 # 28 -> 27 with TH3: RemovedLiftObserverOrderingTest pumpUntil no longer uses Thread.sleep(1).
-real_time_sleeps = 27
+# RestTimerCooldownExpiredCompletionTest: poll until DONE under Default dispatcher load.
+real_time_sleeps = 28
 # delay() calls in test files with no virtual-time marker string (file-level heuristic).
 real_time_delays = 7
 

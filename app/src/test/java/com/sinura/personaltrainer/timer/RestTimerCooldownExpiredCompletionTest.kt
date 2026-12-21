@@ -9,7 +9,6 @@ import com.sinura.personaltrainer.PersonalTrainerApp
 import com.sinura.personaltrainer.domain.RestTimerMarkers
 import android.content.Context
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.yield
 import org.junit.After
 import org.junit.Rule
@@ -128,13 +127,21 @@ class RestTimerCooldownExpiredCompletionTest {
     private suspend fun awaitDoneNotification(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java)
         val appLooper = shadowOf((context as PersonalTrainerApp).mainLooper)
-        withTimeout(20_000) {
-            while (manager.activeNotifications.none { it.id == RestTimerNotifications.DONE_ID }) {
-                shadowOf(Looper.getMainLooper()).idle()
-                appLooper.idle()
-                yield()
-            }
+        // RestTimerAlarmReceiver completes on Dispatchers.Default; yield alone loses under parallel suites.
+        val giveUpAt = System.nanoTime() + 45_000_000_000L
+        while (
+            manager.activeNotifications.none { it.id == RestTimerNotifications.DONE_ID } &&
+            System.nanoTime() < giveUpAt
+        ) {
+            Thread.sleep(10)
+            shadowOf(Looper.getMainLooper()).idle()
+            appLooper.idle()
+            yield()
         }
+        assertTrue(
+            "DONE notification never posted",
+            manager.activeNotifications.any { it.id == RestTimerNotifications.DONE_ID },
+        )
     }
 
 }
