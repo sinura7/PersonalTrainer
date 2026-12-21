@@ -5,6 +5,7 @@ app/src/test/java/com/sinura/personaltrainer/timer/RestTimerControllerTest.kt | 
 app/src/test/java/com/sinura/personaltrainer/timer/RestTimerControllerTest.kt | Thread.sleep(5) | short poll for overlay sync; unreviewed; candidate for removal | 1
 app/src/test/java/com/sinura/personaltrainer/timer/RestTimerRecoveryTest.kt | Thread.sleep(10) | poll until recovery snapshot visible; real Room threads | 1
 app/src/test/java/com/sinura/personaltrainer/timer/RestTimerServiceTest.kt | Thread.sleep(10) | poll for tick observer / service lifecycle; two sites same line shape | 2
+app/src/test/java/com/sinura/personaltrainer/timer/RestTimerCooldownExpiredCompletionTest.kt | Thread.sleep(10) | poll until alarm-path DONE posts; Default dispatcher under load | 1
 app/src/test/java/com/sinura/personaltrainer/update/DebugInstallAnswerTest.kt | Thread.sleep(10) | poll install callback on background thread | 1
 app/src/androidTest/java/com/sinura/personaltrainer/ui/history/HistoryPeriodRecoveryInstrumentedTest.kt | SystemClock.sleep(50) | bounded poll until history UI ready on device | 1
 app/src/androidTest/java/com/sinura/personaltrainer/ui/components/FrontendControlsInstrumentedTest.kt | android.os.SystemClock.sleep(750) | fixed settle before screenshot; candidate for removal | 1

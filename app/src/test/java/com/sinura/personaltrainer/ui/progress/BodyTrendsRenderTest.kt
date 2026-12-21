@@ -16,7 +16,9 @@ import com.sinura.personaltrainer.domain.BodyweightEntry
 import com.sinura.personaltrainer.domain.CanonicalMuscle
 import com.sinura.personaltrainer.domain.Exercise
 import com.sinura.personaltrainer.domain.PersonalRecordKind
+import com.sinura.personaltrainer.domain.GymScope
 import com.sinura.personaltrainer.domain.PrSummaryRow
+import com.sinura.personaltrainer.ui.components.GymTags
 import com.sinura.personaltrainer.domain.WeightUnit
 import com.sinura.personaltrainer.ui.theme.LocalReducedMotion
 import com.sinura.personaltrainer.ui.theme.PersonalTrainerTheme
@@ -248,6 +250,36 @@ class BodyTrendsRenderTest {
     fun aLoadedCardDropsItsPlaceholder() {
         mount()
         compose.onAllNodesWithTag(BodyTrendTags.loading(BodyTrendTags.BODYWEIGHT)).assertCountEquals(0)
+    }
+
+    @Test
+    fun sharedFreeWeightRecordOmitsUnassignedTagWhileMachineUnassignedShowsIt() {
+        val sharedSquat = PrSummaryRow(
+            exerciseId = "ex-barbell-back-squat",
+            exerciseName = "Back squat",
+            kind = PersonalRecordKind.ESTIMATED_ONE_REP_MAX,
+            valueKg = 140.0,
+            reps = 5,
+            achievedAt = 1_790_000_000_000L,
+            recordBucket = GymScope.RECORD_BUCKET_SHARED,
+            gymId = null,
+        )
+        val unassignedMachine = PrSummaryRow(
+            exerciseId = "ex-pec-deck",
+            exerciseName = "Pec deck",
+            kind = PersonalRecordKind.WEIGHT,
+            valueKg = 60.0,
+            reps = 12,
+            achievedAt = 1_790_000_000_001L,
+            recordBucket = null,
+            gymId = null,
+        )
+        mount(records = listOf(sharedSquat, unassignedMachine))
+        compose.onNodeWithText("Back squat").assertIsDisplayed()
+        compose.onNodeWithText("Pec deck").assertIsDisplayed()
+        compose.onAllNodesWithTag(GymTags.TAG_UNASSIGNED, useUnmergedTree = true).assertCountEquals(1)
+        compose.onAllNodesWithText("UN", useUnmergedTree = true).assertCountEquals(1)
+        compose.onNodeWithText("Unassigned", useUnmergedTree = true).assertIsDisplayed()
     }
 
     private fun mount(

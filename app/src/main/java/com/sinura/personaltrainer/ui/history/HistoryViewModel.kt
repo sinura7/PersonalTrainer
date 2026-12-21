@@ -25,12 +25,12 @@ import com.sinura.personaltrainer.domain.HistoryPeriodSelection
 import com.sinura.personaltrainer.domain.HorizonMath
 import com.sinura.personaltrainer.domain.HorizonProgress
 import com.sinura.personaltrainer.domain.HorizonTotals
+import com.sinura.personaltrainer.domain.Gym
 import com.sinura.personaltrainer.domain.SessionSummary
 import com.sinura.personaltrainer.domain.TrainingCalendarBuilder
 import com.sinura.personaltrainer.domain.TrainingBlock
 import com.sinura.personaltrainer.domain.TrainingMonth
 import com.sinura.personaltrainer.domain.Weekday
-import com.sinura.personaltrainer.domain.Gym
 import com.sinura.personaltrainer.domain.WorkoutSession
 import com.sinura.personaltrainer.domain.GymVisit
 import com.sinura.personaltrainer.domain.WeightUnit
@@ -189,6 +189,10 @@ class HistoryViewModel internal constructor(
 
     private val errors = ErrorSlot()
     val error: StateFlow<String?> = errors.messages
+
+    val gymsById: StateFlow<Map<String, Gym>> = container.gymRepository.observeGyms()
+        .map { gyms -> gyms.associateBy { it.id } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
     private val repeating = AtomicBoolean(false)
 
     private val historyRetry = MutableStateFlow(0)

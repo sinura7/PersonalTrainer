@@ -68,7 +68,18 @@ data class SessionDetailUiState(
     val notes: String = "",
     val notesSave: NotesSaveState = NotesSaveState(),
     val notesExiting: Boolean = false,
+    val pendingGymEdit: PendingGymEdit = PendingGymEdit.Unchanged,
 )
+
+sealed interface PendingGymEdit {
+    data object Unchanged : PendingGymEdit
+    data class Selected(val gymId: String?) : PendingGymEdit
+}
+
+internal fun effectiveSessionGymId(sessionGymId: String?, pending: PendingGymEdit): String? = when (pending) {
+    PendingGymEdit.Unchanged -> sessionGymId
+    is PendingGymEdit.Selected -> pending.gymId
+}
 
 /**
  * A finished session, now writable.
@@ -247,6 +258,11 @@ class SessionDetailViewModel internal constructor(
     private val notesExiting = combine(notesExitPending, _notesExitRequested, _navigateToSession) { pending, back, target ->
         pending || back || target != null
     }
+    private val pendingGymEdit = MutableStateFlow<PendingGymEdit>(PendingGymEdit.Unchanged)
+
+    val gyms: StateFlow<List<Gym>> =
+        container.gymRepository.observeGyms()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     private val repeatGymId = MutableStateFlow<String?>(null)
     val pickedRepeatGymId: StateFlow<String?> = repeatGymId.asStateFlow()
@@ -263,7 +279,7 @@ class SessionDetailViewModel internal constructor(
         repeatGymId.value = null
     }
 
-    val uiState: StateFlow<SessionDetailUiState> = combine(load, sessionNotes.text, sessionNotes.saveState, notesExiting) { load, typed, save, exiting ->
+    val uiState: StateFlow<SessionDetailUiState> = combine(load, sessionNotes.text, sessionNotes.saveState, notesExiting, pendingGymEdit) { load, typed, save, exiting, pendingGym ->
         SessionDetailUiState(
             isLoading = load.isLoading,
             missing = load.missing,
@@ -272,6 +288,7 @@ class SessionDetailViewModel internal constructor(
             notes = typed,
             notesSave = save,
             notesExiting = exiting,
+            pendingGymEdit = pendingGym,
         )
     }.combine(container.workoutDraftCache.finishing) { state, finishing ->
         state.copy(notesExiting = state.notesExiting || sessionId in finishing)
@@ -659,6 +676,31 @@ class SessionDetailViewModel internal constructor(
     }
 
     /** Done, leaving the screen (ON_STOP) or a restore after process death writes every pending nudge at once. */
+    fun pickGym(gymId: String?) {
+        pendingGymEdit.value = PendingGymEdit.Selected(gymId)
+    }
+
+    fun commitPendingGym() {
+        val session = uiState.value.session ?: return
+        val pending = pendingGymEdit.value
+        if (pending is PendingGymEdit.Unchanged) return
+        val target = (pending as PendingGymEdit.Selected).gymId
+        if (target == session.gymId) {
+            pendingGymEdit.value = PendingGymEdit.Unchanged
+            return
+        }
+        viewModelScope.launch {
+            runCatchingCancellable {
+                container.workoutRepository.moveSessionToGym(session.id, target)
+            }.onSuccess {
+                pendingGymEdit.value = PendingGymEdit.Unchanged
+                markSummaryChanged()
+            }.onFailure {
+                report(it, "Could not change the gym. Try again.")
+            }
+        }
+    }
+
     internal fun flushInlineEdits() {
         inlineJobs.values.forEach { it.cancel() }
         inlineJobs.clear()

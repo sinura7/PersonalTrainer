@@ -184,8 +184,10 @@ internal class CustomExerciseDrafts(
         val name = fields.name.trim().also { require(it.isNotBlank()) }
         val id = fields.editId ?: fields.createId
         val before = fields.before
-        val equipment = before?.row?.equipment?.let { fields.loadType.kitFor(EquipmentType.fromStorage(it)) }
+        val rawEquipment = fields.equipment
+            ?: before?.row?.equipment?.let(EquipmentType::fromStorage)
             ?: fields.loadType.defaultEquipment
+        val equipment = fields.loadType.kitFor(rawEquipment)
         val row = before?.row?.copy(
             name = name, muscleGroup = group, notes = fields.notes.trim(),
             loadType = fields.loadType.name, equipment = equipment.name,

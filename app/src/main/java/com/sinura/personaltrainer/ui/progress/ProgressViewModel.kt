@@ -17,12 +17,16 @@ import com.sinura.personaltrainer.domain.OnboardingAnswers
 import com.sinura.personaltrainer.logging.AppLog
 import com.sinura.personaltrainer.domain.TrainingRecommendation
 import com.sinura.personaltrainer.domain.CivilDate
+import com.sinura.personaltrainer.domain.Gym
+import com.sinura.personaltrainer.domain.GymFilter
+import com.sinura.personaltrainer.data.repository.GymFilters
 import com.sinura.personaltrainer.domain.BodyWeekActivity
 import com.sinura.personaltrainer.domain.BodyWeekActivityMath
 import com.sinura.personaltrainer.domain.RecordsCalculator
 import com.sinura.personaltrainer.util.runCatchingCancellable
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import com.sinura.personaltrainer.data.repository.observeHealth
 import com.sinura.personaltrainer.domain.DataHealth
@@ -122,6 +126,17 @@ class ProgressViewModel @JvmOverloads constructor(
     /** Civil today for the 8 week window. The screen feeds LocalTodayEpochDay so midnight moves it. */
     private val trendsToday = MutableStateFlow(todayEpochDay())
     private val trendsRetry = MutableStateFlow(0)
+    private val gymFilter = MutableStateFlow<GymFilter>(GymFilter.All)
+    val gymFilterState: StateFlow<GymFilter> = gymFilter.asStateFlow()
+    val activeGyms: StateFlow<List<Gym>> = container.gymRepository.observeActiveGyms()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val gyms: StateFlow<List<Gym>> = container.gymRepository.observeGyms()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    fun setGymFilter(filter: GymFilter) {
+        gymFilter.value = filter
+    }
 
     /** The last volume that was read, kept so a later failed read shows it as stale. */
     @Volatile private var lastVolume: List<MuscleWeeks>? = null
@@ -184,11 +199,13 @@ class ProgressViewModel @JvmOverloads constructor(
             val records = combine(
                 container.workoutRepository.observeRecordSetsHealth(),
                 container.activityRepository.observeRecordSetsHealth(),
-            ) { workouts, activities ->
-                RecordsCalculator.standing(
+                gymFilter,
+            ) { workouts, activities, scoped ->
+                val sets = GymFilters.recordSets(
                     workouts.presentValue().orEmpty() + activities.presentValue().orEmpty(),
-                    limit = Int.MAX_VALUE,
-                ) to cardRead(workouts, activities)
+                    scoped,
+                )
+                RecordsCalculator.standing(sets, limit = Int.MAX_VALUE) to cardRead(workouts, activities)
             }
             val bodyweight = container.preferencesRepository.bodyweightLog.observeHealth("the bodyweight log")
             val volume = combine(
@@ -196,10 +213,11 @@ class ProgressViewModel @JvmOverloads constructor(
                 container.exerciseRepository.observeAllHealth(),
                 container.activityRepository.observeCompletedSummariesHealth(),
                 container.workoutRepository.observeSessionSummariesHealth(),
-            ) { revision, catalog, activities, workouts ->
-                Quad(revision, catalog, activities, workouts)
-            }.mapLatest { (revision, catalog, activities, workouts) ->
-                readVolume(first, today, revision, catalog, activities, workouts)
+                gymFilter,
+            ) { revision, catalog, activities, workouts, filter ->
+                Quad(revision, catalog, activities, workouts, filter)
+            }.mapLatest { (revision, catalog, activities, workouts, filter) ->
+                readVolume(first, today, revision, catalog, activities, workouts, filter)
             }
             combine(records, bodyweight, volume) { (recordRows, recordsRead), weights, volumeResult ->
                 BodyTrends(
@@ -224,7 +242,7 @@ class ProgressViewModel @JvmOverloads constructor(
 
     private var lastWeekActivity: BodyWeekActivity? = null
 
-    private data class Quad<A, B, C, D>(val first: A, val second: B, val third: C, val fourth: D)
+    private data class Quad<A, B, C, D, E>(val first: A, val second: B, val third: C, val fourth: D, val fifth: E)
 
     private suspend fun readVolume(
         first: Long,
@@ -233,6 +251,7 @@ class ProgressViewModel @JvmOverloads constructor(
         catalog: DataHealth<List<Exercise>>,
         activities: DataHealth<List<com.sinura.personaltrainer.domain.SessionSummary>>,
         workouts: DataHealth<List<com.sinura.personaltrainer.domain.SessionSummary>>,
+        filter: GymFilter,
     ): VolumeRead {
         val lifts = catalog.presentValue()
         val failedSource = revision.isUnavailable || lifts == null
@@ -240,8 +259,9 @@ class ProgressViewModel @JvmOverloads constructor(
         if (!failedSource) {
             val sinceMs = time.startOfDayMillis(CivilDate.fromEpochDay(first), time.defaultZoneId())
             val rows = runCatchingCancellable {
-                container.workoutRepository.workingSetCountsSince(sinceMs) +
+                val raw = container.workoutRepository.workingSetCountsSince(sinceMs) +
                     container.activityRepository.workingSetCountsSince(sinceMs)
+                GymFilters.workingSetCounts(raw, filter)
             }
             rows.getOrNull()?.let { read ->
                 val weeks = BodyTrendsMath.weeklySets(read, lifts.orEmpty(), first) { ms ->

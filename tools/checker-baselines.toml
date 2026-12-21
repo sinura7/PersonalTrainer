@@ -13,8 +13,9 @@ state_members = 1
 # Compact History uses fully named metric/layout arguments, reducing skipped calls.
 # 179 -> 178 and 44 -> 43 on V2 (#571): the retired start sheets took one mixed and one lambda call site with them.
 # Refresh V1 kit merged with G2: kit composables plus coach-key when blocks.
-required_args_mixed = 183
-required_args_lambda = 46
+required_args_mixed = 184
+# G3 onto G2+F1 trunk: one additional declined trailing-lambda call site.
+required_args_lambda = 47
 # Home required-read recovery: indexing generic sealed types makes DataHealth visible.
 # Measured with complete source, preserving and tightening the existing skip ceiling.
 # G2 coach key: one more combine lambda declined exhaustive indexing.
@@ -35,8 +36,8 @@ when_exhaustive = 55
 # 47 -> 46 in W2a, measured after the dead code went.
 # 46 -> 47 with P10 (#541): ExerciseHeader.kt:85 liftHeaderSwipe is the 47th declined site.
 # Refresh V1: kit wiring plus RefreshKitRenderTest touch harness sites.
-# G2 merge: reconcile with prior branch ceiling.
-lambda_arity_declined = 52
+# G3 onto G2+F1 trunk: measured declined sites after union.
+lambda_arity_declined = 55
 # ViewModel-flow `first { }` waits in *ViewModelTest.kt with no withTimeout around
 # them. Each is a wedge, not a failure, when the value it waits for is overwritten
 # (9 Sep 2026, twice). Ratchet down class by class.
@@ -46,14 +47,15 @@ unbounded_waits = 0
 cancellation_swallow = 0
 # Real-time Thread.sleep / SystemClock.sleep / TimeUnit.sleep in tests (allowlisted).
 # 28 -> 27 with TH3: RemovedLiftObserverOrderingTest pumpUntil no longer uses Thread.sleep(1).
-real_time_sleeps = 27
+# RestTimerCooldownExpiredCompletionTest: poll until DONE under Default dispatcher load.
+real_time_sleeps = 28
 # delay() calls in test files with no virtual-time marker string (file-level heuristic).
 real_time_delays = 7
 
 [tokens]
 # Ratched 2026-09-05 so live test 21 / further packets have a green
 # preflight. Growth past these numbers still fails closed.
-alpha_copy = 7
+alpha_copy = 6
 named_color = 2
 # 4 -> 0 in W2a: RoundedCornerShape(percent = 50) is Radius.full (TokenIdentityTest).
 rounded_percent = 0
