@@ -153,6 +153,11 @@ class HomeViewModel @JvmOverloads constructor(
         (container as? com.sinura.personaltrainer.AppContainer)?.homeDayDrafts,
         viewModelScope,
     )
+    internal val microRoutines = MicroRoutineHome(
+        container = container,
+        scope = viewModelScope,
+        todayEpochDay = ::todayEpochDay,
+    )
     private val actionError = MutableStateFlow<String?>(null)
 
     /**

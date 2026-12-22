@@ -28,6 +28,12 @@ class Phase1Repository(
     fun observeCheckins(): Flow<List<MicroRoutineCheckinEntity>> =
         database.microRoutineCheckinDao().observeAll()
 
+    suspend fun checkin(localEpochDay: Long, slot: MicroRoutineSlot): MicroRoutineCheckinEntity? =
+        database.microRoutineCheckinDao().getByDayAndSlot(localEpochDay, slot.name)
+
+    suspend fun activeCycleId(): String? =
+        database.programCycleDao().getActive()?.id
+
     fun observeCycles(): Flow<List<ProgramCycleEntity>> =
         database.programCycleDao().observeAll()
 

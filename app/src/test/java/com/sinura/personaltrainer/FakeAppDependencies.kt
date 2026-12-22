@@ -42,7 +42,9 @@ import com.sinura.personaltrainer.timer.PersistedCardioTimer
 import com.sinura.personaltrainer.util.IdFactory
 import com.sinura.personaltrainer.util.JvmTime
 import com.sinura.personaltrainer.data.repository.DbMaintenance
+import com.sinura.personaltrainer.data.repository.ExerciseMediaStore
 import com.sinura.personaltrainer.data.repository.ExerciseRepository
+import com.sinura.personaltrainer.data.repository.Phase1Repository
 import com.sinura.personaltrainer.data.repository.LocalBackupRepository
 import com.sinura.personaltrainer.data.repository.OnboardingApplier
 import com.sinura.personaltrainer.data.repository.GoalRepository
@@ -220,6 +222,9 @@ class FakeAppDependencies(
             restoreBlocksStart = { backupService.restoreBlocksStart() },
         )
     override val gymRepository: GymRepository = GymRepository(database, database.gymDao())
+    override val phase1Repository: Phase1Repository = Phase1Repository(database)
+    override val exerciseMediaStore: ExerciseMediaStore =
+        ExerciseMediaStore(File(context.cacheDir, "exercise-media-${System.nanoTime()}").also { it.mkdirs() })
     private val prefsContext = IsolatedAppContext(context.applicationContext)
     private val prefsScope = CoroutineScope(SupervisorJob() + prefsDispatcher)
     private val rawPrefsStore = PreferenceDataStoreFactory.create(

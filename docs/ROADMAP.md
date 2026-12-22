@@ -15,6 +15,11 @@
 > Executors verify current decisions in `docs/architecture/`, not by grepping
 > `Signed:` in this file.
 >
+> 22 Dec 2026 — Phase 4: Today morning and evening micro-routine cards,
+> five-gym map selector, Week 12 capability check, and gym-tied exercise
+> image fallback. Room stays v9. Account sync stays paused. This packet
+> does not publish a phone build.
+>
 > 22 Dec 2026 — Phase 1: Room v9 adds micro-routine check-ins, 12-week
 > program cycles, and Week 1 / Week 12 capability checks. Backup format 7.
 > Account sync stays paused. This packet does not publish a phone build.

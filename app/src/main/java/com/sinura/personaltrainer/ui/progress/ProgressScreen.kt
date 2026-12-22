@@ -6,6 +6,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.res.stringResource
 import com.sinura.personaltrainer.R
 import com.sinura.personaltrainer.domain.NumericEntry
+import com.sinura.personaltrainer.domain.Phase1Copy
 import com.sinura.personaltrainer.ui.components.NumberEntryDialog
 import com.sinura.personaltrainer.ui.units.LocalTodayEpochDay
 import androidx.compose.foundation.background
@@ -87,6 +88,7 @@ fun ProgressScreen(
     onOpenExercise: (String) -> Unit,
     onOpenRoutines: () -> Unit,
     onOpenStartSheet: () -> Unit = {},
+    onOpenCapabilityCheck: () -> Unit = {},
     focusRecords: Boolean = false,
     onRecordsFocused: () -> Unit = {},
     viewModel: ProgressViewModel = viewModel(),
@@ -241,6 +243,13 @@ fun ProgressScreen(
                                 onAction = viewModel::retry,
                             )
                         }
+                    }
+                    item(key = "capability-check") {
+                        InstrumentRow(
+                            title = Phase1Copy.CAPABILITY_ENTRY,
+                            subtitle = "Week 1 baseline and Week 12",
+                            onClick = onOpenCapabilityCheck,
+                        )
                     }
                     item(key = "map") {
                         BodyMapCard(

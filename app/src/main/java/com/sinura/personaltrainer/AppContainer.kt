@@ -55,7 +55,9 @@ import com.sinura.personaltrainer.data.repository.CompletedTrainingRepository
 import com.sinura.personaltrainer.data.repository.DbMaintenance
 import com.sinura.personaltrainer.data.draft.MissedWorkDrafts
 import com.sinura.personaltrainer.data.draft.RoutineDrafts
+import com.sinura.personaltrainer.data.repository.ExerciseMediaStore
 import com.sinura.personaltrainer.data.repository.ExerciseRepository
+import com.sinura.personaltrainer.data.repository.Phase1Repository
 import com.sinura.personaltrainer.data.repository.LocalBackupRepository
 import com.sinura.personaltrainer.data.repository.OnboardingApplier
 import com.sinura.personaltrainer.data.repository.GoalRepository
@@ -191,6 +193,8 @@ class AppContainer(context: Context) : AppDependencies {
 
     private val database: TemperDatabase = TemperDatabase.create(context)
     override val gymRepository: GymRepository = GymRepository(database, database.gymDao())
+    override val exerciseMediaStore: ExerciseMediaStore =
+        ExerciseMediaStore(java.io.File(context.filesDir, "exercise-media"))
 
     private val supabaseRuntime = AccountAuthFactory.createRuntime()
     private val syncOutboxWriter = SyncOutboxWriter(database.syncDao())
@@ -234,6 +238,10 @@ class AppContainer(context: Context) : AppDependencies {
         syncAuthoringBridge.authoring = created
         created
     }
+    override val phase1Repository: Phase1Repository = Phase1Repository(
+        database = database,
+        syncAuthoring = syncAuthoring,
+    )
     val syncCoordinator: SyncCoordinator = SyncCoordinator(
         auth = supabaseRuntime?.auth ?: UnconfiguredAccountAuth(),
         syncDao = database.syncDao(),

@@ -85,6 +85,7 @@ import com.sinura.personaltrainer.ui.start.GymPickMode
 import com.sinura.personaltrainer.ui.start.GymPickSheet
 import com.sinura.personaltrainer.PersonalTrainerApp
 import com.sinura.personaltrainer.ui.components.GymUndoHost
+import com.sinura.personaltrainer.ui.components.LocalExerciseGymId
 import com.sinura.personaltrainer.ui.components.FloorSection
 import com.sinura.personaltrainer.ui.components.NotesBlock
 import com.sinura.personaltrainer.ui.components.NotesLeaveDialog
@@ -548,7 +549,10 @@ private fun ActiveWorkoutContent(
     // before hoisting; a transient null tip must not reset restored saveable inputs.
     val floorTempoCardState = floorTempoTip?.let { rememberTempoCoachCardState(it.tipShort) }
 
-    CompositionLocalProvider(LocalWorkoutNumbers provides viewModel.numberEntry) {
+    CompositionLocalProvider(
+        LocalWorkoutNumbers provides viewModel.numberEntry,
+        LocalExerciseGymId provides session?.gymId,
+    ) {
     Scaffold(
         snackbarHost = {
             // Private recovery owns its message and actions, including while Check again loads.
