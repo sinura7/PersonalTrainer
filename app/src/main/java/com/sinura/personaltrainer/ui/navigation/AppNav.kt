@@ -88,6 +88,7 @@ import com.sinura.personaltrainer.domain.LaunchPermissions
 import com.sinura.personaltrainer.domain.MuscleNormalizer
 import com.sinura.personaltrainer.ui.components.EmptyState
 import com.sinura.personaltrainer.ui.components.HairlineDivider
+import com.sinura.personaltrainer.ui.components.LocalExerciseMediaStore
 import com.sinura.personaltrainer.ui.components.TemperIcons
 import com.sinura.personaltrainer.ui.history.HistoryScreen
 import com.sinura.personaltrainer.ui.exercise.ExerciseDetailScreen
@@ -95,6 +96,7 @@ import com.sinura.personaltrainer.ui.history.SessionDetailScreen
 import com.sinura.personaltrainer.ui.history.SessionDetailViewModel
 import com.sinura.personaltrainer.ui.home.HomeScreen
 import com.sinura.personaltrainer.ui.library.ExerciseLibraryScreen
+import com.sinura.personaltrainer.ui.progress.CapabilityCheckScreen
 import com.sinura.personaltrainer.ui.progress.ProgressScreen
 import com.sinura.personaltrainer.ui.routines.CustomWeekScreen
 import com.sinura.personaltrainer.ui.routines.RoutineEditorScreen
@@ -201,6 +203,7 @@ sealed class Route(val path: String) {
     data object RoutineLibrary : Route(path = "routines-library") {
         fun create(): String = path
     }
+    data object CapabilityCheck : Route("capability-check")
     data object Library : Route("library") {
         /**
          * The muscle filter crosses the nav boundary as an enum NAME, never as display text.
@@ -606,6 +609,7 @@ fun PersonalTrainerNav(
         LocalRestExteriorAsk provides restExteriorAsk,
         LocalRestCooldownActive provides restCooldownActive,
         LocalOpenPermissionsSettings provides openPermissionsSettings,
+        LocalExerciseMediaStore provides container.exerciseMediaStore,
     ) {
         Scaffold(
             bottomBar = {
@@ -691,8 +695,14 @@ fun PersonalTrainerNav(
                         onOpenLibrary = { muscle -> navController.navigate(Route.Library.create(muscle)) },
                         onOpenRoutines = { goToTab(Route.Routines.path) },
                         onOpenStartSheet = openStartSheet,
+                        onOpenCapabilityCheck = { navController.navigate(Route.CapabilityCheck.path) },
                         focusRecords = focusBodyRecords,
                         onRecordsFocused = { focusBodyRecords = false },
+                    )
+                }
+                composable(Route.CapabilityCheck.path) {
+                    CapabilityCheckScreen(
+                        onBack = { navController.popBackStack() },
                     )
                 }
                 composable(

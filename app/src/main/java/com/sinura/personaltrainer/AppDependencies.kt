@@ -9,8 +9,10 @@ import com.sinura.personaltrainer.data.repository.AfterWorkoutBackup
 import com.sinura.personaltrainer.data.repository.BackupService
 import com.sinura.personaltrainer.data.repository.CompletedTrainingRepository
 import com.sinura.personaltrainer.data.repository.DbMaintenance
+import com.sinura.personaltrainer.data.repository.ExerciseMediaStore
 import com.sinura.personaltrainer.data.repository.ExerciseRepository
 import com.sinura.personaltrainer.data.repository.GymRepository
+import com.sinura.personaltrainer.data.repository.Phase1Repository
 import com.sinura.personaltrainer.data.repository.OnboardingApplier
 import com.sinura.personaltrainer.data.repository.PreferencesRepository
 import com.sinura.personaltrainer.data.repository.RoutineRepository
@@ -73,6 +75,8 @@ interface AppDependencies {
     val goalRepository: GoalRepository
     val workoutRepository: WorkoutRepository
     val gymRepository: GymRepository
+    val phase1Repository: Phase1Repository
+    val exerciseMediaStore: ExerciseMediaStore
     val preferencesRepository: PreferencesRepository
     val onboardingApplier: OnboardingApplier
     val restTimerStatePersistence: RestTimerStatePersistence

@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -15,10 +17,12 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.sinura.personaltrainer.domain.Gym
+import com.sinura.personaltrainer.domain.Phase1Copy
 import com.sinura.personaltrainer.domain.PlanDayCopy
 import com.sinura.personaltrainer.domain.GymVisit
 import com.sinura.personaltrainer.ui.components.GhostButton
 import com.sinura.personaltrainer.ui.components.GymPickerList
+import com.sinura.personaltrainer.ui.components.Kicker
 import com.sinura.personaltrainer.ui.components.GymTags
 import com.sinura.personaltrainer.ui.theme.InstrumentType
 import com.sinura.personaltrainer.ui.theme.Metrics
@@ -65,6 +69,7 @@ fun GymPickSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = Metrics.gutter)
                 .padding(bottom = Metrics.space7),
             verticalArrangement = Arrangement.spacedBy(Metrics.space3),
@@ -78,6 +83,14 @@ fun GymPickSheet(
             if (caption != null) {
                 Text(caption, style = InstrumentType.caption, color = TextTertiary)
             }
+            GymMapSelector(
+                gyms = gyms,
+                visits = visits,
+                selectedId = selectedId,
+                onPick = onPick,
+                enabled = pendingGymId == null,
+            )
+            Kicker(text = Phase1Copy.LIST_KICKER, asHeading = false)
             GymPickerList(
                 gyms = gyms,
                 visits = visits,

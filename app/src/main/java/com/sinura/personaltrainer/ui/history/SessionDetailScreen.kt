@@ -76,6 +76,7 @@ import com.sinura.personaltrainer.ui.components.GymBadgeVisual
 import com.sinura.personaltrainer.ui.components.GymTag
 import com.sinura.personaltrainer.ui.components.GroupedList
 import com.sinura.personaltrainer.ui.components.InstrumentRow
+import com.sinura.personaltrainer.ui.components.LocalExerciseGymId
 import com.sinura.personaltrainer.ui.components.MetricCluster
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
@@ -171,6 +172,10 @@ fun SessionDetailScreen(
     val session = state.session
     val unit = LocalWeightUnit.current
     val clock = LocalClockFormat.current
+    CompositionLocalProvider(
+        LocalExerciseGymId provides session?.gymId,
+    ) {
+
 
     var menuOpen by rememberSaveable { mutableStateOf(false) }
     // R5 / 4.15: Repeat goes through the pre-workout preview; only Begin starts the session.
@@ -837,6 +842,7 @@ fun SessionDetailScreen(
             onConfirm = viewModel::resumeBlockedSession,
             onDismiss = viewModel::dismissBlockedRepeat,
         )
+    }
     }
 }
 

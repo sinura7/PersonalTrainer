@@ -1,5 +1,6 @@
 package com.sinura.personaltrainer.ui.components
 
+import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -19,6 +20,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.layout.ContentScale
@@ -37,6 +39,8 @@ import com.sinura.personaltrainer.ui.theme.Pit
 import com.sinura.personaltrainer.ui.theme.Radius
 import com.sinura.personaltrainer.ui.theme.Surface2
 import com.sinura.personaltrainer.ui.theme.TextSecondary
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * The catalog's pictures: one keyed still per built-in lift, family still as fallback.
@@ -161,11 +165,21 @@ fun ExerciseThumb(
     val pose = poseFor(exercise.movementKey)
     val art = keyedArtwork(exercise.imageKey) ?: artworkFor(pose = pose, view = view)
     val resources = LocalResources.current
+    val gymId = LocalExerciseGymId.current
+    val media = LocalExerciseMediaStore.current
+    val resolved = media?.resolve(exercise.id, gymId, exercise.imageKey)
+    val filePath = resolved?.filePath
     val still by produceState<ImageBitmap?>(
         initialValue = ThumbCache.peek(art, ThumbCache.THUMB_SAMPLE),
         key1 = art,
+        key2 = filePath,
     ) {
-        value = ThumbCache.load(resources, art, ThumbCache.THUMB_SAMPLE)
+        val fromFile = filePath?.let { path ->
+            withContext(Dispatchers.IO) {
+                BitmapFactory.decodeFile(path)?.asImageBitmap()
+            }
+        }
+        value = fromFile ?: ThumbCache.load(resources, art, ThumbCache.THUMB_SAMPLE)
     }
     val shape = RoundedCornerShape(Radius.xs)
     val badgeSize = min(size * BADGE_SHARE, Metrics.equipmentGlyph)

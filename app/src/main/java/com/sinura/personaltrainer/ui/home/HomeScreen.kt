@@ -54,6 +54,7 @@ import com.sinura.personaltrainer.domain.WeekBoard
 import com.sinura.personaltrainer.domain.Weekday
 import com.sinura.personaltrainer.domain.WeightConverter
 import com.sinura.personaltrainer.domain.HomeLogged
+import com.sinura.personaltrainer.domain.MicroRoutineSlot
 import com.sinura.personaltrainer.domain.featuredSession
 import com.sinura.personaltrainer.domain.leftoverLiftNames
 import com.sinura.personaltrainer.domain.nextSessionReason
@@ -113,6 +114,8 @@ fun HomeScreen(
     val missedWork by viewModel.missedWork.snapshot.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel) { viewModel.missedWork.readRetained() }
     val dayMemory by viewModel.rememberedDay.snapshot.collectAsStateWithLifecycle()
+    val microUi by viewModel.microRoutines.ui.collectAsStateWithLifecycle()
+    var microSlot by rememberSaveable { mutableStateOf<String?>(null) }
     val starting by viewModel.startState.collectAsStateWithLifecycle()
     // Capture the action that this frame actually presents. A delegated State read
     // inside an old callback would otherwise turn its Start into a later Retry.
@@ -369,6 +372,24 @@ fun HomeScreen(
             onDismiss = { if (viewModel.discardBodyweightDraft()) weighingIn = false },
         )
     }
+
+    val openMicroSlot = microSlot?.let { name ->
+        runCatching { MicroRoutineSlot.valueOf(name) }.getOrNull()
+    }
+    MicroRoutineCheckinSheet(
+        slot = when (openMicroSlot) {
+            MicroRoutineSlot.MORNING -> microUi.morning
+            MicroRoutineSlot.EVENING -> microUi.evening
+            null -> null
+        },
+        onToggle = { itemId ->
+            openMicroSlot?.let { viewModel.microRoutines.toggleItem(it, itemId) }
+        },
+        onMarkAll = {
+            openMicroSlot?.let { viewModel.microRoutines.markAllDone(it) }
+        },
+        onDismiss = { microSlot = null },
+    )
 
     if (state.isLoading) {
         ScreenLoading()
@@ -845,6 +866,14 @@ fun HomeScreen(
                     ui = updateUi,
                     onInstall = debugUpdate::install,
                     onDismiss = debugUpdate::dismissBanner,
+                )
+            }
+        }
+        if (selectedEpochDay == today) {
+            item(key = "home-micro-routines") {
+                MicroRoutineCards(
+                    ui = microUi,
+                    onOpenSlot = { slot -> microSlot = slot.name },
                 )
             }
         }
