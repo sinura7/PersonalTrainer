@@ -229,9 +229,11 @@ class FakeAppDependencies(
             restoreBlocksStart = { backupService.restoreBlocksStart() },
         )
     override val gymRepository: GymRepository = GymRepository(database, database.gymDao())
-    override val phase1Repository: Phase1Repository = Phase1Repository(database)
-    override val exerciseMediaStore: ExerciseMediaStore =
+    // Lazy: eager setup after ProgramRepository landed stuck some workout prefills.
+    override val phase1Repository: Phase1Repository by lazy { Phase1Repository(database) }
+    override val exerciseMediaStore: ExerciseMediaStore by lazy {
         ExerciseMediaStore(File(context.cacheDir, "exercise-media-${System.nanoTime()}").also { it.mkdirs() })
+    }
     private val prefsContext = IsolatedAppContext(context.applicationContext)
     private val prefsScope = CoroutineScope(SupervisorJob() + prefsDispatcher)
     private val rawPrefsStore = PreferenceDataStoreFactory.create(
