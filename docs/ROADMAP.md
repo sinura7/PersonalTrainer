@@ -15,6 +15,10 @@
 > Executors verify current decisions in `docs/architecture/`, not by grepping
 > `Signed:` in this file.
 >
+> 22 Dec 2026 — Catalog v11 and the Kinobody 12-week A/B seed add Hyper Pro,
+> slant-board, and longevity lifts plus Allen's locked-in preset. Room stays
+> v9. Account sync stays paused. This packet does not publish a phone build.
+>
 > 22 Dec 2026 — Phase 1: Room v9 adds micro-routine check-ins, 12-week
 > program cycles, and Week 1 / Week 12 capability checks. Backup format 7.
 > Account sync stays paused. This packet does not publish a phone build.

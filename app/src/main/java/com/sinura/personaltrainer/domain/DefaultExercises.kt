@@ -57,9 +57,14 @@ data class SeedExercise(
  * on a 5 lb plate. Empty hands is a complete set on those lifts; added
  * dumbbells stay optional, same as Russian Twist. No new lifts. No
  * Room bump.
+ *
+ * v11 adds the longevity, Freak Athlete Hyper Pro, and slant-board
+ * rows the 12-week Kinobody A/B seed names that were missing. Additive
+ * upsert. No Room bump. Dedicated stills reuse the nearest existing
+ * family thumb until a later still pack lands.
  */
 object DefaultExercises {
-    const val CATALOG_VERSION = 10
+    const val CATALOG_VERSION = 11
 
     /**
      * The family vocabulary. Batch 1 shipped 23 families and batch 2 adds three; a later batch
@@ -1050,6 +1055,151 @@ object DefaultExercises {
             movementKey = "elephant-walk",
             primary = "hamstrings",
             secondaries = emptyList(),
+        ),
+
+        // Batch 8 (v11): Kinobody longevity, Hyper Pro extras, slant-board
+        // knee and calf work. Appended, never reordered. Sort ranks sit
+        // behind every earlier family member so the generator keeps its
+        // current picks.
+        seed(
+            id = "ex-hyper-pro-45-degree-back-extension-hold",
+            name = "Hyper Pro 45-Degree Back Extension Hold",
+            muscleGroup = "Back",
+            equipment = EquipmentType.HYPER_PRO,
+            loadType = LoadType.BODYWEIGHT,
+            movementKey = "back-extension",
+            primary = "back",
+            secondaries = listOf("glutes" to 0.50, "hamstrings" to 0.50),
+        ),
+        seed(
+            id = "ex-hyper-pro-ql-side-bend",
+            name = "Hyper Pro QL Side Bend",
+            muscleGroup = "Back",
+            equipment = EquipmentType.HYPER_PRO,
+            loadType = LoadType.BODYWEIGHT,
+            movementKey = "ql-raise",
+            primary = "back",
+            secondaries = listOf("core" to 0.25),
+        ),
+        seed(
+            id = "ex-slant-board-patrick-step-up",
+            name = "Slant-Board Patrick Step-Up",
+            muscleGroup = "Quads",
+            equipment = EquipmentType.BODYWEIGHT,
+            loadType = LoadType.BODYWEIGHT_PLUS,
+            movementKey = "step-up",
+            primary = "quadriceps",
+            secondaries = listOf("glutes" to 0.50),
+        ),
+        seed(
+            id = "ex-slant-board-atg-split-squat",
+            name = "Slant-Board ATG Split Squat",
+            muscleGroup = "Quads",
+            equipment = EquipmentType.BODYWEIGHT,
+            loadType = LoadType.BODYWEIGHT_PLUS,
+            movementKey = "lunge",
+            primary = "quadriceps",
+            secondaries = listOf("glutes" to 0.50, "hamstrings" to 0.25),
+        ),
+        seed(
+            id = "ex-heel-elevated-atg-split-squat",
+            name = "Heel-Elevated ATG Split Squat",
+            muscleGroup = "Quads",
+            equipment = EquipmentType.BODYWEIGHT,
+            loadType = LoadType.BODYWEIGHT_PLUS,
+            movementKey = "lunge",
+            primary = "quadriceps",
+            secondaries = listOf("glutes" to 0.50, "hamstrings" to 0.25),
+        ),
+        seed(
+            id = "ex-slant-board-soleus-raise",
+            name = "Slant-Board Soleus Raise",
+            muscleGroup = "Calves",
+            equipment = EquipmentType.BODYWEIGHT,
+            loadType = LoadType.BODYWEIGHT_PLUS,
+            movementKey = "calf-raise",
+            primary = "calves",
+            secondaries = emptyList(),
+        ),
+        seed(
+            id = "ex-slant-board-tibialis-raise",
+            name = "Slant-Board Tibialis Raise",
+            muscleGroup = "Calves",
+            equipment = EquipmentType.BODYWEIGHT,
+            loadType = LoadType.BODYWEIGHT,
+            movementKey = "calf-raise",
+            primary = "calves",
+            secondaries = emptyList(),
+        ),
+        seed(
+            id = "ex-heel-elevated-soleus-raise",
+            name = "Heel-Elevated Soleus Raise",
+            muscleGroup = "Calves",
+            equipment = EquipmentType.BODYWEIGHT,
+            loadType = LoadType.BODYWEIGHT_PLUS,
+            movementKey = "calf-raise",
+            primary = "calves",
+            secondaries = emptyList(),
+        ),
+        seed(
+            id = "ex-heel-elevated-tibialis-raise",
+            name = "Heel-Elevated Tibialis Raise",
+            muscleGroup = "Calves",
+            equipment = EquipmentType.BODYWEIGHT,
+            loadType = LoadType.BODYWEIGHT,
+            movementKey = "calf-raise",
+            primary = "calves",
+            secondaries = emptyList(),
+        ),
+        seed(
+            id = "ex-copenhagen-plank-short-lever",
+            name = "Copenhagen Plank Short-Lever",
+            muscleGroup = "Core",
+            equipment = EquipmentType.BODYWEIGHT,
+            loadType = LoadType.BODYWEIGHT,
+            movementKey = "plank",
+            primary = "core",
+            secondaries = listOf("glutes" to 0.25),
+        ),
+        seed(
+            id = "ex-copenhagen-plank-full-lever",
+            name = "Copenhagen Plank Full-Lever",
+            muscleGroup = "Core",
+            equipment = EquipmentType.BODYWEIGHT,
+            loadType = LoadType.BODYWEIGHT,
+            movementKey = "plank",
+            primary = "core",
+            secondaries = listOf("glutes" to 0.25),
+        ),
+        seed(
+            id = "ex-suitcase-carry",
+            name = "Suitcase Carry",
+            muscleGroup = "Core",
+            equipment = EquipmentType.DUMBBELL,
+            loadType = LoadType.EXTERNAL,
+            movementKey = "carry",
+            primary = "core",
+            secondaries = listOf("back" to 0.25),
+        ),
+        seed(
+            id = "ex-banded-pallof-press",
+            name = "Banded Pallof Press",
+            muscleGroup = "Core",
+            equipment = EquipmentType.BAND,
+            loadType = LoadType.BODYWEIGHT_PLUS,
+            movementKey = "twist",
+            primary = "core",
+            secondaries = listOf("shoulders" to 0.25),
+        ),
+        seed(
+            id = "ex-cable-pallof-press",
+            name = "Cable Pallof Press",
+            muscleGroup = "Core",
+            equipment = EquipmentType.CABLE,
+            loadType = LoadType.STACK,
+            movementKey = "twist",
+            primary = "core",
+            secondaries = listOf("shoulders" to 0.25),
         ),
     )
 
