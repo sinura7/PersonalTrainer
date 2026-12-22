@@ -94,6 +94,7 @@ data class PlanUiState(
     val programMissedCount: Int = 0,
     val programMissedWarning: String? = null,
     val proposedProgramId: String? = null,
+    val activeProgramStartEpochDay: Long? = null,
 ) {
     val sessionLive: Boolean get() = inProgress != null || liveActivity != null
 }
@@ -291,6 +292,7 @@ class PlanViewModel @JvmOverloads constructor(
             programMissedCount = if (activeCycle != null) programOverdue.size else 0,
             programMissedWarning = null,
             proposedProgramId = proposed?.id,
+            activeProgramStartEpochDay = activeCycle?.startEpochDay,
         )
     }
         // Off the main thread. This transform walks every finished session to build the logged

@@ -1,10 +1,17 @@
 package com.sinura.personaltrainer.ui.plan
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import com.sinura.personaltrainer.domain.GymSubstitution
 import com.sinura.personaltrainer.domain.ProgramCopy
@@ -15,6 +22,8 @@ import com.sinura.personaltrainer.ui.components.PrimaryGymButton
 import com.sinura.personaltrainer.ui.components.SecondaryGymButton
 import com.sinura.personaltrainer.ui.theme.InstrumentType
 import com.sinura.personaltrainer.ui.theme.Metrics
+import com.sinura.personaltrainer.ui.theme.Radius
+import com.sinura.personaltrainer.ui.theme.Surface3
 import com.sinura.personaltrainer.ui.theme.TextPrimary
 import com.sinura.personaltrainer.ui.theme.TextSecondary
 
@@ -39,11 +48,28 @@ internal fun ProgramReviewCard(
             )
             Text(gymName, style = InstrumentType.caption, color = TextSecondary)
             substitutions.take(3).forEach { swap ->
-                Text(
-                    "${swap.fromName} to ${swap.toName} at ${swap.gymName}",
-                    style = InstrumentType.caption,
-                    color = TextSecondary,
-                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(Metrics.space2),
+                ) {
+                    Text(
+                        ProgramCopy.swapLine(swap.fromName, swap.toName),
+                        style = InstrumentType.caption,
+                        color = TextSecondary,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        ProgramCopy.gymChip(swap.gymId),
+                        style = InstrumentType.caption,
+                        color = TextPrimary,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(Radius.xs))
+                            .background(Surface3)
+                            .padding(horizontal = Metrics.space2, vertical = Metrics.space1)
+                            .testTag(PlanTags.PROGRAM_SWAP_CHIP),
+                    )
+                }
             }
             if (sessionLive) {
                 Text(

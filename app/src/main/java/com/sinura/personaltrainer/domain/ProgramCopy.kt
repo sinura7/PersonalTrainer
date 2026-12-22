@@ -24,6 +24,14 @@ object ProgramCopy {
     const val SUBSTITUTE = "Swap for this gym"
     const val NO_GYM_HISTORY = "No history at this gym yet"
     const val RPT_CAPTION = "Heavy top set, then two lighter back off sets"
+    const val ZONE2 = "Zone 2"
+    const val INTENSIVE = "Intensive cardio"
+    const val DELOAD_BADGE = "Deload"
+    const val WORKOUT = "Workout"
+    const val HOME_CHIP = "Home"
+    const val COTRELLE_CHIP = "Cotrelle"
+    const val WALK = "Walk"
+    const val RUN = "Run"
 
     fun weekLine(week: Int, deload: Boolean): String {
         val kind = if (deload) DELOAD_WEEK else LOADING_WEEK
@@ -35,4 +43,21 @@ object ProgramCopy {
 
     fun rptLine(topKg: String, backOffKg: String, lastKg: String, topReps: Int): String =
         "Top set $topKg x $topReps, then $backOffKg x ${topReps + 2}, then $lastKg x ${topReps + 4}"
+
+    fun swapLine(fromName: String, toName: String): String =
+        "$fromName to ${shortSwapName(toName)}"
+
+    fun shortSwapName(toName: String): String = when (toName) {
+        "Hyper Pro 45-Degree Back Extension" -> "Hyper Pro back extension"
+        "Hyper Pro Hamstring Curl" -> "Hyper Pro hamstring curl"
+        "Hyper Pro Leg Extension" -> "Hyper Pro leg extension"
+        "Hyper Pro KOT Squat" -> "Hyper Pro KOT squat"
+        else -> toName
+    }
+
+    fun gymChip(gymId: String): String = when {
+        GymDisplay.isHome(gymId) -> HOME_CHIP
+        gymId == GymDisplay.COTRELLE_ID -> COTRELLE_CHIP
+        else -> GymDisplay.name(gymId)
+    }
 }

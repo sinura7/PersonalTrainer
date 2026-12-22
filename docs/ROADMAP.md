@@ -15,6 +15,11 @@
 > Executors verify current decisions in `docs/architecture/`, not by grepping
 > `Signed:` in this file.
 >
+> 22 Dec 2026 — Phase 3 Plan layout: day rows name Kinobody A or B and
+> Zone 2, deload weeks mark strength rows, a pending review hides the
+> empty-week card, and Home swaps use a short name plus a gym chip.
+> Room stays v9. Account sync stays paused.
+>
 > 22 Dec 2026 — Phase 3: Plan can review and accept a 12-week Kinobody
 > program, materialise dated occurrences, and apply gym-scoped RPT
 > suggestions, deload weeks 4/8/12, gym substitutions, and confirmed
