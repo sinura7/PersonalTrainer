@@ -49,6 +49,7 @@ import com.sinura.personaltrainer.data.repository.LocalBackupRepository
 import com.sinura.personaltrainer.data.repository.OnboardingApplier
 import com.sinura.personaltrainer.data.repository.GoalRepository
 import com.sinura.personaltrainer.data.repository.PlannerRepository
+import com.sinura.personaltrainer.data.repository.ProgramRepository
 import com.sinura.personaltrainer.data.repository.PreferencesRepository
 import com.sinura.personaltrainer.data.repository.RoutineRepository
 import com.sinura.personaltrainer.data.repository.ScheduleRepository
@@ -210,6 +211,12 @@ class FakeAppDependencies(
         routineDao = database.routineDao(),
         database = database,
         planner = plannerRepository,
+    )
+    override val programRepository: ProgramRepository = ProgramRepository(
+        database = database,
+        routines = routineRepository,
+        exercises = exerciseRepository,
+        time = time,
     )
     override val scheduleRepository: ScheduleRepository = ScheduleRepository(database.scheduleDao())
     override val goalRepository: GoalRepository = GoalRepository(database.goalDao())

@@ -93,6 +93,9 @@ class StartOptionsRoutineCardRenderTest {
         assertTrue("four lifts, was $texts", "${LIFTS.size} lifts" in texts)
         card().performClick()
         compose.waitUntil(timeoutMillis = FLOOR_WAIT_MS) { compose.isDisplayed(hasTestTag(WorkoutPreviewTags.ROOT)) }
+        compose.waitUntil(timeoutMillis = FLOOR_WAIT_MS) {
+            compose.onAllNodesWithTag(WorkoutPreviewTags.LIFT).fetchSemanticsNodes().size == LIFTS.size
+        }
         val lifts = compose.onAllNodesWithTag(WorkoutPreviewTags.LIFT).fetchSemanticsNodes()
         assertEquals("the preview shows every lift", LIFTS.size, lifts.size)
         val tops = LIFTS.map { (_, name, _) ->
@@ -109,6 +112,9 @@ class StartOptionsRoutineCardRenderTest {
         assertTrue("the routine has more lifts than the old card pictured", LIFTS.size > RoutineCardCopy.STILL_LIMIT)
         card().performClick()
         compose.waitUntil(timeoutMillis = FLOOR_WAIT_MS) { compose.isDisplayed(hasTestTag(WorkoutPreviewTags.ROOT)) }
+        compose.waitUntil(timeoutMillis = FLOOR_WAIT_MS) {
+            compose.onAllNodesWithTag(WorkoutPreviewTags.LIFT).fetchSemanticsNodes().size == LIFTS.size
+        }
         assertEquals(LIFTS.size, compose.onAllNodesWithTag(WorkoutPreviewTags.LIFT).fetchSemanticsNodes().size)
     }
 

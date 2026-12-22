@@ -20,6 +20,16 @@
 > image fallback. Room stays v9. Account sync stays paused. This packet
 > does not publish a phone build.
 >
+> 22 Dec 2026 — Phase 3 Plan layout: day rows name Kinobody A or B and
+> Zone 2, deload weeks mark strength rows, a pending review hides the
+> empty-week card, and Home swaps use a short name plus a gym chip.
+> Room stays v9. Account sync stays paused.
+>
+> 22 Dec 2026 — Phase 3: Plan can review and accept a 12-week Kinobody
+> program, materialise dated occurrences, and apply gym-scoped RPT
+> suggestions, deload weeks 4/8/12, gym substitutions, and confirmed
+> missed-day slide/swap/skip. Room stays v9. Account sync stays paused.
+>
 > 22 Dec 2026 — Phase 1: Room v9 adds micro-routine check-ins, 12-week
 > program cycles, and Week 1 / Week 12 capability checks. Backup format 7.
 > Account sync stays paused. This packet does not publish a phone build.

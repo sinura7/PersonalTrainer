@@ -1,6 +1,8 @@
 package com.sinura.personaltrainer.data.sync
 
 import com.sinura.personaltrainer.domain.SyncEntityType
+import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.yield
 
 class FakeSyncRemote : SyncRemotePort {
     val upserts = mutableListOf<Pair<SyncEntityType, String>>()
@@ -9,17 +11,29 @@ class FakeSyncRemote : SyncRemotePort {
     var failNextUpsert: Exception? = null
     /** When set, every upsert throws (keeps outbox rows for pull-only tests). */
     var persistUpsertFailure: Exception? = null
+    /** When set, matching upserts throw so a poison row can be isolated. */
+    var failUpsertIf: ((SyncEntityType, String) -> Boolean)? = null
     /** Simulates PostgREST page caps in tests; default returns full result sets. */
     var pullPageSize: Int = Int.MAX_VALUE
+    /** Yields so an unlocked second pass can enter the remote if the lock is missing. */
+    var remoteYields: Int = 0
+    var maxConcurrentCalls: Int = 0
+        private set
+    private val inFlight = AtomicInteger(0)
 
     override suspend fun upsert(type: SyncEntityType, payloadJson: String) {
-        persistUpsertFailure?.let { throw it }
-        failNextUpsert?.let { error ->
-            failNextUpsert = null
-            throw error
+        tracked {
+            persistUpsertFailure?.let { throw it }
+            failNextUpsert?.let { error ->
+                failNextUpsert = null
+                throw error
+            }
+            if (failUpsertIf?.invoke(type, payloadJson) == true) {
+                throw IllegalStateException("poison upsert")
+            }
+            upserts += type to payloadJson
+            store.getOrPut(type) { mutableListOf() }.add(payloadJson)
         }
-        upserts += type to payloadJson
-        store.getOrPut(type) { mutableListOf() }.add(payloadJson)
     }
 
     override suspend fun tombstone(type: SyncEntityType, payloadJson: String) {
@@ -28,7 +42,9 @@ class FakeSyncRemote : SyncRemotePort {
     }
 
     override suspend fun fetchEq(type: SyncEntityType, column: String, value: String): List<String> {
-        return store[type].orEmpty().filter { json -> matchesEq(type, json, column, value) }
+        return tracked {
+            store[type].orEmpty().filter { json -> matchesEq(type, json, column, value) }
+        }
     }
 
     override suspend fun pullUpdatedSince(
@@ -36,13 +52,26 @@ class FakeSyncRemote : SyncRemotePort {
         sinceUpdatedAtMs: Long,
         userId: String?,
     ): List<String> {
-        return store[type].orEmpty()
-            .filter { json ->
-                val updated = decodeUpdatedAt(type, json)
-                updated > sinceUpdatedAtMs && matchesUser(json, userId)
-            }
-            .sortedBy { decodeUpdatedAt(type, it) }
-            .take(pullPageSize)
+        return tracked {
+            store[type].orEmpty()
+                .filter { json ->
+                    val updated = decodeUpdatedAt(type, json)
+                    updated > sinceUpdatedAtMs && matchesUser(json, userId)
+                }
+                .sortedBy { decodeUpdatedAt(type, it) }
+                .take(pullPageSize)
+        }
+    }
+
+    private suspend fun <T> tracked(block: () -> T): T {
+        val now = inFlight.incrementAndGet()
+        if (now > maxConcurrentCalls) maxConcurrentCalls = now
+        try {
+            repeat(remoteYields) { yield() }
+            return block()
+        } finally {
+            inFlight.decrementAndGet()
+        }
     }
 
     private fun matchesUser(json: String, userId: String?): Boolean {

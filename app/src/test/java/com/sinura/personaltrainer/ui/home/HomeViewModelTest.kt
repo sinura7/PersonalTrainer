@@ -53,6 +53,7 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.yield
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -131,12 +132,19 @@ class HomeViewModelTest {
             withTimeout(TestWaits.FLOW_MS) {
                 while (gate.refusals.get() == 0) delay(10)
             }
-            insights.value = TrainingInsights(recommendations = listOf(rec("coverage-chest")))
+            // Wait until Home has already held the last complete board. Publishing a
+            // new recommendation before that hold lands can mix the new card into
+            // the stale snapshot and fail the equality check below.
             updated = viewModel!!.uiState.awaitFirst { it.readState == HomeReadState.STALE }
+            insights.value = TrainingInsights(recommendations = listOf(rec("coverage-chest")))
+            repeat(8) { yield() }
+            updated = viewModel!!.uiState.value
         }
         assertNull("a failed weigh-in read closed the app", crash)
         assertNotNull("Home did not report the failed required read", updated)
+        assertEquals(HomeReadState.STALE, checkNotNull(updated).readState)
         assertEquals(before, checkNotNull(updated).copy(readState = HomeReadState.CURRENT, readProblem = null))
+        assertTrue(checkNotNull(updated).recommendations.isEmpty())
         assertFalse(checkNotNull(updated).mutationEnabled)
     }
 
