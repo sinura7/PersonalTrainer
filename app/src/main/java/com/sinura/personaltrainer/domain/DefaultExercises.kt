@@ -60,8 +60,8 @@ data class SeedExercise(
  *
  * v11 adds the longevity, Freak Athlete Hyper Pro, and slant-board
  * rows the 12-week Kinobody A/B seed names that were missing. Additive
- * upsert. No Room bump. Dedicated stills reuse the nearest existing
- * family thumb until a later still pack lands.
+ * upsert. No Room bump. Each new row has its own still file; a later
+ * pack can replace the interim art without a catalog bump.
  */
 object DefaultExercises {
     const val CATALOG_VERSION = 11
