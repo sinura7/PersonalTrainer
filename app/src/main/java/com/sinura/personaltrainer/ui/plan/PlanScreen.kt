@@ -49,6 +49,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.sinura.personaltrainer.domain.DailyAgenda
 import com.sinura.personaltrainer.domain.AgendaItem
+import com.sinura.personaltrainer.domain.ProgramPlanLabels
 import com.sinura.personaltrainer.domain.Exercise
 import com.sinura.personaltrainer.domain.LighterWeek
 import com.sinura.personaltrainer.domain.WeekBoard
@@ -349,7 +350,7 @@ fun PlanScreen(
                     PlanLiveRow(onOpen = { onOpenLive(liveId, state.inProgress == null) })
                 }
             }
-            if (PlanWeekState.isEmpty(state)) {
+            if (PlanWeekState.isEmpty(state) && !state.programReviewNeeded) {
                 item(key = "week-empty") { PlanWeekEmpty(onBuildWeek = onBuildWeek) }
             }
             if (state.proposals.isNotEmpty()) {
@@ -363,6 +364,63 @@ fun PlanScreen(
                         today = today,
                         review = state.blockReview,
                         onStartNext = viewModel::startNextBlock,
+                    )
+                }
+            }
+
+            if (state.programReviewNeeded && state.proposedProgramName != null) {
+                item(key = "program-review") {
+                    ProgramReviewCard(
+                        programName = state.proposedProgramName,
+                        gymName = state.programGymName ?: "",
+                        sessionLive = state.sessionLive,
+                        substitutions = state.programSubstitutions,
+                        mutationEnabled = !state.isLoading,
+                        onAccept = viewModel::acceptProposedProgram,
+                        onKeepCurrent = viewModel::keepCurrentProgram,
+                    )
+                }
+            }
+
+            if (state.activeProgramWeekLine != null) {
+                item(key = "program-week") {
+                    ProgramWeekCard(
+                        weekLine = state.activeProgramWeekLine,
+                        gymName = state.programGymName,
+                        onBuild = null,
+                    )
+                }
+            } else if (!state.programReviewNeeded) {
+                item(key = "program-build") {
+                    ProgramWeekCard(
+                        weekLine = "No 12 week program is active.",
+                        gymName = state.programGymName,
+                        onBuild = viewModel::proposeKinobodyProgram,
+                    )
+                }
+            }
+
+            if (state.programMissedCount > 0 && !state.sessionLive) {
+                item(key = "program-missed") {
+                    ProgramMissedCard(
+                        overdueCount = state.programMissedCount,
+                        warning = state.programMissedWarning,
+                        mutationEnabled = !state.isLoading,
+                        onSlide = {
+                            viewModel.confirmProgramMiss(
+                                com.sinura.personaltrainer.domain.ProgramMissedWork.ProgramMissChoice.SLIDE,
+                            )
+                        },
+                        onSwap = {
+                            viewModel.confirmProgramMiss(
+                                com.sinura.personaltrainer.domain.ProgramMissedWork.ProgramMissChoice.SWAP,
+                            )
+                        },
+                        onSkip = {
+                            viewModel.confirmProgramMiss(
+                                com.sinura.personaltrainer.domain.ProgramMissedWork.ProgramMissChoice.SKIP,
+                            )
+                        },
                     )
                 }
             }
@@ -422,6 +480,10 @@ fun PlanScreen(
                     onOpenDay = { onOpenDay(cell.epochDay, false) },
                     // Add follows the row it sits on, never today (R6 Critic). Past days take no add.
                     onAddToDay = { onOpenDay(cell.epochDay, true) }.takeIf { cell.epochDay >= today },
+                    deload = ProgramPlanLabels.isDeloadDay(
+                        startEpochDay = state.activeProgramStartEpochDay,
+                        epochDay = cell.epochDay,
+                    ),
                 )
             }
         }
@@ -447,8 +509,8 @@ internal fun PlanHeader(
                 top = Metrics.space2,
                 bottom = Metrics.space3,
             ),
-        horizontalArrangement = Arrangement.spacedBy(Metrics.space2),
-        verticalArrangement = Arrangement.spacedBy(Metrics.space2),
+        horizontalArrangement = Arrangement.spacedBy(Metrics.space4),
+        verticalArrangement = Arrangement.spacedBy(Metrics.space3),
     ) {
         Text(
             "Plan",
@@ -502,7 +564,13 @@ internal fun PlanLighterChip(
 }
 
 @Composable
-internal fun PlanAgendaRow(item: AgendaItem, exercise: Exercise?, onOpen: () -> Unit) {
+internal fun PlanAgendaRow(
+    item: AgendaItem,
+    exercise: Exercise?,
+    onOpen: () -> Unit,
+    title: String = item.title,
+    caption: String = item.kindCaption,
+) {
     val view = LocalView.current
     Row(
         modifier = Modifier.fillMaxWidth().heightIn(min = Metrics.touchMin)
@@ -521,8 +589,8 @@ internal fun PlanAgendaRow(item: AgendaItem, exercise: Exercise?, onOpen: () -> 
             }
         }
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Metrics.space1)) {
-            Text(text = item.title, style = InstrumentType.title, color = TextPrimary)
-            Text(text = item.kindCaption, style = InstrumentType.caption, color = TextSecondary)
+            Text(text = title, style = InstrumentType.title, color = TextPrimary)
+            Text(text = caption, style = InstrumentType.caption, color = TextSecondary)
         }
         Icon(imageVector = TemperIcons.Chevron, contentDescription = null, tint = TextSecondary,
             modifier = Modifier.size(Metrics.chevron))
@@ -669,6 +737,13 @@ object PlanTags {
     const val DISMISS = "plan-dismiss"
     fun dayAdd(epochDay: Long): String = "plan-day-add-$epochDay"
     const val LIGHTER = "plan-lighter"
+    const val PROGRAM_ACCEPT = "plan-program-accept"
+    const val PROGRAM_KEEP = "plan-program-keep"
+    const val PROGRAM_BUILD = "plan-program-build"
+    const val PROGRAM_SLIDE = "plan-program-slide"
+    const val PROGRAM_SWAP = "plan-program-swap"
+    const val PROGRAM_SKIP = "plan-program-skip"
+    const val PROGRAM_SWAP_CHIP = "plan-program-swap-chip"
     /** The Routines screen heading (v4 V3: routines left Plan for their own screen). */
     const val ROUTINES = "plan-routines"
     /** The Plan header button that pushes the Routines screen (v4 V3). */

@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.sinura.personaltrainer.R
 import com.sinura.personaltrainer.domain.AgendaItem
 import com.sinura.personaltrainer.domain.DayFill
+import com.sinura.personaltrainer.domain.ProgramPlanLabels
 import com.sinura.personaltrainer.domain.Routine
 import com.sinura.personaltrainer.domain.ScheduleKind
 import com.sinura.personaltrainer.domain.ScheduleModality
@@ -57,6 +58,7 @@ internal fun PlanWeekDayRow(
     isToday: Boolean,
     onOpenDay: () -> Unit,
     onAddToDay: (() -> Unit)? = null,
+    deload: Boolean = false,
 ) {
     val date = LocalDate.ofEpochDay(cell.epochDay)
     val rest = cell.fill == DayFill.EMPTY && items.isEmpty()
@@ -131,7 +133,14 @@ internal fun PlanWeekDayRow(
             val routine = item.rule?.takeUnless {
                 it.modality == ScheduleModality.CARDIO || ScheduleKind.cardioType(it.templateId) != null
             }?.routineId?.let(routines::get)
-            PlanAgendaRow(item = item, exercise = routine?.exercises?.firstOrNull()?.exercise, onOpen = onOpenDay)
+            val copy = ProgramPlanLabels.rowCopy(item = item, deload = deload)
+            PlanAgendaRow(
+                item = item,
+                exercise = routine?.exercises?.firstOrNull()?.exercise,
+                onOpen = onOpenDay,
+                title = copy.title,
+                caption = copy.caption,
+            )
         }
     }
 }

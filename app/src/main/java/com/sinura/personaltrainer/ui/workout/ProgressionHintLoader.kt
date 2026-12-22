@@ -3,7 +3,10 @@ package com.sinura.personaltrainer.ui.workout
 import androidx.annotation.VisibleForTesting
 import com.sinura.personaltrainer.AppDependencies
 import com.sinura.personaltrainer.domain.ExerciseSessionSummary
+import com.sinura.personaltrainer.domain.KinobodyProgram
 import com.sinura.personaltrainer.domain.LighterWeek
+import com.sinura.personaltrainer.domain.ProgramCycleStatus
+import com.sinura.personaltrainer.domain.ProgramDeload
 import com.sinura.personaltrainer.domain.ProgressionHint
 import com.sinura.personaltrainer.domain.SessionExercise
 import com.sinura.personaltrainer.domain.WeightUnit
@@ -56,6 +59,26 @@ internal class ProgressionHintLoader(
         settings: HintSettings,
     ): ProgressionHint? {
         val gymId = container.workoutRepository.getSession(sessionId)?.gymId
+        val today = container.time.civilDate(
+            container.time.nowMillis(),
+            container.time.defaultZoneId(),
+        ).epochDay
+        val cycle = container.programRepository.active()
+        val deload = cycle != null &&
+            ProgramCycleStatus.fromStorage(cycle.status) == ProgramCycleStatus.ACTIVE &&
+            ProgramDeload.isDeloadWeek(KinobodyProgram.weekOf(cycle.startEpochDay, today))
+        val rpt = if (cycle != null) {
+            container.programRepository.rptSuggestion(
+                exerciseId = exerciseId,
+                gymId = gymId,
+                unit = settings.unit,
+                todayEpochDay = today,
+                lighterWeek = settings.lighterWeek,
+            )
+        } else {
+            null
+        }
+        if (rpt != null) return rpt.hint
         return container.workoutRepository.progressionFor(
             exerciseId = exerciseId,
             exerciseName = planned?.exercise?.name ?: "",
@@ -63,7 +86,7 @@ internal class ProgressionHintLoader(
             excludeSessionId = sessionId,
             loadType = planned?.exercise?.loadType,
             unit = settings.unit,
-            lighterWeek = settings.lighterWeek,
+            lighterWeek = settings.lighterWeek || deload,
             equipment = planned?.exercise?.equipment,
             gymId = gymId,
         )

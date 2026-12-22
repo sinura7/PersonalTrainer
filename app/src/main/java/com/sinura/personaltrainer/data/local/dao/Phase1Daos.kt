@@ -54,6 +54,9 @@ interface ProgramCycleDao {
     @Query("SELECT * FROM program_cycles WHERE status = 'ACTIVE' ORDER BY startEpochDay DESC LIMIT 1")
     suspend fun getActive(): ProgramCycleEntity?
 
+    @Query("SELECT * FROM program_cycles WHERE status = 'PROPOSED' ORDER BY updatedAtMs DESC LIMIT 1")
+    suspend fun getProposed(): ProgramCycleEntity?
+
     @Query("SELECT COUNT(*) FROM program_cycles")
     suspend fun count(): Int
 

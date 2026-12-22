@@ -16,6 +16,7 @@ import com.sinura.personaltrainer.data.repository.PreferencesRepository
 import com.sinura.personaltrainer.data.repository.RoutineRepository
 import com.sinura.personaltrainer.data.repository.GoalRepository
 import com.sinura.personaltrainer.data.repository.PlannerRepository
+import com.sinura.personaltrainer.data.repository.ProgramRepository
 import com.sinura.personaltrainer.data.repository.ScheduleRepository
 import com.sinura.personaltrainer.data.repository.WorkoutRepository
 import com.sinura.personaltrainer.data.security.BackupPassphraseSealer
@@ -68,6 +69,7 @@ interface AppDependencies {
     val routineRepository: RoutineRepository
     val scheduleRepository: ScheduleRepository
     val plannerRepository: PlannerRepository
+    val programRepository: ProgramRepository
     val goalRepository: GoalRepository
     val workoutRepository: WorkoutRepository
     val gymRepository: GymRepository
