@@ -192,26 +192,31 @@ class HomeViewModel @JvmOverloads constructor(
                 if (hint != null) elsewhere[id] = hint.gymShortName to hint.weightKg
             }
             if (settings != null) {
+                val today = time.civilDate(time.nowMillis(), time.defaultZoneId()).epochDay
+                val activeCycle = container.programRepository.active()
                 perLift {
-                    val today = time.civilDate(time.nowMillis(), time.defaultZoneId()).epochDay
-                    container.programRepository.rptSuggestion(
-                        exerciseId = id,
-                        gymId = gymId,
-                        unit = settings.unit,
-                        todayEpochDay = today,
-                        lighterWeek = settings.lighterWeek,
-                    )?.hint?.suggestedWeightKg
-                        ?: container.workoutRepository.progressionFor(
+                    val rpt = if (activeCycle != null) {
+                        container.programRepository.rptSuggestion(
                             exerciseId = id,
-                            exerciseName = planned.exercise.name,
-                            targetReps = planned.targetReps,
-                            excludeSessionId = "",
-                            loadType = planned.exercise.loadType,
-                            unit = settings.unit,
-                            lighterWeek = settings.lighterWeek,
-                            equipment = planned.exercise.equipment,
                             gymId = gymId,
-                        )?.suggestedWeightKg
+                            unit = settings.unit,
+                            todayEpochDay = today,
+                            lighterWeek = settings.lighterWeek,
+                        )?.hint?.suggestedWeightKg
+                    } else {
+                        null
+                    }
+                    rpt ?: container.workoutRepository.progressionFor(
+                        exerciseId = id,
+                        exerciseName = planned.exercise.name,
+                        targetReps = planned.targetReps,
+                        excludeSessionId = "",
+                        loadType = planned.exercise.loadType,
+                        unit = settings.unit,
+                        lighterWeek = settings.lighterWeek,
+                        equipment = planned.exercise.equipment,
+                        gymId = gymId,
+                    )?.suggestedWeightKg
                 }?.let { suggested[id] = it }
             }
         }
