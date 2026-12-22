@@ -8,10 +8,13 @@ import com.sinura.personaltrainer.domain.BodyweightEntry
 import com.sinura.personaltrainer.domain.BodyweightLog
 import com.sinura.personaltrainer.data.local.dao.ActivityDao
 import com.sinura.personaltrainer.data.local.dao.BodyweightDao
+import com.sinura.personaltrainer.data.local.dao.CapabilityBenchmarkDao
 import com.sinura.personaltrainer.data.local.dao.CatalogDao
 import com.sinura.personaltrainer.data.local.dao.ExerciseDao
 import com.sinura.personaltrainer.data.local.dao.GoalDao
+import com.sinura.personaltrainer.data.local.dao.MicroRoutineCheckinDao
 import com.sinura.personaltrainer.data.local.dao.PlannerDao
+import com.sinura.personaltrainer.data.local.dao.ProgramCycleDao
 import com.sinura.personaltrainer.data.local.dao.RoutineDao
 import com.sinura.personaltrainer.data.local.dao.SyncDao
 import com.sinura.personaltrainer.data.repository.prefs.SettingsStore
@@ -39,8 +42,14 @@ class SyncEngine(
     private val remote: SyncRemotePort,
     private val nowMillis: () -> Long = { System.currentTimeMillis() },
     private val onDownloadedBodyweightDelete: (suspend (epochDay: Long, deletedAtMs: Long) -> Unit)? = null,
+    private val microRoutineCheckinDao: MicroRoutineCheckinDao? = null,
+    private val programCycleDao: ProgramCycleDao? = null,
+    private val capabilityBenchmarkDao: CapabilityBenchmarkDao? = null,
 ) {
+    private var activeUserId: String? = null
+
     suspend fun run(userId: String): Result<Unit> {
+        activeUserId = userId
         var pushError: Exception? = null
         var pullError: Exception? = null
         try {
@@ -155,7 +164,13 @@ class SyncEngine(
                 } catch (cancelled: CancellationException) {
                     throw cancelled
                 } catch (pushError: Exception) {
-                    syncDao.markOutboxAttempt(row.id, row.attempts + 1, pushError.message)
+                    val attempts = row.attempts + 1
+                    syncDao.markOutboxAttempt(row.id, attempts, pushError.message)
+                    if (attempts >= MAX_OUTBOX_ATTEMPTS) {
+                        syncDao.quarantineOutbox(row.id, nowMillis(), pushError.message)
+                        AppLog.w(TAG, "Quarantined outbox row ${row.id} after $attempts failures")
+                        continue
+                    }
                     throw pushError
                 }
             }
@@ -183,6 +198,9 @@ class SyncEngine(
         pullTable(SyncEntityType.SCHEDULE_OCCURRENCE, ::applyScheduleOccurrence)
         pullTable(SyncEntityType.ROUTINE, ::applyRoutine)
         pullTable(SyncEntityType.ROUTINE_EXERCISE, ::applyRoutineExercise)
+        pullTable(SyncEntityType.PROGRAM_CYCLE, ::applyProgramCycle)
+        pullTable(SyncEntityType.MICRO_ROUTINE_CHECKIN, ::applyMicroRoutineCheckin)
+        pullTable(SyncEntityType.CAPABILITY_BENCHMARK, ::applyCapabilityBenchmark)
         retryKeptCustomLiftDeletes(keptCustomLifts)
     }
 
@@ -221,7 +239,7 @@ class SyncEngine(
         val initialCursor = syncDao.getCursor(type.remoteTable)?.lastPulledUpdatedAtMs ?: 0L
         var watermark = initialCursor
         while (true) {
-            val rows = remote.pullUpdatedSince(type, watermark)
+            val rows = remote.pullUpdatedSince(type, watermark, activeUserId)
             if (rows.isEmpty()) break
             for (json in rows) {
                 val appliedAt = apply(json)
@@ -648,11 +666,69 @@ class SyncEngine(
         return remote.updatedAtMs
     }
 
-    private companion object {
-        const val TAG = "PT/Sync"
-        const val BATCH_SIZE = 32
+    private suspend fun applyProgramCycle(json: String): Long {
+        val remote = decodeSync<RemoteProgramCycleRow>(json)
+        if (!belongsToActiveUser(remote.userId)) return remote.updatedAtMs
+        val dao = programCycleDao ?: return remote.updatedAtMs
+        if (remote.deletedAtMs != null) {
+            dao.delete(remote.id)
+            return remote.updatedAtMs
+        }
+        val local = dao.get(remote.id)
+        if (local != null && !SyncRevision.laterSaveWins(local.updatedAtMs, remote.updatedAtMs)) {
+            return remote.updatedAtMs
+        }
+        dao.upsert(remote.toEntity())
+        return remote.updatedAtMs
+    }
+
+    private suspend fun applyMicroRoutineCheckin(json: String): Long {
+        val remote = decodeSync<RemoteMicroRoutineCheckinRow>(json)
+        if (!belongsToActiveUser(remote.userId)) return remote.updatedAtMs
+        val dao = microRoutineCheckinDao ?: return remote.updatedAtMs
+        if (remote.deletedAtMs != null) {
+            dao.delete(remote.id)
+            return remote.updatedAtMs
+        }
+        val local = dao.get(remote.id)
+        if (local != null && !SyncRevision.laterSaveWins(local.updatedAtMs, remote.updatedAtMs)) {
+            return remote.updatedAtMs
+        }
+        dao.upsert(remote.toEntity())
+        return remote.updatedAtMs
+    }
+
+    private suspend fun applyCapabilityBenchmark(json: String): Long {
+        val remote = decodeSync<RemoteCapabilityBenchmarkRow>(json)
+        if (!belongsToActiveUser(remote.userId)) return remote.updatedAtMs
+        val dao = capabilityBenchmarkDao ?: return remote.updatedAtMs
+        val cycleDao = programCycleDao
+        if (remote.deletedAtMs != null) {
+            dao.delete(remote.id)
+            return remote.updatedAtMs
+        }
+        if (cycleDao != null && cycleDao.get(remote.cycleId) == null) {
+            return remote.updatedAtMs
+        }
+        val local = dao.get(remote.id)
+        if (local != null && !SyncRevision.laterSaveWins(local.updatedAtMs, remote.updatedAtMs)) {
+            return remote.updatedAtMs
+        }
+        dao.upsert(remote.toEntity())
+        return remote.updatedAtMs
+    }
+
+    private fun belongsToActiveUser(rowUserId: String): Boolean {
+        val expected = activeUserId ?: return true
+        return rowUserId == expected
+    }
+
+    companion object {
+        const val MAX_OUTBOX_ATTEMPTS = 5
+        private const val TAG = "PT/Sync"
+        private const val BATCH_SIZE = 32
 
         // In SQLite's message for a foreign-key refusal on the framework driver and Robolectric.
-        const val FOREIGN_KEY = "FOREIGN KEY"
+        private const val FOREIGN_KEY = "FOREIGN KEY"
     }
 }

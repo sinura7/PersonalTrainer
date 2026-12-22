@@ -31,14 +31,23 @@ class FakeSyncRemote : SyncRemotePort {
         return store[type].orEmpty().filter { json -> matchesEq(type, json, column, value) }
     }
 
-    override suspend fun pullUpdatedSince(type: SyncEntityType, sinceUpdatedAtMs: Long): List<String> {
+    override suspend fun pullUpdatedSince(
+        type: SyncEntityType,
+        sinceUpdatedAtMs: Long,
+        userId: String?,
+    ): List<String> {
         return store[type].orEmpty()
             .filter { json ->
                 val updated = decodeUpdatedAt(type, json)
-                updated > sinceUpdatedAtMs
+                updated > sinceUpdatedAtMs && matchesUser(json, userId)
             }
             .sortedBy { decodeUpdatedAt(type, it) }
             .take(pullPageSize)
+    }
+
+    private fun matchesUser(json: String, userId: String?): Boolean {
+        if (userId.isNullOrBlank()) return true
+        return json.contains("\"user_id\":\"$userId\"") || json.contains("\"userId\":\"$userId\"")
     }
 
     fun seed(type: SyncEntityType, json: String) {
@@ -87,5 +96,11 @@ class FakeSyncRemote : SyncRemotePort {
             decodeSync<RemoteDisplayPrefsRow>(json).updatedAtMs
         SyncEntityType.ACCOUNT_PROFILE ->
             decodeSync<RemoteAccountProfileRow>(json).updatedAtMs
+        SyncEntityType.MICRO_ROUTINE_CHECKIN ->
+            decodeSync<RemoteMicroRoutineCheckinRow>(json).updatedAtMs
+        SyncEntityType.PROGRAM_CYCLE ->
+            decodeSync<RemoteProgramCycleRow>(json).updatedAtMs
+        SyncEntityType.CAPABILITY_BENCHMARK ->
+            decodeSync<RemoteCapabilityBenchmarkRow>(json).updatedAtMs
     }
 }

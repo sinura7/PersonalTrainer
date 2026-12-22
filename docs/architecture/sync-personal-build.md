@@ -13,7 +13,7 @@
 
 | Direction | Tables |
 |-----------|--------|
-| Push + pull | `activity_sessions`, `activity_blocks`, `activity_strength_sets`, `activity_cardio_intervals`, `activity_templates`, `schedule_rules`, `schedule_occurrences`, `routines`, `routine_exercises`, `custom_exercises`, `custom_exercise_muscles`, `bodyweight_entries`, `measurable_goals`, `coach_prefs`, `reminder_prefs`, `display_prefs`, `account_profiles` |
+| Push + pull | `activity_sessions`, `activity_blocks`, `activity_strength_sets`, `activity_cardio_intervals`, `activity_templates`, `schedule_rules`, `schedule_occurrences`, `routines`, `routine_exercises`, `custom_exercises`, `custom_exercise_muscles`, `bodyweight_entries`, `measurable_goals`, `coach_prefs`, `reminder_prefs`, `display_prefs`, `account_profiles`, `micro_routine_checkins`, `program_cycles`, `capability_benchmarks` |
 | Deferred | Built-in catalog seed (98 rows); display name / avatar profile fields (no UI yet) |
 
 ## Mechanics
@@ -50,6 +50,7 @@ Apply on the Temper Account project before multi-device testing:
 
 - [docs/supabase/packet-2-account-sync-ddl.sql](../supabase/packet-2-account-sync-ddl.sql) — custom exercises + bodyweight
 - [docs/supabase/packet-3-account-sync-ddl.sql](../supabase/packet-3-account-sync-ddl.sql) — goals + settings prefs (Packet 3)
+- [docs/supabase/phase-1-account-sync-ddl.sql](../supabase/phase-1-account-sync-ddl.sql) — Phase 1 tables. Committed here; not applied to the live project until the owner reviews it and RLS is checked.
 
 ## Deferred (needs product / later Phase 11+)
 

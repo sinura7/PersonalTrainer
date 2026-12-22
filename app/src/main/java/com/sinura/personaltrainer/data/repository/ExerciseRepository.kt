@@ -282,7 +282,9 @@ class ExerciseRepository(
 
     private suspend fun <T> writeExercise(block: suspend () -> T): T {
         val db = database
-        return if (db != null) db.withTransaction { block() } else block()
+        val result = if (db != null) db.withTransaction { block() } else block()
+        syncAuthoring?.requestSyncAfterCommit()
+        return result
     }
 }
 

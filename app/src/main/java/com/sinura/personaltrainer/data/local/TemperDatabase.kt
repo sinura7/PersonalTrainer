@@ -8,8 +8,11 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import com.sinura.personaltrainer.data.local.dao.GymDao
 import com.sinura.personaltrainer.data.local.dao.ActivityDao
 import com.sinura.personaltrainer.data.local.dao.BodyweightDao
+import com.sinura.personaltrainer.data.local.dao.CapabilityBenchmarkDao
 import com.sinura.personaltrainer.data.local.dao.GoalDao
+import com.sinura.personaltrainer.data.local.dao.MicroRoutineCheckinDao
 import com.sinura.personaltrainer.data.local.dao.PlannerDao
+import com.sinura.personaltrainer.data.local.dao.ProgramCycleDao
 import com.sinura.personaltrainer.data.local.dao.SyncDao
 import com.sinura.personaltrainer.data.local.dao.TrainingBlockDao
 import com.sinura.personaltrainer.data.local.entity.MeasurableGoalEntity
@@ -19,8 +22,11 @@ import com.sinura.personaltrainer.data.local.entity.ActivitySessionEntity
 import com.sinura.personaltrainer.data.local.entity.ActivityStrengthSetEntity
 import com.sinura.personaltrainer.data.local.entity.ActivityTemplateEntity
 import com.sinura.personaltrainer.data.local.entity.BodyweightEntryEntity
+import com.sinura.personaltrainer.data.local.entity.CapabilityBenchmarkEntity
 import com.sinura.personaltrainer.data.local.entity.ExerciseEntity
 import com.sinura.personaltrainer.data.local.entity.GymEntity
+import com.sinura.personaltrainer.data.local.entity.MicroRoutineCheckinEntity
+import com.sinura.personaltrainer.data.local.entity.ProgramCycleEntity
 import com.sinura.personaltrainer.data.local.entity.TrainingBlockEntity
 import com.sinura.personaltrainer.data.local.entity.ExerciseMuscleEntity
 import com.sinura.personaltrainer.data.local.entity.RoutineEntity
@@ -73,6 +79,9 @@ import com.sinura.personaltrainer.data.local.entity.WorkoutSessionEntity
         SyncOutboxEntity::class,
         SyncTableCursorEntity::class,
         SyncMetadataEntity::class,
+        MicroRoutineCheckinEntity::class,
+        ProgramCycleEntity::class,
+        CapabilityBenchmarkEntity::class,
     ],
     version = FoundationGeneration.VERSION,
     exportSchema = true,
@@ -85,6 +94,9 @@ abstract class TemperDatabase : AppRoomDatabase() {
     abstract fun goalDao(): GoalDao
     abstract fun syncDao(): SyncDao
     abstract fun gymDao(): GymDao
+    abstract fun microRoutineCheckinDao(): MicroRoutineCheckinDao
+    abstract fun programCycleDao(): ProgramCycleDao
+    abstract fun capabilityBenchmarkDao(): CapabilityBenchmarkDao
 
     companion object {
         private val gymSeedOnCreate = object : RoomDatabase.Callback() {
@@ -114,6 +126,7 @@ abstract class TemperDatabase : AppRoomDatabase() {
                     MIGRATION_TEMPER_5_6,
                     MIGRATION_TEMPER_6_7,
                     MIGRATION_TEMPER_7_8,
+                    MIGRATION_TEMPER_8_9,
                 )
                 .addCallback(gymSeedOnCreate)
                 .build()

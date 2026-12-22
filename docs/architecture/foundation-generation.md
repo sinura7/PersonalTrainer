@@ -31,6 +31,10 @@ This packet is the one authorized cutover from `TrainerDatabase` v2
    `activities` / `activityTemplates`. v1–v4 files still decode with
    empty `measurableGoals`. Live activities are excluded, same rule as
    unfinished workout sessions.
+5a. **Later additive bumps.** v7 → v8 added gyms. v8 → v9 (ADR-035) added
+   micro-routine check-ins, program cycles, and capability benchmarks.
+   Backup format is 7. `FoundationGeneration.FROZEN` stays true.
+
 6. **The signed development reset (P5.6)** requires an off-device export
    acknowledgement and irreversible copy. It integrity-checks and seeds
    `TemperDatabase` *before* deleting `personal_trainer.db` / WAL / SHM.

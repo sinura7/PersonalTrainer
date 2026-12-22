@@ -95,6 +95,9 @@ class SupabaseAccountAuth(
             SyncEntityType.REMINDER_PREFS,
             SyncEntityType.DISPLAY_PREFS,
             SyncEntityType.ACCOUNT_PROFILE,
+            SyncEntityType.CAPABILITY_BENCHMARK,
+            SyncEntityType.MICRO_ROUTINE_CHECKIN,
+            SyncEntityType.PROGRAM_CYCLE,
         )
         order.forEach { type -> rest.deleteAllRows(type.remoteTable, accessToken) }
     }

@@ -33,7 +33,7 @@ class TemperMigrationDeviceTest {
         }
         helper.runMigrationsAndValidate(
             DB,
-            8,
+            9,
             true,
             MIGRATION_TEMPER_1_2,
             MIGRATION_TEMPER_2_3,
@@ -42,6 +42,7 @@ class TemperMigrationDeviceTest {
             MIGRATION_TEMPER_5_6,
             MIGRATION_TEMPER_6_7,
             MIGRATION_TEMPER_7_8,
+            MIGRATION_TEMPER_8_9,
         ).use { db ->
             assertEquals(1, countOf(db, "workout_sessions"))
             assertEquals(0, countOf(db, "bodyweight_entries"))
@@ -50,6 +51,9 @@ class TemperMigrationDeviceTest {
             assertEquals(0, countOf(db, "schedule_occurrences"))
             assertEquals(0, countOf(db, "measurable_goals"))
             assertEquals(5, countOf(db, "gyms"))
+            assertEquals(0, countOf(db, "micro_routine_checkins"))
+            assertEquals(0, countOf(db, "program_cycles"))
+            assertEquals(0, countOf(db, "capability_benchmarks"))
             db.query("PRAGMA table_info('bodyweight_entries')").use { cursor ->
                 val names = mutableListOf<String>()
                 val nameCol = cursor.getColumnIndex("name")

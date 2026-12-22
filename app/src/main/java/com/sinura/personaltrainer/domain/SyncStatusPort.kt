@@ -10,6 +10,8 @@ data class SyncStatus(
     val lastError: String?,
     /** True while [AccountSyncGate.SYNC_PAUSED] holds: edits queue, but no pass runs. */
     val paused: Boolean = false,
+    /** Uploads set aside after repeated failures; they no longer block the queue. */
+    val quarantinedCount: Int = 0,
 )
 
 /**

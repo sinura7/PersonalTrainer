@@ -28,6 +28,20 @@ class RoutineRepository(
     private suspend fun notifyRoutinesSync() {
         syncAuthoring?.onRoutinesChanged()
     }
+
+    private suspend fun commitRoutines(block: suspend () -> Unit) {
+        val db = database
+        if (db != null) {
+            db.withTransaction {
+                block()
+                notifyRoutinesSync()
+            }
+        } else {
+            block()
+            notifyRoutinesSync()
+        }
+        syncAuthoring?.requestSyncAfterCommit()
+    }
     fun observeAllHealth(): Flow<DataHealth<List<Routine>>> = routineDao.observeAll().map { list ->
         list.map { it.toDomain() }
     }.observeHealth("routines")
@@ -118,8 +132,9 @@ class RoutineRepository(
                 check(db.scheduleDao().getAll() == command.pinsBefore)
                 db.scheduleDao().insertAll(command.pinsAfter)
             }
+            notifyRoutinesSync()
         }
-        notifyRoutinesSync()
+        syncAuthoring?.requestSyncAfterCommit()
     }
 
     /** How many routines exist. Cheaper than loading them all to ask whether any do. */
@@ -177,9 +192,10 @@ class RoutineRepository(
                     ),
                 )
             }
+            notifyRoutinesSync()
             AuxiliaryRoutinePreparation(id = routine.id, created = true)
         }
-        if (prepared.created) notifyRoutinesSync()
+        if (prepared.created) syncAuthoring?.requestSyncAfterCommit()
         return prepared.id
     }
 
@@ -194,36 +210,40 @@ class RoutineRepository(
             updatedAt = now,
             exercises = emptyList(),
         )
-        routineDao.upsertRoutine(routine.toEntity())
-        notifyRoutinesSync()
+        commitRoutines {
+            routineDao.upsertRoutine(routine.toEntity())
+        }
         return routine
     }
 
     suspend fun updateDetails(id: String, name: String, notes: String) {
         val existing = routineDao.getById(id)?.routine ?: return
-        routineDao.updateRoutine(
-            existing.copy(
-                name = name.trim().ifBlank { existing.name },
-                notes = notes.trim(),
-                updatedAt = System.currentTimeMillis(),
-            ),
-        )
-        notifyRoutinesSync()
+        commitRoutines {
+            routineDao.updateRoutine(
+                existing.copy(
+                    name = name.trim().ifBlank { existing.name },
+                    notes = notes.trim(),
+                    updatedAt = System.currentTimeMillis(),
+                ),
+            )
+        }
     }
 
     suspend fun delete(id: String) {
         val beforeDelete = routineDao.getById(id)
-        syncAuthoring?.onRoutineDeleted(beforeDelete)
         val db = database
         val plannerRepo = planner
         if (db != null && plannerRepo != null) {
             db.withTransaction {
+                syncAuthoring?.onRoutineDeleted(beforeDelete)
                 plannerRepo.onRoutineDeleted(id)
                 routineDao.deleteRoutine(id)
             }
         } else {
+            syncAuthoring?.onRoutineDeleted(beforeDelete)
             routineDao.deleteRoutine(id)
         }
+        syncAuthoring?.requestSyncAfterCommit()
     }
 
     suspend fun addExercise(
@@ -313,9 +333,10 @@ class RoutineRepository(
         if (routine.items.any { it.exercise.id == replacement.id }) {
             return "${replacement.name} is already in this routine."
         }
-        routineDao.upsertRoutineExercise(current.item.copy(exerciseId = replacement.id, targetWeightKg = null))
-        touch(routineId)
-        notifyRoutinesSync()
+        commitRoutines {
+            routineDao.upsertRoutineExercise(current.item.copy(exerciseId = replacement.id, targetWeightKg = null))
+            touch(routineId)
+        }
         return null
     }
 
@@ -331,34 +352,36 @@ class RoutineRepository(
     ) {
         val current = routineDao.getById(routineId)?.items?.firstOrNull { it.item.id == itemId } ?: return
         val hold = current.item.targetSeconds != null || targetSeconds != null
-        routineDao.upsertRoutineExercise(
-            current.item.copy(
-                targetSets = targetSets.coerceAtLeast(1),
-                targetReps = if (hold) HoldWork.HOLD_REPS_PLACEHOLDER else targetReps.coerceAtLeast(1),
-                targetWeightKg = targetWeightKg?.takeIf { it > 0.0 },
-                restSeconds = restSeconds.coerceAtLeast(0),
-                targetSeconds = if (hold) {
-                    HoldWork.countdownSeconds(targetSeconds ?: current.item.targetSeconds)
-                } else {
-                    null
-                },
-                targetSecondsMax = if (hold) targetSecondsMax else null,
-            ),
-        )
-        touch(routineId)
-        notifyRoutinesSync()
+        commitRoutines {
+            routineDao.upsertRoutineExercise(
+                current.item.copy(
+                    targetSets = targetSets.coerceAtLeast(1),
+                    targetReps = if (hold) HoldWork.HOLD_REPS_PLACEHOLDER else targetReps.coerceAtLeast(1),
+                    targetWeightKg = targetWeightKg?.takeIf { it > 0.0 },
+                    restSeconds = restSeconds.coerceAtLeast(0),
+                    targetSeconds = if (hold) {
+                        HoldWork.countdownSeconds(targetSeconds ?: current.item.targetSeconds)
+                    } else {
+                        null
+                    },
+                    targetSecondsMax = if (hold) targetSecondsMax else null,
+                ),
+            )
+            touch(routineId)
+        }
     }
 
     suspend fun removeExercise(itemId: String, routineId: String) {
-        val current = routineDao.getById(routineId)
-        val removed = current?.items?.firstOrNull { it.item.id == itemId }?.item
-        routineDao.deleteRoutineExercise(itemId)
-        touch(routineId)
-        val routineUpdatedAt = routineDao.getById(routineId)?.routine?.updatedAt ?: System.currentTimeMillis()
-        if (removed != null) {
-            syncAuthoring?.onRoutineExerciseRemoved(removed, routineUpdatedAt)
+        commitRoutines {
+            val current = routineDao.getById(routineId)
+            val removed = current?.items?.firstOrNull { it.item.id == itemId }?.item
+            routineDao.deleteRoutineExercise(itemId)
+            touch(routineId)
+            val routineUpdatedAt = routineDao.getById(routineId)?.routine?.updatedAt ?: System.currentTimeMillis()
+            if (removed != null) {
+                syncAuthoring?.onRoutineExerciseRemoved(removed, routineUpdatedAt)
+            }
         }
-        notifyRoutinesSync()
     }
 
     suspend fun moveExercise(routineId: String, itemId: String, direction: Int) {
@@ -381,7 +404,9 @@ class RoutineRepository(
 
     private suspend fun <T> writeRoutine(block: suspend () -> T): T {
         val db = database
-        return if (db != null) db.withTransaction { block() } else block()
+        val result = if (db != null) db.withTransaction { block() } else block()
+        syncAuthoring?.requestSyncAfterCommit()
+        return result
     }
 
     private suspend fun touch(routineId: String) {

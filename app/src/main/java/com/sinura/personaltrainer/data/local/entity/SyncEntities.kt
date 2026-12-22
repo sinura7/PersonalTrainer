@@ -18,6 +18,8 @@ data class SyncOutboxEntity(
     val createdAtMs: Long,
     val attempts: Int,
     val lastError: String?,
+    /** Set when this row exceeded the retry cap and was taken out of the live queue. */
+    val quarantinedAtMs: Long? = null,
 )
 
 @Entity(tableName = "sync_table_cursors")
@@ -32,6 +34,8 @@ data class SyncMetadataEntity(
     @PrimaryKey val id: Int = SINGLETON_ID,
     val lastSuccessAtMs: Long?,
     val lastError: String?,
+    /** Signed-in Temper Account uid, kept so outbox writes bind before the session loads. */
+    val enrolledUserId: String? = null,
 ) {
     companion object {
         const val SINGLETON_ID = 0

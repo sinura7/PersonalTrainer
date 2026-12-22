@@ -42,7 +42,7 @@ import java.security.MessageDigest
  */
 object RestoreWitness {
     /** Bumped whenever the projection changes shape; a mismatched prefix is "not decidable". */
-    const val VERSION = "w1"
+    const val VERSION = "w2"
 
     fun of(document: BackupDocument): String {
         val digest = MessageDigest.getInstance("SHA-256")
@@ -72,6 +72,7 @@ object RestoreWitness {
             writeTemplates(json, document)
             writePlanner(json, document)
             writeGoals(json, document)
+            writePhase1(json, document)
             json.endObject()
         }
         return out.toString()
@@ -416,6 +417,64 @@ object RestoreWitness {
             json.num("offsetSeconds", row.offsetSeconds)
             json.num("localEpochDay", row.localEpochDay)
             json.bool("paused", row.paused)
+            json.num("createdAtMs", row.createdAtMs)
+            json.num("updatedAtMs", row.updatedAtMs)
+            json.endObject()
+        }
+        json.endArray()
+    }
+
+    private fun writePhase1(json: JsonWriter, document: BackupDocument) {
+        json.name("microRoutineCheckins").beginArray()
+        document.microRoutineCheckins.sortedBy { it.id }.forEach { row ->
+            json.beginObject()
+            json.str("id", row.id)
+            json.num("localEpochDay", row.localEpochDay)
+            json.str("slot", row.slot)
+            json.str("status", row.status)
+            json.str("completedItemsJson", row.completedItemsJson)
+            json.str("zoneId", row.zoneId)
+            json.num("offsetSeconds", row.offsetSeconds)
+            json.num("createdAtMs", row.createdAtMs)
+            json.num("updatedAtMs", row.updatedAtMs)
+            json.endObject()
+        }
+        json.endArray()
+        json.name("programCycles").beginArray()
+        document.programCycles.sortedBy { it.id }.forEach { row ->
+            json.beginObject()
+            json.str("id", row.id)
+            json.str("name", row.name)
+            json.str("splitKind", row.splitKind)
+            json.num("startEpochDay", row.startEpochDay)
+            json.num("weeks", row.weeks)
+            json.num("currentWeek", row.currentWeek)
+            json.num("blockIndex", row.blockIndex)
+            json.bool("isDeload", row.isDeload)
+            json.str("historyScope", row.historyScope)
+            json.str("gymId", row.gymId)
+            json.str("status", row.status)
+            json.num("createdAtMs", row.createdAtMs)
+            json.num("updatedAtMs", row.updatedAtMs)
+            json.endObject()
+        }
+        json.endArray()
+        json.name("capabilityBenchmarks").beginArray()
+        document.capabilityBenchmarks.sortedBy { it.id }.forEach { row ->
+            json.beginObject()
+            json.str("id", row.id)
+            json.str("cycleId", row.cycleId)
+            json.str("weekKind", row.weekKind)
+            json.num("localEpochDay", row.localEpochDay)
+            json.num("squatDepthControl", row.squatDepthControl)
+            json.num("kneeComfortUnderLoad", row.kneeComfortUnderLoad)
+            json.num("lowerBackHoldLoad", row.lowerBackHoldLoad)
+            json.num("singleLegRdlBalance", row.singleLegRdlBalance)
+            json.num("deadHangSeconds", row.deadHangSeconds)
+            json.num("coreHoldSeconds", row.coreHoldSeconds)
+            json.num("rptTopSetKg", row.rptTopSetKg)
+            json.num("rptTopSetReps", row.rptTopSetReps)
+            json.str("notes", row.notes)
             json.num("createdAtMs", row.createdAtMs)
             json.num("updatedAtMs", row.updatedAtMs)
             json.endObject()

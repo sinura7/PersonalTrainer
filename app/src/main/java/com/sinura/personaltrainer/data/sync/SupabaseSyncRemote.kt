@@ -17,13 +17,18 @@ class SupabaseSyncRemote(
         upsert(type, payloadJson)
     }
 
-    override suspend fun pullUpdatedSince(type: SyncEntityType, sinceUpdatedAtMs: Long): List<String> {
+    override suspend fun pullUpdatedSince(
+        type: SyncEntityType,
+        sinceUpdatedAtMs: Long,
+        userId: String?,
+    ): List<String> {
         val token = accessToken() ?: error("Not signed in")
         val body = rest.getUpdatedSince(
             table = type.remoteTable,
             updatedColumn = UPDATED_COLUMN,
             sinceMs = sinceUpdatedAtMs,
             accessToken = token,
+            userId = userId,
         )
         return decodeRows(body)
     }

@@ -10,8 +10,11 @@ object NoOpSyncRemote : SyncRemotePort {
     override suspend fun tombstone(type: SyncEntityType, payloadJson: String) =
         error("Sync is not configured")
 
-    override suspend fun pullUpdatedSince(type: SyncEntityType, sinceUpdatedAtMs: Long): List<String> =
-        emptyList()
+    override suspend fun pullUpdatedSince(
+        type: SyncEntityType,
+        sinceUpdatedAtMs: Long,
+        userId: String?,
+    ): List<String> = emptyList()
 
     override suspend fun fetchEq(type: SyncEntityType, column: String, value: String): List<String> =
         emptyList()

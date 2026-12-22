@@ -391,6 +391,29 @@ object BackupValidator {
             }
         }
 
+        if (document.version >= 7) {
+            document.microRoutineCheckins.forEach { row ->
+                if (isBlank(row.id)) return invalid("a micro-routine check-in is missing its id")
+                if (row.slot != "MORNING" && row.slot != "EVENING") {
+                    return invalid("a micro-routine check-in has an unknown slot")
+                }
+            }
+            val cycleIds = document.programCycles.mapTo(HashSet()) { it.id }
+            document.programCycles.forEach { cycle ->
+                if (isBlank(cycle.id)) return invalid("a program cycle is missing its id")
+                if (cycle.weeks != 12) return invalid("a program cycle is not twelve weeks")
+            }
+            document.capabilityBenchmarks.forEach { row ->
+                if (isBlank(row.id)) return invalid("a capability check is missing its id")
+                if (row.cycleId !in cycleIds) {
+                    return invalid("a capability check names a cycle this backup does not contain")
+                }
+                if (row.weekKind != "BASELINE" && row.weekKind != "WEEK_12") {
+                    return invalid("a capability check has an unknown week")
+                }
+            }
+        }
+
         if (document.version >= 6) {
             if (document.gyms.isEmpty()) {
                 return invalid("a v6 backup must include at least one gym")

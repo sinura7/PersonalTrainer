@@ -16,4 +16,11 @@ object SyncRevision {
      */
     fun recordedWeighInBeatsDelete(recordedAtMs: Long, deletedAtMs: Long): Boolean =
         recordedAtMs > deletedAtMs
+
+    /**
+     * Later save wins. Used for Phase 1 rows and any table whose conflict
+     * rule is the save clock alone (ADR-031 decision 4).
+     */
+    fun laterSaveWins(localUpdatedAtMs: Long, remoteUpdatedAtMs: Long): Boolean =
+        remoteUpdatedAtMs > localUpdatedAtMs
 }
