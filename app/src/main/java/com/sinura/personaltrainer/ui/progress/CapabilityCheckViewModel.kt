@@ -26,6 +26,7 @@ data class CapabilityCheckUi(
     val comparison: CapabilityCompareResult,
     val saving: Boolean = false,
     val error: String? = null,
+    val ready: Boolean = false,
 )
 
 class CapabilityCheckViewModel @JvmOverloads constructor(
@@ -51,6 +52,7 @@ class CapabilityCheckViewModel @JvmOverloads constructor(
             comparison = CapabilityComparison.compare(baseline, week12),
             saving = busy,
             error = message,
+            ready = true,
         )
     }.stateIn(
         viewModelScope,
@@ -60,6 +62,7 @@ class CapabilityCheckViewModel @JvmOverloads constructor(
             baseline = null,
             week12 = null,
             comparison = CapabilityComparison.compare(null, null),
+            ready = false,
         ),
     )
 
