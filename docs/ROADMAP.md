@@ -20,6 +20,10 @@
 > image fallback. Room stays v9. Account sync stays paused. This packet
 > does not publish a phone build.
 >
+> 22 Dec 2026 — Catalog v11 and the Kinobody 12-week A/B seed add Hyper Pro,
+> slant-board, and longevity lifts plus Allen's locked-in preset. Room stays
+> v9. Account sync stays paused. This packet does not publish a phone build.
+>
 > 22 Dec 2026 — Phase 3 Plan layout: day rows name Kinobody A or B and
 > Zone 2, deload weeks mark strength rows, a pending review hides the
 > empty-week card, and Home swaps use a short name plus a gym chip.

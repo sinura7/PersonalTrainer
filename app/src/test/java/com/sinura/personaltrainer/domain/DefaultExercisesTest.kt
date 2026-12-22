@@ -16,11 +16,12 @@ import org.junit.Test
 class DefaultExercisesTest {
 
     @Test
-    fun catalogHasExactly143EntriesAtVersion10() {
+    fun catalogHasExactly157EntriesAtVersion11() {
         // Batch 1 (37) + batch 2 (33) + batch 3 (28) + batch 4 (3) + batch 5 (28 Hyper Pro)
-        // + batch 6 (6 paste-corpus holds) + batch 7 (8 floor Extra stretches).
-        assertEquals(143, DefaultExercises.catalog().size)
-        assertEquals(10, DefaultExercises.CATALOG_VERSION)
+        // + batch 6 (6 paste-corpus holds) + batch 7 (8 floor Extra stretches)
+        // + batch 8 (14 Kinobody longevity / slant-board / Hyper Pro extras).
+        assertEquals(157, DefaultExercises.catalog().size)
+        assertEquals(11, DefaultExercises.CATALOG_VERSION)
     }
 
     @Test
@@ -37,11 +38,18 @@ class DefaultExercisesTest {
     @Test
     fun hyperProBatchIsTheOfficialTwentyEight() {
         val hyper = DefaultExercises.catalog().filter { it.equipment == EquipmentType.HYPER_PRO }
-        assertEquals(OFFICIAL_HYPER_PRO_NAMES.size, hyper.size)
-        assertEquals(OFFICIAL_HYPER_PRO_NAMES, hyper.map { it.name })
+        assertEquals(OFFICIAL_HYPER_PRO_NAMES, hyper.take(OFFICIAL_HYPER_PRO_NAMES.size).map { it.name })
         hyper.forEach { seed ->
             assertTrue(seed.id.startsWith("ex-hyper-pro-"))
         }
+        val extras = hyper.drop(OFFICIAL_HYPER_PRO_NAMES.size).map { it.id }
+        assertEquals(
+            listOf(
+                "ex-hyper-pro-45-degree-back-extension-hold",
+                "ex-hyper-pro-ql-side-bend",
+            ),
+            extras,
+        )
     }
 
     @Test
@@ -262,11 +270,11 @@ class DefaultExercisesTest {
             "ex-close-grip-bench-press", "ex-plank", "ex-hanging-leg-raise", "ex-cable-crunch",
         )
 
-        /** The plan's per-bucket totals for the 143-lift catalog. */
+        /** The plan's per-bucket totals for the 157-lift catalog. */
         val BUCKET_COUNTS = mapOf(
-            "Chest" to 15, "Back" to 22, "Hinge" to 9, "Shoulders" to 15, "Biceps" to 9,
-            "Triceps" to 8, "Quads" to 20, "Hamstrings" to 11, "Glutes" to 11, "Calves" to 7,
-            "Core" to 16,
+            "Chest" to 15, "Back" to 22, "Hinge" to 11, "Shoulders" to 15, "Biceps" to 9,
+            "Triceps" to 8, "Quads" to 23, "Hamstrings" to 11, "Glutes" to 11, "Calves" to 11,
+            "Core" to 21,
         )
 
         val BUCKETS: Map<String, List<String>> = mapOf(
@@ -295,6 +303,7 @@ class DefaultExercisesTest {
                 "ex-sumo-deadlift", "ex-kettlebell-swing", "ex-back-extension",
                 "ex-hyper-pro-45-degree-back-extension", "ex-hyper-pro-90-degree-back-extension",
                 "ex-hyper-pro-reverse-hyper", "ex-hyper-pro-ql-raise",
+                "ex-hyper-pro-45-degree-back-extension-hold", "ex-hyper-pro-ql-side-bend",
             ),
             "Shoulders" to listOf(
                 "ex-overhead-press", "ex-seated-dumbbell-press", "ex-lateral-raise", "ex-face-pull",
@@ -324,6 +333,8 @@ class DefaultExercisesTest {
                 "ex-hyper-pro-kot-squat", "ex-hyper-pro-leg-extension",
                 "ex-hyper-pro-reverse-nordic",
                 "ex-wall-sit", "ex-deep-squat-hold", "ex-couch-stretch",
+                "ex-slant-board-patrick-step-up", "ex-slant-board-atg-split-squat",
+                "ex-heel-elevated-atg-split-squat",
             ),
             "Hamstrings" to listOf(
                 "ex-romanian-deadlift", "ex-leg-curl",
@@ -343,6 +354,8 @@ class DefaultExercisesTest {
                 "ex-standing-calf-raise",
                 "ex-seated-calf-raise", "ex-leg-press-calf-raise", "ex-single-leg-calf-raise",
                 "ex-hyper-pro-calf-stretch", "ex-calf-stretch", "ex-ankle-rocks",
+                "ex-slant-board-soleus-raise", "ex-slant-board-tibialis-raise",
+                "ex-heel-elevated-soleus-raise", "ex-heel-elevated-tibialis-raise",
             ),
             "Core" to listOf(
                 "ex-plank", "ex-hanging-leg-raise", "ex-cable-crunch",
@@ -351,6 +364,8 @@ class DefaultExercisesTest {
                 "ex-hyper-pro-ghd-sit-up", "ex-hyper-pro-leg-raise",
                 "ex-hyper-pro-russian-twist", "ex-hyper-pro-sit-up",
                 "ex-hyper-pro-woodchop", "ex-floor-woodchop",
+                "ex-copenhagen-plank-short-lever", "ex-copenhagen-plank-full-lever",
+                "ex-suitcase-carry", "ex-banded-pallof-press", "ex-cable-pallof-press",
             ),
         )
     }
