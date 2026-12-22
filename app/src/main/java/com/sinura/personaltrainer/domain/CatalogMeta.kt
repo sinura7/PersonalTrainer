@@ -171,6 +171,20 @@ object CatalogMeta {
         meta("ex-ankle-rocks", 835, setOf("ankle rocks", "ankle mobility")),
         meta("ex-joint-circles", 840, setOf("cars", "joint circles", "articular rotations", "controlled articular rotations")),
         meta("ex-hamstring-stretch", 845, setOf("hamstring stretch", "floor hamstring")),
+        meta("ex-hyper-pro-45-degree-back-extension-hold", 850, setOf("hp back extension hold", "hyper hold")),
+        meta("ex-hyper-pro-ql-side-bend", 855, setOf("ql side bend", "hp ql")),
+        meta("ex-slant-board-patrick-step-up", 860, setOf("patrick step", "patrick step-up", "slant board step up")),
+        meta("ex-slant-board-atg-split-squat", 865, setOf("atg split squat", "slant board split squat")),
+        meta("ex-heel-elevated-atg-split-squat", 870, setOf("heel elevated atg", "wedge split squat")),
+        meta("ex-slant-board-soleus-raise", 875, setOf("slant soleus", "bent knee calf")),
+        meta("ex-slant-board-tibialis-raise", 880, setOf("slant tibialis", "tib raise")),
+        meta("ex-heel-elevated-soleus-raise", 885, setOf("heel elevated soleus", "seated soleus")),
+        meta("ex-heel-elevated-tibialis-raise", 890, setOf("heel elevated tibialis")),
+        meta("ex-copenhagen-plank-short-lever", 895, setOf("copenhagen short", "short lever copenhagen")),
+        meta("ex-copenhagen-plank-full-lever", 900, setOf("copenhagen full", "full lever copenhagen")),
+        meta("ex-suitcase-carry", 905, setOf("suitcase walk", "single arm carry")),
+        meta("ex-banded-pallof-press", 910, setOf("band pallof", "pallof")),
+        meta("ex-cable-pallof-press", 915, setOf("cable pallof", "pallof press")),
     )
 
     /** Display order among built-ins; customs sort last. */

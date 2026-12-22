@@ -10,7 +10,7 @@ class UnloadedLoadTest {
     @Test
     fun catalogNamesThatAllowZeroAreExactlyTheSeedRows() {
         assertEquals(ZERO_WEIGHT_CATALOG, UnloadedLoad.names())
-        assertEquals(64, UnloadedLoad.catalog().size)
+        assertEquals(76, UnloadedLoad.catalog().size)
         assertTrue("Walking Lunge" in ZERO_WEIGHT_CATALOG)
         assertTrue("Reverse Lunge" in ZERO_WEIGHT_CATALOG)
         assertTrue("Bulgarian Split Squat" in ZERO_WEIGHT_CATALOG)
@@ -207,6 +207,18 @@ class UnloadedLoadTest {
             "Ankle Rocks",
             "Joint Circles",
             "Hamstring Stretch",
+            "Hyper Pro 45-Degree Back Extension Hold",
+            "Hyper Pro QL Side Bend",
+            "Slant-Board Patrick Step-Up",
+            "Slant-Board ATG Split Squat",
+            "Heel-Elevated ATG Split Squat",
+            "Slant-Board Soleus Raise",
+            "Slant-Board Tibialis Raise",
+            "Heel-Elevated Soleus Raise",
+            "Heel-Elevated Tibialis Raise",
+            "Copenhagen Plank Short-Lever",
+            "Copenhagen Plank Full-Lever",
+            "Banded Pallof Press",
         )
     }
 }

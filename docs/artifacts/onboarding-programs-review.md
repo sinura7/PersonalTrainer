@@ -7417,7 +7417,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Plank | Bodyweight | 3 × 12 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 1 day · Resilience → Full Body
 
@@ -7465,7 +7465,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
 | 2 | Dip | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 10 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 2 days · Muscle → Full Body
 
@@ -7487,7 +7487,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
 | 2 | Dip | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 10 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 2 days · Athletic → Full Body
 
@@ -7500,7 +7500,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Plank | Bodyweight | 3 × 12 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
 **Full Body B**
 
@@ -7509,7 +7509,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
 | 2 | Dip | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 10 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 2 days · Resilience → Full Body
 
@@ -7531,7 +7531,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
 | 2 | Dip | Bodyweight | 3 × 8 | 120s |
 | 3 | Inverted Row | Bodyweight | 3 × 10 | 90s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 10 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 2 days · General → Full Body
 
@@ -7553,7 +7553,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
 | 2 | Dip | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 10 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 3 days · Strength → Full Body
 
@@ -7575,7 +7575,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
 | 2 | Dip | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 10 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 3 days · Muscle → Full Body
 
@@ -7597,7 +7597,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
 | 2 | Dip | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 10 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 3 days · Athletic → Full Body
 
@@ -7610,7 +7610,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Plank | Bodyweight | 3 × 12 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
 **Full Body B**
 
@@ -7619,7 +7619,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
 | 2 | Dip | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 10 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 3 days · Resilience → Full Body
 
@@ -7641,7 +7641,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
 | 2 | Dip | Bodyweight | 3 × 8 | 120s |
 | 3 | Inverted Row | Bodyweight | 3 × 10 | 90s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 10 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 3 days · General → Full Body
 
@@ -7663,7 +7663,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
 | 2 | Dip | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 10 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 4 days · Strength → Upper / Lower
 
@@ -7684,8 +7684,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 3 × 10 | 90s |
-| 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 4 days · Muscle → Upper / Lower
 
@@ -7706,7 +7706,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 3 × 10 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 4 days · Athletic → Upper / Lower
@@ -7728,8 +7728,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 3 × 10 | 90s |
-| 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 4 days · Resilience → Upper / Lower
 
@@ -7772,7 +7772,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 3 × 10 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 5 days · Strength → Upper / Lower
@@ -7794,8 +7794,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 3 × 10 | 90s |
-| 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 5 days · Muscle → Upper / Lower
 
@@ -7816,7 +7816,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 3 × 10 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 5 days · Athletic → Upper / Lower
@@ -7838,8 +7838,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 3 × 10 | 90s |
-| 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 5 days · Resilience → Upper / Lower
 
@@ -7882,7 +7882,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 3 × 10 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 6 days · Strength → Upper / Lower
@@ -7904,8 +7904,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 3 × 10 | 90s |
-| 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 6 days · Muscle → Upper / Lower
 
@@ -7926,7 +7926,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 3 × 10 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 6 days · Athletic → Upper / Lower
@@ -7948,8 +7948,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 3 × 10 | 90s |
-| 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 6 days · Resilience → Upper / Lower
 
@@ -7992,7 +7992,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 3 × 10 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 7 days · Strength → Upper / Lower
@@ -8014,8 +8014,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 3 × 10 | 90s |
-| 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 7 days · Muscle → Upper / Lower
 
@@ -8036,7 +8036,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 3 × 10 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 7 days · Athletic → Upper / Lower
@@ -8058,8 +8058,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 3 × 10 | 90s |
-| 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 7 days · Resilience → Upper / Lower
 
@@ -8102,7 +8102,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 3 × 10 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
 ### On and off · 1 day · Strength → Full Body
@@ -8144,8 +8144,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 4 × 5 | 150s |
 | 2 | Push-Up | Bodyweight | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Plank | Bodyweight | 3 × 12 | 90s |
-| 5 | Wall Sit | Bodyweight | 3 × 11 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 5 | Plank | Bodyweight | 3 × 12 | 90s |
 
 ### On and off · 1 day · Resilience → Full Body
 
@@ -8196,7 +8196,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Back Extension | Bodyweight | 4 × 5 | 180s |
 | 2 | Dip | Bodyweight | 4 × 5 | 180s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 3 × 11 | 90s |
 
 ### On and off · 2 days · Muscle → Full Body
@@ -8220,7 +8220,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Back Extension | Bodyweight | 4 × 8 | 90s |
 | 2 | Dip | Bodyweight | 4 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 60s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 5 | Doorway Chest Stretch | Bodyweight | 3 × 12 | 60s |
 
 ### On and off · 2 days · Athletic → Full Body
@@ -8234,8 +8234,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 4 × 5 | 150s |
 | 2 | Push-Up | Bodyweight | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Plank | Bodyweight | 3 × 12 | 90s |
-| 5 | Wall Sit | Bodyweight | 3 × 11 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 5 | Plank | Bodyweight | 3 × 12 | 90s |
 
 **Full Body B**
 
@@ -8244,8 +8244,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Back Extension | Bodyweight | 4 × 5 | 150s |
 | 2 | Dip | Bodyweight | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 90s |
-| 5 | Plank | Bodyweight | 3 × 12 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 5 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 
 ### On and off · 2 days · Resilience → Full Body
 
@@ -8268,7 +8268,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Back Extension | Bodyweight | 4 × 8 | 90s |
 | 2 | Dip | Bodyweight | 4 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 60s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 5 | Decline Sit-Up | Bodyweight | 3 × 10 | 60s |
 
 ### On and off · 2 days · General → Full Body
@@ -8292,7 +8292,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Back Extension | Bodyweight | 4 × 6 | 120s |
 | 2 | Dip | Bodyweight | 4 × 6 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 60s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 60s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 60s |
 | 5 | Doorway Chest Stretch | Bodyweight | 3 × 12 | 60s |
 
 ### On and off · 3 days · Strength → Full Body
@@ -8316,7 +8316,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Back Extension | Bodyweight | 3 × 5 | 180s |
 | 2 | Dip | Bodyweight | 3 × 5 | 180s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 3 × 11 | 90s |
 
 ### On and off · 3 days · Muscle → Full Body
@@ -8340,7 +8340,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Back Extension | Bodyweight | 3 × 8 | 90s |
 | 2 | Dip | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 60s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 5 | Doorway Chest Stretch | Bodyweight | 3 × 12 | 60s |
 
 ### On and off · 3 days · Athletic → Full Body
@@ -8354,8 +8354,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 150s |
 | 2 | Push-Up | Bodyweight | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Plank | Bodyweight | 3 × 12 | 90s |
-| 5 | Wall Sit | Bodyweight | 3 × 11 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 5 | Plank | Bodyweight | 3 × 12 | 90s |
 
 **Full Body B**
 
@@ -8364,8 +8364,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Back Extension | Bodyweight | 3 × 5 | 150s |
 | 2 | Dip | Bodyweight | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 90s |
-| 5 | Plank | Bodyweight | 3 × 12 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 5 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 
 ### On and off · 3 days · Resilience → Full Body
 
@@ -8388,7 +8388,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Back Extension | Bodyweight | 3 × 8 | 90s |
 | 2 | Dip | Bodyweight | 3 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 60s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 5 | Decline Sit-Up | Bodyweight | 3 × 10 | 60s |
 
 ### On and off · 3 days · General → Full Body
@@ -8412,7 +8412,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Back Extension | Bodyweight | 3 × 6 | 120s |
 | 2 | Dip | Bodyweight | 3 × 6 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 60s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 60s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 60s |
 | 5 | Doorway Chest Stretch | Bodyweight | 3 × 12 | 60s |
 
 ### On and off · 4 days · Strength → Upper / Lower
@@ -8435,9 +8435,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 180s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 3 × 11 | 90s |
-| 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
-| 5 | Single-Leg Calf Raise | Bodyweight | 3 × 9 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
+| 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
 ### On and off · 4 days · Muscle → Upper / Lower
 
@@ -8459,7 +8459,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 3 × 11 | 60s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 10 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 10 | 60s |
 
@@ -8483,9 +8483,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 150s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 3 × 11 | 90s |
-| 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
-| 5 | Plank | Bodyweight | 3 × 12 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
+| 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
 ### On and off · 4 days · Resilience → Upper / Lower
 
@@ -8531,7 +8531,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 3 × 11 | 60s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 9 | 60s |
 
@@ -8555,9 +8555,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 180s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 3 × 11 | 90s |
-| 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
-| 5 | Single-Leg Calf Raise | Bodyweight | 3 × 9 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
+| 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
 ### On and off · 5 days · Muscle → Upper / Lower
 
@@ -8579,7 +8579,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 3 × 11 | 60s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 10 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 10 | 60s |
 
@@ -8603,9 +8603,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 150s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 3 × 11 | 90s |
-| 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
-| 5 | Plank | Bodyweight | 3 × 12 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
+| 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
 ### On and off · 5 days · Resilience → Upper / Lower
 
@@ -8651,7 +8651,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 3 × 11 | 60s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 9 | 60s |
 
@@ -8675,9 +8675,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 180s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 2 × 11 | 90s |
-| 4 | Back Extension | Bodyweight | 2 × 9 | 90s |
-| 5 | Single-Leg Calf Raise | Bodyweight | 2 × 9 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 2 × 9 | 90s |
+| 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
 
 ### On and off · 6 days · Muscle → Upper / Lower
 
@@ -8699,7 +8699,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 2 × 11 | 60s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 10 | 60s |
 | 4 | Back Extension | Bodyweight | 2 × 10 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 10 | 60s |
 
@@ -8723,9 +8723,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 150s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 2 × 11 | 90s |
-| 4 | Back Extension | Bodyweight | 2 × 9 | 90s |
-| 5 | Plank | Bodyweight | 2 × 12 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 2 × 9 | 90s |
+| 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
 
 ### On and off · 6 days · Resilience → Upper / Lower
 
@@ -8771,7 +8771,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 2 × 11 | 60s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 60s |
 | 4 | Back Extension | Bodyweight | 2 × 9 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 9 | 60s |
 
@@ -8795,9 +8795,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 180s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 2 × 11 | 90s |
-| 4 | Back Extension | Bodyweight | 2 × 9 | 90s |
-| 5 | Single-Leg Calf Raise | Bodyweight | 2 × 9 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 2 × 9 | 90s |
+| 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
 
 ### On and off · 7 days · Muscle → Upper / Lower
 
@@ -8819,7 +8819,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 2 × 11 | 60s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 10 | 60s |
 | 4 | Back Extension | Bodyweight | 2 × 10 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 10 | 60s |
 
@@ -8843,9 +8843,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 150s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 2 × 11 | 90s |
-| 4 | Back Extension | Bodyweight | 2 × 9 | 90s |
-| 5 | Plank | Bodyweight | 2 × 12 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 2 × 9 | 90s |
+| 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
 
 ### On and off · 7 days · Resilience → Upper / Lower
 
@@ -8891,7 +8891,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 2 × 11 | 60s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 60s |
 | 4 | Back Extension | Bodyweight | 2 × 9 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 9 | 60s |
 
@@ -8936,9 +8936,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 4 × 5 | 150s |
 | 2 | Push-Up | Bodyweight | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Plank | Bodyweight | 3 × 12 | 90s |
-| 5 | Wall Sit | Bodyweight | 3 × 11 | 90s |
-| 6 | Diamond Push-Up | Bodyweight | 3 × 11 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 5 | Plank | Bodyweight | 3 × 12 | 90s |
+| 6 | Wall Sit | Bodyweight | 3 × 11 | 90s |
 
 ### Training regularly · 1 day · Resilience → Full Body
 
@@ -8992,7 +8992,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Back Extension | Bodyweight | 4 × 5 | 180s |
 | 2 | Dip | Bodyweight | 4 × 5 | 180s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 3 × 11 | 90s |
 | 6 | Plank | Bodyweight | 3 × 12 | 90s |
 
@@ -9018,7 +9018,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Back Extension | Bodyweight | 4 × 8 | 90s |
 | 2 | Dip | Bodyweight | 4 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 60s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 5 | Doorway Chest Stretch | Bodyweight | 3 × 12 | 60s |
 | 6 | Plank | Bodyweight | 3 × 12 | 60s |
 
@@ -9033,9 +9033,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 4 × 5 | 150s |
 | 2 | Push-Up | Bodyweight | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Plank | Bodyweight | 3 × 12 | 90s |
-| 5 | Wall Sit | Bodyweight | 3 × 11 | 90s |
-| 6 | Diamond Push-Up | Bodyweight | 3 × 11 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 5 | Plank | Bodyweight | 3 × 12 | 90s |
+| 6 | Wall Sit | Bodyweight | 3 × 11 | 90s |
 
 **Full Body B**
 
@@ -9044,9 +9044,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Back Extension | Bodyweight | 4 × 5 | 150s |
 | 2 | Dip | Bodyweight | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 90s |
-| 5 | Plank | Bodyweight | 3 × 12 | 90s |
-| 6 | Wall Sit | Bodyweight | 3 × 11 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 5 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
+| 6 | Plank | Bodyweight | 3 × 12 | 90s |
 
 ### Training regularly · 2 days · Resilience → Full Body
 
@@ -9070,7 +9070,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Back Extension | Bodyweight | 4 × 8 | 90s |
 | 2 | Dip | Bodyweight | 4 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 60s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 5 | Decline Sit-Up | Bodyweight | 3 × 10 | 60s |
 | 6 | Plank | Bodyweight | 3 × 12 | 60s |
 
@@ -9096,7 +9096,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Back Extension | Bodyweight | 4 × 6 | 120s |
 | 2 | Dip | Bodyweight | 4 × 6 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 60s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 60s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 60s |
 | 5 | Doorway Chest Stretch | Bodyweight | 3 × 12 | 60s |
 | 6 | Plank | Bodyweight | 3 × 12 | 60s |
 
@@ -9122,7 +9122,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Back Extension | Bodyweight | 3 × 5 | 180s |
 | 2 | Dip | Bodyweight | 3 × 5 | 180s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 3 × 11 | 90s |
 | 6 | Plank | Bodyweight | 3 × 12 | 90s |
 
@@ -9148,7 +9148,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Back Extension | Bodyweight | 3 × 8 | 90s |
 | 2 | Dip | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 60s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 5 | Doorway Chest Stretch | Bodyweight | 3 × 12 | 60s |
 | 6 | Plank | Bodyweight | 3 × 12 | 60s |
 
@@ -9163,9 +9163,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 150s |
 | 2 | Push-Up | Bodyweight | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Plank | Bodyweight | 3 × 12 | 90s |
-| 5 | Wall Sit | Bodyweight | 3 × 11 | 90s |
-| 6 | Diamond Push-Up | Bodyweight | 3 × 11 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 5 | Plank | Bodyweight | 3 × 12 | 90s |
+| 6 | Wall Sit | Bodyweight | 3 × 11 | 90s |
 
 **Full Body B**
 
@@ -9174,9 +9174,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Back Extension | Bodyweight | 3 × 5 | 150s |
 | 2 | Dip | Bodyweight | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 90s |
-| 5 | Plank | Bodyweight | 3 × 12 | 90s |
-| 6 | Wall Sit | Bodyweight | 3 × 11 | 90s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 5 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
+| 6 | Plank | Bodyweight | 3 × 12 | 90s |
 
 ### Training regularly · 3 days · Resilience → Full Body
 
@@ -9200,7 +9200,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Back Extension | Bodyweight | 3 × 8 | 90s |
 | 2 | Dip | Bodyweight | 3 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 60s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 5 | Decline Sit-Up | Bodyweight | 3 × 10 | 60s |
 | 6 | Plank | Bodyweight | 3 × 12 | 60s |
 
@@ -9226,7 +9226,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Back Extension | Bodyweight | 3 × 6 | 120s |
 | 2 | Dip | Bodyweight | 3 × 6 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 60s |
-| 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 60s |
+| 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 60s |
 | 5 | Doorway Chest Stretch | Bodyweight | 3 × 12 | 60s |
 | 6 | Plank | Bodyweight | 3 × 12 | 60s |
 
@@ -9251,10 +9251,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 180s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 3 × 11 | 90s |
-| 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
-| 5 | Single-Leg Calf Raise | Bodyweight | 3 × 9 | 90s |
-| 6 | Deep Squat Hold | Bodyweight | 3 × 11 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
+| 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
+| 6 | Single-Leg Calf Raise | Bodyweight | 3 × 9 | 90s |
 
 ### Training regularly · 4 days · Muscle → Upper / Lower
 
@@ -9277,7 +9277,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 3 × 11 | 60s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 10 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 10 | 60s |
 | 6 | Plank | Bodyweight | 3 × 12 | 60s |
@@ -9303,10 +9303,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 150s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 3 × 11 | 90s |
-| 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
-| 5 | Plank | Bodyweight | 3 × 12 | 90s |
-| 6 | Deep Squat Hold | Bodyweight | 3 × 11 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
+| 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
+| 6 | Plank | Bodyweight | 3 × 12 | 90s |
 
 ### Training regularly · 4 days · Resilience → Upper / Lower
 
@@ -9355,7 +9355,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 3 × 11 | 60s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 9 | 60s |
 | 6 | Plank | Bodyweight | 3 × 12 | 60s |
@@ -9381,10 +9381,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 180s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 3 × 11 | 90s |
-| 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
-| 5 | Single-Leg Calf Raise | Bodyweight | 3 × 9 | 90s |
-| 6 | Deep Squat Hold | Bodyweight | 3 × 11 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
+| 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
+| 6 | Single-Leg Calf Raise | Bodyweight | 3 × 9 | 90s |
 
 ### Training regularly · 5 days · Muscle → Upper / Lower
 
@@ -9407,7 +9407,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 3 × 11 | 60s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 10 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 10 | 60s |
 | 6 | Plank | Bodyweight | 3 × 12 | 60s |
@@ -9433,10 +9433,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 150s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 3 × 11 | 90s |
-| 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
-| 5 | Plank | Bodyweight | 3 × 12 | 90s |
-| 6 | Deep Squat Hold | Bodyweight | 3 × 11 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
+| 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
+| 6 | Plank | Bodyweight | 3 × 12 | 90s |
 
 ### Training regularly · 5 days · Resilience → Upper / Lower
 
@@ -9485,7 +9485,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 3 × 11 | 60s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 9 | 60s |
 | 6 | Plank | Bodyweight | 3 × 12 | 60s |
@@ -9511,10 +9511,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 180s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 2 × 11 | 90s |
-| 4 | Back Extension | Bodyweight | 2 × 9 | 90s |
-| 5 | Single-Leg Calf Raise | Bodyweight | 2 × 9 | 90s |
-| 6 | Deep Squat Hold | Bodyweight | 2 × 11 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 2 × 9 | 90s |
+| 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
+| 6 | Single-Leg Calf Raise | Bodyweight | 2 × 9 | 90s |
 
 ### Training regularly · 6 days · Muscle → Upper / Lower
 
@@ -9537,7 +9537,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 2 × 11 | 60s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 10 | 60s |
 | 4 | Back Extension | Bodyweight | 2 × 10 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 10 | 60s |
 | 6 | Plank | Bodyweight | 2 × 12 | 60s |
@@ -9563,10 +9563,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 150s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 2 × 11 | 90s |
-| 4 | Back Extension | Bodyweight | 2 × 9 | 90s |
-| 5 | Plank | Bodyweight | 2 × 12 | 90s |
-| 6 | Deep Squat Hold | Bodyweight | 2 × 11 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 2 × 9 | 90s |
+| 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
+| 6 | Plank | Bodyweight | 2 × 12 | 90s |
 
 ### Training regularly · 6 days · Resilience → Upper / Lower
 
@@ -9615,7 +9615,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 2 × 11 | 60s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 60s |
 | 4 | Back Extension | Bodyweight | 2 × 9 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 9 | 60s |
 | 6 | Plank | Bodyweight | 2 × 12 | 60s |
@@ -9641,10 +9641,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 180s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 2 × 11 | 90s |
-| 4 | Back Extension | Bodyweight | 2 × 9 | 90s |
-| 5 | Single-Leg Calf Raise | Bodyweight | 2 × 9 | 90s |
-| 6 | Deep Squat Hold | Bodyweight | 2 × 11 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 2 × 9 | 90s |
+| 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
+| 6 | Single-Leg Calf Raise | Bodyweight | 2 × 9 | 90s |
 
 ### Training regularly · 7 days · Muscle → Upper / Lower
 
@@ -9667,7 +9667,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 2 × 11 | 60s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 10 | 60s |
 | 4 | Back Extension | Bodyweight | 2 × 10 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 10 | 60s |
 | 6 | Plank | Bodyweight | 2 × 12 | 60s |
@@ -9693,10 +9693,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 150s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 3 | Wall Sit | Bodyweight | 2 × 11 | 90s |
-| 4 | Back Extension | Bodyweight | 2 × 9 | 90s |
-| 5 | Plank | Bodyweight | 2 × 12 | 90s |
-| 6 | Deep Squat Hold | Bodyweight | 2 × 11 | 90s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 90s |
+| 4 | Slant-Board Patrick Step-Up | Bodyweight | 2 × 9 | 90s |
+| 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
+| 6 | Plank | Bodyweight | 2 × 12 | 90s |
 
 ### Training regularly · 7 days · Resilience → Upper / Lower
 
@@ -9745,7 +9745,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 3 | Wall Sit | Bodyweight | 2 × 11 | 60s |
+| 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 60s |
 | 4 | Back Extension | Bodyweight | 2 × 9 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 9 | 60s |
 | 6 | Plank | Bodyweight | 2 × 12 | 60s |
