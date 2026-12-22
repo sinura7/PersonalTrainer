@@ -60,6 +60,7 @@ import com.sinura.personaltrainer.data.repository.LocalBackupRepository
 import com.sinura.personaltrainer.data.repository.OnboardingApplier
 import com.sinura.personaltrainer.data.repository.GoalRepository
 import com.sinura.personaltrainer.data.repository.PlannerRepository
+import com.sinura.personaltrainer.data.repository.ProgramRepository
 import com.sinura.personaltrainer.data.repository.PreferencesRepository
 import com.sinura.personaltrainer.data.repository.RoutineRepository
 import com.sinura.personaltrainer.data.repository.ScheduleRepository
@@ -337,6 +338,13 @@ class AppContainer(context: Context) : AppDependencies {
         routineDao = database.routineDao(),
         database = database,
         planner = plannerRepository,
+        syncAuthoring = syncAuthoring,
+    )
+    override val programRepository: ProgramRepository = ProgramRepository(
+        database = database,
+        routines = routineRepository,
+        exercises = exerciseRepository,
+        time = time,
         syncAuthoring = syncAuthoring,
     )
     /** The week the user pinned. Nothing else in the app is allowed to write it. */

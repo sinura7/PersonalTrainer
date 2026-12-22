@@ -46,6 +46,8 @@ enum class ProgramHistoryScope {
 }
 
 enum class ProgramCycleStatus {
+    /** Assigned from chat or built on the phone; waiting for Plan review. */
+    PROPOSED,
     ACTIVE,
     COMPLETED,
     ARCHIVED,
