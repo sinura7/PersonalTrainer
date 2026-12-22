@@ -69,7 +69,7 @@ fun GymMapSelector(
         Canvas(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(Metrics.space8 + Metrics.space8 + Metrics.space8 + Metrics.space8)
+                .height(Metrics.space8 + Metrics.space8 + Metrics.space8)
                 .clip(shape)
                 .background(Surface2)
                 .border(Metrics.hairline, Hairline, shape)
@@ -103,19 +103,17 @@ fun GymMapSelector(
                 )
             }
         }
-        ownerGyms.forEach { gym ->
-            val visit = visits[gym.id]
+        if (active != null) {
+            val visit = visits[active.id]
             Text(
-                text = "${gym.shortName}: ${GymMapLayout.historyBadge(visit?.sessions ?: 0)}",
+                text = "${active.shortName}: ${GymMapLayout.historyBadge(visit?.sessions ?: 0)}",
                 style = InstrumentType.caption,
-                color = if (gym.id == selection.activeId) TextPrimary else TextSecondary,
+                color = TextPrimary,
                 modifier = Modifier
                     .padding(horizontal = Metrics.space1)
-                    .testTag(GymMapTags.pin(gym.id))
-                    .semantics { contentDescription = "${gym.name}. ${GymMapLayout.roleOf(gym.id)}" },
+                    .testTag(GymMapTags.pin(active.id))
+                    .semantics { contentDescription = "${active.name}. ${GymMapLayout.roleOf(active.id)}" },
             )
-        }
-        if (active != null) {
             Text(
                 GymMapLayout.roleOf(active.id),
                 style = InstrumentType.caption,
