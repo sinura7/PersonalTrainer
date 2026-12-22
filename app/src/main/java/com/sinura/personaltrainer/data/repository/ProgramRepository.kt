@@ -1,0 +1,405 @@
+package com.sinura.personaltrainer.data.repository
+
+import androidx.room.withTransaction
+import com.sinura.personaltrainer.data.local.TemperDatabase
+import com.sinura.personaltrainer.data.local.entity.ProgramCycleEntity
+import com.sinura.personaltrainer.data.mapper.toDomain
+import com.sinura.personaltrainer.data.mapper.toEntity
+import com.sinura.personaltrainer.data.sync.SyncAuthoring
+import com.sinura.personaltrainer.domain.CardioType
+import com.sinura.personaltrainer.domain.CivilDate
+import com.sinura.personaltrainer.domain.CivilDateTime
+import com.sinura.personaltrainer.domain.DstGapPolicy
+import com.sinura.personaltrainer.domain.DstOverlapChoice
+import com.sinura.personaltrainer.domain.GymDisplay
+import com.sinura.personaltrainer.domain.GymSubstitution
+import com.sinura.personaltrainer.domain.KinobodyProgram
+import com.sinura.personaltrainer.domain.KinobodyRpt
+import com.sinura.personaltrainer.domain.MissedWorkDecision
+import com.sinura.personaltrainer.domain.OccurrenceGenerator
+import com.sinura.personaltrainer.domain.OccurrenceStatus
+import com.sinura.personaltrainer.domain.ProgramAcceptPolicy
+import com.sinura.personaltrainer.domain.ProgramCycleStatus
+import com.sinura.personaltrainer.domain.ProgramCycleWeeks
+import com.sinura.personaltrainer.domain.ProgramDeload
+import com.sinura.personaltrainer.domain.ProgramHistoryScope
+import com.sinura.personaltrainer.domain.ProgramMissedWork
+import com.sinura.personaltrainer.domain.ProgramSplitKind
+import com.sinura.personaltrainer.domain.ScheduleKind
+import com.sinura.personaltrainer.domain.ScheduleModality
+import com.sinura.personaltrainer.domain.ScheduleOccurrence
+import com.sinura.personaltrainer.domain.ScheduleRule
+import com.sinura.personaltrainer.domain.TimePort
+import com.sinura.personaltrainer.domain.Weekday
+import com.sinura.personaltrainer.domain.WeightUnit
+import com.sinura.personaltrainer.domain.ZonePolicy
+import com.sinura.personaltrainer.util.IdFactory
+import com.sinura.personaltrainer.util.JvmTime
+import kotlinx.coroutines.flow.Flow
+
+/**
+ * Phone program builder on Room v9. Cycles live in `program_cycles`.
+ * Dated work is written as schedule rules and occurrences. Accept never
+ * runs while a session is live, and a proposed cycle never silently
+ * replaces an active one.
+ */
+class ProgramRepository(
+    private val database: TemperDatabase,
+    private val routines: RoutineRepository,
+    private val exercises: ExerciseRepository,
+    private val time: TimePort = JvmTime,
+    private val syncAuthoring: SyncAuthoring? = null,
+    private val nowMillis: () -> Long = { System.currentTimeMillis() },
+) {
+    fun observeCycles(): Flow<List<ProgramCycleEntity>> =
+        database.programCycleDao().observeAll()
+
+    suspend fun cycles(): List<ProgramCycleEntity> = database.programCycleDao().getAll()
+
+    suspend fun active(): ProgramCycleEntity? = database.programCycleDao().getActive()
+
+    suspend fun proposed(): ProgramCycleEntity? = database.programCycleDao().getProposed()
+
+    suspend fun receiveAssigned(row: ProgramCycleEntity): ProgramCycleEntity {
+        val stored = ProgramAcceptPolicy.storedStatus(
+            incoming = ProgramAcceptPolicy.Incoming(
+                id = row.id,
+                status = ProgramCycleStatus.fromStorage(row.status),
+            ),
+            localSameId = database.programCycleDao().get(row.id)?.let {
+                ProgramAcceptPolicy.Local(it.id, ProgramCycleStatus.fromStorage(it.status))
+            },
+            active = database.programCycleDao().getActive()?.let {
+                ProgramAcceptPolicy.Local(it.id, ProgramCycleStatus.fromStorage(it.status))
+            },
+        )
+        val next = row.copy(status = stored.name, updatedAtMs = nowMillis())
+        database.withTransaction {
+            database.programCycleDao().upsert(next)
+            syncAuthoring?.onProgramCycleUpserted(next)
+        }
+        syncAuthoring?.requestSyncAfterCommit()
+        return next
+    }
+
+    suspend fun proposeKinobody(
+        startEpochDay: Long,
+        gymId: String? = GymDisplay.COTRELLE_ID,
+        id: String? = null,
+    ): ProgramCycleEntity {
+        val start = CivilDate.fromEpochDay(startEpochDay).previousOrSame(Weekday.MONDAY).epochDay
+        val now = nowMillis()
+        val row = ProgramCycleEntity(
+            id = id ?: "cycle-${IdFactory.Uuid.newId()}",
+            name = KinobodyProgram.NAME,
+            splitKind = ProgramSplitKind.KINOBODY_AB.name,
+            startEpochDay = start,
+            weeks = ProgramCycleWeeks.LENGTH,
+            currentWeek = 1,
+            blockIndex = 1,
+            isDeload = false,
+            historyScope = ProgramHistoryScope.PER_GYM.name,
+            gymId = gymId,
+            status = ProgramCycleStatus.PROPOSED.name,
+            createdAtMs = now,
+            updatedAtMs = now,
+        )
+        return receiveAssigned(row)
+    }
+
+    suspend fun keepCurrent(proposedId: String) {
+        val proposed = database.programCycleDao().get(proposedId) ?: return
+        if (ProgramCycleStatus.fromStorage(proposed.status) != ProgramCycleStatus.PROPOSED) return
+        val archived = proposed.copy(
+            status = ProgramCycleStatus.ARCHIVED.name,
+            updatedAtMs = nowMillis(),
+        )
+        database.withTransaction {
+            database.programCycleDao().upsert(archived)
+            syncAuthoring?.onProgramCycleUpserted(archived)
+        }
+        syncAuthoring?.requestSyncAfterCommit()
+    }
+
+    sealed interface AcceptOutcome {
+        data class Accepted(val cycle: ProgramCycleEntity, val occurrenceCount: Int) : AcceptOutcome
+        data object LiveSession : AcceptOutcome
+        data object MissingProposal : AcceptOutcome
+    }
+
+    suspend fun accept(
+        proposedId: String,
+        sessionLive: Boolean,
+        deviceZoneId: String = time.defaultZoneId(),
+    ): AcceptOutcome {
+        if (ProgramAcceptPolicy.acceptBlocked(sessionLive)) return AcceptOutcome.LiveSession
+        val proposed = database.programCycleDao().get(proposedId)
+            ?: return AcceptOutcome.MissingProposal
+        if (ProgramCycleStatus.fromStorage(proposed.status) != ProgramCycleStatus.PROPOSED) {
+            return AcceptOutcome.MissingProposal
+        }
+        val now = nowMillis()
+        val accepted = proposed.copy(
+            status = ProgramCycleStatus.ACTIVE.name,
+            currentWeek = 1,
+            blockIndex = 1,
+            isDeload = false,
+            updatedAtMs = now,
+        )
+        database.withTransaction {
+            database.programCycleDao().getActive()?.let { current ->
+                if (current.id != accepted.id) {
+                    val archived = current.copy(
+                        status = ProgramCycleStatus.ARCHIVED.name,
+                        updatedAtMs = now,
+                    )
+                    database.programCycleDao().upsert(archived)
+                    syncAuthoring?.onProgramCycleUpserted(archived)
+                    skipFutureProgramWork(current.id, now)
+                }
+            }
+            database.programCycleDao().upsert(accepted)
+            syncAuthoring?.onProgramCycleUpserted(accepted)
+        }
+        val count = materialise(accepted, deviceZoneId, now)
+        syncAuthoring?.requestSyncAfterCommit()
+        return AcceptOutcome.Accepted(accepted, count)
+    }
+
+    suspend fun materialise(
+        cycle: ProgramCycleEntity,
+        deviceZoneId: String = time.defaultZoneId(),
+        nowMs: Long = nowMillis(),
+    ): Int {
+        ensureRoutines(cycle.gymId)
+        val days = KinobodyProgram.days(cycle.startEpochDay)
+        val rules = mutableListOf<ScheduleRule>()
+        val occurrences = mutableListOf<ScheduleOccurrence>()
+        for (day in days) {
+            rules += zone2Rule(cycle.id, day, nowMs)
+            occurrences += occurrence(rules.last(), day.epochDay, deviceZoneId, nowMs)
+            if (day.lift != null) {
+                rules += strengthRule(cycle.id, day, nowMs)
+                occurrences += occurrence(rules.last(), day.epochDay, deviceZoneId, nowMs)
+            }
+            if (day.intensiveCardio) {
+                rules += intensiveRule(cycle.id, day, nowMs)
+                occurrences += occurrence(rules.last(), day.epochDay, deviceZoneId, nowMs)
+            }
+        }
+        val disabled = rules.map { it.copy(enabled = false, updatedAtMs = nowMs) }
+        database.withTransaction {
+            database.plannerDao().upsertRules(disabled.map { it.toEntity() })
+            database.plannerDao().upsertOccurrences(occurrences.map { it.toEntity() })
+            syncAuthoring?.onScheduleChanged()
+        }
+        return occurrences.size
+    }
+
+    suspend fun rptSuggestion(
+        exerciseId: String,
+        gymId: String?,
+        unit: WeightUnit,
+        todayEpochDay: Long,
+        lighterWeek: Boolean,
+    ): KinobodyRpt.Suggestion? {
+        val cycle = active() ?: return null
+        val exercise = exercises.getById(exerciseId) ?: return null
+        val week = KinobodyProgram.weekOf(cycle.startEpochDay, todayEpochDay)
+            .coerceIn(1, ProgramCycleWeeks.LENGTH)
+        val rows = database.workoutDao().finishedWorkingSetsForExercises(listOf(exerciseId))
+        val history = rows.map { row ->
+            KinobodyRpt.HistoryRow(
+                sessionId = row.sessionId,
+                sessionGymId = row.sessionGymId,
+                equipment = exercise.equipment,
+                weightKg = row.weightKg,
+                reps = row.reps,
+                completedAt = row.completedAt,
+                finishedAt = row.sessionFinishedAt,
+                rpe = row.rpe,
+                isWarmup = false,
+            )
+        }
+        val target = KinobodyProgram.WORKOUT_A.plus(KinobodyProgram.WORKOUT_B)
+            .firstOrNull { it.exerciseId == exerciseId }
+            ?.reps
+            ?: 5
+        return KinobodyRpt.suggest(
+            exerciseId = exerciseId,
+            exerciseName = exercise.name,
+            equipment = exercise.equipment,
+            loadType = exercise.loadType,
+            gymId = gymId ?: cycle.gymId,
+            history = history,
+            targetReps = target,
+            unit = unit,
+            deload = ProgramDeload.isDeloadWeek(week),
+            lighterWeek = lighterWeek,
+        )
+    }
+
+    fun substitutions(gymId: String, exerciseIds: List<String>): List<GymSubstitution.Swap> =
+        GymSubstitution.suggestAll(gymId, exerciseIds)
+
+    suspend fun previewMissed(
+        choice: ProgramMissedWork.ProgramMissChoice,
+        todayEpochDay: Long,
+        swapWithEpochDay: Long? = null,
+        deviceZoneId: String = time.defaultZoneId(),
+    ): ProgramMissedWork.Proposal? {
+        val cycle = active() ?: return null
+        val occurrences = database.plannerDao().getAllOccurrences().map { it.toDomain() }
+        return ProgramMissedWork.propose(
+            choice = choice,
+            occurrences = occurrences,
+            todayEpochDay = todayEpochDay,
+            nowMs = nowMillis(),
+            time = time,
+            deviceZoneId = deviceZoneId,
+            cycleStartEpochDay = cycle.startEpochDay,
+            swapWithEpochDay = swapWithEpochDay,
+        )
+    }
+
+    suspend fun confirmMissed(
+        choice: ProgramMissedWork.ProgramMissChoice,
+        todayEpochDay: Long,
+        weekStartEpochDay: Long,
+        swapWithEpochDay: Long? = null,
+        deviceZoneId: String = time.defaultZoneId(),
+    ): ProgramMissedWork.Proposal? {
+        val proposal = previewMissed(choice, todayEpochDay, swapWithEpochDay, deviceZoneId)
+            ?: return null
+        val now = nowMillis()
+        database.withTransaction {
+            database.plannerDao().upsertOccurrences(proposal.occurrencesAfter.map { it.toEntity() })
+            database.plannerDao().upsertDecision(
+                MissedWorkDecision(
+                    weekStartEpochDay = weekStartEpochDay,
+                    choice = proposal.policyChoice,
+                    decidedAtMs = now,
+                ).toEntity(),
+            )
+            syncAuthoring?.onScheduleChanged()
+        }
+        syncAuthoring?.requestSyncAfterCommit()
+        return proposal
+    }
+
+    private suspend fun skipFutureProgramWork(cycleId: String, nowMs: Long) {
+        val rows = database.plannerDao().getAllOccurrences()
+        val updated = rows.mapNotNull { entity ->
+            val row = entity.toDomain()
+            if (KinobodyProgram.cycleIdOf(row.ruleId) == cycleId &&
+                row.status == OccurrenceStatus.PLANNED
+            ) {
+                row.copy(status = OccurrenceStatus.SKIPPED, updatedAtMs = nowMs).toEntity()
+            } else {
+                null
+            }
+        }
+        if (updated.isNotEmpty()) {
+            database.plannerDao().upsertOccurrences(updated)
+        }
+    }
+
+    private suspend fun ensureRoutines(gymId: String?) {
+        suspend fun fill(routineId: String, name: String, lifts: List<KinobodyProgram.LiftSpec>) {
+            routines.create(name = name, id = routineId)
+            val existing = routines.getById(routineId)?.exercises.orEmpty().map { it.exercise.id }.toSet()
+            for (lift in lifts) {
+                val sourceId = lift.exerciseId
+                val swap = gymId?.let { GymSubstitution.suggest(it, sourceId) }
+                val exerciseId = swap?.toExerciseId ?: sourceId
+                if (exerciseId in existing) continue
+                val exercise = exercises.getById(exerciseId) ?: continue
+                routines.addExercise(
+                    routineId = routineId,
+                    exercise = exercise,
+                    targetSets = lift.sets,
+                    targetReps = lift.reps,
+                    targetWeightKg = null,
+                    restSeconds = lift.restSeconds,
+                )
+            }
+        }
+        fill(KinobodyProgram.ROUTINE_A_ID, "Kinobody A", KinobodyProgram.WORKOUT_A)
+        fill(KinobodyProgram.ROUTINE_B_ID, "Kinobody B", KinobodyProgram.WORKOUT_B)
+    }
+
+    private fun strengthRule(cycleId: String, day: KinobodyProgram.PlannedDay, nowMs: Long) =
+        ScheduleRule(
+            id = KinobodyProgram.ruleId(cycleId, day.epochDay, "strength"),
+            weekday = day.weekday,
+            hour = KinobodyProgram.STRENGTH_HOUR,
+            minute = 0,
+            modality = ScheduleModality.STRENGTH,
+            zonePolicy = ZonePolicy.FOLLOW_DEVICE,
+            routineId = if (day.lift == KinobodyProgram.LiftDay.A) {
+                KinobodyProgram.ROUTINE_A_ID
+            } else {
+                KinobodyProgram.ROUTINE_B_ID
+            },
+            reminderOffsetMinutes = 0,
+            enabled = true,
+            createdAtMs = nowMs,
+            updatedAtMs = nowMs,
+        )
+
+    private fun zone2Rule(cycleId: String, day: KinobodyProgram.PlannedDay, nowMs: Long) =
+        ScheduleRule(
+            id = KinobodyProgram.ruleId(cycleId, day.epochDay, "zone2"),
+            weekday = day.weekday,
+            hour = KinobodyProgram.ZONE2_HOUR,
+            minute = 0,
+            modality = ScheduleModality.CARDIO,
+            zonePolicy = ZonePolicy.FOLLOW_DEVICE,
+            templateId = ScheduleKind.cardio(CardioType.WALK),
+            reminderOffsetMinutes = 0,
+            enabled = true,
+            createdAtMs = nowMs,
+            updatedAtMs = nowMs,
+        )
+
+    private fun intensiveRule(cycleId: String, day: KinobodyProgram.PlannedDay, nowMs: Long) =
+        ScheduleRule(
+            id = KinobodyProgram.ruleId(cycleId, day.epochDay, "intensive"),
+            weekday = day.weekday,
+            hour = KinobodyProgram.INTENSIVE_HOUR,
+            minute = 0,
+            modality = ScheduleModality.CARDIO,
+            zonePolicy = ZonePolicy.FOLLOW_DEVICE,
+            templateId = ScheduleKind.cardio(CardioType.RUN),
+            reminderOffsetMinutes = 0,
+            enabled = true,
+            createdAtMs = nowMs,
+            updatedAtMs = nowMs,
+        )
+
+    private fun occurrence(
+        rule: ScheduleRule,
+        epochDay: Long,
+        deviceZoneId: String,
+        nowMs: Long,
+    ): ScheduleOccurrence {
+        val date = CivilDate.fromEpochDay(epochDay)
+        val captured = time.resolveLocal(
+            CivilDateTime(date, rule.hour, rule.minute),
+            rule.resolveZoneId(deviceZoneId),
+            overlap = DstOverlapChoice.EARLIER,
+            gap = DstGapPolicy.SHIFT_FORWARD,
+        )
+        return ScheduleOccurrence(
+            id = OccurrenceGenerator.occurrenceId(rule.id, epochDay),
+            ruleId = rule.id,
+            status = OccurrenceStatus.PLANNED,
+            captured = captured,
+            hour = rule.hour,
+            minute = rule.minute,
+            completedActivityId = null,
+            createdAtMs = nowMs,
+            updatedAtMs = nowMs,
+        )
+    }
+}

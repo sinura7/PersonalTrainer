@@ -20,6 +20,8 @@ import com.sinura.personaltrainer.data.local.dao.SyncDao
 import com.sinura.personaltrainer.data.repository.prefs.SettingsStore
 import com.sinura.personaltrainer.data.local.entity.SyncMetadataEntity
 import com.sinura.personaltrainer.data.local.entity.SyncTableCursorEntity
+import com.sinura.personaltrainer.domain.ProgramAcceptPolicy
+import com.sinura.personaltrainer.domain.ProgramCycleStatus
 import com.sinura.personaltrainer.domain.SyncChildRow
 import com.sinura.personaltrainer.domain.SyncCopy
 import com.sinura.personaltrainer.domain.SyncEntityType
@@ -671,6 +673,12 @@ class SyncEngine(
         if (!belongsToActiveUser(remote.userId)) return remote.updatedAtMs
         val dao = programCycleDao ?: return remote.updatedAtMs
         if (remote.deletedAtMs != null) {
+            val localActive = dao.get(remote.id)
+            if (localActive != null &&
+                ProgramCycleStatus.fromStorage(localActive.status) == ProgramCycleStatus.ACTIVE
+            ) {
+                return remote.updatedAtMs
+            }
             dao.delete(remote.id)
             return remote.updatedAtMs
         }
@@ -678,7 +686,26 @@ class SyncEngine(
         if (local != null && !SyncRevision.laterSaveWins(local.updatedAtMs, remote.updatedAtMs)) {
             return remote.updatedAtMs
         }
-        dao.upsert(remote.toEntity())
+        val incoming = remote.toEntity()
+        val storedStatus = ProgramAcceptPolicy.storedStatus(
+            incoming = ProgramAcceptPolicy.Incoming(
+                id = incoming.id,
+                status = ProgramCycleStatus.fromStorage(incoming.status),
+            ),
+            localSameId = local?.let {
+                ProgramAcceptPolicy.Local(
+                    it.id,
+                    ProgramCycleStatus.fromStorage(it.status),
+                )
+            },
+            active = dao.getActive()?.let {
+                ProgramAcceptPolicy.Local(
+                    it.id,
+                    ProgramCycleStatus.fromStorage(it.status),
+                )
+            },
+        )
+        dao.upsert(incoming.copy(status = storedStatus.name))
         return remote.updatedAtMs
     }
 

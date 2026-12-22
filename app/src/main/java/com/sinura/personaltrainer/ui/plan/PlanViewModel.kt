@@ -86,6 +86,14 @@ data class PlanUiState(
     val rules: List<com.sinura.personaltrainer.domain.ScheduleRule> = emptyList(),
     val missedWorkPrompt: Boolean = false,
     val overdueCount: Int = 0,
+    val proposedProgramName: String? = null,
+    val programReviewNeeded: Boolean = false,
+    val activeProgramWeekLine: String? = null,
+    val programGymName: String? = null,
+    val programSubstitutions: List<com.sinura.personaltrainer.domain.GymSubstitution.Swap> = emptyList(),
+    val programMissedCount: Int = 0,
+    val programMissedWarning: String? = null,
+    val proposedProgramId: String? = null,
 ) {
     val sessionLive: Boolean get() = inProgress != null || liveActivity != null
 }
@@ -173,8 +181,9 @@ class PlanViewModel @JvmOverloads constructor(
                 container.plannerRepository.observeOccurrences(),
                 container.plannerRepository.observeRules(),
                 container.plannerRepository.observeDecisions(),
-            ) { occurrences, rules, decisions ->
-                PlannerSnapshot(occurrences, rules, decisions)
+                container.programRepository.observeCycles(),
+            ) { occurrences, rules, decisions, cycles ->
+                PlannerSnapshot(occurrences, rules, decisions, cycles)
             },
         ) { previewed, error, planner -> Triple(previewed, error, planner) },
     ) { current, livePair, settings, extras ->
@@ -194,6 +203,38 @@ class PlanViewModel @JvmOverloads constructor(
         }
         val overdue = MissedWorkPolicy.overdue(weekOcc, today)
         val decision = planner.decisions.firstOrNull { it.weekStartEpochDay == weekStart }
+        val proposed = planner.cycles.firstOrNull {
+            com.sinura.personaltrainer.domain.ProgramCycleStatus.fromStorage(it.status) ==
+                com.sinura.personaltrainer.domain.ProgramCycleStatus.PROPOSED
+        }
+        val activeCycle = planner.cycles.firstOrNull {
+            com.sinura.personaltrainer.domain.ProgramCycleStatus.fromStorage(it.status) ==
+                com.sinura.personaltrainer.domain.ProgramCycleStatus.ACTIVE
+        }
+        val reviewNeeded = com.sinura.personaltrainer.domain.ProgramAcceptPolicy.reviewNeeded(
+            proposed = proposed?.let {
+                com.sinura.personaltrainer.domain.ProgramAcceptPolicy.Local(
+                    it.id,
+                    com.sinura.personaltrainer.domain.ProgramCycleStatus.fromStorage(it.status),
+                )
+            },
+            active = activeCycle?.let {
+                com.sinura.personaltrainer.domain.ProgramAcceptPolicy.Local(
+                    it.id,
+                    com.sinura.personaltrainer.domain.ProgramCycleStatus.fromStorage(it.status),
+                )
+            },
+        )
+        val programWeek = activeCycle?.let {
+            com.sinura.personaltrainer.domain.KinobodyProgram.weekOf(it.startEpochDay, today)
+                .coerceIn(1, 12)
+        }
+        val gymId = activeCycle?.gymId ?: proposed?.gymId
+            ?: com.sinura.personaltrainer.domain.GymDisplay.COTRELLE_ID
+        val programOverdue = com.sinura.personaltrainer.domain.ProgramMissedWork.overdueProgram(
+            planner.occurrences,
+            today,
+        )
         PlanUiState(
             isLoading = false,
             week = current.weekPlan,
@@ -229,8 +270,27 @@ class PlanViewModel @JvmOverloads constructor(
             rules = planner.rules,
             // Not while a session is live — same guard as Home: the week's one
             // decision must not be burned mid-workout.
-            missedWorkPrompt = !sessionLive && MissedWorkPolicy.promptNeeded(overdue, decision),
+            missedWorkPrompt = !sessionLive &&
+                programOverdue.isEmpty() &&
+                MissedWorkPolicy.promptNeeded(overdue, decision),
             overdueCount = overdue.size,
+            proposedProgramName = proposed?.name,
+            programReviewNeeded = reviewNeeded,
+            activeProgramWeekLine = programWeek?.let { week ->
+                com.sinura.personaltrainer.domain.ProgramCopy.weekLine(
+                    week,
+                    com.sinura.personaltrainer.domain.ProgramDeload.isDeloadWeek(week),
+                )
+            },
+            programGymName = com.sinura.personaltrainer.domain.GymDisplay.name(gymId),
+            programSubstitutions = com.sinura.personaltrainer.domain.GymSubstitution.suggestAll(
+                gymId,
+                com.sinura.personaltrainer.domain.KinobodyProgram.WORKOUT_A.map { it.exerciseId } +
+                    com.sinura.personaltrainer.domain.KinobodyProgram.WORKOUT_B.map { it.exerciseId },
+            ),
+            programMissedCount = if (activeCycle != null) programOverdue.size else 0,
+            programMissedWarning = null,
+            proposedProgramId = proposed?.id,
         )
     }
         // Off the main thread. This transform walks every finished session to build the logged
@@ -708,10 +768,53 @@ class PlanViewModel @JvmOverloads constructor(
         container.plannerRepository.publishPinnedWeek(prefs.weekStart, todayEpochDay())
     }
 
+    fun proposeKinobodyProgram() {
+        write("Could not build that program. Try again.") {
+            container.programRepository.proposeKinobody(todayEpochDay())
+        }
+    }
+
+    fun acceptProposedProgram() {
+        val id = uiState.value.proposedProgramId ?: return
+        write("Could not accept that program. Try again.") {
+            val live = uiState.value.sessionLive
+            when (container.programRepository.accept(id, sessionLive = live)) {
+                is com.sinura.personaltrainer.data.repository.ProgramRepository.AcceptOutcome.LiveSession ->
+                    actionError.value =
+                        com.sinura.personaltrainer.domain.ProgramCopy.LIVE_SESSION_BLOCKS
+                com.sinura.personaltrainer.data.repository.ProgramRepository.AcceptOutcome.MissingProposal ->
+                    actionError.value = "That program is no longer waiting."
+                is com.sinura.personaltrainer.data.repository.ProgramRepository.AcceptOutcome.Accepted ->
+                    refreshPlanner()
+            }
+        }
+    }
+
+    fun keepCurrentProgram() {
+        val id = uiState.value.proposedProgramId ?: return
+        write("Could not keep the current program. Try again.") {
+            container.programRepository.keepCurrent(id)
+        }
+    }
+
+    fun confirmProgramMiss(
+        choice: com.sinura.personaltrainer.domain.ProgramMissedWork.ProgramMissChoice,
+    ) {
+        write("Could not update the missed program day. Try again.") {
+            val weekStart = uiState.value.week?.weekStartEpochDay ?: todayEpochDay()
+            container.programRepository.confirmMissed(
+                choice = choice,
+                todayEpochDay = todayEpochDay(),
+                weekStartEpochDay = weekStart,
+            )
+        }
+    }
+
     private data class PlannerSnapshot(
         val occurrences: List<ScheduleOccurrence>,
         val rules: List<com.sinura.personaltrainer.domain.ScheduleRule>,
         val decisions: List<MissedWorkDecision>,
+        val cycles: List<com.sinura.personaltrainer.data.local.entity.ProgramCycleEntity> = emptyList(),
     )
 
     private data class SettingsAndBlock(

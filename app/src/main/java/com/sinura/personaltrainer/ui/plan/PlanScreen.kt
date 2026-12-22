@@ -367,6 +367,63 @@ fun PlanScreen(
                 }
             }
 
+            if (state.programReviewNeeded && state.proposedProgramName != null) {
+                item(key = "program-review") {
+                    ProgramReviewCard(
+                        programName = state.proposedProgramName,
+                        gymName = state.programGymName ?: "",
+                        sessionLive = state.sessionLive,
+                        substitutions = state.programSubstitutions,
+                        mutationEnabled = !state.isLoading,
+                        onAccept = viewModel::acceptProposedProgram,
+                        onKeepCurrent = viewModel::keepCurrentProgram,
+                    )
+                }
+            }
+
+            if (state.activeProgramWeekLine != null) {
+                item(key = "program-week") {
+                    ProgramWeekCard(
+                        weekLine = state.activeProgramWeekLine,
+                        gymName = state.programGymName,
+                        onBuild = null,
+                    )
+                }
+            } else if (!state.programReviewNeeded) {
+                item(key = "program-build") {
+                    ProgramWeekCard(
+                        weekLine = "No 12 week program is active.",
+                        gymName = state.programGymName,
+                        onBuild = viewModel::proposeKinobodyProgram,
+                    )
+                }
+            }
+
+            if (state.programMissedCount > 0 && !state.sessionLive) {
+                item(key = "program-missed") {
+                    ProgramMissedCard(
+                        overdueCount = state.programMissedCount,
+                        warning = state.programMissedWarning,
+                        mutationEnabled = !state.isLoading,
+                        onSlide = {
+                            viewModel.confirmProgramMiss(
+                                com.sinura.personaltrainer.domain.ProgramMissedWork.ProgramMissChoice.SLIDE,
+                            )
+                        },
+                        onSwap = {
+                            viewModel.confirmProgramMiss(
+                                com.sinura.personaltrainer.domain.ProgramMissedWork.ProgramMissChoice.SWAP,
+                            )
+                        },
+                        onSkip = {
+                            viewModel.confirmProgramMiss(
+                                com.sinura.personaltrainer.domain.ProgramMissedWork.ProgramMissChoice.SKIP,
+                            )
+                        },
+                    )
+                }
+            }
+
             if (missedWork.retained || missedWork.error != null || missedWork.receipt != null) {
                 item(key = "retained-missed-work") { MissedWorkRetainedCard(viewModel.missedWork) }
             }
@@ -669,6 +726,12 @@ object PlanTags {
     const val DISMISS = "plan-dismiss"
     fun dayAdd(epochDay: Long): String = "plan-day-add-$epochDay"
     const val LIGHTER = "plan-lighter"
+    const val PROGRAM_ACCEPT = "plan-program-accept"
+    const val PROGRAM_KEEP = "plan-program-keep"
+    const val PROGRAM_BUILD = "plan-program-build"
+    const val PROGRAM_SLIDE = "plan-program-slide"
+    const val PROGRAM_SWAP = "plan-program-swap"
+    const val PROGRAM_SKIP = "plan-program-skip"
     /** The Routines screen heading (v4 V3: routines left Plan for their own screen). */
     const val ROUTINES = "plan-routines"
     /** The Plan header button that pushes the Routines screen (v4 V3). */

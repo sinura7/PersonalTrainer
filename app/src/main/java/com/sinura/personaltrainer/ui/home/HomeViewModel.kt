@@ -193,17 +193,25 @@ class HomeViewModel @JvmOverloads constructor(
             }
             if (settings != null) {
                 perLift {
-                    container.workoutRepository.progressionFor(
+                    val today = time.civilDate(time.nowMillis(), time.defaultZoneId()).epochDay
+                    container.programRepository.rptSuggestion(
                         exerciseId = id,
-                        exerciseName = planned.exercise.name,
-                        targetReps = planned.targetReps,
-                        excludeSessionId = "",
-                        loadType = planned.exercise.loadType,
-                        unit = settings.unit,
-                        lighterWeek = settings.lighterWeek,
-                        equipment = planned.exercise.equipment,
                         gymId = gymId,
-                    )?.suggestedWeightKg
+                        unit = settings.unit,
+                        todayEpochDay = today,
+                        lighterWeek = settings.lighterWeek,
+                    )?.hint?.suggestedWeightKg
+                        ?: container.workoutRepository.progressionFor(
+                            exerciseId = id,
+                            exerciseName = planned.exercise.name,
+                            targetReps = planned.targetReps,
+                            excludeSessionId = "",
+                            loadType = planned.exercise.loadType,
+                            unit = settings.unit,
+                            lighterWeek = settings.lighterWeek,
+                            equipment = planned.exercise.equipment,
+                            gymId = gymId,
+                        )?.suggestedWeightKg
                 }?.let { suggested[id] = it }
             }
         }
