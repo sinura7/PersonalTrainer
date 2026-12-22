@@ -7,7 +7,10 @@ import com.sinura.personaltrainer.data.local.entity.ExerciseEntity
 import com.sinura.personaltrainer.data.local.entity.ExerciseMuscleEntity
 import com.sinura.personaltrainer.data.local.entity.RoutineEntity
 import com.sinura.personaltrainer.data.local.entity.RoutineExerciseEntity
+import com.sinura.personaltrainer.data.local.entity.CapabilityBenchmarkEntity
 import com.sinura.personaltrainer.data.local.entity.MeasurableGoalEntity
+import com.sinura.personaltrainer.data.local.entity.MicroRoutineCheckinEntity
+import com.sinura.personaltrainer.data.local.entity.ProgramCycleEntity
 import com.sinura.personaltrainer.data.local.entity.ScheduleOccurrenceEntity
 import com.sinura.personaltrainer.data.local.entity.ScheduleRuleEntity
 import com.sinura.personaltrainer.data.local.entity.SyncOutboxEntity
@@ -419,6 +422,57 @@ class SyncOutboxWriter(
             SyncOutboxOperation.UPSERT,
             encodeSync(row),
         )
+    }
+
+    suspend fun enqueueMicroRoutineCheckin(userId: String, row: MicroRoutineCheckinEntity) {
+        enqueue(
+            SyncEntityType.MICRO_ROUTINE_CHECKIN,
+            row.id,
+            SyncOutboxOperation.UPSERT,
+            encodeSync(row.toRemote(userId)),
+        )
+    }
+
+    suspend fun enqueueMicroRoutineCheckinDelete(
+        userId: String,
+        row: MicroRoutineCheckinEntity,
+        deletedAtMs: Long,
+    ) {
+        enqueue(
+            SyncEntityType.MICRO_ROUTINE_CHECKIN,
+            row.id,
+            SyncOutboxOperation.DELETE,
+            encodeSync(row.toRemote(userId, deletedAtMs = deletedAtMs).copy(updatedAtMs = deletedAtMs)),
+        )
+    }
+
+    suspend fun enqueueProgramCycle(userId: String, row: ProgramCycleEntity) {
+        enqueue(
+            SyncEntityType.PROGRAM_CYCLE,
+            row.id,
+            SyncOutboxOperation.UPSERT,
+            encodeSync(row.toRemote(userId)),
+        )
+    }
+
+    suspend fun enqueueCapabilityBenchmark(userId: String, row: CapabilityBenchmarkEntity) {
+        enqueue(
+            SyncEntityType.CAPABILITY_BENCHMARK,
+            row.id,
+            SyncOutboxOperation.UPSERT,
+            encodeSync(row.toRemote(userId)),
+        )
+    }
+
+    suspend fun enqueueAllPhase1(
+        userId: String,
+        checkins: List<MicroRoutineCheckinEntity>,
+        cycles: List<ProgramCycleEntity>,
+        benchmarks: List<CapabilityBenchmarkEntity>,
+    ) {
+        checkins.forEach { enqueueMicroRoutineCheckin(userId, it) }
+        cycles.forEach { enqueueProgramCycle(userId, it) }
+        benchmarks.forEach { enqueueCapabilityBenchmark(userId, it) }
     }
 
     suspend fun enqueueTemplateDelete(userId: String, templateId: String, updatedAtMs: Long, deletedAtMs: Long) {

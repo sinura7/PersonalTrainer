@@ -5,7 +5,9 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.preferencesDataStore
+import androidx.room.withTransaction
 import com.sinura.personaltrainer.data.local.FoundationGeneration
+import com.sinura.personaltrainer.data.local.TemperDatabase
 import com.sinura.personaltrainer.data.local.dao.BodyweightDao
 import com.sinura.personaltrainer.data.local.dao.TrainingBlockDao
 import com.sinura.personaltrainer.data.local.entity.BodyweightEntryEntity
@@ -158,11 +160,13 @@ class PreferencesRepository(
     dataStore: DataStore<Preferences> = context.applicationContext.userSettingsDataStore,
     private val bodyweightDao: BodyweightDao? = null,
     private val trainingBlockDao: TrainingBlockDao? = null,
+    private val database: TemperDatabase? = null,
     private val onBodyweightChanged: suspend () -> Unit = {},
     private val onBodyweightDeleted: suspend (BodyweightEntryEntity) -> Unit = {},
     private val onBodyweightRecorded: suspend (BodyweightEntryEntity) -> Unit = {},
     private val onBodyweightRestored: suspend (Long) -> Unit = {},
     private val onAccountPrefsChanged: suspend () -> Unit = {},
+    private val onSyncCommitted: () -> Unit = {},
     private val nowMs: () -> Long = { System.currentTimeMillis() },
     private val store: SettingsStore = SettingsStore(dataStore),
 ) : DisplayPrefs by DisplayPrefsStore(
@@ -578,26 +582,31 @@ class PreferencesRepository(
 
     private suspend fun recordBodyweightLocked(clean: Double, epochDay: Long) {
         bodyweightDao?.let { dao ->
-            val now = com.sinura.personaltrainer.util.JvmTime.captureNow()
-            dao.upsert(
-                BodyweightEntryEntity(
-                    epochDay = epochDay,
-                    kg = clean,
-                    recordedAtMs = now.instantMillis,
-                    zoneId = now.zoneId,
-                    offsetSeconds = now.offsetSeconds,
-                ),
-            )
-            val all = dao.getAll()
-            if (all.size > BodyweightLog.MAX_ENTRIES) {
-                all.dropLast(BodyweightLog.MAX_ENTRIES).forEach { extra ->
-                    dao.deleteDay(extra.epochDay)
+            val write = suspend {
+                val now = com.sinura.personaltrainer.util.JvmTime.captureNow()
+                dao.upsert(
+                    BodyweightEntryEntity(
+                        epochDay = epochDay,
+                        kg = clean,
+                        recordedAtMs = now.instantMillis,
+                        zoneId = now.zoneId,
+                        offsetSeconds = now.offsetSeconds,
+                    ),
+                )
+                val all = dao.getAll()
+                if (all.size > BodyweightLog.MAX_ENTRIES) {
+                    all.dropLast(BodyweightLog.MAX_ENTRIES).forEach { extra ->
+                        dao.deleteDay(extra.epochDay)
+                    }
                 }
+                val recorded = dao.getAll().firstOrNull { it.epochDay == epochDay }
+                if (recorded != null) onBodyweightRecorded(recorded)
+                onBodyweightChanged()
             }
-            onBodyweightChanged()
+            val db = database
+            if (db != null) db.withTransaction { write() } else write()
+            onSyncCommitted()
         }
-        val recorded = bodyweightDao?.getAll()?.firstOrNull { it.epochDay == epochDay }
-        if (recorded != null) onBodyweightRecorded(recorded)
         dataStore.edit { prefs ->
             val log = if (bodyweightDao == null) {
                 BodyweightLog.record(
@@ -626,7 +635,14 @@ class PreferencesRepository(
     suspend fun deleteBodyweightDay(epochDay: Long) {
         bodyweightWrites.withLock {
             val removed = bodyweightDao?.getAll()?.firstOrNull { it.epochDay == epochDay }
-            bodyweightDao?.deleteDay(epochDay)
+            val deleteWrite = suspend {
+                bodyweightDao?.deleteDay(epochDay)
+                if (removed != null) onBodyweightDeleted(removed)
+                onBodyweightChanged()
+            }
+            val db = database
+            if (db != null) db.withTransaction { deleteWrite() } else deleteWrite()
+            onSyncCommitted()
             val remaining = bodyweightDao?.getAll()?.map { it.toDomain() }
             dataStore.edit { prefs ->
                 val log = remaining ?: BodyweightLog.remove(
@@ -641,8 +657,6 @@ class PreferencesRepository(
                     if (current == null) prefs.remove(BODYWEIGHT_KG) else prefs[BODYWEIGHT_KG] = current
                 }
             }
-        if (removed != null) onBodyweightDeleted(removed)
-        onBodyweightChanged()
         }
     }
 

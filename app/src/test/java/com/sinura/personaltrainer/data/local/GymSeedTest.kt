@@ -33,6 +33,9 @@ class GymSeedTest {
         val gyms = runBlocking { gymDao.getAll() }
         assertEquals(5, gyms.size)
         assertEquals(GymSeed.ROWS.map { it.id }.toSet(), gyms.map { it.id }.toSet())
+        val cotrelle = gyms.single { it.id == "gym-af-contrelle" }
+        assertEquals("Anytime Fitness Cotrelle", cotrelle.name)
+        assertEquals("Cotrelle", cotrelle.shortName)
     }
 
     @Test

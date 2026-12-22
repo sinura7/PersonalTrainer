@@ -15,6 +15,10 @@
 > Executors verify current decisions in `docs/architecture/`, not by grepping
 > `Signed:` in this file.
 >
+> 22 Dec 2026 — Phase 1: Room v9 adds micro-routine check-ins, 12-week
+> program cycles, and Week 1 / Week 12 capability checks. Backup format 7.
+> Account sync stays paused. This packet does not publish a phone build.
+>
 > 16 Oct 2026 — P16b: Use this plan freezes the day, the weight, and the
 > days before it writes them. A retry does not add a second weigh-in or a
 > second week. If the accept throws, Building clears.

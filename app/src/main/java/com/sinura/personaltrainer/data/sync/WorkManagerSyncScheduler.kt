@@ -22,7 +22,7 @@ class WorkManagerSyncScheduler(
             .build()
         WorkManager.getInstance(appContext).enqueueUniqueWork(
             UNIQUE_NAME,
-            ExistingWorkPolicy.APPEND_OR_REPLACE,
+            ExistingWorkPolicy.KEEP,
             request,
         )
     }

@@ -21,8 +21,16 @@ object SyncCopy {
     const val SCOPE =
         "When it runs, Temper Account covers your weekly schedule, routines, cardio and " +
             "sessions logged after the fact, custom lifts, weigh-ins, goals, and coach, " +
-            "reminder, and display settings. Workouts logged live on the floor, plan setup, " +
+            "reminder, and display settings, plus morning and evening micro-routine " +
+            "check-ins, 12-week program cycles, and Week 1 / Week 12 capability checks. " +
+            "Workouts logged live on the floor, plan setup, " +
             "and rest timer settings stay on this phone for now, so keep a Backup of those."
+
+    fun quarantinedLine(count: Int): String = when {
+        count <= 0 -> ""
+        count == 1 -> "1 upload was set aside after repeated failures."
+        else -> "$count uploads were set aside after repeated failures."
+    }
 
     fun ownerFacingError(raw: String?): String {
         val message = raw?.trim().orEmpty()

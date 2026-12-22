@@ -27,9 +27,15 @@ import com.sinura.personaltrainer.data.backup.BackupActivity
 import com.sinura.personaltrainer.data.backup.BackupActivityTemplate
 import com.sinura.personaltrainer.data.backup.BackupSetLog
 import com.sinura.personaltrainer.data.backup.BackupGym
+import com.sinura.personaltrainer.data.backup.BackupMicroRoutineCheckin
+import com.sinura.personaltrainer.data.backup.BackupProgramCycle
+import com.sinura.personaltrainer.data.backup.BackupCapabilityBenchmark
 import com.sinura.personaltrainer.data.local.AppRoomDatabase
 import com.sinura.personaltrainer.data.local.TemperDatabase
 import com.sinura.personaltrainer.data.local.entity.GymEntity
+import com.sinura.personaltrainer.data.local.entity.MicroRoutineCheckinEntity
+import com.sinura.personaltrainer.data.local.entity.ProgramCycleEntity
+import com.sinura.personaltrainer.data.local.entity.CapabilityBenchmarkEntity
 import com.sinura.personaltrainer.data.local.dao.ActivityDao
 import com.sinura.personaltrainer.data.local.dao.GoalDao
 import com.sinura.personaltrainer.data.local.dao.PlannerDao
@@ -138,6 +144,9 @@ class LocalBackupRepository(
                 },
                 goals = goalDao?.getAll().orEmpty(),
                 gyms = (database as? TemperDatabase)?.gymDao()?.getAll().orEmpty(),
+                microRoutineCheckins = (database as? TemperDatabase)?.microRoutineCheckinDao()?.getAll().orEmpty(),
+                programCycles = (database as? TemperDatabase)?.programCycleDao()?.getAll().orEmpty(),
+                capabilityBenchmarks = (database as? TemperDatabase)?.capabilityBenchmarkDao()?.getAll().orEmpty(),
             )
         }
         val exercises = snapshot.exercises
@@ -307,6 +316,55 @@ class LocalBackupRepository(
                     updatedAtMs = it.updatedAtMs,
                 )
             },
+            microRoutineCheckins = snapshot.microRoutineCheckins.map {
+                BackupMicroRoutineCheckin(
+                    id = it.id,
+                    localEpochDay = it.localEpochDay,
+                    slot = it.slot,
+                    status = it.status,
+                    completedItemsJson = it.completedItemsJson,
+                    zoneId = it.zoneId,
+                    offsetSeconds = it.offsetSeconds,
+                    createdAtMs = it.createdAtMs,
+                    updatedAtMs = it.updatedAtMs,
+                )
+            },
+            programCycles = snapshot.programCycles.map {
+                BackupProgramCycle(
+                    id = it.id,
+                    name = it.name,
+                    splitKind = it.splitKind,
+                    startEpochDay = it.startEpochDay,
+                    weeks = it.weeks,
+                    currentWeek = it.currentWeek,
+                    blockIndex = it.blockIndex,
+                    isDeload = it.isDeload,
+                    historyScope = it.historyScope,
+                    gymId = it.gymId,
+                    status = it.status,
+                    createdAtMs = it.createdAtMs,
+                    updatedAtMs = it.updatedAtMs,
+                )
+            },
+            capabilityBenchmarks = snapshot.capabilityBenchmarks.map {
+                BackupCapabilityBenchmark(
+                    id = it.id,
+                    cycleId = it.cycleId,
+                    weekKind = it.weekKind,
+                    localEpochDay = it.localEpochDay,
+                    squatDepthControl = it.squatDepthControl,
+                    kneeComfortUnderLoad = it.kneeComfortUnderLoad,
+                    lowerBackHoldLoad = it.lowerBackHoldLoad,
+                    singleLegRdlBalance = it.singleLegRdlBalance,
+                    deadHangSeconds = it.deadHangSeconds,
+                    coreHoldSeconds = it.coreHoldSeconds,
+                    rptTopSetKg = it.rptTopSetKg,
+                    rptTopSetReps = it.rptTopSetReps,
+                    notes = it.notes,
+                    createdAtMs = it.createdAtMs,
+                    updatedAtMs = it.updatedAtMs,
+                )
+            },
         )
     }
 
@@ -391,6 +449,11 @@ class LocalBackupRepository(
             plannerDao?.deleteAllDecisions()
             plannerDao?.deleteAllRules()
             goalDao?.deleteAll()
+            (database as? TemperDatabase)?.let { temper ->
+                temper.capabilityBenchmarkDao().deleteAll()
+                temper.microRoutineCheckinDao().deleteAll()
+                temper.programCycleDao().deleteAll()
+            }
             database.scheduleDao().deleteAll()
             database.routineDao().deleteAllRoutineExercises()
             database.routineDao().deleteAllRoutines()
@@ -625,6 +688,71 @@ class LocalBackupRepository(
                     dao.upsertAll(document.measurableGoals.map { it.toEntity() })
                 }
             }
+            if (document.version >= 7) {
+                (database as? TemperDatabase)?.let { temper ->
+                    if (document.programCycles.isNotEmpty()) {
+                        temper.programCycleDao().upsertAll(
+                            document.programCycles.map {
+                                ProgramCycleEntity(
+                                    id = it.id,
+                                    name = it.name,
+                                    splitKind = it.splitKind,
+                                    startEpochDay = it.startEpochDay,
+                                    weeks = it.weeks,
+                                    currentWeek = it.currentWeek,
+                                    blockIndex = it.blockIndex,
+                                    isDeload = it.isDeload,
+                                    historyScope = it.historyScope,
+                                    gymId = it.gymId,
+                                    status = it.status,
+                                    createdAtMs = it.createdAtMs,
+                                    updatedAtMs = it.updatedAtMs,
+                                )
+                            },
+                        )
+                    }
+                    if (document.microRoutineCheckins.isNotEmpty()) {
+                        temper.microRoutineCheckinDao().upsertAll(
+                            document.microRoutineCheckins.map {
+                                MicroRoutineCheckinEntity(
+                                    id = it.id,
+                                    localEpochDay = it.localEpochDay,
+                                    slot = it.slot,
+                                    status = it.status,
+                                    completedItemsJson = it.completedItemsJson,
+                                    zoneId = it.zoneId,
+                                    offsetSeconds = it.offsetSeconds,
+                                    createdAtMs = it.createdAtMs,
+                                    updatedAtMs = it.updatedAtMs,
+                                )
+                            },
+                        )
+                    }
+                    if (document.capabilityBenchmarks.isNotEmpty()) {
+                        temper.capabilityBenchmarkDao().upsertAll(
+                            document.capabilityBenchmarks.map {
+                                CapabilityBenchmarkEntity(
+                                    id = it.id,
+                                    cycleId = it.cycleId,
+                                    weekKind = it.weekKind,
+                                    localEpochDay = it.localEpochDay,
+                                    squatDepthControl = it.squatDepthControl,
+                                    kneeComfortUnderLoad = it.kneeComfortUnderLoad,
+                                    lowerBackHoldLoad = it.lowerBackHoldLoad,
+                                    singleLegRdlBalance = it.singleLegRdlBalance,
+                                    deadHangSeconds = it.deadHangSeconds,
+                                    coreHoldSeconds = it.coreHoldSeconds,
+                                    rptTopSetKg = it.rptTopSetKg,
+                                    rptTopSetReps = it.rptTopSetReps,
+                                    notes = it.notes,
+                                    createdAtMs = it.createdAtMs,
+                                    updatedAtMs = it.updatedAtMs,
+                                )
+                            },
+                        )
+                    }
+                }
+            }
         }
         onPlanDataRestored()
     }
@@ -751,6 +879,9 @@ class LocalBackupRepository(
         val plannerExport: PlannerExport?,
         val goals: List<MeasurableGoalEntity> = emptyList(),
         val gyms: List<GymEntity> = emptyList(),
+        val microRoutineCheckins: List<MicroRoutineCheckinEntity> = emptyList(),
+        val programCycles: List<ProgramCycleEntity> = emptyList(),
+        val capabilityBenchmarks: List<CapabilityBenchmarkEntity> = emptyList(),
     )
 }
 

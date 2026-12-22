@@ -704,6 +704,7 @@ object SettingsTags {
     const val ACCOUNT_ERROR = "settings-account-error"
     const val ACCOUNT_SYNC = "settings-account-sync"
     const val ACCOUNT_SYNC_PAUSED = "settings-account-sync-paused"
+    const val ACCOUNT_SYNC_QUARANTINE = "settings-account-sync-quarantine"
     const val SAVE_POSTURE_SYNC_PAUSED = "settings-save-posture-sync-paused"
     const val ROW_PLAN = "settings-row-plan"
     const val ROW_DIAGNOSTICS = "settings-row-diagnostics"

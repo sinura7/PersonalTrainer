@@ -19,6 +19,9 @@ enum class SyncEntityType(val remoteTable: String) {
     REMINDER_PREFS("reminder_prefs"),
     DISPLAY_PREFS("display_prefs"),
     ACCOUNT_PROFILE("account_profiles"),
+    MICRO_ROUTINE_CHECKIN("micro_routine_checkins"),
+    PROGRAM_CYCLE("program_cycles"),
+    CAPABILITY_BENCHMARK("capability_benchmarks"),
 }
 
 enum class SyncOutboxOperation {

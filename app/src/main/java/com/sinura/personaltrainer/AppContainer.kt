@@ -204,11 +204,13 @@ class AppContainer(context: Context) : AppDependencies {
         context,
         bodyweightDao = database.bodyweightDao(),
         trainingBlockDao = database.trainingBlockDao(),
+        database = database,
         onBodyweightChanged = syncAuthoringBridge::notifyBodyweightChanged,
         onBodyweightDeleted = syncAuthoringBridge::notifyBodyweightDeleted,
         onBodyweightRecorded = syncAuthoringBridge::notifyBodyweightRecorded,
         onBodyweightRestored = syncAuthoringBridge::notifyBodyweightRestored,
         onAccountPrefsChanged = syncAuthoringBridge::notifyAccountPrefsChanged,
+        onSyncCommitted = syncAuthoringBridge::notifySyncCommitted,
     )
 
     private val syncAuthoring: SyncAuthoring? = supabaseRuntime?.let { runtime ->
@@ -224,6 +226,10 @@ class AppContainer(context: Context) : AppDependencies {
             goalDao = database.goalDao(),
             settingsStore = preferencesRepository.accountSyncSettingsStore,
             requestSync = syncScheduler::enqueueOneShot,
+            syncDao = database.syncDao(),
+            microRoutineCheckinDao = database.microRoutineCheckinDao(),
+            programCycleDao = database.programCycleDao(),
+            capabilityBenchmarkDao = database.capabilityBenchmarkDao(),
         )
         syncAuthoringBridge.authoring = created
         created
@@ -243,10 +249,14 @@ class AppContainer(context: Context) : AppDependencies {
             settingsStore = preferencesRepository.accountSyncSettingsStore,
             remote = supabaseRuntime?.syncRemote ?: NoOpSyncRemote,
             onDownloadedBodyweightDelete = preferencesRepository::applyDownloadedBodyweightDelete,
+            microRoutineCheckinDao = database.microRoutineCheckinDao(),
+            programCycleDao = database.programCycleDao(),
+            capabilityBenchmarkDao = database.capabilityBenchmarkDao(),
         ),
         scheduler = syncScheduler,
         authoring = syncAuthoring,
         paused = AccountSyncGate.SYNC_PAUSED,
+        restoreInProgress = { backupService.restoreInProgress() },
     )
     override val syncStatus = if (supabaseRuntime != null) syncCoordinator else DisabledSyncStatusPort
 
@@ -271,6 +281,7 @@ class AppContainer(context: Context) : AppDependencies {
 
         suspend fun notifyAccountPrefsChanged() {
             authoring?.onAccountPrefsChanged()
+            authoring?.requestSyncAfterCommit()
         }
 
         suspend fun notifyGoalUpserted(goal: MeasurableGoalEntity) {
@@ -279,6 +290,10 @@ class AppContainer(context: Context) : AppDependencies {
 
         suspend fun notifyGoalDeleted(goal: MeasurableGoalEntity) {
             authoring?.onGoalDeleted(goal)
+        }
+
+        fun notifySyncCommitted() {
+            authoring?.requestSyncAfterCommit()
         }
     }
 
@@ -330,6 +345,8 @@ class AppContainer(context: Context) : AppDependencies {
         dao = database.goalDao(),
         onGoalUpserted = syncAuthoringBridge::notifyGoalUpserted,
         onGoalDeleted = syncAuthoringBridge::notifyGoalDeleted,
+        database = database,
+        onCommitted = syncAuthoringBridge::notifySyncCommitted,
     )
     override val pendingOccurrenceId = MutableStateFlow<String?>(null)
     override val workoutRepository: WorkoutRepository = WorkoutRepository(
@@ -460,6 +477,9 @@ class AppContainer(context: Context) : AppDependencies {
                 syncAuthoring?.onBodyweightChanged()
                 syncAuthoring?.onGoalsChanged()
                 syncAuthoring?.onAccountPrefsChanged()
+                syncAuthoring?.onPhase1Changed()
+                syncAuthoring?.requestSyncAfterCommit()
+                syncCoordinator.resetCursorsAfterRestore()
             },
             safetySnapshotDir = java.io.File(context.filesDir, "safety-snapshots"),
         ),

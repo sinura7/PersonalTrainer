@@ -13,7 +13,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 object BackupJson {
-    const val CURRENT_VERSION = 6
+    const val CURRENT_VERSION = 7
     const val APP_ID = "personal-trainer"
     const val FOLDER_NAME = "PersonalTrainer Backups"
     const val FILE_PREFIX = "personal-trainer-backup-"
@@ -64,6 +64,9 @@ object BackupJson {
             reminderDeliveries = document.reminderDeliveries.sortedBy { it.id },
             measurableGoals = document.measurableGoals.sortedBy { it.id },
             gyms = document.gyms.sortedWith(compareBy({ it.sortOrder }, { it.id })),
+            microRoutineCheckins = document.microRoutineCheckins.sortedBy { it.id },
+            programCycles = document.programCycles.sortedBy { it.id },
+            capabilityBenchmarks = document.capabilityBenchmarks.sortedBy { it.id },
         )
         return gsonPretty.toJson(sorted) + "\n"
     }
@@ -137,6 +140,17 @@ object BackupJson {
             reminderDeliveries = gsonPretty.fromJsonList(root, "reminderDeliveries", Array<BackupReminderDelivery>::class.java),
             measurableGoals = gsonPretty.fromJsonList(root, "measurableGoals", Array<BackupMeasurableGoal>::class.java),
             gyms = gsonPretty.fromJsonList(root, "gyms", Array<BackupGym>::class.java),
+            microRoutineCheckins = gsonPretty.fromJsonList(
+                root,
+                "microRoutineCheckins",
+                Array<BackupMicroRoutineCheckin>::class.java,
+            ),
+            programCycles = gsonPretty.fromJsonList(root, "programCycles", Array<BackupProgramCycle>::class.java),
+            capabilityBenchmarks = gsonPretty.fromJsonList(
+                root,
+                "capabilityBenchmarks",
+                Array<BackupCapabilityBenchmark>::class.java,
+            ),
         ).normalized()
     }
 

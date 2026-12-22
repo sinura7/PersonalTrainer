@@ -49,6 +49,15 @@ class PlannerRepository(
         syncAuthoring?.onScheduleChanged()
     }
 
+    /** Local schedule write and its outbox row share one Room transaction. */
+    private suspend fun commitSchedule(block: suspend () -> Unit) {
+        database.withTransaction {
+            block()
+            notifyScheduleSync()
+        }
+        syncAuthoring?.requestSyncAfterCommit()
+    }
+
     fun observeRulesHealth(): Flow<DataHealth<List<ScheduleRule>>> =
         dao.observeRules().map { rows -> rows.map { it.toDomain() } }
             .observeHealth("the schedule rules")
@@ -88,34 +97,37 @@ class PlannerRepository(
         val slots = database.scheduleDao().getAll().mapNotNull { it.toDomain() }
         val imported = SlotRuleImport.rulesFromSlots(slots, nowMs)
         if (imported.isNotEmpty()) {
-            dao.upsertRules(imported.map { it.toEntity() })
-            notifyScheduleSync()
+            commitSchedule {
+                dao.upsertRules(imported.map { it.toEntity() })
+            }
         }
     }
 
     suspend fun syncSlotsToRules() {
-        val slots = database.scheduleDao().getAll().mapNotNull { it.toDomain() }
-        val rules = dao.getRules().map { it.toDomain() }
-        val now = time.nowMillis()
-        val slotIds = slots.map { it.id }.toSet()
-        val byId = rules.associateBy { it.id }
-        val toUpsert = slots.mapNotNull { slot ->
-            SlotRuleImport.upsertFromSlot(byId[SlotRuleImport.ruleIdForSlot(slot.id)], slot, now)
-        }
-        if (toUpsert.isNotEmpty()) dao.upsertRules(toUpsert.map { it.toEntity() })
-        val importedIds = rules.map { it.id }.filter { SlotRuleImport.isImportedSlotRule(it) }.toSet()
-        for (ruleId in importedIds) {
-            val slotId = ruleId.removePrefix("rule-")
-            if (slotId !in slotIds && rules.firstOrNull { it.id == ruleId }?.modality == ScheduleModality.STRENGTH) {
-                retireOrDeleteRuleLocked(ruleId)
+        commitSchedule {
+            val slots = database.scheduleDao().getAll().mapNotNull { it.toDomain() }
+            val rules = dao.getRules().map { it.toDomain() }
+            val now = time.nowMillis()
+            val slotIds = slots.map { it.id }.toSet()
+            val byId = rules.associateBy { it.id }
+            val toUpsert = slots.mapNotNull { slot ->
+                SlotRuleImport.upsertFromSlot(byId[SlotRuleImport.ruleIdForSlot(slot.id)], slot, now)
+            }
+            if (toUpsert.isNotEmpty()) dao.upsertRules(toUpsert.map { it.toEntity() })
+            val importedIds = rules.map { it.id }.filter { SlotRuleImport.isImportedSlotRule(it) }.toSet()
+            for (ruleId in importedIds) {
+                val slotId = ruleId.removePrefix("rule-")
+                if (slotId !in slotIds && rules.firstOrNull { it.id == ruleId }?.modality == ScheduleModality.STRENGTH) {
+                    retireOrDeleteRuleLocked(ruleId)
+                }
             }
         }
-        notifyScheduleSync()
     }
 
     suspend fun upsertRule(rule: ScheduleRule) {
-        dao.upsertRule(rule.toEntity())
-        notifyScheduleSync()
+        commitSchedule {
+            dao.upsertRule(rule.toEntity())
+        }
     }
 
     /**
@@ -151,7 +163,9 @@ class PlannerRepository(
                 updated.add(next)
             }
             scheduleRemindersLocked(updated, listOf(rule), nowMs)
+            notifyScheduleSync()
         }
+        syncAuthoring?.requestSyncAfterCommit()
     }
 
     /**
@@ -208,15 +222,19 @@ class PlannerRepository(
                 }
             }
             scheduleRemindersLocked(updated, touchedRules.distinctBy { it.id }, nowMs)
+            notifyScheduleSync()
         }
+        syncAuthoring?.requestSyncAfterCommit()
     }
 
     suspend fun setRuleEnabled(ruleId: String, enabled: Boolean) {
         val current = dao.getRule(ruleId)?.toDomain() ?: return
         if (current.enabled == enabled) return
-        dao.upsertRule(
-            current.copy(enabled = enabled, updatedAtMs = time.nowMillis()).toEntity(),
-        )
+        commitSchedule {
+            dao.upsertRule(
+                current.copy(enabled = enabled, updatedAtMs = time.nowMillis()).toEntity(),
+            )
+        }
     }
 
     suspend fun addTimedRule(
@@ -283,15 +301,16 @@ class PlannerRepository(
                 dao.deleteOccurrence(row.id)
             }
         }
-        if (hasHistory) {
-            val current = dao.getRule(ruleId)?.toDomain() ?: return
-            dao.upsertRule(
-                current.copy(enabled = false, updatedAtMs = time.nowMillis()).toEntity(),
-            )
-        } else {
-            dao.deleteRule(ruleId)
+        commitSchedule {
+            if (hasHistory) {
+                val current = dao.getRule(ruleId)?.toDomain() ?: return@commitSchedule
+                dao.upsertRule(
+                    current.copy(enabled = false, updatedAtMs = time.nowMillis()).toEntity(),
+                )
+            } else {
+                dao.deleteRule(ruleId)
+            }
         }
-        notifyScheduleSync()
     }
 
     suspend fun ensureWeek(
@@ -321,9 +340,10 @@ class PlannerRepository(
                 dao.upsertOccurrences(generated.map { it.toEntity() })
                 scheduleRemindersLocked(generatedWeek, rules, nowMs)
             }
+            if (wrote) notifyScheduleSync()
             generatedWeek
         }
-        if (wrote) notifyScheduleSync()
+        if (wrote) syncAuthoring?.requestSyncAfterCommit()
         return week
     }
 
@@ -355,8 +375,9 @@ class PlannerRepository(
             dao.upsertOccurrence(row.toEntity())
             scheduleRemindersLocked(listOf(row), listOf(rule), nowMs)
             wrote = true
+            if (wrote) notifyScheduleSync()
         }
-        if (wrote) notifyScheduleSync()
+        if (wrote) syncAuthoring?.requestSyncAfterCommit()
     }
 
     suspend fun applyMissedWork(
@@ -394,8 +415,9 @@ class PlannerRepository(
                 ).toEntity(),
             )
             scheduleRemindersLocked(result.occurrences, rules, nowMs)
+            notifyScheduleSync()
         }
-        notifyScheduleSync()
+        syncAuthoring?.requestSyncAfterCommit()
     }
 
     /** Read-only policy preview; opening or closing it never decides the week. */
@@ -453,21 +475,23 @@ class PlannerRepository(
             dao.upsertOccurrences(proposal.occurrencesAfter.map { it.toEntity() })
             dao.upsertDecision(proposal.decision.toEntity())
             scheduleRemindersLocked(proposal.occurrencesAfter, proposal.rulesBefore, proposal.atMs)
+            notifyScheduleSync()
         }
-        notifyScheduleSync()
+        syncAuthoring?.requestSyncAfterCommit()
     }
 
     suspend fun markOccurrenceDone(occurrenceId: String, activityId: String, nowMs: Long = time.nowMillis()) {
         val current = dao.getOccurrence(occurrenceId) ?: return
-        dao.upsertOccurrence(
-            current.copy(
-                status = OccurrenceStatus.DONE.name,
-                completedActivityId = activityId,
-                updatedAtMs = nowMs,
-            ),
-        )
+        commitSchedule {
+            dao.upsertOccurrence(
+                current.copy(
+                    status = OccurrenceStatus.DONE.name,
+                    completedActivityId = activityId,
+                    updatedAtMs = nowMs,
+                ),
+            )
+        }
         cancelReminders(occurrenceId)
-        notifyScheduleSync()
     }
 
     /**
@@ -478,14 +502,15 @@ class PlannerRepository(
         val current = dao.getOccurrence(occurrenceId) ?: return
         if (current.status != OccurrenceStatus.DONE.name) return
         if (current.completedActivityId != activityId) return
-        dao.upsertOccurrence(
-            current.copy(
-                status = OccurrenceStatus.PLANNED.name,
-                completedActivityId = null,
-                updatedAtMs = nowMs,
-            ),
-        )
-        notifyScheduleSync()
+        commitSchedule {
+            dao.upsertOccurrence(
+                current.copy(
+                    status = OccurrenceStatus.PLANNED.name,
+                    completedActivityId = null,
+                    updatedAtMs = nowMs,
+                ),
+            )
+        }
     }
 
     /**
@@ -509,11 +534,12 @@ class PlannerRepository(
             return null
         }
         val previous = OccurrenceStatus.valueOf(current.status)
-        dao.upsertOccurrence(
-            current.copy(status = OccurrenceStatus.SKIPPED.name, updatedAtMs = nowMs),
-        )
+        commitSchedule {
+            dao.upsertOccurrence(
+                current.copy(status = OccurrenceStatus.SKIPPED.name, updatedAtMs = nowMs),
+            )
+        }
         cancelReminders(occurrenceId)
-        notifyScheduleSync()
         return previous
     }
 
@@ -531,10 +557,11 @@ class PlannerRepository(
         if (previousStatus.name !in SKIPPABLE) return
         val current = dao.getOccurrence(occurrenceId) ?: return
         if (current.status != OccurrenceStatus.SKIPPED.name) return
-        dao.upsertOccurrence(
-            current.copy(status = previousStatus.name, updatedAtMs = nowMs),
-        )
-        notifyScheduleSync()
+        commitSchedule {
+            dao.upsertOccurrence(
+                current.copy(status = previousStatus.name, updatedAtMs = nowMs),
+            )
+        }
     }
 
     /** Reminders belong to one occurrence; a caller that settles it elsewhere clears them here. */
@@ -690,9 +717,10 @@ class PlannerRepository(
             )
             dao.upsertOccurrence(moved.toEntity())
             scheduleIfPendingLocked(moved, rule, nowMs, pending)
+            notifyScheduleSync()
         }
         pending.flush(scheduler)
-        notifyScheduleSync()
+        syncAuthoring?.requestSyncAfterCommit()
     }
 
     /**
@@ -724,10 +752,11 @@ class PlannerRepository(
                 dao.upsertOccurrence(decided.created.toEntity())
                 scheduleIfPendingLocked(decided.created, rule, nowMs, pending)
             }
+            if (decided != null) notifyScheduleSync()
             decided
         }
         pending.flush(scheduler)
-        if (outcome != null) notifyScheduleSync()
+        if (outcome != null) syncAuthoring?.requestSyncAfterCommit()
         return outcome
     }
 

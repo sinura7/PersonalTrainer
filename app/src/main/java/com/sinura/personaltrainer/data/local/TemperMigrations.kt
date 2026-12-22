@@ -269,3 +269,104 @@ val MIGRATION_TEMPER_7_8 = object : Migration(7, 8) {
         GymSeed.insertAll(db, nowMs)
     }
 }
+
+/**
+ * Temper v8 → v9: Phase 1 schema foundation (ADR-035).
+ *
+ * Additive empty tables for micro-routine check-ins, 12-week program
+ * cycles, and Week 1 / Week 12 capability benchmarks. Sync metadata
+ * gains the enrolled user id; the outbox gains a quarantine stamp so a
+ * poison upload cannot block the queue forever. Existing v8 history is
+ * untouched. `fallbackToDestructiveMigration` remains banned.
+ */
+val MIGRATION_TEMPER_8_9 = object : Migration(8, 9) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS `micro_routine_checkins` (
+                `id` TEXT NOT NULL,
+                `localEpochDay` INTEGER NOT NULL,
+                `slot` TEXT NOT NULL,
+                `status` TEXT NOT NULL,
+                `completedItemsJson` TEXT NOT NULL,
+                `zoneId` TEXT NOT NULL,
+                `offsetSeconds` INTEGER NOT NULL,
+                `createdAtMs` INTEGER NOT NULL,
+                `updatedAtMs` INTEGER NOT NULL,
+                PRIMARY KEY(`id`)
+            )
+            """.trimIndent(),
+        )
+        db.execSQL(
+            "CREATE UNIQUE INDEX IF NOT EXISTS `index_micro_routine_checkins_localEpochDay_slot` " +
+                "ON `micro_routine_checkins` (`localEpochDay`, `slot`)",
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_micro_routine_checkins_updatedAtMs` " +
+                "ON `micro_routine_checkins` (`updatedAtMs`)",
+        )
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS `program_cycles` (
+                `id` TEXT NOT NULL,
+                `name` TEXT NOT NULL,
+                `splitKind` TEXT NOT NULL,
+                `startEpochDay` INTEGER NOT NULL,
+                `weeks` INTEGER NOT NULL,
+                `currentWeek` INTEGER NOT NULL,
+                `blockIndex` INTEGER NOT NULL,
+                `isDeload` INTEGER NOT NULL,
+                `historyScope` TEXT NOT NULL,
+                `gymId` TEXT,
+                `status` TEXT NOT NULL,
+                `createdAtMs` INTEGER NOT NULL,
+                `updatedAtMs` INTEGER NOT NULL,
+                PRIMARY KEY(`id`)
+            )
+            """.trimIndent(),
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_program_cycles_startEpochDay` " +
+                "ON `program_cycles` (`startEpochDay`)",
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_program_cycles_gymId` ON `program_cycles` (`gymId`)",
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_program_cycles_updatedAtMs` " +
+                "ON `program_cycles` (`updatedAtMs`)",
+        )
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS `capability_benchmarks` (
+                `id` TEXT NOT NULL,
+                `cycleId` TEXT NOT NULL,
+                `weekKind` TEXT NOT NULL,
+                `localEpochDay` INTEGER NOT NULL,
+                `squatDepthControl` INTEGER NOT NULL,
+                `kneeComfortUnderLoad` INTEGER NOT NULL,
+                `lowerBackHoldLoad` INTEGER NOT NULL,
+                `singleLegRdlBalance` INTEGER NOT NULL,
+                `deadHangSeconds` INTEGER NOT NULL,
+                `coreHoldSeconds` INTEGER NOT NULL,
+                `rptTopSetKg` REAL NOT NULL,
+                `rptTopSetReps` INTEGER NOT NULL,
+                `notes` TEXT NOT NULL,
+                `createdAtMs` INTEGER NOT NULL,
+                `updatedAtMs` INTEGER NOT NULL,
+                PRIMARY KEY(`id`)
+            )
+            """.trimIndent(),
+        )
+        db.execSQL(
+            "CREATE UNIQUE INDEX IF NOT EXISTS `index_capability_benchmarks_cycleId_weekKind` " +
+                "ON `capability_benchmarks` (`cycleId`, `weekKind`)",
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_capability_benchmarks_updatedAtMs` " +
+                "ON `capability_benchmarks` (`updatedAtMs`)",
+        )
+        db.execSQL("ALTER TABLE `sync_outbox` ADD COLUMN `quarantinedAtMs` INTEGER")
+        db.execSQL("ALTER TABLE `sync_metadata` ADD COLUMN `enrolledUserId` TEXT")
+    }
+}

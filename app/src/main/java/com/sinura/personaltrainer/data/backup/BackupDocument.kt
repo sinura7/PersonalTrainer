@@ -38,6 +38,10 @@ data class BackupDocument(
     val measurableGoals: List<BackupMeasurableGoal> = emptyList(),
     /** v6 gyms (Packet G1). Defaulted so v1–v5 files still decode. */
     val gyms: List<BackupGym> = emptyList(),
+    /** v7 Phase 1 tables (ADR-035). Defaulted so v1–v6 files still decode. */
+    val microRoutineCheckins: List<BackupMicroRoutineCheckin> = emptyList(),
+    val programCycles: List<BackupProgramCycle> = emptyList(),
+    val capabilityBenchmarks: List<BackupCapabilityBenchmark> = emptyList(),
 ) {
     /**
      * Whether the owner of this backup has plainly already been through the guided setup.
@@ -200,6 +204,52 @@ data class BackupRoutineExercise(
     val restSeconds: Int,
     val targetSeconds: Int? = null,
     val targetSecondsMax: Int? = null,
+)
+
+data class BackupMicroRoutineCheckin(
+    val id: String,
+    val localEpochDay: Long,
+    val slot: String,
+    val status: String,
+    val completedItemsJson: String,
+    val zoneId: String,
+    val offsetSeconds: Int,
+    val createdAtMs: Long,
+    val updatedAtMs: Long,
+)
+
+data class BackupProgramCycle(
+    val id: String,
+    val name: String,
+    val splitKind: String,
+    val startEpochDay: Long,
+    val weeks: Int,
+    val currentWeek: Int,
+    val blockIndex: Int,
+    val isDeload: Boolean,
+    val historyScope: String,
+    val gymId: String?,
+    val status: String,
+    val createdAtMs: Long,
+    val updatedAtMs: Long,
+)
+
+data class BackupCapabilityBenchmark(
+    val id: String,
+    val cycleId: String,
+    val weekKind: String,
+    val localEpochDay: Long,
+    val squatDepthControl: Int,
+    val kneeComfortUnderLoad: Int,
+    val lowerBackHoldLoad: Int,
+    val singleLegRdlBalance: Int,
+    val deadHangSeconds: Int,
+    val coreHoldSeconds: Int,
+    val rptTopSetKg: Double,
+    val rptTopSetReps: Int,
+    val notes: String,
+    val createdAtMs: Long,
+    val updatedAtMs: Long,
 )
 
 data class BackupGym(

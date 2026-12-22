@@ -11,7 +11,10 @@ import com.sinura.personaltrainer.data.local.entity.ExerciseEntity
 import com.sinura.personaltrainer.data.local.entity.ExerciseMuscleEntity
 import com.sinura.personaltrainer.data.local.entity.RoutineEntity
 import com.sinura.personaltrainer.data.local.entity.RoutineExerciseEntity
+import com.sinura.personaltrainer.data.local.entity.CapabilityBenchmarkEntity
 import com.sinura.personaltrainer.data.local.entity.MeasurableGoalEntity
+import com.sinura.personaltrainer.data.local.entity.MicroRoutineCheckinEntity
+import com.sinura.personaltrainer.data.local.entity.ProgramCycleEntity
 import com.sinura.personaltrainer.data.local.entity.ScheduleOccurrenceEntity
 import com.sinura.personaltrainer.data.local.entity.ScheduleRuleEntity
 
@@ -677,3 +680,156 @@ internal fun RemoteMeasurableGoalRow.toEntity(): MeasurableGoalEntity = Measurab
 )
 
 fun syncAccountPrefsEntityId(userId: String): String = userId
+
+data class RemoteMicroRoutineCheckinRow(
+    val id: String,
+    @SerializedName("user_id") val userId: String,
+    @SerializedName("local_epoch_day") val localEpochDay: Long,
+    val slot: String,
+    val status: String,
+    @SerializedName("completed_items_json") val completedItemsJson: String,
+    @SerializedName("zone_id") val zoneId: String,
+    @SerializedName("offset_seconds") val offsetSeconds: Int,
+    @SerializedName("created_at_ms") val createdAtMs: Long,
+    @SerializedName("updated_at_ms") val updatedAtMs: Long,
+    @SerializedName("deleted_at_ms") val deletedAtMs: Long? = null,
+)
+
+data class RemoteProgramCycleRow(
+    val id: String,
+    @SerializedName("user_id") val userId: String,
+    val name: String,
+    @SerializedName("split_kind") val splitKind: String,
+    @SerializedName("start_epoch_day") val startEpochDay: Long,
+    val weeks: Int,
+    @SerializedName("current_week") val currentWeek: Int,
+    @SerializedName("block_index") val blockIndex: Int,
+    @SerializedName("is_deload") val isDeload: Boolean,
+    @SerializedName("history_scope") val historyScope: String,
+    @SerializedName("gym_id") val gymId: String?,
+    val status: String,
+    @SerializedName("created_at_ms") val createdAtMs: Long,
+    @SerializedName("updated_at_ms") val updatedAtMs: Long,
+    @SerializedName("deleted_at_ms") val deletedAtMs: Long? = null,
+)
+
+data class RemoteCapabilityBenchmarkRow(
+    val id: String,
+    @SerializedName("user_id") val userId: String,
+    @SerializedName("cycle_id") val cycleId: String,
+    @SerializedName("week_kind") val weekKind: String,
+    @SerializedName("local_epoch_day") val localEpochDay: Long,
+    @SerializedName("squat_depth_control") val squatDepthControl: Int,
+    @SerializedName("knee_comfort_under_load") val kneeComfortUnderLoad: Int,
+    @SerializedName("lower_back_hold_load") val lowerBackHoldLoad: Int,
+    @SerializedName("single_leg_rdl_balance") val singleLegRdlBalance: Int,
+    @SerializedName("dead_hang_seconds") val deadHangSeconds: Int,
+    @SerializedName("core_hold_seconds") val coreHoldSeconds: Int,
+    @SerializedName("rpt_top_set_kg") val rptTopSetKg: Double,
+    @SerializedName("rpt_top_set_reps") val rptTopSetReps: Int,
+    val notes: String,
+    @SerializedName("created_at_ms") val createdAtMs: Long,
+    @SerializedName("updated_at_ms") val updatedAtMs: Long,
+    @SerializedName("deleted_at_ms") val deletedAtMs: Long? = null,
+)
+
+internal fun MicroRoutineCheckinEntity.toRemote(userId: String, deletedAtMs: Long? = null) =
+    RemoteMicroRoutineCheckinRow(
+        id = id,
+        userId = userId,
+        localEpochDay = localEpochDay,
+        slot = slot,
+        status = status,
+        completedItemsJson = completedItemsJson,
+        zoneId = zoneId,
+        offsetSeconds = offsetSeconds,
+        createdAtMs = createdAtMs,
+        updatedAtMs = updatedAtMs,
+        deletedAtMs = deletedAtMs,
+    )
+
+internal fun RemoteMicroRoutineCheckinRow.toEntity() = MicroRoutineCheckinEntity(
+    id = id,
+    localEpochDay = localEpochDay,
+    slot = slot,
+    status = status,
+    completedItemsJson = completedItemsJson,
+    zoneId = zoneId,
+    offsetSeconds = offsetSeconds,
+    createdAtMs = createdAtMs,
+    updatedAtMs = updatedAtMs,
+)
+
+internal fun ProgramCycleEntity.toRemote(userId: String, deletedAtMs: Long? = null) =
+    RemoteProgramCycleRow(
+        id = id,
+        userId = userId,
+        name = name,
+        splitKind = splitKind,
+        startEpochDay = startEpochDay,
+        weeks = weeks,
+        currentWeek = currentWeek,
+        blockIndex = blockIndex,
+        isDeload = isDeload,
+        historyScope = historyScope,
+        gymId = gymId,
+        status = status,
+        createdAtMs = createdAtMs,
+        updatedAtMs = updatedAtMs,
+        deletedAtMs = deletedAtMs,
+    )
+
+internal fun RemoteProgramCycleRow.toEntity() = ProgramCycleEntity(
+    id = id,
+    name = name,
+    splitKind = splitKind,
+    startEpochDay = startEpochDay,
+    weeks = weeks,
+    currentWeek = currentWeek,
+    blockIndex = blockIndex,
+    isDeload = isDeload,
+    historyScope = historyScope,
+    gymId = gymId,
+    status = status,
+    createdAtMs = createdAtMs,
+    updatedAtMs = updatedAtMs,
+)
+
+internal fun CapabilityBenchmarkEntity.toRemote(userId: String, deletedAtMs: Long? = null) =
+    RemoteCapabilityBenchmarkRow(
+        id = id,
+        userId = userId,
+        cycleId = cycleId,
+        weekKind = weekKind,
+        localEpochDay = localEpochDay,
+        squatDepthControl = squatDepthControl,
+        kneeComfortUnderLoad = kneeComfortUnderLoad,
+        lowerBackHoldLoad = lowerBackHoldLoad,
+        singleLegRdlBalance = singleLegRdlBalance,
+        deadHangSeconds = deadHangSeconds,
+        coreHoldSeconds = coreHoldSeconds,
+        rptTopSetKg = rptTopSetKg,
+        rptTopSetReps = rptTopSetReps,
+        notes = notes,
+        createdAtMs = createdAtMs,
+        updatedAtMs = updatedAtMs,
+        deletedAtMs = deletedAtMs,
+    )
+
+internal fun RemoteCapabilityBenchmarkRow.toEntity() = CapabilityBenchmarkEntity(
+    id = id,
+    cycleId = cycleId,
+    weekKind = weekKind,
+    localEpochDay = localEpochDay,
+    squatDepthControl = squatDepthControl,
+    kneeComfortUnderLoad = kneeComfortUnderLoad,
+    lowerBackHoldLoad = lowerBackHoldLoad,
+    singleLegRdlBalance = singleLegRdlBalance,
+    deadHangSeconds = deadHangSeconds,
+    coreHoldSeconds = coreHoldSeconds,
+    rptTopSetKg = rptTopSetKg,
+    rptTopSetReps = rptTopSetReps,
+    notes = notes,
+    createdAtMs = createdAtMs,
+    updatedAtMs = updatedAtMs,
+)

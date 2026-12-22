@@ -135,6 +135,7 @@ internal fun AccountSection(
 
         if (state.sync.paused) {
             SyncPausedNotice(signedIn = state.signedIn)
+            SyncQuarantineNotice(count = state.sync.quarantinedCount)
         } else if (state.signedIn) {
             Text(
                 AccountAuthCopy.SIGNED_IN_CAPTION,
@@ -210,6 +211,18 @@ private fun SyncPausedNotice(signedIn: Boolean) {
             color = TextTertiary,
         )
     }
+}
+
+@Composable
+internal fun SyncQuarantineNotice(count: Int) {
+    val line = SyncCopy.quarantinedLine(count)
+    if (line.isEmpty()) return
+    Text(
+        line,
+        style = InstrumentType.caption,
+        color = TextSecondary,
+        modifier = Modifier.testTag(SettingsTags.ACCOUNT_SYNC_QUARANTINE),
+    )
 }
 
 @Composable

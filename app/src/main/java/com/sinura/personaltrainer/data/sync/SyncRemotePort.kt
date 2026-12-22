@@ -6,7 +6,11 @@ import com.sinura.personaltrainer.domain.SyncEntityType
 interface SyncRemotePort {
     suspend fun upsert(type: SyncEntityType, payloadJson: String)
     suspend fun tombstone(type: SyncEntityType, payloadJson: String)
-    suspend fun pullUpdatedSince(type: SyncEntityType, sinceUpdatedAtMs: Long): List<String>
+    suspend fun pullUpdatedSince(
+        type: SyncEntityType,
+        sinceUpdatedAtMs: Long,
+        userId: String? = null,
+    ): List<String>
 
     /** Rows whose [column] equals [value]. Used to read one weigh-in day before uploading it. */
     suspend fun fetchEq(type: SyncEntityType, column: String, value: String): List<String>

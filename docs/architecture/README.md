@@ -68,6 +68,8 @@ No ADR may leave a schema, scheduling, privacy, or entitlement choice as TBD.
 | [ADR-031](ADR-031-trusted-server-sync-lane.md) | Temper Account is a trusted-server sync lane | Amends ADR-009 §14–15 for Temper Account: not E2EE; paused until S1 meets its bar; server-ordered change time |
 | [ADR-032](ADR-032-jvm-evidence-lanes.md) | JVM renders and JVM migration tests are the evidence lanes | Amends ADR-026 §8 and ADR-027 §8 (emulator goldens retired) and ADR-010 §7 (JVM migration test gates); Consequences amended 23 Sep 2026 — the goldens and `GoldenPageCatalog` left in X3, ahead of W3 |
 | [ADR-033](ADR-033-local-draft-recovery.md) | Local drafts after reopening | Private checkpoints, pending-command inspection and owner/revision fencing; write-through and backup contracts retained |
+| [ADR-034](ADR-034-gym-profiles.md) | Gym profiles (data and scoped history) | Schema 8 gyms and per-session gymId |
+| [ADR-035](ADR-035-phase-1-schema-foundation.md) | Phase 1 schema foundation | Room v9 micro-routines, program cycles, capability checks; sync stays paused |
 
 ## Supporting records
 

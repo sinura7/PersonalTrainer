@@ -127,6 +127,7 @@ class ActivityRepository(
         val existing = get(id) ?: return null
         try {
             syncAuthoring?.onActivitySessionCommitted(existing.id, existing.status)
+            syncAuthoring?.requestSyncAfterCommit()
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (thrown: Exception) {
@@ -203,7 +204,7 @@ class ActivityRepository(
                 return@withTransaction ActivityWrite.Rejected("One live activity at a time.")
             }
             val existing = listOfNotNull(getLive())
-            when (val write = ActivityRules.confirm(draft, existing, now, ids, clock)) {
+            val written = when (val write = ActivityRules.confirm(draft, existing, now, ids, clock)) {
                 is ActivityWrite.Rejected -> write
                 is ActivityWrite.Accepted -> {
                     val already = draft.id?.let { get(it) }
@@ -238,6 +239,10 @@ class ActivityRepository(
                     }
                 }
             }
+            if (written is ActivityWrite.Accepted) {
+                syncAuthoring?.onActivitySessionCommitted(written.session.id, written.session.status)
+            }
+            written
         }
         // After the commit, never inside it: this reaches WorkManager and the notification
         // manager. Only for a session this call actually completed, so a rejected write cannot
@@ -247,7 +252,7 @@ class ActivityRepository(
         // deleted day is exactly what this packet is about.
         afterCommit(completedOccurrenceId)
         if (result is ActivityWrite.Accepted) {
-            syncAuthoring?.onActivitySessionCommitted(result.session.id, result.session.status)
+            syncAuthoring?.requestSyncAfterCommit()
         }
         result
     }
@@ -297,14 +302,19 @@ class ActivityRepository(
             }
             val graph = dao.getSessionGraph(sessionId)?.toDomain()
             dao.deleteSession(sessionId)
-            if (graph != null) ActivityWrite.Accepted(graph) else ActivityWrite.Rejected(ActivityEditCopy.GONE)
+            if (graph != null) {
+                syncAuthoring?.onActivityDeleted(
+                    sessionId = graph.id,
+                    revision = graph.revision,
+                    updatedAtMs = graph.updatedAtMs,
+                )
+                ActivityWrite.Accepted(graph)
+            } else {
+                ActivityWrite.Rejected(ActivityEditCopy.GONE)
+            }
         }
         if (result is ActivityWrite.Accepted) {
-            syncAuthoring?.onActivityDeleted(
-                sessionId = result.session.id,
-                revision = result.session.revision,
-                updatedAtMs = result.session.updatedAtMs,
-            )
+            syncAuthoring?.requestSyncAfterCommit()
         }
         result
     }
@@ -342,10 +352,11 @@ class ActivityRepository(
                 revision = session.revision + 1,
             )
             dao.updateSession(updated.toEntity())
+            syncAuthoring?.onActivitySessionCommitted(updated.id, updated.status)
             ActivityWrite.Accepted(updated)
         }.also { write ->
             if (write is ActivityWrite.Accepted) {
-                syncAuthoring?.onActivitySessionCommitted(write.session.id, write.session.status)
+                syncAuthoring?.requestSyncAfterCommit()
             }
         }
 
@@ -405,11 +416,12 @@ class ActivityRepository(
                     )
                 }
             }
+            syncAuthoring?.onActivitySessionCommitted(completed.id, completed.status)
             ActivityWrite.Accepted(completed)
         }
         afterCommit(completedOccurrenceId)
         if (result is ActivityWrite.Accepted) {
-            syncAuthoring?.onActivitySessionCommitted(result.session.id, result.session.status)
+            syncAuthoring?.requestSyncAfterCommit()
         }
         result
     }
