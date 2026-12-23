@@ -528,6 +528,7 @@ class FloorSessionNotesMoveCharacterisationTest {
         assertNull(vm.exitRequested.value)
         assertTrue(deps.restTimerStore.current().running)
         assertEquals(FinishOutcome.InProgress, deps.finishWorkout(sessionId))
+        holdNextSessionRead.set(false)
         releaseSessionRead.complete(Unit)
         assertEquals(FinishOutcome.Finished(sessionId), finish.await())
         val finished = checkNotNull(unheld.getSession(sessionId))
@@ -1040,7 +1041,10 @@ class FloorSessionNotesMoveCharacterisationTest {
     private inner class Doors(private val real: WorkoutDao) : WorkoutDao by real {
         override suspend fun getSession(id: String): SessionWithDetails? {
             val row = real.getSession(id)
-            if (holdNextSessionRead.compareAndSet(true, false)) {
+            // Hold every read of a session whose Finish is already reserved. A one-shot
+            // hold can be taken by the live editor instead of Finish, and then Finish
+            // runs through before the test can see the reservation.
+            if (holdNextSessionRead.get() && id in deps.workoutDraftCache.finishing.value) {
                 sessionReadHeld.complete(Unit)
                 releaseSessionRead.await()
             }
