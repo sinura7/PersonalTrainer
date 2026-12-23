@@ -51,6 +51,8 @@ Apply on the Temper Account project before multi-device testing:
 - [docs/supabase/packet-2-account-sync-ddl.sql](../supabase/packet-2-account-sync-ddl.sql) — custom exercises + bodyweight
 - [docs/supabase/packet-3-account-sync-ddl.sql](../supabase/packet-3-account-sync-ddl.sql) — goals + settings prefs (Packet 3)
 - [docs/supabase/phase-1-account-sync-ddl.sql](../supabase/phase-1-account-sync-ddl.sql) — Phase 1 tables. Committed here; not applied to the live project until the owner reviews it and RLS is checked.
+- [docs/supabase/harden-account-sync-rls.sql](../supabase/harden-account-sync-rls.sql) — idempotent RLS, grant, and function hardening. Apply after the Phase 1 DDL. Not applied to the live project until the owner reviews it.
+- [docs/supabase/verify-phase1-rls.sql](../supabase/verify-phase1-rls.sql) — read-only RLS, grant, and function check. Run after the hardening script.
 
 ## Deferred (needs product / later Phase 11+)
 

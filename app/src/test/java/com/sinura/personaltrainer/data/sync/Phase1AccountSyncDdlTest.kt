@@ -7,9 +7,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The committed Phase 1 DDL, the read-only RLS check, and the resume
- * runbook have to name the same indexes. A live apply is out of scope
- * here; this only keeps the three files from drifting apart.
+ * The committed Account sync DDL, hardening SQL, read-only RLS check,
+ * and resume runbook have to name the same tables, grants, policies,
+ * and function lockdowns. A live apply is out of scope here; this only
+ * keeps the files from drifting apart.
  */
 class Phase1AccountSyncDdlTest {
     @Test
@@ -19,6 +20,7 @@ class Phase1AccountSyncDdlTest {
         val runbook = source("docs/supabase/SYNC_RESUME_RUNBOOK.md").readText()
 
         assertTrue(AccountSyncGate.SYNC_PAUSED)
+        assertFalse(AccountSyncGate.IN_APP_DELETE_AVAILABLE)
         assertTrue(verify.contains("(user_id, gym_id) on program_cycles"))
         assertTrue(verify.contains("i.indexdef ILIKE '%user_id%'"))
         assertTrue(verify.contains("i.indexdef ILIKE '%gym_id%'"))
@@ -40,39 +42,8 @@ class Phase1AccountSyncDdlTest {
                         "    ON public.$table (user_id, updated_at_ms);",
                 ),
             )
-            assertTrue(
-                "$table SELECT policy must be TO authenticated with (select auth.uid()) = user_id",
-                ddl.contains(
-                    "CREATE POLICY ${table}_select ON public.$table\n" +
-                        "    FOR SELECT TO authenticated\n" +
-                        "    USING ((select auth.uid()) = user_id);",
-                ),
-            )
-            assertTrue(
-                "$table INSERT policy must be TO authenticated with (select auth.uid()) = user_id",
-                ddl.contains(
-                    "CREATE POLICY ${table}_insert ON public.$table\n" +
-                        "    FOR INSERT TO authenticated\n" +
-                        "    WITH CHECK ((select auth.uid()) = user_id);",
-                ),
-            )
-            assertTrue(
-                "$table UPDATE policy must carry USING and WITH CHECK",
-                ddl.contains(
-                    "CREATE POLICY ${table}_update ON public.$table\n" +
-                        "    FOR UPDATE TO authenticated\n" +
-                        "    USING ((select auth.uid()) = user_id)\n" +
-                        "    WITH CHECK ((select auth.uid()) = user_id);",
-                ),
-            )
-            assertTrue(
-                "$table DELETE policy must be TO authenticated with (select auth.uid()) = user_id",
-                ddl.contains(
-                    "CREATE POLICY ${table}_delete ON public.$table\n" +
-                        "    FOR DELETE TO authenticated\n" +
-                        "    USING ((select auth.uid()) = user_id);",
-                ),
-            )
+            assertAuthenticatedSelectPolicies(ddl, table)
+            assertGrant(ddl, table)
         }
 
         assertTrue(
@@ -93,6 +64,126 @@ class Phase1AccountSyncDdlTest {
         assertFalse(runbook.contains("A later packet must add that index"))
     }
 
+    @Test
+    fun packetDdlGrantsAuthenticatedAndUsesInitplanAuthUid() {
+        val packet2 = source("docs/supabase/packet-2-account-sync-ddl.sql").readText()
+        val packet3 = source("docs/supabase/packet-3-account-sync-ddl.sql").readText()
+
+        for (table in PACKET2_TABLES) {
+            assertAuthenticatedSelectPolicies(packet2, table)
+            assertGrant(packet2, table)
+            assertFalse(
+                "$table packet-2 still uses a bare auth.uid()",
+                packet2.contains("user_id = auth.uid()"),
+            )
+        }
+        for (table in PACKET3_TABLES) {
+            assertAuthenticatedSelectPolicies(packet3, table)
+            assertGrant(packet3, table)
+            assertFalse(
+                "$table packet-3 still uses a bare auth.uid()",
+                packet3.contains("user_id = auth.uid()"),
+            )
+        }
+    }
+
+    @Test
+    fun hardeningSqlLocksDownPoliciesGrantsAndFunctions() {
+        val harden = source("docs/supabase/harden-account-sync-rls.sql").readText()
+        val verify = source("docs/supabase/verify-phase1-rls.sql").readText()
+        val runbook = source("docs/supabase/SYNC_RESUME_RUNBOOK.md").readText()
+
+        assertTrue(harden.contains("Idempotent"))
+        for (table in ALL_SYNCED_TABLES) {
+            assertTrue(
+                "$table is missing from the hardening SQL",
+                harden.contains("ALTER TABLE public.$table ENABLE ROW LEVEL SECURITY"),
+            )
+            assertAuthenticatedSelectPolicies(harden, table)
+            assertGrant(harden, table)
+            assertTrue(verify.contains("('$table')"))
+        }
+        for (table in LEGACY_OWN_TABLES) {
+            assertTrue(
+                "$table hardening must drop the legacy *_own policy",
+                harden.contains("DROP POLICY IF EXISTS ${table}_own ON public.$table;"),
+            )
+        }
+
+        assertTrue(harden.contains("REVOKE EXECUTE ON FUNCTION %s FROM PUBLIC"))
+        assertTrue(harden.contains("REVOKE EXECUTE ON FUNCTION %s FROM anon"))
+        assertTrue(harden.contains("REVOKE EXECUTE ON FUNCTION %s FROM authenticated"))
+        assertTrue(harden.contains("p.proname = 'rls_auto_enable'"))
+        assertTrue(harden.contains("FROM pg_proc p"))
+        assertTrue(harden.contains("p.proname = 'set_updated_at_ms'"))
+        assertTrue(harden.contains("SET search_path = %L"))
+        assertTrue(harden.contains("DO $$"))
+
+        assertTrue(verify.contains("has_table_privilege('authenticated'"))
+        assertTrue(verify.contains("authenticated_grants"))
+        assertTrue(verify.contains("SELECT auth.uid() AS uid"))
+        assertTrue(verify.contains("missing authenticated SELECT/INSERT/UPDATE/DELETE grants"))
+        assertFalse(
+            "SECURITY DEFINER query still depends on a CTE from the previous statement",
+            verify.contains("FROM definer_exposed"),
+        )
+        assertTrue(verify.contains("p.proname = 'set_updated_at_ms'"))
+
+        assertTrue(runbook.contains("docs/supabase/harden-account-sync-rls.sql"))
+        assertTrue(runbook.contains("Leaked Password Protection"))
+        val phase1At = runbook.indexOf("docs/supabase/phase-1-account-sync-ddl.sql")
+        val hardenAt = runbook.indexOf("docs/supabase/harden-account-sync-rls.sql")
+        val verifyAt = runbook.indexOf("docs/supabase/verify-phase1-rls.sql")
+        assertTrue(phase1At >= 0 && hardenAt > phase1At && verifyAt > hardenAt)
+        assertTrue(runbook.contains("AccountSyncGate.SYNC_PAUSED = true"))
+        assertTrue(runbook.contains("IN_APP_DELETE_AVAILABLE = false"))
+    }
+
+    private fun assertAuthenticatedSelectPolicies(sql: String, table: String) {
+        assertTrue(
+            "$table SELECT policy must be TO authenticated with (select auth.uid()) = user_id",
+            sql.contains(
+                "CREATE POLICY ${table}_select ON public.$table\n" +
+                    "    FOR SELECT TO authenticated\n" +
+                    "    USING ((select auth.uid()) = user_id);",
+            ),
+        )
+        assertTrue(
+            "$table INSERT policy must be TO authenticated with (select auth.uid()) = user_id",
+            sql.contains(
+                "CREATE POLICY ${table}_insert ON public.$table\n" +
+                    "    FOR INSERT TO authenticated\n" +
+                    "    WITH CHECK ((select auth.uid()) = user_id);",
+            ),
+        )
+        assertTrue(
+            "$table UPDATE policy must carry USING and WITH CHECK",
+            sql.contains(
+                "CREATE POLICY ${table}_update ON public.$table\n" +
+                    "    FOR UPDATE TO authenticated\n" +
+                    "    USING ((select auth.uid()) = user_id)\n" +
+                    "    WITH CHECK ((select auth.uid()) = user_id);",
+            ),
+        )
+        assertTrue(
+            "$table DELETE policy must be TO authenticated with (select auth.uid()) = user_id",
+            sql.contains(
+                "CREATE POLICY ${table}_delete ON public.$table\n" +
+                    "    FOR DELETE TO authenticated\n" +
+                    "    USING ((select auth.uid()) = user_id);",
+            ),
+        )
+    }
+
+    private fun assertGrant(sql: String, table: String) {
+        assertTrue(
+            "$table is missing GRANT SELECT, INSERT, UPDATE, DELETE TO authenticated",
+            sql.contains(
+                "GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.$table TO authenticated;",
+            ),
+        )
+    }
+
     private fun source(relative: String): File {
         val candidates = listOf(
             File(relative),
@@ -107,5 +198,30 @@ class Phase1AccountSyncDdlTest {
             "program_cycles",
             "capability_benchmarks",
         )
+        val PACKET2_TABLES = listOf(
+            "custom_exercises",
+            "custom_exercise_muscles",
+            "bodyweight_entries",
+        )
+        val PACKET3_TABLES = listOf(
+            "measurable_goals",
+            "coach_prefs",
+            "reminder_prefs",
+            "display_prefs",
+            "account_profiles",
+        )
+        val LEGACY_OWN_TABLES = listOf(
+            "activity_sessions",
+            "activity_blocks",
+            "activity_strength_sets",
+            "activity_cardio_intervals",
+            "activity_templates",
+            "routines",
+            "routine_exercises",
+            "schedule_rules",
+            "schedule_occurrences",
+        )
+        val ALL_SYNCED_TABLES =
+            LEGACY_OWN_TABLES + PACKET2_TABLES + PACKET3_TABLES + PHASE1_TABLES
     }
 }
