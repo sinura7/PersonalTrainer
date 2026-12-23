@@ -37,9 +37,10 @@ Cloud sync stays paused until live row-level security is verified.
    last-write-wins. ADR-031 hardening (transactional outbox, quarantine
    after 5 failed uploads, single-flight pass lock, enrolled user id on
    the phone) lands in the same packet. `AccountSyncGate.SYNC_PAUSED`
-   stays true. The SQL lives in
-   `docs/supabase/phase-1-account-sync-ddl.sql` and is not applied to
-   the live project in this packet.
+   stayed true in that packet. The SQL lives in
+   `docs/supabase/phase-1-account-sync-ddl.sql`. The live apply and the
+   later resume are recorded in
+   [SYNC_RESUME_RUNBOOK.md](../supabase/SYNC_RESUME_RUNBOOK.md).
 
 ## Consequences
 

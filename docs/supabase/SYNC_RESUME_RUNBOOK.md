@@ -1,17 +1,38 @@
 # Sync resume runbook
 
-Account sync stays paused (`AccountSyncGate.SYNC_PAUSED = true`) until every
-step below is done and the owner says yes. This packet does not flip the
-gate, does not apply SQL to a live project, and does not publish a phone
-build.
+Account sync is on (`AccountSyncGate.SYNC_PAUSED = false`). In-app account
+deletion stays off (`IN_APP_DELETE_AVAILABLE = false`) until a server-side
+delete exists.
 
 Project ref for Temper Account: `iefnyqwjjctrssmtpndj`.
+
+## Recorded live result — 2026-12-23
+
+On 2026-12-23 the owner approved the live apply. These files were applied
+to `iefnyqwjjctrssmtpndj` (Temper, Free tier, single user), in this order
+after packets 2 and 3:
+
+- `docs/supabase/phase-1-account-sync-ddl.sql`
+- `docs/supabase/harden-account-sync-rls.sql`
+
+`docs/supabase/verify-phase1-rls.sql` then passed **20/20** tables, with
+all 80 `authenticated` policies and grants in place. The check found
+0 exposed `SECURITY DEFINER` functions and 0 mutable `search_path`
+functions. All 41 performance `auth_rls_initplan` warnings cleared.
+
+The only skipped advisor item was Leaked Password Protection, which is
+Pro-only and was not available on the Free tier.
+
+This packet does not touch live Supabase. The apply and the 20/20 check
+already happened on 2026-12-23. After that recorded pass,
+`AccountSyncGate.SYNC_PAUSED` is now `false`.
 
 ## 1. Connect the Temper Supabase project
 
 1. Open the Supabase dashboard for project `iefnyqwjjctrssmtpndj`.
 2. Confirm this is Temper Account, not a rehearsal or a different product.
-3. Confirm the app build still has `AccountSyncGate.SYNC_PAUSED = true`.
+3. Confirm the app build has `AccountSyncGate.SYNC_PAUSED = false` and
+   `IN_APP_DELETE_AVAILABLE = false`.
 4. Do not paste service role keys into chat, tickets, or the phone.
 
 ## 2. Rehearse the Phase 1 DDL and hardening on a rehearsal project
@@ -39,9 +60,9 @@ Project ref for Temper Account: `iefnyqwjjctrssmtpndj`.
 
 1. On the rehearsal project, open Authentication → Providers → Email
    (or Auth settings, depending on the dashboard layout).
-2. Turn on **Leaked Password Protection**.
-3. Repeat on `iefnyqwjjctrssmtpndj` only after the owner has approved
-   the live apply in section 4.
+2. Turn on **Leaked Password Protection** when the project plan offers it.
+3. On `iefnyqwjjctrssmtpndj` this stayed skipped on 2026-12-23 because
+   Temper is on the Free tier, and Leaked Password Protection is Pro-only.
 
 ## 4. Run the read-only RLS check and advisors
 
@@ -54,11 +75,9 @@ Project ref for Temper Account: `iefnyqwjjctrssmtpndj`.
 3. Open Database advisors (performance), Security advisors, and Auth
    advisors. Record a clean result. Performance advisors should no
    longer warn about bare `auth.uid()` in policies.
-4. Repeat the live apply, Leaked Password Protection, verify script,
-   and advisors on `iefnyqwjjctrssmtpndj` only after the owner has
-   reviewed `phase-1-account-sync-ddl.sql` and
-   `harden-account-sync-rls.sql` and approved applying them, in that
-   order, after packets 2 and 3 if those tables are missing.
+4. The live apply, verify script, and advisors already ran on
+   `iefnyqwjjctrssmtpndj` on 2026-12-23 after the owner reviewed
+   `phase-1-account-sync-ddl.sql` and `harden-account-sync-rls.sql`.
 5. Save the SQL output and advisor screenshots with the date.
 
 The Phase 1 DDL creates `(user_id, updated_at_ms)` on every Phase 1
@@ -67,25 +86,26 @@ check fails, stop. Do not resume sync.
 
 ## 5. Owner sign-off gate
 
-Sync may resume only when all of these are true:
+Sync resumed on 2026-12-23 after these were true:
 
 1. JVM gate on the resume packet is green:
    `./gradlew testDebugUnitTest assembleDebug`.
 2. Rehearsal RLS script passed.
-3. Live RLS script passed on `iefnyqwjjctrssmtpndj`.
-4. Security, performance, and Auth advisors are clean on the live
-   project, including Leaked Password Protection.
+3. Live RLS script passed on `iefnyqwjjctrssmtpndj` (20/20).
+4. Security and performance advisors were clean on the live project.
+   Leaked Password Protection stayed skipped on the Free tier.
 5. ADR-031 decision 3 items are met, including last-write-wins
    confirmation.
-6. The owner says yes, in plain language, to turning sync back on.
+6. The owner said yes, in plain language, to turning sync back on.
 
-If any item is missing, leave `SYNC_PAUSED = true`.
+If a later live check fails, set `SYNC_PAUSED` back to `true` before
+shipping another phone build.
 
 ## 6. Flip the pause gate
 
-This step is a later packet. It is not part of Phase 5 verification.
+This resume packet flipped the gate after the recorded live pass.
 
-1. After the owner yes, set `AccountSyncGate.SYNC_PAUSED` to `false`.
+1. `AccountSyncGate.SYNC_PAUSED` is `false`.
 2. Keep `IN_APP_DELETE_AVAILABLE = false` until a server-side delete
    exists.
 3. Run `./gradlew testDebugUnitTest assembleDebug` again.
@@ -104,8 +124,8 @@ the install path.
    prefer `PersonalTrainer-*-debug.apk`.
 4. Confirm the installed app is Temper Debug
    (`com.sinura.personaltrainer.debug`), not gym-floor Temper.
-5. Sign in to Temper Account. Confirm Settings shows sync paused until
-   the resume packet ships.
+5. Sign in to Temper Account. Confirm Settings no longer shows sync
+   paused.
 6. After a resume drop: sign in, make one micro-routine check-in, and
    confirm the row appears for the signed-in user only.
 7. Never point the gym-floor Obtainium entry at a `*-debug.apk`.

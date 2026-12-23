@@ -37,7 +37,7 @@ import java.io.File
 /**
  * Phase 5 evidence for ADR-031: transactional outbox, five-failure
  * quarantine, single-flight lock, enrolled user id, last-write-wins, and
- * the pause gate that keeps network sync off.
+ * the shipped sync gate after the 23 December 2026 resume.
  */
 @RunWith(RobolectricTestRunner::class)
 class Phase5SyncVerificationTest {
@@ -64,17 +64,41 @@ class Phase5SyncVerificationTest {
     }
 
     @Test
-    fun syncPausedGateStaysTrueAndBlocksNetwork() = runTest {
-        assertTrue(AccountSyncGate.SYNC_PAUSED)
+    fun shippedGateIsUnpausedAndRunsNetworkSync() = runTest {
+        assertFalse(AccountSyncGate.SYNC_PAUSED)
+        assertFalse(AccountSyncGate.IN_APP_DELETE_AVAILABLE)
+        val scheduler = RecordingScheduler()
+        val shippedScheduler = PausableSyncScheduler(
+            delegate = scheduler,
+            paused = AccountSyncGate.SYNC_PAUSED,
+        )
+        shippedScheduler.enqueueOneShot()
+        assertEquals(1, scheduler.enqueues)
+
+        val coordinator = coordinator(
+            paused = AccountSyncGate.SYNC_PAUSED,
+            scheduler = shippedScheduler,
+        )
+        SyncOutboxWriter(syncDao = database.syncDao(), nowMillis = { 1L })
+            .enqueueScheduleRules(USER, listOf(rule("rule-resumed")))
+        coordinator.requestSync()
+        assertTrue(coordinator.runPass(USER).isSuccess)
+        assertEquals(0, database.syncDao().pendingCount())
+        assertEquals(1, remote.upserts.size)
+        assertEquals(2, scheduler.enqueues)
+    }
+
+    @Test
+    fun pauseFlagStillBlocksNetworkWhenHeld() = runTest {
         val scheduler = RecordingScheduler()
         val pausedScheduler = PausableSyncScheduler(
             delegate = scheduler,
-            paused = AccountSyncGate.SYNC_PAUSED,
+            paused = true,
         )
         pausedScheduler.enqueueOneShot()
         assertEquals(0, scheduler.enqueues)
 
-        val coordinator = coordinator(paused = AccountSyncGate.SYNC_PAUSED, scheduler = pausedScheduler)
+        val coordinator = coordinator(paused = true, scheduler = pausedScheduler)
         SyncOutboxWriter(syncDao = database.syncDao(), nowMillis = { 1L })
             .enqueueScheduleRules(USER, listOf(rule("rule-paused")))
         coordinator.requestSync()

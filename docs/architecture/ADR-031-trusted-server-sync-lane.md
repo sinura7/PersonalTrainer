@@ -40,11 +40,11 @@ app actually has and the bar it must clear before it runs again.
    transactional: the upload row is written in the same Room transaction as the
    change it describes. **That last requirement is not met yet** (audit S-3);
    packet S1 meets it.
-3. **Paused until the owner says yes.** `AccountSyncGate.SYNC_PAUSED` holds
-   (packet S0a). No pass runs while it holds; edits made while signed in, with
-   the session loaded, still queue. Sync resumes
-   only on the owner's yes, given on packet S1's evidence, and only when every
-   item below is true. Each code item has a test that fails without it; the
+3. **Paused until the owner says yes.** `AccountSyncGate.SYNC_PAUSED` held
+   from packet S0a until the owner said yes. On 23 December 2026 the live
+   RLS check on `iefnyqwjjctrssmtpndj` passed 20/20 and the gate was set to
+   `false`. The bar below is the record of what had to be true before that
+   resume. Each code item has a test that fails without it; the
    server item has a recorded check.
    - A pulled update changes that row and nothing under it, and a custom-lift
      delete refused mid-pass is retried after routine lifts (done, S0b).
@@ -109,7 +109,8 @@ app actually has and the bar it must clear before it runs again.
 ## Consequences
 
 - FOUNDATION_PROGRAM's Phase 11 "correctly not started" is no longer true; the
-  Temper Account lane exists, paused, under this record.
+  Temper Account lane exists under this record. It ran paused from 22 September
+  2026 until the 23 December 2026 resume.
 - ADR-028 §5 (full cloud target) is read through this record: the target stands,
   and the lane that reaches it is trusted-server.
 - PRIVACY.md and DATA_SAFETY.md describe a trusted server, not E2EE, and say
@@ -120,8 +121,8 @@ app actually has and the bar it must clear before it runs again.
 ## Review questions
 
 - Is Temper Account end-to-end encrypted? No.
-- May sync run today? No. It is paused until S1 meets decision 3 and the
-  owner says yes.
+- May sync run today? Yes, on Temper Debug, after the 23 December 2026
+  live RLS pass and the owner's yes. In-app delete stays off.
 - When two phones edit the same row, which edit is kept? The later save.
   Until S2a, "later" is by the phones' clocks; after it, by the server's.
 - Is Google Drive sync? No, still backup (ADR-009).

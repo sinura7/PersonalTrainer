@@ -40,13 +40,12 @@ before it was written on 12 September and still said live code 46 and Room v4.
   `TemperSchemaAssetsTest` fails if any of the three is missing
   ([ADR-032](architecture/ADR-032-jvm-evidence-lanes.md)). There is no
   `fallbackToDestructiveMigration`, and there never will be.
-- **Temper Account sync** (Temper Debug only) is **paused**
-  (`AccountSyncGate.SYNC_PAUSED`): no pass uploads or downloads, and edits
-  made while signed in, with the session loaded, still queue. The pull now updates rows in place (packet S0b). Packet S1
-  resumes sync, and only when
-  [ADR-031](architecture/ADR-031-trusted-server-sync-lane.md) decision 3 is
-  met and the owner says yes. In-app account deletion is off; Settings → Account says how to request
-  it.
+- **Temper Account sync** (Temper Debug only) is **on**
+  (`AccountSyncGate.SYNC_PAUSED = false`) after the 23 December 2026 live
+  RLS check on `iefnyqwjjctrssmtpndj` passed 20/20. Signed-in edits upload
+  and pull when the phone is online. The pull updates rows in place
+  (packet S0b). In-app account deletion is off; Settings → Account says how
+  to request it.
 - **Structure:** see
   [architecture/CURRENT_STRUCTURE.md](architecture/CURRENT_STRUCTURE.md).
 

@@ -119,7 +119,8 @@ class KinobodyLongTermPlanSeedTest {
         assertEquals(20, tuesday.lunchCardio?.minutesMax)
         assertEquals(15, saturday.intensiveCardio?.minutesMin)
         assertEquals(25, saturday.intensiveCardio?.minutesMax)
-        assertTrue(AccountSyncGate.SYNC_PAUSED)
+        assertFalse(AccountSyncGate.SYNC_PAUSED)
+        assertFalse(AccountSyncGate.IN_APP_DELETE_AVAILABLE)
     }
 
     @Test

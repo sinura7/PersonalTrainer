@@ -19,7 +19,7 @@ class Phase1AccountSyncDdlTest {
         val verify = source("docs/supabase/verify-phase1-rls.sql").readText()
         val runbook = source("docs/supabase/SYNC_RESUME_RUNBOOK.md").readText()
 
-        assertTrue(AccountSyncGate.SYNC_PAUSED)
+        assertFalse(AccountSyncGate.SYNC_PAUSED)
         assertFalse(AccountSyncGate.IN_APP_DELETE_AVAILABLE)
         assertTrue(verify.contains("(user_id, gym_id) on program_cycles"))
         assertTrue(verify.contains("i.indexdef ILIKE '%user_id%'"))
@@ -135,8 +135,12 @@ class Phase1AccountSyncDdlTest {
         val hardenAt = runbook.indexOf("docs/supabase/harden-account-sync-rls.sql")
         val verifyAt = runbook.indexOf("docs/supabase/verify-phase1-rls.sql")
         assertTrue(phase1At >= 0 && hardenAt > phase1At && verifyAt > hardenAt)
-        assertTrue(runbook.contains("AccountSyncGate.SYNC_PAUSED = true"))
+        assertTrue(runbook.contains("AccountSyncGate.SYNC_PAUSED = false"))
+        assertFalse(runbook.contains("AccountSyncGate.SYNC_PAUSED = true"))
         assertTrue(runbook.contains("IN_APP_DELETE_AVAILABLE = false"))
+        assertTrue(runbook.contains("2026-12-23"))
+        assertTrue(runbook.contains("iefnyqwjjctrssmtpndj"))
+        assertTrue(runbook.contains("20/20"))
     }
 
     private fun assertAuthenticatedSelectPolicies(sql: String, table: String) {

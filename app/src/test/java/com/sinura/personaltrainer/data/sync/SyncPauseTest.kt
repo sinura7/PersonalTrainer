@@ -27,12 +27,13 @@ import org.robolectric.RobolectricTestRunner
 import java.io.File
 
 /**
- * The pause that stands between Temper Account and the rows on this phone.
+ * The pause switch that can stand between Temper Account and the rows on this phone.
  *
  * The 22 September audit found that pulling a routine the server holds as newer replaced the
- * local row, and the replace cascaded to the routine's lifts. Packet S0b fixed the pull, but
- * other defects remain until S1, so while [AccountSyncGate.SYNC_PAUSED] holds no pass may run
- * at all — and the upload queue must keep filling so nothing waiting to go up is lost.
+ * local row, and the replace cascaded to the routine's lifts. Packet S0b fixed the pull.
+ * After the 23 December 2026 live RLS check, [AccountSyncGate.SYNC_PAUSED] is false, so the
+ * shipped build runs passes. These tests still prove the pause path: when the flag is true,
+ * no pass runs and the upload queue keeps filling.
  */
 @RunWith(RobolectricTestRunner::class)
 class SyncPauseTest {
@@ -58,10 +59,10 @@ class SyncPauseTest {
     }
 
     @Test
-    fun theShippedGateKeepsSyncPausedAndInAppDeletionOff() {
-        // Flipping either is a packet of its own (S1 resumes sync, S2b restores deletion), and
-        // it should have to change this line on purpose.
-        assertTrue(AccountSyncGate.SYNC_PAUSED)
+    fun theShippedGateRunsSyncAndKeepsInAppDeletionOff() {
+        // Unpausing sync and restoring in-app deletion are separate packets.
+        // Deletion stays off until a server-side delete exists.
+        assertFalse(AccountSyncGate.SYNC_PAUSED)
         assertFalse(AccountSyncGate.IN_APP_DELETE_AVAILABLE)
     }
 
