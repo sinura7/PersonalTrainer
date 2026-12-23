@@ -81,12 +81,22 @@ npm run typecheck
 npm run build
 ```
 
+The built-in catalog is generated from the Android sources:
+
+```bash
+npm run generate:catalog
+npm run check:catalog
+```
+
+`src/seed/catalog.generated.ts` must stay identical to `DefaultExercises.kt` and `CatalogMeta.kt`. Catalog v11 is 157 lifts.
+
 The suite proves:
 
 - cable/machine history at Cotrelle never includes Weston
 - barbell and pull-up history is shared across gyms
 - unassigned machine sets (including a 120 kg ghost PR) never enter a gym's history or records
 - `program_edit` / proposal inserts cannot change the assigned `cycle-kinobody-assigned` row
+- the generated catalog matches Android Catalog v11
 
 ## MCP client registration
 

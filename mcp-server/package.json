@@ -13,6 +13,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "generate:catalog": "tsx scripts/generate-catalog.ts",
+    "check:catalog": "tsx scripts/generate-catalog.ts --check",
     "test": "vitest run",
     "start": "tsx src/index.ts",
     "start:memory": "TEMPER_MCP_ADAPTER=memory tsx src/index.ts"
