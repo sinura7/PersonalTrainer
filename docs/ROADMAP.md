@@ -15,6 +15,11 @@
 > Executors verify current decisions in `docs/architecture/`, not by grepping
 > `Signed:` in this file.
 >
+> 23 Dec 2026 — Phase 1 Account SQL now creates the `(user_id, gym_id)`
+> index on `program_cycles` that the RLS check already required. Room
+> stays v9. Account sync stays paused. This packet does not apply SQL
+> to a live project and does not publish a phone build.
+>
 > 22 Dec 2026 — Walk-in workout flow: Today gym pills and a movement
 > strip, visual pre-workout lineup with 1-tap swap and undo, live-floor
 > workout guide, and dedicated Catalog v11 stills. Room stays v9.

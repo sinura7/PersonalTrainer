@@ -37,10 +37,9 @@ Project ref for Temper Account: `iefnyqwjjctrssmtpndj`.
    has reviewed `phase-1-account-sync-ddl.sql` and approved applying it.
 5. Save the SQL output and advisor screenshots with the date.
 
-Known follow-up: `program_cycles` stores `gym_id`, and this check
-requires a `(user_id, gym_id)` index. The committed Phase 1 DDL currently
-creates `(user_id, updated_at_ms)` only. If the gym index check fails,
-stop. Do not resume sync. A later packet must add that index.
+The Phase 1 DDL creates `(user_id, updated_at_ms)` on every Phase 1
+table and `(user_id, gym_id)` on `program_cycles`. If the gym index
+check fails, stop. Do not resume sync.
 
 ## 4. Owner sign-off gate
 
