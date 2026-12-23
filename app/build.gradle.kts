@@ -1,3 +1,5 @@
+<cursor_untrusted_data_1337 source="CallDynamicTool">
+
 import java.util.Properties
 import org.gradle.process.CommandLineArgumentProvider
 
@@ -17,7 +19,7 @@ val appVersionName = "1.0.0"
 // appVersionCode. The two apps are different ids, so they do not share
 // Android's upgrade counter. Obtainium will not offer an update if this
 // stays put — both previous debug-live APKs were versionCode 1.
-val debugLiveCode = 134
+val debugLiveCode = 135
 
 val keystorePropertiesFile = rootProject.file("keystore.properties")
 val keystoreProperties = Properties()
@@ -508,3 +510,6 @@ tasks.withType<Test>().configureEach {
         showExceptions = true
     }
 }
+
+
+</cursor_untrusted_data_1337>
