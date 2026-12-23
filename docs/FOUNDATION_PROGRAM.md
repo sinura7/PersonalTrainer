@@ -783,15 +783,16 @@ was added.
 Evidence:
 [P10 gate hold](foundation-program/evidence/P10-kmp-gate.md).
 
-### Phase 11 — Optional encrypted incremental sync · E2EE not started; trusted-server lane paused
+### Phase 11 — Optional encrypted incremental sync · E2EE not started; trusted-server lane on
 
 The end-to-end-encrypted sync this phase describes has not started, and
 FND-012 stays open for it. A different lane did ship: Temper Account, a
 trusted-server sync on Temper Debug, on 21 September 2026, without the
 [ADR-009](architecture/ADR-009-backup-privacy-sync.md) §14 gate.
-[ADR-031](architecture/ADR-031-trusted-server-sync-lane.md) records that lane,
-amends ADR-009 §14–15 for it, and keeps it paused
-(`AccountSyncGate.SYNC_PAUSED`) until whole-app audit packet S1 meets its bar.
+[ADR-031](architecture/ADR-031-trusted-server-sync-lane.md) records that lane
+and amends ADR-009 §14–15 for it. On 23 December 2026 the live RLS check
+passed and `AccountSyncGate.SYNC_PAUSED` was set to `false`. In-app delete
+stays off.
 Evidence:
 [P11 gate hold](foundation-program/evidence/P11-sync-gate.md) (the gate as it
 stood before 21 September);

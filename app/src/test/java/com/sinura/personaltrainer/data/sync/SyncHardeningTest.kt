@@ -55,8 +55,9 @@ class SyncHardeningTest {
     }
 
     @Test
-    fun syncStaysPaused() {
-        assertTrue(AccountSyncGate.SYNC_PAUSED)
+    fun syncIsUnpausedAndInAppDeleteStaysOff() {
+        assertFalse(AccountSyncGate.SYNC_PAUSED)
+        assertFalse(AccountSyncGate.IN_APP_DELETE_AVAILABLE)
     }
 
     @Test

@@ -15,6 +15,11 @@
 > Executors verify current decisions in `docs/architecture/`, not by grepping
 > `Signed:` in this file.
 >
+> 23 Dec 2026 — Account sync is unpaused after the live Temper project
+> passed 20/20 RLS, grant, and advisor checks. In-app delete stays off.
+> `debugLiveCode` 136. Room stays v9. This packet does not publish a
+> phone build and does not touch live Supabase.
+>
 > 23 Dec 2026 — Account sync SQL now includes an idempotent hardening
 > script: four `authenticated` policies with `(select auth.uid())`,
 > table grants, and function lockdowns. Room stays v9. Account sync
