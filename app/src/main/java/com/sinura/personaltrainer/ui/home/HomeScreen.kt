@@ -16,6 +16,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -27,7 +28,10 @@ import androidx.compose.runtime.saveable.mapSaver
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -38,6 +42,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.sinura.personaltrainer.domain.DailyAgenda
 import com.sinura.personaltrainer.domain.GymAdmission
+import com.sinura.personaltrainer.domain.GymDisplay
+import com.sinura.personaltrainer.domain.WalkInLineup
+import com.sinura.personaltrainer.domain.estimatedSessionMinutes
 import com.sinura.personaltrainer.domain.ScheduleModality
 import com.sinura.personaltrainer.domain.CanonicalMuscle
 import com.sinura.personaltrainer.domain.DayRelation
@@ -59,6 +66,7 @@ import com.sinura.personaltrainer.domain.featuredSession
 import com.sinura.personaltrainer.domain.leftoverLiftNames
 import com.sinura.personaltrainer.domain.nextSessionReason
 import com.sinura.personaltrainer.ui.components.GymCard
+import com.sinura.personaltrainer.ui.components.LocalExerciseGymId
 import com.sinura.personaltrainer.ui.plan.MissedWorkPreviewSheet
 import com.sinura.personaltrainer.ui.plan.MissedWorkRetainedCard
 import com.sinura.personaltrainer.ui.components.ConfirmActionDialog
@@ -424,6 +432,12 @@ fun HomeScreen(
     var fallbackPreviewGymId by rememberSaveable { mutableStateOf<String?>(null) }
     val gyms by viewModel.activeGyms.collectAsStateWithLifecycle()
     val gymVisits by viewModel.gymVisits.collectAsStateWithLifecycle()
+    val catalogExercises by viewModel.catalogExercises.collectAsStateWithLifecycle()
+    var walkInGymChoice by rememberSaveable { mutableStateOf<String?>(null) }
+    val walkInGymId = walkInGymChoice
+        ?: gymVisits.maxByOrNull { it.value.lastAtMs ?: 0L }?.key?.takeIf { id -> gyms.any { it.id == id } }
+        ?: gyms.firstOrNull { it.id == GymDisplay.COTRELLE_ID }?.id
+        ?: gyms.firstOrNull()?.id
     val leftoverSlot = plan?.dayOn(selectedEpochDay)
     val leftoverBelongs = remember(selectedEpochDay, leftoverSlot, state.occurrences, state.rules) {
         WeekBoard.leftoverBelongsOn(
@@ -560,7 +574,7 @@ fun HomeScreen(
                 pendingModality = pendingItem?.rule?.modality,
                 pendingTemplateId = pendingItem?.rule?.templateId,
             )
-            LaunchedEffect(plannedOwner.requestId) { plannedPreviewGymId = null }
+            LaunchedEffect(plannedOwner.requestId) { plannedPreviewGymId = walkInGymId }
             HomeStartPrompt(
                 routine = previewRoutine,
                 unit = unit,
@@ -581,6 +595,9 @@ fun HomeScreen(
                     else -> confirm.confirmLabel
                 },
                 requiresGym = plannedNeedsGym,
+                initialGymId = walkInGymId,
+                catalog = catalogExercises,
+                onLineupSwaps = viewModel::rememberLineupSwaps,
                 onConfirm = {
                     if (plannedNeedsGym && plannedPreviewGymId == null) return@HomeStartPrompt
                     if (plannedStartPending?.requestId == plannedOwner.requestId &&
@@ -631,7 +648,7 @@ fun HomeScreen(
         val confirm = confirmFallback.confirm ?: HomeToday.fallbackStartConfirm(confirmFallback.day, state.routines)
         val fallbackRoutine = HomeToday.previewRoutine(confirmFallback.day, state.routines)
         val fallbackNeedsGym = fallbackRoutine != null || confirmFallback.day.routineId != null || !confirmFallback.day.isRest
-        LaunchedEffect(confirmFallback.requestId) { fallbackPreviewGymId = null }
+        LaunchedEffect(confirmFallback.requestId) { fallbackPreviewGymId = walkInGymId }
         HomeStartPrompt(
             routine = fallbackRoutine,
             unit = unit,
@@ -652,6 +669,9 @@ fun HomeScreen(
                 else -> confirm.confirmLabel
             },
             requiresGym = fallbackNeedsGym,
+            initialGymId = walkInGymId,
+            catalog = catalogExercises,
+            onLineupSwaps = viewModel::rememberLineupSwaps,
             onConfirm = {
                 if (fallbackNeedsGym && fallbackPreviewGymId == null) return@HomeStartPrompt
                 if (fallbackStartPending?.requestId == confirmFallback.requestId &&
@@ -710,7 +730,38 @@ fun HomeScreen(
             ?.let { HomeToday.previewRoutine(it, state.routines) }
             ?: start.leftover?.let { HomeToday.previewRoutine(it, state.routines) }
     }
-    val todayDockStart = if (todaySheetStart != null && todayStartRoutine != null) {
+    val windowHeight = with(LocalDensity.current) {
+        LocalWindowInfo.current.containerSize.height.toDp()
+    }
+    val compactHome = windowHeight < 480.dp
+    val walkInHeroVisible = selectedEpochDay == today &&
+        todayStartRoutine != null &&
+        walkInGymId != null &&
+        !sessionLive &&
+        !compactHome &&
+        state.readState == HomeReadState.CURRENT
+    val openTodayLineup = {
+        val start = todaySheetStart
+        if (start != null && viewModel.canEditStartChoice() && viewModel.dismissStart()) {
+            when {
+                start.occurrenceId != null -> {
+                    fallbackStartPending = null
+                    plannedStartPending = HomePlannedStart(
+                        requestId = UUID.randomUUID().toString(),
+                        occurrenceId = start.occurrenceId,
+                    )
+                }
+                start.leftover != null -> {
+                    plannedStartPending = null
+                    fallbackStartPending = HomeFallbackStart(
+                        requestId = UUID.randomUUID().toString(),
+                        day = start.leftover,
+                    )
+                }
+            }
+        }
+    }
+    val todayDockStart = if (todaySheetStart != null && todayStartRoutine != null && !walkInHeroVisible) {
         TodayDockStart(
             dayName = todayStartRoutine.name,
             liftCount = todayStartRoutine.exercises.size,
@@ -719,6 +770,7 @@ fun HomeScreen(
         )
     } else null
     val liveSessionId = state.inProgress?.id
+    CompositionLocalProvider(LocalExerciseGymId provides walkInGymId) {
     HomeBoardLayout(
         todayStart = todayDockStart,
         onResume = liveSessionId?.let { id -> { onResumeWorkout(id) } },
@@ -869,12 +921,34 @@ fun HomeScreen(
                 )
             }
         }
-        if (selectedEpochDay == today) {
-            item(key = "home-micro-routines") {
-                MicroRoutineCards(
-                    ui = microUi,
-                    onOpenSlot = { slot -> microSlot = slot.name },
+        if (selectedEpochDay == today && !compactHome) {
+            item(key = "home-walkin-gym") {
+                WalkInGymPills(
+                    gyms = gyms,
+                    selectedId = walkInGymId,
+                    onPick = { walkInGymChoice = it },
                 )
+            }
+            val walkRoutine = todayStartRoutine
+            val walkGym = walkInGymId
+            if (walkInHeroVisible) {
+                item(key = "home-walkin-hero") {
+                    val routine = checkNotNull(walkRoutine)
+                    val gymId = checkNotNull(walkGym)
+                    val catalogById = catalogExercises.associateBy { it.id } +
+                        routine.exercises.associate { it.exercise.id to it.exercise }
+                    WalkInHeroCard(
+                        title = routine.name,
+                        phaseLabel = null,
+                        lineup = WalkInLineup.fromRoutine(
+                            routine = routine,
+                            gymId = gymId,
+                            catalog = catalogById,
+                            minutes = estimatedSessionMinutes(routine),
+                        ),
+                        onStart = openTodayLineup,
+                    )
+                }
             }
         }
         item(key = "home-day-board") {
@@ -968,6 +1042,14 @@ fun HomeScreen(
                 }
             }
         }
+        if (selectedEpochDay == today) {
+            item(key = "home-micro-routines") {
+                MicroRoutineCards(
+                    ui = microUi,
+                    onOpenSlot = { slot -> microSlot = slot.name },
+                )
+            }
+        }
         if (state.bodyweightCheckInDue) {
             item(key = "home-bodyweight-check-in") {
                 GymCard(modifier = Modifier.testTag(HomeTags.BODYWEIGHT_CHECK_IN)) {
@@ -999,6 +1081,7 @@ fun HomeScreen(
     }
     MissedWorkPreviewSheet(form = viewModel.missedWork,
         routines = state.routines, onReviewCurrent = viewModel::reviewMissedWork)
+    }
 }
 
 /**

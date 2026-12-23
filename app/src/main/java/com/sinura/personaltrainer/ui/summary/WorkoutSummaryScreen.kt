@@ -25,6 +25,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -62,6 +63,10 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 import com.sinura.personaltrainer.domain.EquipmentType
 import com.sinura.personaltrainer.domain.WorkoutSummary
+import com.sinura.personaltrainer.domain.SessionTopSetCompare
+import com.sinura.personaltrainer.domain.TopSetCompareRow
+import com.sinura.personaltrainer.ui.components.CatalogStillThumb
+import com.sinura.personaltrainer.ui.components.LocalExerciseGymId
 import com.sinura.personaltrainer.ui.components.EmptyState
 import com.sinura.personaltrainer.ui.components.ExerciseThumb
 import com.sinura.personaltrainer.ui.components.GymSectionHeader
@@ -113,6 +118,7 @@ fun WorkoutSummaryScreen(
     val activity = LocalContext.current.findActivity()
     LaunchedEffect(Unit) { viewModel.maybeAutoBackup(activity) }
 
+    CompositionLocalProvider(LocalExerciseGymId provides state.sessionGymId) {
     WorkoutSummaryContent(
         state = state,
         unit = unit,
@@ -128,6 +134,7 @@ fun WorkoutSummaryScreen(
         restSnapshot = viewModel.restTimerSnapshot,
         restRemaining = viewModel.restRemainingSeconds,
     )
+    }
 }
 
 @Composable
@@ -281,6 +288,17 @@ internal fun WorkoutSummaryContent(
                             null -> Unit
                         }
                         SummaryFacts(summary, unit)
+                        if (state.topSetCompare.isNotEmpty()) {
+                            SummaryTopSetCompare(rows = state.topSetCompare)
+                        }
+                        state.microReminder?.let { reminder ->
+                            Text(
+                                reminder,
+                                style = InstrumentType.caption,
+                                color = TextSecondary,
+                                modifier = Modifier.testTag(SummaryTags.MICRO_REMINDER),
+                            )
+                        }
                         // Hidden until the plan read settles, with its row height reserved
                         // so the receipt does not jump when it lands.
                         val upNext = state.upNext
@@ -824,10 +842,44 @@ object SummaryTags {
     const val PLAN_KEEP = "summary-plan-keep"
     const val PLAN_ERROR = "summary-plan-error"
     const val UP_NEXT_START = "summary-up-next-start"
+    const val TOP_SET_COMPARE = "summary-top-set-compare"
+    const val MICRO_REMINDER = "summary-micro-reminder"
     fun lift(exerciseId: String) = "summary-lift-$exerciseId"
     fun art(exerciseId: String) = "summary-art-$exerciseId"
     fun recordArt(exerciseId: String) = "summary-record-art-$exerciseId"
 }
 
+
+@Composable
+private fun SummaryTopSetCompare(rows: List<TopSetCompareRow>) {
+    Column(
+        modifier = Modifier.fillMaxWidth().testTag(SummaryTags.TOP_SET_COMPARE),
+        verticalArrangement = Arrangement.spacedBy(Metrics.space2),
+    ) {
+        Text("Against last time at this gym", style = InstrumentType.caption, color = TextSecondary)
+        rows.forEach { row ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(Metrics.space2),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                CatalogStillThumb(
+                    imageKey = row.imageKey,
+                    size = ThumbSize.row,
+                    exerciseId = row.exerciseId,
+                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(row.exerciseName, style = InstrumentType.bodyStrong, color = TextPrimary)
+                    Text(row.todayLabel, style = InstrumentType.caption, color = TextSecondary)
+                }
+                Text(
+                    SessionTopSetCompare.outcomeLabel(row.outcome),
+                    style = InstrumentType.bodyStrong,
+                    color = TextPrimary,
+                )
+            }
+        }
+    }
+}
 
 private const val RECORD_BORDER_ALPHA = 0.35f

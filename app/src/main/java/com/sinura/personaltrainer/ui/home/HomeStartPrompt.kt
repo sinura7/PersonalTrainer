@@ -1,6 +1,7 @@
 package com.sinura.personaltrainer.ui.home
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -8,14 +9,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.sinura.personaltrainer.R
+import com.sinura.personaltrainer.domain.Exercise
 import com.sinura.personaltrainer.domain.Gym
 import com.sinura.personaltrainer.domain.GymVisit
 import com.sinura.personaltrainer.domain.Routine
+import com.sinura.personaltrainer.domain.WalkInLineup
 import com.sinura.personaltrainer.domain.WeightUnit
 import com.sinura.personaltrainer.domain.estimatedSessionMinutes
 import com.sinura.personaltrainer.ui.components.ActionState
 import com.sinura.personaltrainer.ui.components.ConfirmActionDialog
 import com.sinura.personaltrainer.ui.components.GymPickerList
+import com.sinura.personaltrainer.ui.components.LocalExerciseGymId
 import com.sinura.personaltrainer.ui.start.GymPickMode
 import com.sinura.personaltrainer.ui.start.GymPickSheet
 import com.sinura.personaltrainer.ui.workout.WorkoutPreview
@@ -51,6 +55,9 @@ internal fun HomeStartPrompt(
     labelOverridden: Boolean,
     /** Strength, including a day with no routine yet. Cardio, warm-up, and stretch pass false. */
     requiresGym: Boolean = routine != null,
+    initialGymId: String? = null,
+    catalog: List<Exercise> = emptyList(),
+    onLineupSwaps: (Map<String, String>) -> Unit = {},
 ) {
     if (routine == null) {
         val gymReady = !requiresGym || pickedGymId != null
@@ -78,11 +85,28 @@ internal fun HomeStartPrompt(
     }
     var weights by remember(routine.id, pickedGymId) { mutableStateOf<PreviewWeights?>(null) }
     var showGymSheet by remember { mutableStateOf(false) }
+    val catalogById = remember(catalog, routine.id) {
+        (catalog + routine.exercises.map { it.exercise }).associateBy { it.id }
+    }
+    var lineup by remember(routine.id, pickedGymId, catalogById) {
+        mutableStateOf(
+            pickedGymId?.let {
+                WalkInLineup.fromRoutine(routine, it, catalogById, estimatedSessionMinutes(routine))
+            },
+        )
+    }
     val pickedGym = gyms.firstOrNull { it.id == pickedGymId }
+    LaunchedEffect(initialGymId) {
+        if (pickedGymId == null && initialGymId != null) onPickGym(initialGymId)
+    }
     LaunchedEffect(routine.id, pickedGymId) {
         weights = if (pickedGymId != null) loadWeights(routine, pickedGymId) else null
+        lineup = pickedGymId?.let {
+            WalkInLineup.fromRoutine(routine, it, catalogById, estimatedSessionMinutes(routine))
+        }
+        onLineupSwaps(emptyMap())
     }
-    val model = WorkoutPreview.build(
+    val built = WorkoutPreview.build(
         title = routine.name,
         routine = routine,
         minutes = estimatedSessionMinutes(routine),
@@ -90,6 +114,20 @@ internal fun HomeStartPrompt(
         unit = unit,
         suggestedWeightKg = weights?.suggestedKg.orEmpty(),
         otherGymHint = weights?.otherGymHint.orEmpty(),
+    )
+    val model = built.copy(
+        lifts = built.lifts.mapIndexed { index, lift ->
+            val walk = lineup?.lifts?.getOrNull(index) ?: return@mapIndexed lift
+            lift.copy(
+                name = walk.name,
+                exerciseId = walk.exerciseId,
+                imageKey = walk.imageKey,
+                equipmentLabel = walk.equipmentLabel,
+                stationBadge = walk.stationBadge,
+                swapToName = walk.swapToName,
+                swapped = walk.exerciseId != walk.originalExerciseId,
+            )
+        },
     )
     val leave = { if (canDismiss()) onDismiss() }
     val edit = {
@@ -99,7 +137,8 @@ internal fun HomeStartPrompt(
         }
     }
     val gymReady = pickedGymId != null
-  WorkoutPreviewScreen(
+    CompositionLocalProvider(LocalExerciseGymId provides pickedGymId) {
+    WorkoutPreviewScreen(
         model = model,
         unit = unit,
         onBegin = { if (canConfirm() && gymReady) onConfirm() },
@@ -114,8 +153,26 @@ internal fun HomeStartPrompt(
         },
         beginLabel = when {
             labelOverridden -> confirmLabel
-            pickedGym != null -> stringResource(R.string.preview_begin_at, pickedGym.shortName)
-            else -> null
+            pickedGym != null -> stringResource(R.string.preview_begin_at, pickedGym.shortName) + " · Go to first lift"
+            else -> "Go to first lift"
+        },
+        onSwap = { exerciseId ->
+            val gymId = pickedGymId
+            val next = if (gymId != null) lineup?.swap(exerciseId, catalogById, gymId) else null
+            if (next != null) {
+                lineup = next
+                onLineupSwaps(next.sessionSwaps())
+            }
+        },
+        onUndoSwap = { exerciseId ->
+            val gymId = pickedGymId
+            val current = lineup
+            val original = current?.lifts?.firstOrNull { it.exerciseId == exerciseId }?.originalExerciseId
+            if (gymId != null && current != null && original != null) {
+                val next = current.undo(original, catalogById, gymId)
+                lineup = next
+                onLineupSwaps(next.sessionSwaps())
+            }
         },
         contextContent = {
             contextContent()
@@ -150,4 +207,5 @@ internal fun HomeStartPrompt(
         },
         onCancel = { showGymSheet = false },
     )
+    }
 }

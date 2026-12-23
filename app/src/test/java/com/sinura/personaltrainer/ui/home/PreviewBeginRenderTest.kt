@@ -2,7 +2,6 @@ package com.sinura.personaltrainer.ui.home
 
 import com.sinura.personaltrainer.ui.start.HomeWithStartChooser
 import com.sinura.personaltrainer.ui.start.StartChooserTestKit
-import com.sinura.personaltrainer.ui.start.StartTags
 import android.app.Application
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.fillMaxSize
@@ -181,13 +180,8 @@ class PreviewBeginRenderTest {
             compose.onNodeWithTag(HomeTags.BOARD).performScrollToNode(hasTestTag(HomeTags.agendaRow(occurrenceId)))
             compose.onNodeWithTag(HomeTags.agendaRow(occurrenceId)).performClick()
         } else {
-            compose.onNodeWithTag(HomeTags.TODAY_START).assertIsDisplayed()
-                .assertTextContains("Start workout", substring = true)
-                .assertTextContains("$ROUTINE · 2 lifts", substring = true)
-                .performClick()
-            // V2: Today's Start opens the shared chooser; its planned Today row is the start.
-            compose.settle()
-            compose.onNodeWithTag(StartTags.START_TODAY).assertIsDisplayed().performClick()
+            compose.onNodeWithTag(WalkInTags.START).assertIsDisplayed().performClick()
+            // Walk-in Start opens today's visual lineup, not the shared chooser.
         }
         compose.settle()
         if (!expectPreview) return
