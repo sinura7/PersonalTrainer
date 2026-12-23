@@ -31,8 +31,10 @@ import com.sinura.personaltrainer.domain.MicroRoutineItem
 import com.sinura.personaltrainer.domain.MicroRoutineItemKind
 import com.sinura.personaltrainer.domain.MicroRoutineSlot
 import com.sinura.personaltrainer.domain.Phase1Copy
+import com.sinura.personaltrainer.ui.components.CatalogStillThumb
 import com.sinura.personaltrainer.ui.components.GhostButton
 import com.sinura.personaltrainer.ui.components.GymCard
+import com.sinura.personaltrainer.ui.components.ThumbSize
 import com.sinura.personaltrainer.ui.components.InstrumentRow
 import com.sinura.personaltrainer.ui.components.Kicker
 import com.sinura.personaltrainer.ui.components.PrimaryButton
@@ -106,10 +108,11 @@ private fun SlotCard(
     ) {
         Kicker(text = slot.title, asHeading = false)
         Row(horizontalArrangement = Arrangement.spacedBy(Metrics.space1)) {
-            slot.items.forEach { item ->
-                MicroRoutineKindMark(
-                    kind = item.kind,
-                    done = item.id in slot.completedIds,
+            slot.items.take(4).forEach { item ->
+                CatalogStillThumb(
+                    imageKey = item.imageKey,
+                    size = ThumbSize.row,
+                    exerciseId = item.id,
                 )
             }
         }

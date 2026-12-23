@@ -158,6 +158,11 @@ internal fun RestBar(
                     onClick = { onNudge(15) },
                 )
                 RestBarButton(
+                    label = "+30s",
+                    tag = WorkoutTestTags.REST_PLUS_THIRTY,
+                    onClick = { onNudge(30) },
+                )
+                RestBarButton(
                     label = stringResource(R.string.rest_skip),
                     tag = WorkoutTestTags.REST_SKIP,
                     onClick = onSkip,

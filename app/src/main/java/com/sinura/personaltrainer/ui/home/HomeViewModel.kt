@@ -20,6 +20,7 @@ import com.sinura.personaltrainer.domain.CivilDate
 import com.sinura.personaltrainer.domain.DayBlockOrder
 import com.sinura.personaltrainer.domain.DailyAgenda
 import com.sinura.personaltrainer.domain.ExtraEquipment
+import com.sinura.personaltrainer.domain.Exercise
 import com.sinura.personaltrainer.domain.Gym
 import com.sinura.personaltrainer.domain.GymAdmission
 import com.sinura.personaltrainer.domain.GymVisit
@@ -319,6 +320,30 @@ class HomeViewModel @JvmOverloads constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     val gymVisits: StateFlow<Map<String?, GymVisit>> = container.gymRepository.observeVisits()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
+    val catalogExercises: StateFlow<List<Exercise>> =
+        container.exerciseRepository.observeAll()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    private var pendingLineupSwaps: Map<String, String> = emptyMap()
+
+    fun rememberLineupSwaps(swaps: Map<String, String>) {
+        pendingLineupSwaps = swaps
+    }
+
+    private suspend fun applyPendingLineupSwaps(sessionId: String) {
+        val swaps = pendingLineupSwaps
+        pendingLineupSwaps = emptyMap()
+        if (swaps.isEmpty()) return
+        val session = container.workoutRepository.getSession(sessionId) ?: return
+        val catalog = catalogExercises.value.associateBy { it.id }
+        swaps.forEach { (fromId, toId) ->
+            val item = session.exercises.firstOrNull { it.exercise.id == fromId } ?: return@forEach
+            val replacement = catalog[toId] ?: container.exerciseRepository.getById(toId) ?: return@forEach
+            runCatchingCancellable {
+                container.workoutRepository.swapExerciseInSession(sessionId, item.id, replacement)
+            }
+        }
+    }
 
     val uiState: StateFlow<HomeUiState> = combine(
         board,
@@ -887,6 +912,7 @@ class HomeViewModel @JvmOverloads constructor(
             is StartSessionOutcome.Started -> {
                 PendingOccurrence.forget(deps = container)
                 clearBlockedAfterOpen()
+                applyPendingLineupSwaps(outcome.session.id)
                 _navigateToSession.value = outcome.session.id
             }
             is StartSessionOutcome.Blocked ->
@@ -967,6 +993,7 @@ class HomeViewModel @JvmOverloads constructor(
                 )
                 markReminderStarted(reminder = reminder)
                 clearBlockedAfterOpen()
+                applyPendingLineupSwaps(outcome.sessionId)
                 _navigateToSession.value = outcome.sessionId
             }
             is StartOccurrenceOutcome.OpenCardio -> {

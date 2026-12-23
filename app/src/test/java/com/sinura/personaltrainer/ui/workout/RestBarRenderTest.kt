@@ -157,7 +157,8 @@ class RestBarRenderTest {
         showBar()
         compose.onNodeWithTag(WorkoutTestTags.REST_MINUS).assertHeightIsAtLeast(Metrics.touchMin).performClick()
         compose.onNodeWithTag(WorkoutTestTags.REST_PLUS).assertHeightIsAtLeast(Metrics.touchMin).performClick()
-        assertEquals(listOf(-15, 15), nudges)
+        compose.onNodeWithTag(WorkoutTestTags.REST_PLUS_THIRTY).assertHeightIsAtLeast(Metrics.touchMin).performClick()
+        assertEquals(listOf(-15, 15, 30), nudges)
         compose.onNodeWithTag(WorkoutTestTags.REST_SKIP).performClick()
         assertEquals(1, skips)
         compose.onNodeWithTag(WorkoutTestTags.REST_CLOCK).performClick()
@@ -182,13 +183,25 @@ class RestBarRenderTest {
     fun fontScaleTwoWraps() {
         showBar(fontScale = 2f)
         val width = 360.dp
-        listOf(WorkoutTestTags.REST_CLOCK, WorkoutTestTags.REST_MINUS, WorkoutTestTags.REST_PLUS, WorkoutTestTags.REST_SKIP)
+        listOf(
+            WorkoutTestTags.REST_CLOCK,
+            WorkoutTestTags.REST_MINUS,
+            WorkoutTestTags.REST_PLUS,
+            WorkoutTestTags.REST_PLUS_THIRTY,
+            WorkoutTestTags.REST_SKIP,
+        )
             .forEach { tag ->
                 val node = compose.onNodeWithTag(tag).assertIsDisplayed()
                 assertTrue("$tag stays inside the window at 2x", node.getBoundsInRoot().right <= width)
             }
         // Wrapped or not, no control lands on another: the row flows rather than clips.
-        val boxes = listOf(WorkoutTestTags.REST_CLOCK, WorkoutTestTags.REST_MINUS, WorkoutTestTags.REST_PLUS, WorkoutTestTags.REST_SKIP)
+        val boxes = listOf(
+            WorkoutTestTags.REST_CLOCK,
+            WorkoutTestTags.REST_MINUS,
+            WorkoutTestTags.REST_PLUS,
+            WorkoutTestTags.REST_PLUS_THIRTY,
+            WorkoutTestTags.REST_SKIP,
+        )
             .map { compose.onNodeWithTag(it).getBoundsInRoot() }
         boxes.forEachIndexed { i, a ->
             boxes.drop(i + 1).forEach { b ->

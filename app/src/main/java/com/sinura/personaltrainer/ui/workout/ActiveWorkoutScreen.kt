@@ -70,6 +70,7 @@ import com.sinura.personaltrainer.domain.SetWork
 import com.sinura.personaltrainer.domain.WarmupRamp
 import com.sinura.personaltrainer.domain.coach.TempoCoachTip
 import com.sinura.personaltrainer.domain.WeightDraftSource
+import com.sinura.personaltrainer.domain.WalkInLineup
 import com.sinura.personaltrainer.domain.WorkoutAdvance
 import com.sinura.personaltrainer.domain.WorkoutProgressCalculator
 import com.sinura.personaltrainer.R
@@ -129,6 +130,8 @@ object WorkoutTestTags {
     const val REST_IDLE = "workout-rest-idle"
     const val REST_MINUS = "workout-rest-minus"
     const val REST_PLUS = "workout-rest-plus"
+    const val REST_PLUS_THIRTY = "workout-rest-plus-thirty"
+    const val SET_CHECK = "workout-set-check"
     const val REST_SKIP = "workout-rest-skip"
     const val REST_FIRST_CAPTION = "workout-rest-first-caption"
     const val HOLD_CLOCK = "workout-hold-clock"
@@ -301,6 +304,7 @@ private fun ActiveWorkoutContent(
     var confirmDiscard by rememberSaveable { mutableStateOf(false) }
     var confirmEntryDiscard by rememberSaveable { mutableStateOf(false) }
     var liftSwitcherOpen by rememberSaveable { mutableStateOf(false) }
+    var guideOpen by rememberSaveable { mutableStateOf(false) }
     var notesOpen by rememberSaveable { mutableStateOf(false) }
     var sessionSummaryOpen by rememberSaveable { mutableStateOf(false) }
     var finishNotesOpen by rememberSaveable { mutableStateOf(false) }
@@ -583,6 +587,7 @@ private fun ActiveWorkoutContent(
             }
         },
         topBar = {
+            Column {
             WorkoutHeader(
                 routineName = session?.routineName ?: "Workout",
                 progress = progress,
@@ -621,6 +626,23 @@ private fun ActiveWorkoutContent(
                     }
                 },
             )
+            val stripSession = session
+            val stripSelected = selected
+            if (stripSession != null && stripSelected != null && !landscape && viewportHeightDp >= 560) {
+                LiftSwitcherStrip(
+                    lifts = stripSession.exercises,
+                    selectedId = stripSelected.exercise.id,
+                    loggedByExercise = stripSession.sets
+                        .filter { !it.isWarmup }
+                        .groupingBy { it.exerciseId }
+                        .eachCount(),
+                    sessionLoggedSets = stripSession.sets.count { !it.isWarmup },
+                    sessionPlannedSets = stripSession.exercises.sumOf { it.targetSets },
+                    onSelect = viewModel::selectExercise,
+                    modifier = Modifier.padding(horizontal = Metrics.gutter, vertical = Metrics.space1),
+                )
+            }
+            }
         },
         bottomBar = {
             // Read ticking values inside the dock's composition scope. The screen,
@@ -1086,6 +1108,27 @@ private fun ActiveWorkoutContent(
                                         focused = true,
                                         modifier = Modifier.testTag(WorkoutTestTags.SECTION_SET_HISTORY),
                                         trailing = null,
+                                    )
+                                }
+                                item(key = "workout-guide") {
+                                    WorkoutGuideDrawer(
+                                        exercise = currentLift.exercise,
+                                        expanded = guideOpen,
+                                        onToggle = { guideOpen = !guideOpen },
+                                    )
+                                }
+                                item(key = "set-log-rows") {
+                                    FloorSetLogRows(
+                                        plannedSets = currentLift.targetSets,
+                                        loggedSets = logged.count { !it.isWarmup },
+                                        targetLabel = currentLift.targetSeconds?.let { "${it}s hold" }
+                                            ?: "${currentLift.targetReps} reps",
+                                        onLogCurrent = { viewModel.performPrimary(primaryState.value) },
+                                        enabled = entryEnabled,
+                                        rptDropPercents = WalkInLineup.rptDropPercents(
+                                            currentLift.exercise.id,
+                                            currentLift.targetSets,
+                                        ),
                                     )
                                 }
                             }

@@ -9,6 +9,8 @@ import com.sinura.personaltrainer.AppViewModel
 import com.sinura.personaltrainer.appContainer
 import com.sinura.personaltrainer.domain.DataHealth
 import com.sinura.personaltrainer.domain.Exercise
+import com.sinura.personaltrainer.domain.SessionTopSetCompare
+import com.sinura.personaltrainer.domain.TopSetCompareRow
 import com.sinura.personaltrainer.domain.ProgressionCopy
 import com.sinura.personaltrainer.domain.ProgressionHint
 import com.sinura.personaltrainer.domain.RestTimerSnapshot
@@ -76,6 +78,8 @@ data class WorkoutSummaryUiState(
     val planCredit: PlanCreditUiState? = null,
     /** Gym of the finished session; "Start today" on the receipt reuses it for [StartGate]. */
     val sessionGymId: String? = null,
+    val topSetCompare: List<TopSetCompareRow> = emptyList(),
+    val microReminder: String? = null,
 )
 
 data class SummaryTempoLine(
@@ -195,6 +199,8 @@ class WorkoutSummaryViewModel @JvmOverloads constructor(
         upNext: SummaryUpNext? = null,
         todayEpochDay: Long = 0L,
         sessionGymId: String? = null,
+        topSetCompare: List<TopSetCompareRow> = emptyList(),
+        microReminder: String? = null,
     ) {
         // update, not read-then-write: the backup's line arrives from its own thread and must
         // not be lost to a settle landing at the same moment, or overwrite one.
@@ -215,6 +221,8 @@ class WorkoutSummaryViewModel @JvmOverloads constructor(
                 tempoNextTime = tempoNextTime,
                 firstWorkoutSaved = firstWorkoutSaved,
                 sessionGymId = sessionGymId ?: current.sessionGymId,
+                topSetCompare = topSetCompare.ifEmpty { current.topSetCompare },
+                microReminder = microReminder ?: current.microReminder,
             )
         }
     }
@@ -301,6 +309,27 @@ class WorkoutSummaryViewModel @JvmOverloads constructor(
                     null
                 }
                 val firstSaved = otherFinished == 0
+                val previousTops = summary.highlights.associate { highlight ->
+                    val exercise = identities[highlight.exerciseId]
+                    val last = if (exercise != null) {
+                        runCatchingCancellable {
+                            container.workoutRepository.lastPerformance(
+                                exerciseId = highlight.exerciseId,
+                                equipment = exercise.equipment,
+                                gymId = session.gymId,
+                                excludeSessionId = sessionId,
+                            )?.topSet
+                        }.getOrNull()
+                    } else {
+                        null
+                    }
+                    highlight.exerciseId to last
+                }
+                val compare = SessionTopSetCompare.compare(
+                    today = summary.highlights,
+                    previousByExercise = previousTops,
+                    imageKeys = identities.mapValues { it.value.imageKey },
+                )
                 settle(
                     savedConfirmed = saved,
                     summary = summary,
@@ -312,6 +341,8 @@ class WorkoutSummaryViewModel @JvmOverloads constructor(
                 upNext = readUpNext(todayEpochDay(), session),
                 todayEpochDay = todayEpochDay(),
                 sessionGymId = session.gymId,
+                topSetCompare = compare,
+                microReminder = "Morning and evening micro-routines are still on Today.",
             )
         }.onFailure { thrown ->
                 AppLog.w(TAG, "Building the workout summary failed", thrown)
