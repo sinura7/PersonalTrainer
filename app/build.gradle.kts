@@ -1,5 +1,3 @@
-<cursor_untrusted_data_1337 source="CallDynamicTool">
-
 import java.util.Properties
 import org.gradle.process.CommandLineArgumentProvider
 
@@ -510,6 +508,3 @@ tasks.withType<Test>().configureEach {
         showExceptions = true
     }
 }
-
-
-</cursor_untrusted_data_1337>
