@@ -64,6 +64,9 @@ CREATE TABLE IF NOT EXISTS public.program_cycles (
 CREATE INDEX IF NOT EXISTS program_cycles_user_updated_idx
     ON public.program_cycles (user_id, updated_at_ms);
 
+CREATE INDEX IF NOT EXISTS program_cycles_user_gym_idx
+    ON public.program_cycles (user_id, gym_id);
+
 ALTER TABLE public.program_cycles ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY program_cycles_select ON public.program_cycles
