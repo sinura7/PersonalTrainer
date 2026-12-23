@@ -18,5 +18,14 @@ describe('exercise_search', () => {
     const band = await exerciseSearch(repo, { query: 'band pull' });
     const bandIds = (band.data as { exercises: Array<{ id: string }> }).exercises.map((row) => row.id);
     expect(bandIds).toContain('ex-custom-band-pull-apart');
+
+    const pallof = await exerciseSearch(repo, { query: 'pallof' });
+    const pallofIds = (pallof.data as { exercises: Array<{ id: string }> }).exercises.map((row) => row.id);
+    expect(pallofIds).toContain('ex-banded-pallof-press');
+    expect(pallofIds).toContain('ex-cable-pallof-press');
+
+    const tibialis = await exerciseSearch(repo, { query: 'tib raise' });
+    const tibialisIds = (tibialis.data as { exercises: Array<{ id: string }> }).exercises.map((row) => row.id);
+    expect(tibialisIds).toContain('ex-slant-board-tibialis-raise');
   });
 });
