@@ -25,22 +25,29 @@ CREATE INDEX IF NOT EXISTS custom_exercises_user_updated_idx
 
 ALTER TABLE public.custom_exercises ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS custom_exercises_select ON public.custom_exercises;
+DROP POLICY IF EXISTS custom_exercises_insert ON public.custom_exercises;
+DROP POLICY IF EXISTS custom_exercises_update ON public.custom_exercises;
+DROP POLICY IF EXISTS custom_exercises_delete ON public.custom_exercises;
+
 CREATE POLICY custom_exercises_select ON public.custom_exercises
     FOR SELECT TO authenticated
-    USING (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id);
 
 CREATE POLICY custom_exercises_insert ON public.custom_exercises
     FOR INSERT TO authenticated
-    WITH CHECK (user_id = auth.uid());
+    WITH CHECK ((select auth.uid()) = user_id);
 
 CREATE POLICY custom_exercises_update ON public.custom_exercises
     FOR UPDATE TO authenticated
-    USING (user_id = auth.uid())
-    WITH CHECK (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id)
+    WITH CHECK ((select auth.uid()) = user_id);
 
 CREATE POLICY custom_exercises_delete ON public.custom_exercises
     FOR DELETE TO authenticated
-    USING (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.custom_exercises TO authenticated;
 
 -- Muscle credits for custom lifts (child rows; parent must exist locally before pull applies)
 CREATE TABLE IF NOT EXISTS public.custom_exercise_muscles (
@@ -58,22 +65,29 @@ CREATE INDEX IF NOT EXISTS custom_exercise_muscles_user_updated_idx
 
 ALTER TABLE public.custom_exercise_muscles ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS custom_exercise_muscles_select ON public.custom_exercise_muscles;
+DROP POLICY IF EXISTS custom_exercise_muscles_insert ON public.custom_exercise_muscles;
+DROP POLICY IF EXISTS custom_exercise_muscles_update ON public.custom_exercise_muscles;
+DROP POLICY IF EXISTS custom_exercise_muscles_delete ON public.custom_exercise_muscles;
+
 CREATE POLICY custom_exercise_muscles_select ON public.custom_exercise_muscles
     FOR SELECT TO authenticated
-    USING (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id);
 
 CREATE POLICY custom_exercise_muscles_insert ON public.custom_exercise_muscles
     FOR INSERT TO authenticated
-    WITH CHECK (user_id = auth.uid());
+    WITH CHECK ((select auth.uid()) = user_id);
 
 CREATE POLICY custom_exercise_muscles_update ON public.custom_exercise_muscles
     FOR UPDATE TO authenticated
-    USING (user_id = auth.uid())
-    WITH CHECK (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id)
+    WITH CHECK ((select auth.uid()) = user_id);
 
 CREATE POLICY custom_exercise_muscles_delete ON public.custom_exercise_muscles
     FOR DELETE TO authenticated
-    USING (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.custom_exercise_muscles TO authenticated;
 
 -- Weigh-in log (Room bodyweight_entries cache)
 CREATE TABLE IF NOT EXISTS public.bodyweight_entries (
@@ -93,19 +107,26 @@ CREATE INDEX IF NOT EXISTS bodyweight_entries_user_updated_idx
 
 ALTER TABLE public.bodyweight_entries ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS bodyweight_entries_select ON public.bodyweight_entries;
+DROP POLICY IF EXISTS bodyweight_entries_insert ON public.bodyweight_entries;
+DROP POLICY IF EXISTS bodyweight_entries_update ON public.bodyweight_entries;
+DROP POLICY IF EXISTS bodyweight_entries_delete ON public.bodyweight_entries;
+
 CREATE POLICY bodyweight_entries_select ON public.bodyweight_entries
     FOR SELECT TO authenticated
-    USING (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id);
 
 CREATE POLICY bodyweight_entries_insert ON public.bodyweight_entries
     FOR INSERT TO authenticated
-    WITH CHECK (user_id = auth.uid());
+    WITH CHECK ((select auth.uid()) = user_id);
 
 CREATE POLICY bodyweight_entries_update ON public.bodyweight_entries
     FOR UPDATE TO authenticated
-    USING (user_id = auth.uid())
-    WITH CHECK (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id)
+    WITH CHECK ((select auth.uid()) = user_id);
 
 CREATE POLICY bodyweight_entries_delete ON public.bodyweight_entries
     FOR DELETE TO authenticated
-    USING (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.bodyweight_entries TO authenticated;

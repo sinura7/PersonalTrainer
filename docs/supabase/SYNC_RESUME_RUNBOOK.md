@@ -14,7 +14,7 @@ Project ref for Temper Account: `iefnyqwjjctrssmtpndj`.
 3. Confirm the app build still has `AccountSyncGate.SYNC_PAUSED = true`.
 4. Do not paste service role keys into chat, tickets, or the phone.
 
-## 2. Rehearse the Phase 1 DDL on a rehearsal project
+## 2. Rehearse the Phase 1 DDL and hardening on a rehearsal project
 
 1. Create or open a separate rehearsal project. Do not rehearse on
    `iefnyqwjjctrssmtpndj`.
@@ -22,26 +22,50 @@ Project ref for Temper Account: `iefnyqwjjctrssmtpndj`.
    - `docs/supabase/packet-2-account-sync-ddl.sql` if those tables are missing
    - `docs/supabase/packet-3-account-sync-ddl.sql` if those tables are missing
    - `docs/supabase/phase-1-account-sync-ddl.sql`
+   - `docs/supabase/harden-account-sync-rls.sql`
 3. Confirm the three Phase 1 tables exist:
    `micro_routine_checkins`, `program_cycles`, `capability_benchmarks`.
-4. If any statement fails, stop. Fix the rehearsal, then start this
+4. Confirm `harden-account-sync-rls.sql` finished without error. That
+   script is idempotent: it can be re-run. It drops the legacy `*_own`
+   policies, writes four `authenticated` policies per table using
+   `(select auth.uid()) = user_id`, grants `SELECT`, `INSERT`, `UPDATE`,
+   and `DELETE` to `authenticated` on all 20 synced tables, revokes
+   `EXECUTE` on `public.rls_auto_enable` from `PUBLIC`, `anon`, and
+   `authenticated`, and pins `search_path` on `public.set_updated_at_ms`.
+5. If any statement fails, stop. Fix the rehearsal, then start this
    section again. Do not continue to the live project.
 
-## 3. Run the read-only RLS check and security advisors
+## 3. Enable Leaked Password Protection
+
+1. On the rehearsal project, open Authentication → Providers → Email
+   (or Auth settings, depending on the dashboard layout).
+2. Turn on **Leaked Password Protection**.
+3. Repeat on `iefnyqwjjctrssmtpndj` only after the owner has approved
+   the live apply in section 4.
+
+## 4. Run the read-only RLS check and advisors
 
 1. On the rehearsal project, run `docs/supabase/verify-phase1-rls.sql`.
-2. Every synced table row must say `PASS`. The SECURITY DEFINER query
-   must return zero rows. The script raises if anything failed.
-3. Open Database advisors and Security advisors. Record a clean result.
-4. Repeat steps 1 to 3 on `iefnyqwjjctrssmtpndj` only after the owner
-   has reviewed `phase-1-account-sync-ddl.sql` and approved applying it.
+   Every statement in that file is self-contained.
+2. Every synced table row must say `PASS`, including
+   `authenticated_grants`. The SECURITY DEFINER query must return zero
+   rows. The `set_updated_at_ms` search_path query must return zero
+   rows. The script raises if anything failed.
+3. Open Database advisors (performance), Security advisors, and Auth
+   advisors. Record a clean result. Performance advisors should no
+   longer warn about bare `auth.uid()` in policies.
+4. Repeat the live apply, Leaked Password Protection, verify script,
+   and advisors on `iefnyqwjjctrssmtpndj` only after the owner has
+   reviewed `phase-1-account-sync-ddl.sql` and
+   `harden-account-sync-rls.sql` and approved applying them, in that
+   order, after packets 2 and 3 if those tables are missing.
 5. Save the SQL output and advisor screenshots with the date.
 
 The Phase 1 DDL creates `(user_id, updated_at_ms)` on every Phase 1
 table and `(user_id, gym_id)` on `program_cycles`. If the gym index
 check fails, stop. Do not resume sync.
 
-## 4. Owner sign-off gate
+## 5. Owner sign-off gate
 
 Sync may resume only when all of these are true:
 
@@ -49,14 +73,15 @@ Sync may resume only when all of these are true:
    `./gradlew testDebugUnitTest assembleDebug`.
 2. Rehearsal RLS script passed.
 3. Live RLS script passed on `iefnyqwjjctrssmtpndj`.
-4. Security advisors are clean on the live project.
+4. Security, performance, and Auth advisors are clean on the live
+   project, including Leaked Password Protection.
 5. ADR-031 decision 3 items are met, including last-write-wins
    confirmation.
 6. The owner says yes, in plain language, to turning sync back on.
 
 If any item is missing, leave `SYNC_PAUSED = true`.
 
-## 5. Flip the pause gate
+## 6. Flip the pause gate
 
 This step is a later packet. It is not part of Phase 5 verification.
 
@@ -66,7 +91,7 @@ This step is a later packet. It is not part of Phase 5 verification.
 3. Run `./gradlew testDebugUnitTest assembleDebug` again.
 4. Do not bump Room version in the resume packet.
 
-## 6. Obtainium debug-live verification
+## 7. Obtainium debug-live verification
 
 The owner tests Temper Debug through Obtainium. Android Studio is not
 the install path.

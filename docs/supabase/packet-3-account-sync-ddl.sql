@@ -26,22 +26,29 @@ CREATE INDEX IF NOT EXISTS measurable_goals_user_updated_idx
 
 ALTER TABLE public.measurable_goals ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS measurable_goals_select ON public.measurable_goals;
+DROP POLICY IF EXISTS measurable_goals_insert ON public.measurable_goals;
+DROP POLICY IF EXISTS measurable_goals_update ON public.measurable_goals;
+DROP POLICY IF EXISTS measurable_goals_delete ON public.measurable_goals;
+
 CREATE POLICY measurable_goals_select ON public.measurable_goals
     FOR SELECT TO authenticated
-    USING (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id);
 
 CREATE POLICY measurable_goals_insert ON public.measurable_goals
     FOR INSERT TO authenticated
-    WITH CHECK (user_id = auth.uid());
+    WITH CHECK ((select auth.uid()) = user_id);
 
 CREATE POLICY measurable_goals_update ON public.measurable_goals
     FOR UPDATE TO authenticated
-    USING (user_id = auth.uid())
-    WITH CHECK (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id)
+    WITH CHECK ((select auth.uid()) = user_id);
 
 CREATE POLICY measurable_goals_delete ON public.measurable_goals
     FOR DELETE TO authenticated
-    USING (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.measurable_goals TO authenticated;
 
 -- Coach surfaces (goal, emphasis, equipment, age, place, focus, heat window)
 CREATE TABLE IF NOT EXISTS public.coach_prefs (
@@ -62,22 +69,29 @@ CREATE INDEX IF NOT EXISTS coach_prefs_user_updated_idx
 
 ALTER TABLE public.coach_prefs ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS coach_prefs_select ON public.coach_prefs;
+DROP POLICY IF EXISTS coach_prefs_insert ON public.coach_prefs;
+DROP POLICY IF EXISTS coach_prefs_update ON public.coach_prefs;
+DROP POLICY IF EXISTS coach_prefs_delete ON public.coach_prefs;
+
 CREATE POLICY coach_prefs_select ON public.coach_prefs
     FOR SELECT TO authenticated
-    USING (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id);
 
 CREATE POLICY coach_prefs_insert ON public.coach_prefs
     FOR INSERT TO authenticated
-    WITH CHECK (user_id = auth.uid());
+    WITH CHECK ((select auth.uid()) = user_id);
 
 CREATE POLICY coach_prefs_update ON public.coach_prefs
     FOR UPDATE TO authenticated
-    USING (user_id = auth.uid())
-    WITH CHECK (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id)
+    WITH CHECK ((select auth.uid()) = user_id);
 
 CREATE POLICY coach_prefs_delete ON public.coach_prefs
     FOR DELETE TO authenticated
-    USING (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.coach_prefs TO authenticated;
 
 -- Workout reminder settings (opt-out, quiet hours, per-weekday alarms)
 CREATE TABLE IF NOT EXISTS public.reminder_prefs (
@@ -95,22 +109,29 @@ CREATE INDEX IF NOT EXISTS reminder_prefs_user_updated_idx
 
 ALTER TABLE public.reminder_prefs ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS reminder_prefs_select ON public.reminder_prefs;
+DROP POLICY IF EXISTS reminder_prefs_insert ON public.reminder_prefs;
+DROP POLICY IF EXISTS reminder_prefs_update ON public.reminder_prefs;
+DROP POLICY IF EXISTS reminder_prefs_delete ON public.reminder_prefs;
+
 CREATE POLICY reminder_prefs_select ON public.reminder_prefs
     FOR SELECT TO authenticated
-    USING (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id);
 
 CREATE POLICY reminder_prefs_insert ON public.reminder_prefs
     FOR INSERT TO authenticated
-    WITH CHECK (user_id = auth.uid());
+    WITH CHECK ((select auth.uid()) = user_id);
 
 CREATE POLICY reminder_prefs_update ON public.reminder_prefs
     FOR UPDATE TO authenticated
-    USING (user_id = auth.uid())
-    WITH CHECK (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id)
+    WITH CHECK ((select auth.uid()) = user_id);
 
 CREATE POLICY reminder_prefs_delete ON public.reminder_prefs
     FOR DELETE TO authenticated
-    USING (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.reminder_prefs TO authenticated;
 
 -- Display choices (units, clock, bodyweight check-in weekday)
 CREATE TABLE IF NOT EXISTS public.display_prefs (
@@ -127,22 +148,29 @@ CREATE INDEX IF NOT EXISTS display_prefs_user_updated_idx
 
 ALTER TABLE public.display_prefs ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS display_prefs_select ON public.display_prefs;
+DROP POLICY IF EXISTS display_prefs_insert ON public.display_prefs;
+DROP POLICY IF EXISTS display_prefs_update ON public.display_prefs;
+DROP POLICY IF EXISTS display_prefs_delete ON public.display_prefs;
+
 CREATE POLICY display_prefs_select ON public.display_prefs
     FOR SELECT TO authenticated
-    USING (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id);
 
 CREATE POLICY display_prefs_insert ON public.display_prefs
     FOR INSERT TO authenticated
-    WITH CHECK (user_id = auth.uid());
+    WITH CHECK ((select auth.uid()) = user_id);
 
 CREATE POLICY display_prefs_update ON public.display_prefs
     FOR UPDATE TO authenticated
-    USING (user_id = auth.uid())
-    WITH CHECK (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id)
+    WITH CHECK ((select auth.uid()) = user_id);
 
 CREATE POLICY display_prefs_delete ON public.display_prefs
     FOR DELETE TO authenticated
-    USING (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.display_prefs TO authenticated;
 
 -- Thin account profile (save posture; email stays in Supabase Auth)
 CREATE TABLE IF NOT EXISTS public.account_profiles (
@@ -158,19 +186,26 @@ CREATE INDEX IF NOT EXISTS account_profiles_user_updated_idx
 
 ALTER TABLE public.account_profiles ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS account_profiles_select ON public.account_profiles;
+DROP POLICY IF EXISTS account_profiles_insert ON public.account_profiles;
+DROP POLICY IF EXISTS account_profiles_update ON public.account_profiles;
+DROP POLICY IF EXISTS account_profiles_delete ON public.account_profiles;
+
 CREATE POLICY account_profiles_select ON public.account_profiles
     FOR SELECT TO authenticated
-    USING (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id);
 
 CREATE POLICY account_profiles_insert ON public.account_profiles
     FOR INSERT TO authenticated
-    WITH CHECK (user_id = auth.uid());
+    WITH CHECK ((select auth.uid()) = user_id);
 
 CREATE POLICY account_profiles_update ON public.account_profiles
     FOR UPDATE TO authenticated
-    USING (user_id = auth.uid())
-    WITH CHECK (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id)
+    WITH CHECK ((select auth.uid()) = user_id);
 
 CREATE POLICY account_profiles_delete ON public.account_profiles
     FOR DELETE TO authenticated
-    USING (user_id = auth.uid());
+    USING ((select auth.uid()) = user_id);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.account_profiles TO authenticated;

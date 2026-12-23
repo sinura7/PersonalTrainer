@@ -25,6 +25,11 @@ CREATE INDEX IF NOT EXISTS micro_routine_checkins_user_updated_idx
 
 ALTER TABLE public.micro_routine_checkins ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS micro_routine_checkins_select ON public.micro_routine_checkins;
+DROP POLICY IF EXISTS micro_routine_checkins_insert ON public.micro_routine_checkins;
+DROP POLICY IF EXISTS micro_routine_checkins_update ON public.micro_routine_checkins;
+DROP POLICY IF EXISTS micro_routine_checkins_delete ON public.micro_routine_checkins;
+
 CREATE POLICY micro_routine_checkins_select ON public.micro_routine_checkins
     FOR SELECT TO authenticated
     USING ((select auth.uid()) = user_id);
@@ -41,6 +46,8 @@ CREATE POLICY micro_routine_checkins_update ON public.micro_routine_checkins
 CREATE POLICY micro_routine_checkins_delete ON public.micro_routine_checkins
     FOR DELETE TO authenticated
     USING ((select auth.uid()) = user_id);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.micro_routine_checkins TO authenticated;
 
 -- Structured 12-week program cycles (Kinobody A/B, blocks 1–3, deload weeks 4/8/12).
 CREATE TABLE IF NOT EXISTS public.program_cycles (
@@ -69,6 +76,11 @@ CREATE INDEX IF NOT EXISTS program_cycles_user_gym_idx
 
 ALTER TABLE public.program_cycles ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS program_cycles_select ON public.program_cycles;
+DROP POLICY IF EXISTS program_cycles_insert ON public.program_cycles;
+DROP POLICY IF EXISTS program_cycles_update ON public.program_cycles;
+DROP POLICY IF EXISTS program_cycles_delete ON public.program_cycles;
+
 CREATE POLICY program_cycles_select ON public.program_cycles
     FOR SELECT TO authenticated
     USING ((select auth.uid()) = user_id);
@@ -85,6 +97,8 @@ CREATE POLICY program_cycles_update ON public.program_cycles
 CREATE POLICY program_cycles_delete ON public.program_cycles
     FOR DELETE TO authenticated
     USING ((select auth.uid()) = user_id);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.program_cycles TO authenticated;
 
 -- Week 1 baseline vs Week 12 diagnostic across the seven observable metrics.
 CREATE TABLE IF NOT EXISTS public.capability_benchmarks (
@@ -113,6 +127,11 @@ CREATE INDEX IF NOT EXISTS capability_benchmarks_user_updated_idx
 
 ALTER TABLE public.capability_benchmarks ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS capability_benchmarks_select ON public.capability_benchmarks;
+DROP POLICY IF EXISTS capability_benchmarks_insert ON public.capability_benchmarks;
+DROP POLICY IF EXISTS capability_benchmarks_update ON public.capability_benchmarks;
+DROP POLICY IF EXISTS capability_benchmarks_delete ON public.capability_benchmarks;
+
 CREATE POLICY capability_benchmarks_select ON public.capability_benchmarks
     FOR SELECT TO authenticated
     USING ((select auth.uid()) = user_id);
@@ -129,3 +148,5 @@ CREATE POLICY capability_benchmarks_update ON public.capability_benchmarks
 CREATE POLICY capability_benchmarks_delete ON public.capability_benchmarks
     FOR DELETE TO authenticated
     USING ((select auth.uid()) = user_id);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.capability_benchmarks TO authenticated;

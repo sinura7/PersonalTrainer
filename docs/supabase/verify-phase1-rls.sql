@@ -2,50 +2,57 @@
 -- Safe to paste into the Supabase SQL editor. This script does not CREATE,
 -- ALTER, DROP, GRANT, REVOKE, INSERT, UPDATE, or DELETE.
 --
+-- Every statement in this file is self-contained and can run on its own.
+--
 -- Checks:
 --   1. Every currently synced public table exists and has RLS enabled.
---   2. Phase 1 tables have SELECT / INSERT / UPDATE / DELETE policies
+--   2. Every synced table has SELECT / INSERT / UPDATE / DELETE policies
 --      scoped TO authenticated, using (select auth.uid()) = user_id,
 --      with UPDATE carrying both USING and WITH CHECK, and no auth.role().
---   3. Older synced tables still have authenticated policies keyed to
---      auth.uid() and user_id, and do not use auth.role().
+--      Postgres stores that predicate as ( SELECT auth.uid() AS uid) = user_id
+--      in pg_policies.qual and pg_policies.with_check. The check accepts both
+--      the written form and that stored form, and rejects a bare auth.uid().
+--   3. authenticated has SELECT, INSERT, UPDATE, and DELETE on every synced
+--      table. RLS without those GRANTs still blocks PostgREST.
 --   4. No SECURITY DEFINER function in public is executable by anon or
 --      authenticated.
---   5. Required indexes: (user_id, updated_at_ms) on every synced table
+--   5. public.set_updated_at_ms, if present, has a fixed search_path.
+--   6. Required indexes: (user_id, updated_at_ms) on every synced table
 --      that stores updated_at_ms, and (user_id, gym_id) on program_cycles.
 --
--- Run after docs/supabase/phase-1-account-sync-ddl.sql has been applied
--- on the rehearsal project, and again on the live project
--- iefnyqwjjctrssmtpndj after the owner approves that apply.
--- Then run the Supabase security advisors and record both results.
+-- Run after docs/supabase/phase-1-account-sync-ddl.sql and
+-- docs/supabase/harden-account-sync-rls.sql have been applied on the
+-- rehearsal project, and again on the live project iefnyqwjjctrssmtpndj
+-- after the owner approves that apply. Then run the Supabase security and
+-- performance advisors and record both results.
 
-WITH synced_tables(table_name, phase1) AS (
+WITH synced_tables(table_name) AS (
     VALUES
-        ('activity_sessions', false),
-        ('activity_blocks', false),
-        ('activity_strength_sets', false),
-        ('activity_cardio_intervals', false),
-        ('schedule_rules', false),
-        ('schedule_occurrences', false),
-        ('routines', false),
-        ('routine_exercises', false),
-        ('activity_templates', false),
-        ('custom_exercises', false),
-        ('custom_exercise_muscles', false),
-        ('bodyweight_entries', false),
-        ('measurable_goals', false),
-        ('coach_prefs', false),
-        ('reminder_prefs', false),
-        ('display_prefs', false),
-        ('account_profiles', false),
-        ('micro_routine_checkins', true),
-        ('program_cycles', true),
-        ('capability_benchmarks', true)
+        ('activity_sessions'),
+        ('activity_blocks'),
+        ('activity_strength_sets'),
+        ('activity_cardio_intervals'),
+        ('schedule_rules'),
+        ('schedule_occurrences'),
+        ('routines'),
+        ('routine_exercises'),
+        ('activity_templates'),
+        ('custom_exercises'),
+        ('custom_exercise_muscles'),
+        ('bodyweight_entries'),
+        ('measurable_goals'),
+        ('coach_prefs'),
+        ('reminder_prefs'),
+        ('display_prefs'),
+        ('account_profiles'),
+        ('micro_routine_checkins'),
+        ('program_cycles'),
+        ('capability_benchmarks')
 ),
 table_state AS (
     SELECT
         s.table_name,
-        s.phase1,
+        c.oid AS table_oid,
         c.oid IS NOT NULL AS table_exists,
         COALESCE(c.relrowsecurity, false) AS rls_enabled
     FROM synced_tables s
@@ -69,7 +76,6 @@ policies AS (
 policy_checks AS (
     SELECT
         t.table_name,
-        t.phase1,
         COUNT(*) FILTER (WHERE pol.cmd = 'SELECT') AS select_count,
         COUNT(*) FILTER (WHERE pol.cmd = 'INSERT') AS insert_count,
         COUNT(*) FILTER (WHERE pol.cmd = 'UPDATE') AS update_count,
@@ -83,37 +89,71 @@ policy_checks AS (
         ) AS no_auth_role,
         BOOL_AND(
             CASE
-                WHEN t.phase1 AND pol.cmd = 'SELECT' THEN
-                    pol.using_expr ILIKE '%select auth.uid()%'
+                WHEN pol.cmd = 'SELECT' THEN
+                    (
+                        pol.using_expr ILIKE '%select auth.uid()%'
+                        OR pol.using_expr ILIKE '%SELECT auth.uid() AS uid%'
+                    )
                     AND pol.using_expr ILIKE '%user_id%'
-                WHEN t.phase1 AND pol.cmd = 'INSERT' THEN
-                    pol.check_expr ILIKE '%select auth.uid()%'
+                    AND regexp_replace(
+                            regexp_replace(lower(pol.using_expr), '\s+', ' ', 'g'),
+                            'select auth\.uid\(\)( as uid)?',
+                            '',
+                            'g'
+                        ) NOT ILIKE '%auth.uid()%'
+                WHEN pol.cmd = 'INSERT' THEN
+                    (
+                        pol.check_expr ILIKE '%select auth.uid()%'
+                        OR pol.check_expr ILIKE '%SELECT auth.uid() AS uid%'
+                    )
                     AND pol.check_expr ILIKE '%user_id%'
-                WHEN t.phase1 AND pol.cmd = 'UPDATE' THEN
-                    pol.using_expr ILIKE '%select auth.uid()%'
+                    AND regexp_replace(
+                            regexp_replace(lower(pol.check_expr), '\s+', ' ', 'g'),
+                            'select auth\.uid\(\)( as uid)?',
+                            '',
+                            'g'
+                        ) NOT ILIKE '%auth.uid()%'
+                WHEN pol.cmd = 'UPDATE' THEN
+                    (
+                        pol.using_expr ILIKE '%select auth.uid()%'
+                        OR pol.using_expr ILIKE '%SELECT auth.uid() AS uid%'
+                    )
                     AND pol.using_expr ILIKE '%user_id%'
-                    AND pol.check_expr ILIKE '%select auth.uid()%'
+                    AND regexp_replace(
+                            regexp_replace(lower(pol.using_expr), '\s+', ' ', 'g'),
+                            'select auth\.uid\(\)( as uid)?',
+                            '',
+                            'g'
+                        ) NOT ILIKE '%auth.uid()%'
+                    AND (
+                        pol.check_expr ILIKE '%select auth.uid()%'
+                        OR pol.check_expr ILIKE '%SELECT auth.uid() AS uid%'
+                    )
                     AND pol.check_expr ILIKE '%user_id%'
-                WHEN t.phase1 AND pol.cmd = 'DELETE' THEN
-                    pol.using_expr ILIKE '%select auth.uid()%'
+                    AND regexp_replace(
+                            regexp_replace(lower(pol.check_expr), '\s+', ' ', 'g'),
+                            'select auth\.uid\(\)( as uid)?',
+                            '',
+                            'g'
+                        ) NOT ILIKE '%auth.uid()%'
+                WHEN pol.cmd = 'DELETE' THEN
+                    (
+                        pol.using_expr ILIKE '%select auth.uid()%'
+                        OR pol.using_expr ILIKE '%SELECT auth.uid() AS uid%'
+                    )
                     AND pol.using_expr ILIKE '%user_id%'
-                WHEN NOT t.phase1 AND pol.cmd IN ('SELECT', 'DELETE') THEN
-                    pol.using_expr ILIKE '%auth.uid()%'
-                    AND pol.using_expr ILIKE '%user_id%'
-                WHEN NOT t.phase1 AND pol.cmd = 'INSERT' THEN
-                    pol.check_expr ILIKE '%auth.uid()%'
-                    AND pol.check_expr ILIKE '%user_id%'
-                WHEN NOT t.phase1 AND pol.cmd = 'UPDATE' THEN
-                    pol.using_expr ILIKE '%auth.uid()%'
-                    AND pol.using_expr ILIKE '%user_id%'
-                    AND pol.check_expr ILIKE '%auth.uid()%'
-                    AND pol.check_expr ILIKE '%user_id%'
+                    AND regexp_replace(
+                            regexp_replace(lower(pol.using_expr), '\s+', ' ', 'g'),
+                            'select auth\.uid\(\)( as uid)?',
+                            '',
+                            'g'
+                        ) NOT ILIKE '%auth.uid()%'
                 ELSE false
             END
         ) AS expressions_ok
     FROM table_state t
     LEFT JOIN policies pol ON pol.table_name = t.table_name
-    GROUP BY t.table_name, t.phase1
+    GROUP BY t.table_name
 ),
 index_defs AS (
     SELECT
@@ -147,24 +187,22 @@ index_checks AS (
         END AS has_user_gym_idx
     FROM table_state t
 ),
-definer_exposed AS (
+grant_checks AS (
     SELECT
-        n.nspname AS schema_name,
-        p.proname AS function_name,
-        pg_get_function_identity_arguments(p.oid) AS args
-    FROM pg_proc p
-    JOIN pg_namespace n ON n.oid = p.pronamespace
-    WHERE n.nspname = 'public'
-      AND p.prosecdef
-      AND (
-            has_function_privilege('anon', p.oid, 'EXECUTE')
-            OR has_function_privilege('authenticated', p.oid, 'EXECUTE')
-          )
+        t.table_name,
+        CASE
+            WHEN t.table_oid IS NULL THEN false
+            ELSE
+                has_table_privilege('authenticated', t.table_oid, 'SELECT')
+                AND has_table_privilege('authenticated', t.table_oid, 'INSERT')
+                AND has_table_privilege('authenticated', t.table_oid, 'UPDATE')
+                AND has_table_privilege('authenticated', t.table_oid, 'DELETE')
+        END AS authenticated_grants
+    FROM table_state t
 ),
 table_report AS (
     SELECT
         t.table_name,
-        t.phase1,
         t.table_exists,
         t.rls_enabled,
         COALESCE(pc.select_count, 0) = 1
@@ -174,6 +212,7 @@ table_report AS (
         COALESCE(pc.all_authenticated, false) AS authenticated_only,
         COALESCE(pc.no_auth_role, false) AS no_auth_role,
         COALESCE(pc.expressions_ok, false) AS expressions_ok,
+        COALESCE(gc.authenticated_grants, false) AS authenticated_grants,
         ic.has_user_updated_idx,
         ic.has_user_gym_idx,
         (
@@ -186,70 +225,102 @@ table_report AS (
             AND COALESCE(pc.all_authenticated, false)
             AND COALESCE(pc.no_auth_role, false)
             AND COALESCE(pc.expressions_ok, false)
+            AND COALESCE(gc.authenticated_grants, false)
             AND ic.has_user_updated_idx
             AND ic.has_user_gym_idx
         ) AS pass
     FROM table_state t
     LEFT JOIN policy_checks pc ON pc.table_name = t.table_name
     LEFT JOIN index_checks ic ON ic.table_name = t.table_name
+    LEFT JOIN grant_checks gc ON gc.table_name = t.table_name
 )
 SELECT
     table_name,
-    CASE WHEN phase1 THEN 'phase1' ELSE 'prior' END AS lane,
     table_exists,
     rls_enabled,
     four_policies,
     authenticated_only,
     no_auth_role,
     expressions_ok,
+    authenticated_grants,
     has_user_updated_idx,
     has_user_gym_idx,
     CASE WHEN pass THEN 'PASS' ELSE 'FAIL' END AS result
 FROM table_report
-ORDER BY phase1 DESC, table_name;
+ORDER BY table_name;
 
 -- SECURITY DEFINER exposure. Zero rows is the passing result.
+-- Self-contained: does not read a CTE from the previous statement.
 SELECT
-    schema_name,
-    function_name,
-    args,
+    n.nspname AS schema_name,
+    p.proname AS function_name,
+    pg_get_function_identity_arguments(p.oid) AS args,
     'FAIL' AS result
-FROM definer_exposed
+FROM pg_proc p
+JOIN pg_namespace n ON n.oid = p.pronamespace
+WHERE n.nspname = 'public'
+  AND p.prosecdef
+  AND (
+        has_function_privilege('anon', p.oid, 'EXECUTE')
+        OR has_function_privilege('authenticated', p.oid, 'EXECUTE')
+      )
 ORDER BY function_name, args;
+
+-- set_updated_at_ms search_path. Zero rows is the passing result.
+-- A missing function also passes: there is nothing to pin.
+SELECT
+    n.nspname AS schema_name,
+    p.proname AS function_name,
+    p.proconfig,
+    'FAIL' AS result
+FROM pg_proc p
+JOIN pg_namespace n ON n.oid = p.pronamespace
+WHERE n.nspname = 'public'
+  AND p.proname = 'set_updated_at_ms'
+  AND (
+        p.proconfig IS NULL
+        OR NOT EXISTS (
+            SELECT 1
+            FROM unnest(p.proconfig) AS cfg
+            WHERE cfg ILIKE 'search_path=%'
+        )
+      );
 
 -- Fail the editor run when any required check is red.
 DO $$
 DECLARE
     failed_tables integer;
+    missing_grants integer;
     exposed_definers integer;
+    mutable_search_path integer;
 BEGIN
-    WITH synced_tables(table_name, phase1) AS (
+    WITH synced_tables(table_name) AS (
         VALUES
-            ('activity_sessions', false),
-            ('activity_blocks', false),
-            ('activity_strength_sets', false),
-            ('activity_cardio_intervals', false),
-            ('schedule_rules', false),
-            ('schedule_occurrences', false),
-            ('routines', false),
-            ('routine_exercises', false),
-            ('activity_templates', false),
-            ('custom_exercises', false),
-            ('custom_exercise_muscles', false),
-            ('bodyweight_entries', false),
-            ('measurable_goals', false),
-            ('coach_prefs', false),
-            ('reminder_prefs', false),
-            ('display_prefs', false),
-            ('account_profiles', false),
-            ('micro_routine_checkins', true),
-            ('program_cycles', true),
-            ('capability_benchmarks', true)
+            ('activity_sessions'),
+            ('activity_blocks'),
+            ('activity_strength_sets'),
+            ('activity_cardio_intervals'),
+            ('schedule_rules'),
+            ('schedule_occurrences'),
+            ('routines'),
+            ('routine_exercises'),
+            ('activity_templates'),
+            ('custom_exercises'),
+            ('custom_exercise_muscles'),
+            ('bodyweight_entries'),
+            ('measurable_goals'),
+            ('coach_prefs'),
+            ('reminder_prefs'),
+            ('display_prefs'),
+            ('account_profiles'),
+            ('micro_routine_checkins'),
+            ('program_cycles'),
+            ('capability_benchmarks')
     ),
     table_state AS (
         SELECT
             s.table_name,
-            s.phase1,
+            c.oid AS table_oid,
             c.oid IS NOT NULL AS table_exists,
             COALESCE(c.relrowsecurity, false) AS rls_enabled
         FROM synced_tables s
@@ -283,37 +354,71 @@ BEGIN
             ) AS no_auth_role,
             BOOL_AND(
                 CASE
-                    WHEN t.phase1 AND pol.cmd = 'SELECT' THEN
-                        pol.using_expr ILIKE '%select auth.uid()%'
+                    WHEN pol.cmd = 'SELECT' THEN
+                        (
+                            pol.using_expr ILIKE '%select auth.uid()%'
+                            OR pol.using_expr ILIKE '%SELECT auth.uid() AS uid%'
+                        )
                         AND pol.using_expr ILIKE '%user_id%'
-                    WHEN t.phase1 AND pol.cmd = 'INSERT' THEN
-                        pol.check_expr ILIKE '%select auth.uid()%'
+                        AND regexp_replace(
+                                regexp_replace(lower(pol.using_expr), '\s+', ' ', 'g'),
+                                'select auth\.uid\(\)( as uid)?',
+                                '',
+                                'g'
+                            ) NOT ILIKE '%auth.uid()%'
+                    WHEN pol.cmd = 'INSERT' THEN
+                        (
+                            pol.check_expr ILIKE '%select auth.uid()%'
+                            OR pol.check_expr ILIKE '%SELECT auth.uid() AS uid%'
+                        )
                         AND pol.check_expr ILIKE '%user_id%'
-                    WHEN t.phase1 AND pol.cmd = 'UPDATE' THEN
-                        pol.using_expr ILIKE '%select auth.uid()%'
+                        AND regexp_replace(
+                                regexp_replace(lower(pol.check_expr), '\s+', ' ', 'g'),
+                                'select auth\.uid\(\)( as uid)?',
+                                '',
+                                'g'
+                            ) NOT ILIKE '%auth.uid()%'
+                    WHEN pol.cmd = 'UPDATE' THEN
+                        (
+                            pol.using_expr ILIKE '%select auth.uid()%'
+                            OR pol.using_expr ILIKE '%SELECT auth.uid() AS uid%'
+                        )
                         AND pol.using_expr ILIKE '%user_id%'
-                        AND pol.check_expr ILIKE '%select auth.uid()%'
+                        AND regexp_replace(
+                                regexp_replace(lower(pol.using_expr), '\s+', ' ', 'g'),
+                                'select auth\.uid\(\)( as uid)?',
+                                '',
+                                'g'
+                            ) NOT ILIKE '%auth.uid()%'
+                        AND (
+                            pol.check_expr ILIKE '%select auth.uid()%'
+                            OR pol.check_expr ILIKE '%SELECT auth.uid() AS uid%'
+                        )
                         AND pol.check_expr ILIKE '%user_id%'
-                    WHEN t.phase1 AND pol.cmd = 'DELETE' THEN
-                        pol.using_expr ILIKE '%select auth.uid()%'
+                        AND regexp_replace(
+                                regexp_replace(lower(pol.check_expr), '\s+', ' ', 'g'),
+                                'select auth\.uid\(\)( as uid)?',
+                                '',
+                                'g'
+                            ) NOT ILIKE '%auth.uid()%'
+                    WHEN pol.cmd = 'DELETE' THEN
+                        (
+                            pol.using_expr ILIKE '%select auth.uid()%'
+                            OR pol.using_expr ILIKE '%SELECT auth.uid() AS uid%'
+                        )
                         AND pol.using_expr ILIKE '%user_id%'
-                    WHEN NOT t.phase1 AND pol.cmd IN ('SELECT', 'DELETE') THEN
-                        pol.using_expr ILIKE '%auth.uid()%'
-                        AND pol.using_expr ILIKE '%user_id%'
-                    WHEN NOT t.phase1 AND pol.cmd = 'INSERT' THEN
-                        pol.check_expr ILIKE '%auth.uid()%'
-                        AND pol.check_expr ILIKE '%user_id%'
-                    WHEN NOT t.phase1 AND pol.cmd = 'UPDATE' THEN
-                        pol.using_expr ILIKE '%auth.uid()%'
-                        AND pol.using_expr ILIKE '%user_id%'
-                        AND pol.check_expr ILIKE '%auth.uid()%'
-                        AND pol.check_expr ILIKE '%user_id%'
+                        AND regexp_replace(
+                                regexp_replace(lower(pol.using_expr), '\s+', ' ', 'g'),
+                                'select auth\.uid\(\)( as uid)?',
+                                '',
+                                'g'
+                            ) NOT ILIKE '%auth.uid()%'
                     ELSE false
                 END
             ) AS expressions_ok
         FROM table_state t
         LEFT JOIN policies pol ON pol.table_name = t.table_name
-        GROUP BY t.table_name, t.phase1
+        GROUP BY t.table_name
     ),
     index_checks AS (
         SELECT
@@ -341,24 +446,42 @@ BEGIN
                 ELSE true
             END AS has_user_gym_idx
         FROM table_state t
+    ),
+    grant_checks AS (
+        SELECT
+            t.table_name,
+            CASE
+                WHEN t.table_oid IS NULL THEN false
+                ELSE
+                    has_table_privilege('authenticated', t.table_oid, 'SELECT')
+                    AND has_table_privilege('authenticated', t.table_oid, 'INSERT')
+                    AND has_table_privilege('authenticated', t.table_oid, 'UPDATE')
+                    AND has_table_privilege('authenticated', t.table_oid, 'DELETE')
+            END AS authenticated_grants
+        FROM table_state t
     )
-    SELECT COUNT(*) INTO failed_tables
+    SELECT
+        COUNT(*) FILTER (
+            WHERE NOT (
+                t.table_exists
+                AND t.rls_enabled
+                AND COALESCE(pc.select_count, 0) = 1
+                AND COALESCE(pc.insert_count, 0) = 1
+                AND COALESCE(pc.update_count, 0) = 1
+                AND COALESCE(pc.delete_count, 0) = 1
+                AND COALESCE(pc.all_authenticated, false)
+                AND COALESCE(pc.no_auth_role, false)
+                AND COALESCE(pc.expressions_ok, false)
+                AND ic.has_user_updated_idx
+                AND ic.has_user_gym_idx
+            )
+        ),
+        COUNT(*) FILTER (WHERE NOT COALESCE(gc.authenticated_grants, false))
+    INTO failed_tables, missing_grants
     FROM table_state t
     LEFT JOIN policy_checks pc ON pc.table_name = t.table_name
     LEFT JOIN index_checks ic ON ic.table_name = t.table_name
-    WHERE NOT (
-        t.table_exists
-        AND t.rls_enabled
-        AND COALESCE(pc.select_count, 0) = 1
-        AND COALESCE(pc.insert_count, 0) = 1
-        AND COALESCE(pc.update_count, 0) = 1
-        AND COALESCE(pc.delete_count, 0) = 1
-        AND COALESCE(pc.all_authenticated, false)
-        AND COALESCE(pc.no_auth_role, false)
-        AND COALESCE(pc.expressions_ok, false)
-        AND ic.has_user_updated_idx
-        AND ic.has_user_gym_idx
-    );
+    LEFT JOIN grant_checks gc ON gc.table_name = t.table_name;
 
     SELECT COUNT(*) INTO exposed_definers
     FROM pg_proc p
@@ -370,11 +493,30 @@ BEGIN
             OR has_function_privilege('authenticated', p.oid, 'EXECUTE')
           );
 
-    IF failed_tables > 0 OR exposed_definers > 0 THEN
+    SELECT COUNT(*) INTO mutable_search_path
+    FROM pg_proc p
+    JOIN pg_namespace n ON n.oid = p.pronamespace
+    WHERE n.nspname = 'public'
+      AND p.proname = 'set_updated_at_ms'
+      AND (
+            p.proconfig IS NULL
+            OR NOT EXISTS (
+                SELECT 1
+                FROM unnest(p.proconfig) AS cfg
+                WHERE cfg ILIKE 'search_path=%'
+            )
+          );
+
+    IF failed_tables > 0
+        OR missing_grants > 0
+        OR exposed_definers > 0
+        OR mutable_search_path > 0 THEN
         RAISE EXCEPTION
-            'Phase 1 RLS verification failed: % table check(s) failed, % SECURITY DEFINER function(s) exposed to anon/authenticated',
+            'Phase 1 RLS verification failed: % table check(s) failed, % table(s) missing authenticated SELECT/INSERT/UPDATE/DELETE grants, % SECURITY DEFINER function(s) exposed to anon/authenticated, % function(s) with mutable search_path',
             failed_tables,
-            exposed_definers;
+            missing_grants,
+            exposed_definers,
+            mutable_search_path;
     END IF;
 END
 $$;
