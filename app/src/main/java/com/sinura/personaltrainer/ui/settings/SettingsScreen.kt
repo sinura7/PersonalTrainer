@@ -91,11 +91,13 @@ fun SettingsScreen(
     val debugUpdate = rememberDebugUpdatePort()
     val notice by debugUpdate.ui.collectAsStateWithLifecycle()
     var page by rememberSaveable { mutableStateOf(viewModel.openPage.value) }
+    var detailGymId by rememberSaveable { mutableStateOf<String?>(null) }
+    var editingDetailGym by rememberSaveable { mutableStateOf(false) }
     var pendingAccountDelete by rememberSaveable { mutableStateOf(false) }
     var pendingSignOut by rememberSaveable { mutableStateOf(false) }
 
     BackHandler(enabled = page != SettingsPage.HOME) {
-        page = SettingsPage.HOME
+        page = if (page == SettingsPage.GYM_DETAIL) SettingsPage.GYMS else SettingsPage.HOME
     }
 
     LaunchedEffect(Unit) {
@@ -192,6 +194,10 @@ fun SettingsScreen(
     }
 
     val goHome = { page = SettingsPage.HOME }
+    val openGymDetail: (String) -> Unit = { gymId ->
+        detailGymId = gymId
+        page = SettingsPage.GYM_DETAIL
+    }
     Column(modifier = Modifier.fillMaxSize()) {
         settingsError?.let { message ->
             GymErrorBanner(
@@ -259,7 +265,39 @@ fun SettingsScreen(
                 title = stringResource(R.string.gym_settings_title),
                 onBack = goHome,
             ) {
-                GymsSection()
+                GymsSection(onOpenGym = openGymDetail)
+            }
+            SettingsPage.GYM_DETAIL -> {
+                val gymsViewModel: GymsViewModel = viewModel()
+                val detailViewModel: GymDetailViewModel = viewModel()
+                val gymsState by gymsViewModel.uiState.collectAsStateWithLifecycle()
+                val detailState by detailViewModel.uiState.collectAsStateWithLifecycle()
+                val wantedGymId = detailGymId
+                val detailGym = if (wantedGymId == null) {
+                    detailState.gym
+                } else {
+                    gymsState.gyms.firstOrNull { it.id == wantedGymId } ?: detailState.gym
+                }
+                SettingsSubpage(
+                    title = detailGym?.name ?: stringResource(R.string.gym_settings_title),
+                    onBack = { page = SettingsPage.GYMS },
+                ) {
+                    val id = detailGymId
+                    if (id != null) {
+                        GymDetailSection(
+                            gymId = id,
+                            onEditGym = { editingDetailGym = true },
+                            viewModel = detailViewModel,
+                        )
+                    }
+                }
+                if (editingDetailGym && detailGym != null) {
+                    GymEditSheet(
+                        gym = detailGym,
+                        viewModel = gymsViewModel,
+                        onDismiss = { editingDetailGym = false },
+                    )
+                }
             }
             SettingsPage.DISPLAY -> SettingsSubpage(
                 title = SettingsHomeCopy.DISPLAY,

@@ -15,6 +15,12 @@
 > Executors verify current decisions in `docs/architecture/`, not by grepping
 > `Signed:` in this file.
 >
+> 24 Dec 2026 — Settings, Gyms opens a Gym Detail page with equipment
+> photos for that gym. Take photo, Choose from photos, and Remove custom
+> photo stay on the phone. Workout Guide can flip Your photo and Form
+> guide. Room stays v9. `debugLiveCode` stays 137. This packet does not
+> publish a phone build.
+>
 > 24 Dec 2026 — Settings, Gyms, Start gym picker, and Onboarding now use
 > the flat sentence-case layout. Onboarding preview shows the Kinobody
 > 12-week alternating A/B plan. Room stays v9. `debugLiveCode` stays 136.

@@ -24,4 +24,12 @@ object GymSettingsTags {
     const val EDIT_ARCHIVE = "gym-edit-archive"
     const val EDIT_RESTORE = "gym-edit-restore"
     fun editField(field: String): String = "gym-edit-$field"
+    const val DETAIL = "gym-detail"
+    const val DETAIL_NAME_BADGE = "gym-detail-name-badge"
+    const val DETAIL_SEARCH = "gym-detail-search"
+    fun detailPhotoRow(exerciseId: String): String = "gym-detail-photo-$exerciseId"
+    const val PHOTO_SHEET = "gym-photo-sheet"
+    const val PHOTO_TAKE = "gym-photo-take"
+    const val PHOTO_CHOOSE = "gym-photo-choose"
+    const val PHOTO_REMOVE = "gym-photo-remove"
 }

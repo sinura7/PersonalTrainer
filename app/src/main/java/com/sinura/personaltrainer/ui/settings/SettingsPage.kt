@@ -7,6 +7,7 @@ package com.sinura.personaltrainer.ui.settings
 enum class SettingsPage {
     HOME,
     GYMS,
+    GYM_DETAIL,
     DISPLAY,
     REMINDERS,
     GENERATOR,

@@ -370,6 +370,15 @@
     <string name="gym_settings_add">Add gym</string>
     <string name="gym_settings_before_gyms">Before gyms</string>
     <string name="gym_settings_archived_kicker">Archived</string>
+    <string name="gym_detail_name_badge">Name and badge</string>
+    <string name="gym_detail_photos_kicker">Equipment photos</string>
+    <string name="gym_detail_search">Search lifts</string>
+    <string name="gym_detail_your_photo">Your photo</string>
+    <string name="gym_detail_default_still">Default still</string>
+    <string name="gym_photo_take">Take photo</string>
+    <string name="gym_photo_choose">Choose from photos</string>
+    <string name="gym_photo_remove">Remove custom photo</string>
+    <string name="gym_photo_failed">Could not save that photo</string>
     <string name="gym_edit_name">Name</string>
     <string name="gym_edit_short">Short name</string>
     <string name="gym_edit_badge">Badge</string>

@@ -43,13 +43,12 @@ import com.sinura.personaltrainer.ui.units.DateCopy
 
 @Composable
 internal fun GymsSection(
+    onOpenGym: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: GymsViewModel = viewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    var editingGymId by rememberSaveable { mutableStateOf<String?>(null) }
     var adding by rememberSaveable { mutableStateOf(false) }
-    val editing = editingGymId?.let { id -> state.gyms.firstOrNull { it.id == id } }
     var showUnassignedInfo by rememberSaveable { mutableStateOf(false) }
 
     val active = state.gyms.filterNot { it.archived }.sortedBy { it.sortOrder }
@@ -74,7 +73,7 @@ internal fun GymsSection(
                 GymManageRow(
                     gym = gym,
                     caption = gymVisitCaption(visit),
-                    onClick = { editingGymId = gym.id },
+                    onClick = { onOpenGym(gym.id) },
                     trailing = {
                         ReorderRow(
                             title = gym.name,
@@ -124,7 +123,7 @@ internal fun GymsSection(
                     GymManageRow(
                         gym = gym,
                         caption = "Archived · ${visit?.sessions ?: 0} workouts",
-                        onClick = { editingGymId = gym.id },
+                        onClick = { onOpenGym(gym.id) },
                         archived = true,
                         modifier = Modifier.testTag(GymSettingsTags.settingsArchivedRow(gym.id)),
                     )
@@ -136,9 +135,6 @@ internal fun GymsSection(
 
     if (adding) {
         GymEditSheet(gym = null, viewModel = viewModel, onDismiss = { adding = false })
-    }
-    editing?.let { gym ->
-        GymEditSheet(gym = gym, viewModel = viewModel, onDismiss = { editingGymId = null })
     }
     if (showUnassignedInfo) {
         ConfirmActionDialog(
