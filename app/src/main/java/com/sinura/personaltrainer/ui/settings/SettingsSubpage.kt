@@ -48,7 +48,7 @@ internal fun SettingsSubpage(
                 start = Metrics.gutter,
                 end = Metrics.gutter,
                 top = Metrics.space2,
-                bottom = Metrics.space8,
+                bottom = Metrics.space9,
             )
         Column(
             modifier = bodyModifier,

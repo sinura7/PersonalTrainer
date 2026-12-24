@@ -45,7 +45,6 @@ import com.sinura.personaltrainer.ui.theme.TextSecondary
 import com.sinura.personaltrainer.ui.theme.TextTertiary
 import com.sinura.personaltrainer.ui.theme.Volt
 import com.sinura.personaltrainer.ui.theme.VoltContainer
-import java.util.Locale
 
 private const val REFRESH_GYM_PLATES = "refresh-gym-plates"
 
@@ -218,7 +217,7 @@ private fun GymPlate(
             }
         }
         Text(
-            gym.shortName.uppercase(Locale.ENGLISH),
+            gym.shortName,
             style = InstrumentType.kicker,
             color = if (selected) Volt else TextPrimary,
             maxLines = 1,

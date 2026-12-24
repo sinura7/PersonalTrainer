@@ -71,8 +71,8 @@ fun GymPickSheet(
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = Metrics.gutter)
-                .padding(bottom = Metrics.space7),
-            verticalArrangement = Arrangement.spacedBy(Metrics.space3),
+                .padding(bottom = Metrics.space9),
+            verticalArrangement = Arrangement.spacedBy(Metrics.space4),
         ) {
             Text(
                 title,

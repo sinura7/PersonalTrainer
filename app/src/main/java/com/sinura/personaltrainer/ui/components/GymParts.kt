@@ -238,7 +238,7 @@ fun GymPickerList(
         }
         else -> Column(
             modifier = modifier,
-            verticalArrangement = Arrangement.spacedBy(Metrics.space3),
+            verticalArrangement = Arrangement.spacedBy(Metrics.space4),
         ) {
             GroupedList {
                 gyms.forEachIndexed { index, gym ->

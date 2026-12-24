@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,10 +34,10 @@ import com.sinura.personaltrainer.ui.components.HairlineDivider
 import com.sinura.personaltrainer.ui.components.InstrumentRow
 import com.sinura.personaltrainer.ui.components.Kicker
 import com.sinura.personaltrainer.ui.components.SecondaryGymButton
+import com.sinura.personaltrainer.ui.components.TemperIcons
 import com.sinura.personaltrainer.ui.plan.ReorderRow
 import com.sinura.personaltrainer.ui.theme.InstrumentType
 import com.sinura.personaltrainer.ui.theme.Metrics
-import com.sinura.personaltrainer.ui.theme.TextSecondary
 import com.sinura.personaltrainer.ui.theme.TextTertiary
 import com.sinura.personaltrainer.ui.units.DateCopy
 
@@ -107,7 +109,7 @@ internal fun GymsSection(
                             visual = GymBadgeVisual.Unassigned,
                         )
                     },
-                    trailing = { Text("›", style = InstrumentType.body, color = TextSecondary) },
+                    trailing = { GymRowChevron() },
                 )
             }
         }
@@ -180,10 +182,20 @@ private fun GymManageRow(
             },
             trailing = {
                 trailing?.invoke()
-                Text("›", style = InstrumentType.body, color = TextSecondary)
+                GymRowChevron()
             },
         )
     }
+}
+
+@Composable
+private fun GymRowChevron() {
+    Icon(
+        imageVector = TemperIcons.Chevron,
+        contentDescription = null,
+        tint = TextTertiary,
+        modifier = Modifier.size(Metrics.chevron),
+    )
 }
 
 private fun gymVisitCaption(visit: GymVisit?): String = when {

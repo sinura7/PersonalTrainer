@@ -46,7 +46,7 @@ internal fun SettingsHome(
             start = Metrics.gutter,
             end = Metrics.gutter,
             top = Metrics.space2,
-            bottom = Metrics.space8,
+            bottom = Metrics.space9,
         ),
         verticalArrangement = Arrangement.spacedBy(Metrics.sectionGap),
     ) {
@@ -68,7 +68,7 @@ internal fun SettingsHome(
                 SettingsIndexRow(
                     title = SettingsHomeCopy.GYMS,
                     subtitle = gymsSummary,
-                    icon = TemperIcons.Generator,
+                    icon = TemperIcons.Home,
                     tag = SettingsTags.ROW_GYMS,
                     onClick = { onOpen(SettingsPage.GYMS) },
                 )
@@ -108,7 +108,7 @@ internal fun SettingsHome(
                 SettingsIndexRow(
                     title = SettingsHomeCopy.PERMISSIONS_TITLE,
                     subtitle = permissionsSummary,
-                    icon = TemperIcons.Reminders,
+                    icon = TemperIcons.Settings,
                     tag = SettingsTags.ROW_PERMISSIONS,
                     onClick = { onOpen(SettingsPage.PERMISSIONS) },
                 )
@@ -135,7 +135,7 @@ internal fun SettingsHome(
                 SettingsIndexRow(
                     title = SettingsHomeCopy.ACCOUNT,
                     subtitle = accountSummary,
-                    icon = TemperIcons.Bodyweight,
+                    icon = TemperIcons.Settings,
                     tag = SettingsTags.ROW_ACCOUNT,
                     onClick = { onOpen(SettingsPage.ACCOUNT) },
                 )
