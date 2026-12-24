@@ -45,7 +45,6 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.sinura.personaltrainer.domain.AnalyticsHorizon
 import com.sinura.personaltrainer.domain.CalendarDay
-import com.sinura.personaltrainer.domain.HistoryCopy
 import com.sinura.personaltrainer.domain.HistoryPeriodMath
 import com.sinura.personaltrainer.domain.SetCopy
 import com.sinura.personaltrainer.domain.TrainingCalendarBuilder
@@ -53,7 +52,6 @@ import com.sinura.personaltrainer.domain.TrainingMonth
 import com.sinura.personaltrainer.domain.Weekday
 import com.sinura.personaltrainer.domain.WeightUnit
 import com.sinura.personaltrainer.ui.components.GymCard
-import com.sinura.personaltrainer.ui.components.Kicker
 import com.sinura.personaltrainer.ui.components.WeekStripGeometry
 import com.sinura.personaltrainer.ui.components.WeekStripState
 import com.sinura.personaltrainer.ui.components.rememberWeekStripState
@@ -71,7 +69,6 @@ import com.sinura.personaltrainer.ui.theme.heatColor
 import com.sinura.personaltrainer.ui.units.DateCopy
 import com.sinura.personaltrainer.util.toCivilDate
 import java.time.LocalDate
-import java.util.Locale
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.filterNotNull
@@ -102,8 +99,8 @@ fun TrainingCalendarCard(
             measurer.measure(it.toString(), style = InstrumentType.numeralSm, softWrap = false).size.width
         }
         val weekdayWidth = Weekday.entries.maxOf {
-            measurer.measure(it.shortLabel().uppercase(Locale.ENGLISH),
-                style = InstrumentType.kicker, softWrap = false).size.width
+            measurer.measure(it.shortLabel(),
+                style = InstrumentType.caption, softWrap = false).size.width
         }
         maxOf(
             with(density) { ceil(Metrics.touchMin.toPx()).toInt() },
@@ -159,8 +156,12 @@ fun TrainingCalendarCard(
                     TrainingCalendarBuilder.weekdayOrder(weekStart).forEachIndexed { index, weekday ->
                         Box(Modifier.width(with(density) { cellWidthPx.toDp() }),
                             contentAlignment = Alignment.Center) {
-                            Kicker(text = weekday.shortLabel().uppercase(Locale.ENGLISH), color = TextTertiary,
-                                modifier = Modifier.testTag(HistoryTags.weekday(index)))
+                            Text(
+                                weekday.shortLabel(),
+                                style = InstrumentType.caption,
+                                color = TextTertiary,
+                                modifier = Modifier.testTag(HistoryTags.weekday(index)),
+                            )
                         }
                     }
                 }
@@ -188,7 +189,6 @@ fun TrainingCalendarCard(
                 }
             }
         }
-        Text(HistoryCopy.CALENDAR_HEAT, style = InstrumentType.caption, color = TextTertiary)
     }
 }
 

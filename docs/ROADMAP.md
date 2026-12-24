@@ -15,6 +15,10 @@
 > Executors verify current decisions in `docs/architecture/`, not by grepping
 > `Signed:` in this file.
 >
+> 24 Dec 2026 — Body and History utility charts, Session Summary strip, and
+> Session Detail gym readout. Room stays v9. This packet does not publish a
+> phone build.
+>
 > 24 Dec 2026 — Kinobody A/B routines and Today micro-routines now follow
 > Allen's locked-in 12-week plan. Missing plan lifts get dedicated workout
 > guides. Two heel-elevated stills are redrawn. Room stays v9. This packet

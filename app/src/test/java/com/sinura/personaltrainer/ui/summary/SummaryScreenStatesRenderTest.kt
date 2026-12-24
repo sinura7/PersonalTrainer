@@ -109,7 +109,7 @@ class SummaryScreenStatesRenderTest {
                 ),
             ),
         )
-        compose.onNodeWithText("WORKOUT SAVED").assertIsDisplayed()
+        compose.onNodeWithText("Workout saved").assertIsDisplayed()
         compose.onNodeWithTag(SummaryTags.FIRST_WORKOUT).assertIsDisplayed()
         compose.onNodeWithTag(SummaryTags.WORKING_SETS).assertIsDisplayed()
         compose.onNodeWithTag(SummaryTags.HEADLINE).assertIsDisplayed()

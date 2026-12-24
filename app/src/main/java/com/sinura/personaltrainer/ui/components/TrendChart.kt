@@ -10,12 +10,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -25,12 +26,11 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.sinura.personaltrainer.ui.theme.ChartNow
-import com.sinura.personaltrainer.ui.theme.ChartPast
 import com.sinura.personaltrainer.ui.theme.Hairline
 import com.sinura.personaltrainer.ui.theme.InstrumentType
 import com.sinura.personaltrainer.ui.theme.LocalReducedMotion
@@ -41,6 +41,7 @@ import com.sinura.personaltrainer.ui.theme.TextPrimary
 import com.sinura.personaltrainer.ui.theme.TextSecondary
 import com.sinura.personaltrainer.ui.theme.TextTertiary
 import com.sinura.personaltrainer.ui.theme.Volt
+import kotlin.math.roundToInt
 
 /**
  * Two charts, drawn rather than charted, and each for a different kind of number.
@@ -76,7 +77,13 @@ data class TrendSeries(
     val pointShape: TrendPointShape = TrendPointShape.Circle,
 )
 
-private val SERIES_STROKES = listOf(ChartNow, Volt, PrGold, TextSecondary, ChartPast)
+private val SERIES_STROKES = listOf(Volt, TextSecondary, TextTertiary, TextPrimary)
+
+internal fun formatTrendAxis(value: Double): String {
+    val rounded = (value * 10.0).roundToInt() / 10.0
+    return if (rounded == rounded.toLong().toDouble()) rounded.toLong().toString()
+    else rounded.toString()
+}
 
 /** A trend of additive quantities. Zero is a real floor here, so bars start from it. */
 @Composable
@@ -86,53 +93,56 @@ fun TrendBars(
     height: Dp = 72.dp,
     contentDescription: String? = null,
     progress: Float = 1f,
+    startLabel: String? = null,
+    endLabel: String? = null,
 ) {
     if (values.isEmpty()) return
     val max = values.maxOrNull() ?: 0.0
-    // A gradient across the series rather than a flat fill, so the most recent bar is the
-    // one wearing the accent — the eye lands on now, not on the oldest week on the left.
-    val brush = Brush.horizontalGradient(listOf(ChartPast, ChartNow))
-    Canvas(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(height)
-            .then(
-                if (contentDescription != null) {
-                    Modifier.semantics { this.contentDescription = contentDescription }
-                } else {
-                    Modifier
-                },
-            ),
+    ChartFrame(
+        yHigh = formatTrendAxis(max),
+        yLow = "0",
+        startLabel = startLabel,
+        endLabel = endLabel,
+        plotHeight = height,
+        modifier = modifier,
     ) {
-        clipRect(right = size.width * progress.coerceIn(0f, 1f)) {
-            val count = values.size
-            // A single bar filling the full width reads as a block, not a trend; cap the share
-            // any one bar takes so a first week still looks like the start of a series.
-            val slot = size.width / count.coerceAtLeast(MIN_SLOTS)
-            val barWidth = (slot * BAR_SHARE).coerceAtLeast(1f)
-            val radius = CornerRadius(barWidth / 2f, barWidth / 2f)
+        Canvas(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(height)
+                .then(
+                    if (contentDescription != null) {
+                        Modifier.semantics { this.contentDescription = contentDescription }
+                    } else {
+                        Modifier
+                    },
+                ),
+        ) {
+            clipRect(right = size.width * progress.coerceIn(0f, 1f)) {
+                val count = values.size
+                // A single bar filling the full width reads as a block, not a trend; cap the share
+                // any one bar takes so a first week still looks like the start of a series.
+                val slot = size.width / count.coerceAtLeast(MIN_SLOTS)
+                val barWidth = (slot * BAR_SHARE).coerceAtLeast(1f)
 
-            // One hairline baseline, instead of a full-height track behind every bar. Those
-            // tracks turned each week into "percent of my best week achieved", which is the
-            // vocabulary of a habit meter, not of a measurement.
-            drawRect(
-                color = Hairline,
-                topLeft = Offset(0f, size.height - 1f),
-                size = Size(size.width, 1f),
-            )
-
-            values.forEachIndexed { index, value ->
-                val fraction = if (max > 0.0) (value / max).toFloat() else 0f
-                val barHeight = (size.height * fraction).coerceAtLeast(if (value > 0.0) MIN_BAR_PX else 0f)
-                if (barHeight <= 0f) return@forEachIndexed
-                val left = slot * index + (slot - barWidth) / 2f
-                drawRoundRect(
-                    brush = brush,
-                    topLeft = Offset(left, size.height - barHeight),
-                    size = Size(barWidth, barHeight),
-                    cornerRadius = radius,
-                    alpha = if (index == values.lastIndex) 1f else PAST_ALPHA,
+                drawRect(
+                    color = Hairline,
+                    topLeft = Offset(0f, size.height - 1f),
+                    size = Size(size.width, 1f),
                 )
+
+                values.forEachIndexed { index, value ->
+                    if (value <= 0.0) return@forEachIndexed
+                    val fraction = if (max > 0.0) (value / max).toFloat() else 0f
+                    val barHeight = (size.height * fraction).coerceAtLeast(MIN_BAR_PX)
+                    val left = slot * index + (slot - barWidth) / 2f
+                    val current = index == values.lastIndex
+                    drawRect(
+                        color = if (current) Volt else TextTertiary,
+                        topLeft = Offset(left, size.height - barHeight),
+                        size = Size(barWidth, barHeight),
+                    )
+                }
             }
         }
     }
@@ -154,6 +164,8 @@ fun LineTrend(
     progress: Float = 1f,
     prValue: Double? = null,
     series: List<TrendSeries>? = null,
+    startLabel: String? = null,
+    endLabel: String? = null,
 ) {
     val plotted = series?.takeIf { it.size > 1 } ?: listOf(TrendSeries(values))
     if (plotted.all { it.values.isEmpty() }) return
@@ -168,65 +180,132 @@ fun LineTrend(
     val low = min - pad
     val high = max + pad
     val range = (high - low).takeIf { it > EPSILON } ?: 1.0
+    val density = LocalDensity.current
+    val lineWidthPx = with(density) { LINE_WIDTH.toPx() }
+    val markRadiusPx = with(density) { MARK_RADIUS.toPx() }
 
-    Canvas(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(height)
-            .then(
-                if (contentDescription != null) {
-                    Modifier.semantics { this.contentDescription = contentDescription }
-                } else {
-                    Modifier
-                },
-            ),
+    ChartFrame(
+        yHigh = formatTrendAxis(high),
+        yLow = formatTrendAxis(low),
+        startLabel = startLabel,
+        endLabel = endLabel,
+        plotHeight = height,
+        modifier = modifier,
     ) {
-        clipRect(right = size.width * progress.coerceIn(0f, 1f)) {
-            val inset = DOT_RADIUS_PX * 2f
-            val usableHeight = size.height - inset * 2f
+        Canvas(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(height)
+                .then(
+                    if (contentDescription != null) {
+                        Modifier.semantics { this.contentDescription = contentDescription }
+                    } else {
+                        Modifier
+                    },
+                ),
+        ) {
+            clipRect(right = size.width * progress.coerceIn(0f, 1f)) {
+                val inset = markRadiusPx * 2f
+                val usableHeight = size.height - inset * 2f
 
-            fun yFor(value: Double): Float {
-                val fraction = ((value - low) / range).toFloat().coerceIn(0f, 1f)
-                return inset + usableHeight * (1f - fraction)
-            }
-
-            fun pointsFor(lineValues: List<Double>): List<Offset> {
-                val step = if (lineValues.size > 1) size.width / (lineValues.size - 1) else 0f
-                return lineValues.indices.map { index ->
-                    val x = if (lineValues.size > 1) step * index else size.width / 2f
-                    Offset(x, yFor(lineValues[index]))
+                fun yFor(value: Double): Float {
+                    val fraction = ((value - low) / range).toFloat().coerceIn(0f, 1f)
+                    return inset + usableHeight * (1f - fraction)
                 }
-            }
 
-            prValue?.let { mark ->
-                val y = yFor(mark)
-                drawLine(
-                    color = PrGold,
-                    start = Offset(0f, y),
-                    end = Offset(size.width, y),
-                    strokeWidth = 2f,
-                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 10f), 0f),
-                )
-            }
-
-            plotted.forEachIndexed { seriesIndex, line ->
-                val lineValues = line.values
-                if (lineValues.isEmpty()) return@forEachIndexed
-                val strokeColor = SERIES_STROKES[seriesIndex % SERIES_STROKES.size]
-                val points = pointsFor(lineValues)
-                if (points.size > 1) {
-                    val linePath = Path().apply {
-                        moveTo(points.first().x, points.first().y)
-                        points.drop(1).forEach { lineTo(it.x, it.y) }
+                fun pointsFor(lineValues: List<Double>): List<Offset> {
+                    val step = if (lineValues.size > 1) size.width / (lineValues.size - 1) else 0f
+                    return lineValues.indices.map { index ->
+                        val x = if (lineValues.size > 1) step * index else size.width / 2f
+                        Offset(x, yFor(lineValues[index]))
                     }
-                    drawPath(
-                        path = linePath,
-                        color = strokeColor,
-                        style = Stroke(width = LINE_WIDTH_PX, cap = StrokeCap.Round),
+                }
+
+                prValue?.let { mark ->
+                    val y = yFor(mark)
+                    drawLine(
+                        color = PrGold,
+                        start = Offset(0f, y),
+                        end = Offset(size.width, y),
+                        strokeWidth = 1f,
+                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 6f), 0f),
                     )
                 }
-                val mark = points.lastOrNull() ?: return@forEachIndexed
-                drawTrendPoint(strokeColor, mark, line.pointShape)
+
+                plotted.forEachIndexed { seriesIndex, line ->
+                    val lineValues = line.values
+                    if (lineValues.isEmpty()) return@forEachIndexed
+                    val strokeColor = SERIES_STROKES[seriesIndex % SERIES_STROKES.size]
+                    val points = pointsFor(lineValues)
+                    if (points.size > 1) {
+                        val linePath = Path().apply {
+                            moveTo(points.first().x, points.first().y)
+                            points.drop(1).forEach { lineTo(it.x, it.y) }
+                        }
+                        if (seriesIndex == 0) {
+                            val area = Path().apply {
+                                moveTo(points.first().x, size.height)
+                                points.forEach { lineTo(it.x, it.y) }
+                                lineTo(points.last().x, size.height)
+                                close()
+                            }
+                            drawPath(
+                                path = area,
+                                brush = Brush.verticalGradient(
+                                    colors = listOf(strokeColor, Color.Transparent),
+                                ),
+                                alpha = AREA_ALPHA,
+                            )
+                        }
+                        drawPath(
+                            path = linePath,
+                            color = strokeColor,
+                            style = Stroke(width = lineWidthPx, cap = StrokeCap.Butt),
+                        )
+                    }
+                    val mark = points.lastOrNull() ?: return@forEachIndexed
+                    drawTrendPoint(strokeColor, mark, line.pointShape, markRadiusPx)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ChartFrame(
+    yHigh: String,
+    yLow: String,
+    startLabel: String?,
+    endLabel: String?,
+    plotHeight: Dp,
+    modifier: Modifier = Modifier,
+    plot: @Composable () -> Unit,
+) {
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Metrics.space1)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(Metrics.space2),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(
+                modifier = Modifier.width(Metrics.space8).height(plotHeight),
+                verticalArrangement = Arrangement.SpaceBetween,
+                horizontalAlignment = Alignment.End,
+            ) {
+                Text(yHigh, style = InstrumentType.caption, color = TextTertiary, maxLines = 1)
+                Text(yLow, style = InstrumentType.caption, color = TextTertiary, maxLines = 1)
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                plot()
+            }
+        }
+        if (startLabel != null || endLabel != null) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(start = Metrics.space8 + Metrics.space2),
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(startLabel.orEmpty(), style = InstrumentType.caption, color = TextTertiary)
+                Text(endLabel.orEmpty(), style = InstrumentType.caption, color = TextTertiary)
             }
         }
     }
@@ -236,34 +315,34 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawTrendPoint(
     color: Color,
     center: Offset,
     shape: TrendPointShape,
+    radius: Float,
 ) {
     when (shape) {
-        TrendPointShape.Circle -> drawCircle(color = color, radius = DOT_RADIUS_PX, center = center)
+        TrendPointShape.Circle -> drawCircle(color = color, radius = radius, center = center)
         TrendPointShape.Square -> {
-            val half = DOT_RADIUS_PX
-            drawRect(color = color, topLeft = Offset(center.x - half, center.y - half), size = Size(half * 2f, half * 2f))
+            drawRect(color = color, topLeft = Offset(center.x - radius, center.y - radius), size = Size(radius * 2f, radius * 2f))
         }
         TrendPointShape.Triangle -> {
             val path = Path().apply {
-                moveTo(center.x, center.y - DOT_RADIUS_PX)
-                lineTo(center.x + DOT_RADIUS_PX, center.y + DOT_RADIUS_PX)
-                lineTo(center.x - DOT_RADIUS_PX, center.y + DOT_RADIUS_PX)
+                moveTo(center.x, center.y - radius)
+                lineTo(center.x + radius, center.y + radius)
+                lineTo(center.x - radius, center.y + radius)
                 close()
             }
             drawPath(path, color)
         }
         TrendPointShape.Diamond -> {
             val path = Path().apply {
-                moveTo(center.x, center.y - DOT_RADIUS_PX)
-                lineTo(center.x + DOT_RADIUS_PX, center.y)
-                lineTo(center.x, center.y + DOT_RADIUS_PX)
-                lineTo(center.x - DOT_RADIUS_PX, center.y)
+                moveTo(center.x, center.y - radius)
+                lineTo(center.x + radius, center.y)
+                lineTo(center.x, center.y + radius)
+                lineTo(center.x - radius, center.y)
                 close()
             }
             drawPath(path, color)
         }
         TrendPointShape.Ring -> {
-            drawCircle(color = color, radius = DOT_RADIUS_PX, center = center, style = Stroke(width = 3f))
+            drawCircle(color = color, radius = radius, center = center, style = Stroke(width = 1.5f))
         }
     }
 }
@@ -306,8 +385,8 @@ fun LabelledTrend(
             )
         }
     }
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Metrics.space3)) {
-        Kicker(title)
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Metrics.space2)) {
+        Text(title, style = InstrumentType.caption, color = TextTertiary)
         if (headlineValue != null) {
             FlowRow(verticalArrangement = Arrangement.spacedBy(Metrics.space1)) {
                 Text(
@@ -347,31 +426,27 @@ fun LabelledTrend(
                 progress = progress.value,
                 prValue = prValue,
                 series = series,
+                startLabel = startLabel,
+                endLabel = endLabel,
             )
         } else {
             TrendBars(
                 values = values,
                 contentDescription = contentDescription,
                 progress = progress.value,
+                startLabel = startLabel,
+                endLabel = endLabel,
             )
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Text(startLabel, style = InstrumentType.caption, color = TextTertiary)
-            Text(endLabel, style = InstrumentType.caption, color = TextTertiary)
         }
     }
 }
 
-private const val BAR_SHARE = 0.62f
+private const val BAR_SHARE = 0.56f
 private const val MIN_SLOTS = 6
-private const val MIN_BAR_PX = 3f
-private const val PAST_ALPHA = 0.55f
-private const val AREA_ALPHA = 0.14f
-private const val LINE_WIDTH_PX = 5f
-private const val DOT_RADIUS_PX = 7f
+private const val MIN_BAR_PX = 2f
+private const val AREA_ALPHA = 0.10f
+private val LINE_WIDTH = 2.dp
+private val MARK_RADIUS = 2.dp
 private const val DOMAIN_PAD_SHARE = 0.15
 private const val FLAT_SPAN_SHARE = 0.1
 private const val EPSILON = 1e-6

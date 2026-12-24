@@ -329,6 +329,7 @@ fun muscleRowSpoken(
 
 object BodyTags {
     const val MAP = "body-map"
+    const val LOADING = "body-map-loading"
     const val MAP_SPOKEN =
         "Body map illustration. Use the muscle list below to open a muscle."
     const val MUSCLES = "body-muscles"

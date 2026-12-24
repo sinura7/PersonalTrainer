@@ -635,14 +635,14 @@ internal fun ExerciseTrendCard(
     var valuesOpen by rememberSaveable { mutableStateOf(false) }
     GymCard(modifier = modifier.testTag(tag)) {
         if (values.isEmpty()) {
-            Kicker(title)
+            Text(title, style = InstrumentType.caption, color = TextTertiary)
             Text(if (line) "No recorded estimate" else "No recorded training week",
                 style = InstrumentType.bodyStrong, color = TextSecondary)
             Text(hint, style = InstrumentType.caption, color = TextTertiary)
         } else {
             val latest = values.last()
             if (values.size == 1) {
-                Kicker(title)
+                Text(title, style = InstrumentType.caption, color = TextTertiary)
                 // A single real measurement has a value and date, but no fabricated bars.
                 Text("${formatSeries(latest, grouped)} $measure", style = InstrumentType.numeralMd,
                     color = TextSecondary)
@@ -662,13 +662,6 @@ internal fun ExerciseTrendCard(
                     contentDescription = trendDescription(title, values, pointNoun, measure, grouped),
                     prValue = prValue,
                     series = if (line) lineSeries else null,
-                )
-                Text("Change from the previous recorded $pointNoun", style = InstrumentType.caption,
-                    color = TextTertiary)
-                Text(
-                    if (line) "Recorded sessions · equal spacing · focused scale"
-                    else "Training weeks · empty weeks omitted · bars start at 0",
-                    style = InstrumentType.caption, color = TextTertiary,
                 )
                 if (line && prValue != null) Text("Gold dashed line: lifetime best estimate",
                     style = InstrumentType.caption, color = TextTertiary)
