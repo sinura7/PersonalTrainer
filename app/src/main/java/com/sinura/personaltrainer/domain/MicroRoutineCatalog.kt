@@ -28,80 +28,27 @@ data class MicroRoutineItem(
 /**
  * Default morning and evening 10-minute routines.
  *
- * There is no items table on Room v9. These catalog rows are the
- * phone's starter set until chat can rewrite them. Copenhagen plank
- * is not in the catalog, so evening uses Side Plank for that hold.
+ * There is no items table on Room v9. These catalog rows follow
+ * [KinobodyLongTermPlanSeed] morning and evening micros. Item ids are
+ * Catalog v11 exercise ids so check-ins, stills, and guides share one key.
  */
 object MicroRoutineCatalog {
     const val TARGET_MINUTES = 10
 
     val MORNING: List<MicroRoutineItem> = listOf(
-        MicroRoutineItem(
-            id = "ex-couch-stretch",
-            name = "Couch stretch",
-            kind = MicroRoutineItemKind.STRETCH,
-            seconds = 30,
-            imageKey = "ex_couch_stretch",
-        ),
-        MicroRoutineItem(
-            id = "ex-dead-bug",
-            name = "Dead bug",
-            kind = MicroRoutineItemKind.CORE,
-            reps = 8,
-            imageKey = "ex_dead_bug",
-        ),
-        MicroRoutineItem(
-            id = "ex-plank",
-            name = "Plank",
-            kind = MicroRoutineItemKind.HOLD,
-            seconds = 30,
-            imageKey = "ex_plank",
-        ),
-        MicroRoutineItem(
-            id = "ex-90-90-hips",
-            name = "90/90 hips",
-            kind = MicroRoutineItemKind.MOBILITY,
-            seconds = 30,
-            imageKey = "ex_90_90_hips",
-        ),
+        item("ex-joint-circles", "Joint circles", MicroRoutineItemKind.MOBILITY, 60),
+        item("ex-ankle-rocks", "Ankle rocks", MicroRoutineItemKind.MOBILITY, 60),
+        item("ex-90-90-hips", "90/90 hips", MicroRoutineItemKind.MOBILITY, 60),
+        item("ex-couch-stretch", "Couch stretch", MicroRoutineItemKind.STRETCH, 60),
+        item("ex-dead-bug", "Dead bug", MicroRoutineItemKind.CORE, 60),
     )
 
     val EVENING: List<MicroRoutineItem> = listOf(
-        MicroRoutineItem(
-            id = "ex-hamstring-stretch",
-            name = "Hamstring stretch",
-            kind = MicroRoutineItemKind.STRETCH,
-            seconds = 30,
-            imageKey = "ex_hamstring_stretch",
-        ),
-        MicroRoutineItem(
-            id = "ex-dead-hang",
-            name = "Dead hang",
-            kind = MicroRoutineItemKind.HOLD,
-            seconds = 30,
-            imageKey = "ex_dead_hang",
-        ),
-        MicroRoutineItem(
-            id = "ex-side-plank",
-            name = "Side plank",
-            kind = MicroRoutineItemKind.HOLD,
-            seconds = 20,
-            imageKey = "ex_side_plank",
-        ),
-        MicroRoutineItem(
-            id = "ex-back-extension",
-            name = "Back extension hold",
-            kind = MicroRoutineItemKind.HOLD,
-            seconds = 20,
-            imageKey = "ex_back_extension",
-        ),
-        MicroRoutineItem(
-            id = "ex-pigeon-stretch",
-            name = "Pigeon stretch",
-            kind = MicroRoutineItemKind.MOBILITY,
-            seconds = 30,
-            imageKey = "ex_pigeon_stretch",
-        ),
+        item("ex-dead-hang", "Dead hang", MicroRoutineItemKind.HOLD, 30),
+        item("ex-calf-stretch", "Calf stretch", MicroRoutineItemKind.STRETCH, 45),
+        item("ex-hamstring-stretch", "Hamstring stretch", MicroRoutineItemKind.STRETCH, 45),
+        item("ex-slant-board-tibialis-raise", "Slant-board tibialis raise", MicroRoutineItemKind.MOBILITY, 40),
+        item("ex-copenhagen-plank-short-lever", "Copenhagen plank short-lever", MicroRoutineItemKind.HOLD, 20),
     )
 
     fun itemsFor(slot: MicroRoutineSlot): List<MicroRoutineItem> = when (slot) {
@@ -111,4 +58,17 @@ object MicroRoutineCatalog {
 
     fun itemById(slot: MicroRoutineSlot, itemId: String): MicroRoutineItem? =
         itemsFor(slot).firstOrNull { it.id == itemId }
+
+    private fun item(
+        exerciseId: String,
+        name: String,
+        kind: MicroRoutineItemKind,
+        seconds: Int,
+    ): MicroRoutineItem = MicroRoutineItem(
+        id = exerciseId,
+        name = name,
+        kind = kind,
+        seconds = seconds,
+        imageKey = exerciseId.replace('-', '_'),
+    )
 }

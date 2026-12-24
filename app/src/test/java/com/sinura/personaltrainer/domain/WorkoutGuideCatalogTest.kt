@@ -43,4 +43,34 @@ class WorkoutGuideCatalogTest {
         assertTrue(guide.setup.contains("one dumbbell"))
         assertEquals(3, guide.cues.size)
     }
+
+    @Test
+    fun everyLockedInPlanAndMicroLiftHasADedicatedGuide() {
+        val ids = buildSet {
+            addAll(KinobodyLongTermPlanSeed.referencedExerciseIds())
+            KinobodyLongTermPlanSeed.WORKOUT_A.forEach { add(it.exerciseId) }
+            KinobodyLongTermPlanSeed.WORKOUT_B.forEach { add(it.exerciseId) }
+            MicroRoutineCatalog.MORNING.forEach { add(it.id) }
+            MicroRoutineCatalog.EVENING.forEach { add(it.id) }
+        }
+        val missing = ids.filterNot { WorkoutGuideCatalog.hasDedicatedGuide(it) }
+        assertTrue("plan lifts still on generic guide text: $missing", missing.isEmpty())
+        ids.forEach { id ->
+            val seed = DefaultExercises.catalog().first { it.id == id }
+            val guide = WorkoutGuideCatalog.guideFor(
+                Exercise(
+                    id = seed.id,
+                    name = seed.name,
+                    muscleGroup = seed.muscleGroup,
+                    notes = "",
+                    isCustom = false,
+                    equipment = seed.equipment,
+                    loadType = seed.loadType,
+                ),
+            )
+            assertTrue(id, guide.setup.isNotBlank())
+            assertTrue(id, guide.cues.size in 2..4)
+            assertTrue(id, guide.tempo.isNotBlank())
+        }
+    }
 }

@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import com.sinura.personaltrainer.data.local.TemperDatabase
 import com.sinura.personaltrainer.domain.GymDisplay
+import com.sinura.personaltrainer.domain.KinobodyLongTermPlanSeed
 import com.sinura.personaltrainer.domain.KinobodyProgram
 import com.sinura.personaltrainer.domain.OccurrenceStatus
 import com.sinura.personaltrainer.domain.ProgramCycleStatus
@@ -24,6 +25,8 @@ import org.robolectric.annotation.Config
 class ProgramRepositoryTest {
     private lateinit var db: TemperDatabase
     private lateinit var programs: ProgramRepository
+    private lateinit var routines: RoutineRepository
+    private lateinit var exercises: ExerciseRepository
     private val startMonday = java.time.LocalDate.of(2026, 8, 17).toEpochDay()
 
     @Before
@@ -33,12 +36,12 @@ class ProgramRepositoryTest {
             .build()
         runBlocking { DbMaintenance(db).seedCatalog() }
         val planner = PlannerRepository(db, NoOpReminderScheduler())
-        val routines = RoutineRepository(
+        routines = RoutineRepository(
             routineDao = db.routineDao(),
             database = db,
             planner = planner,
         )
-        val exercises = ExerciseRepository(
+        exercises = ExerciseRepository(
             exerciseDao = db.exerciseDao(),
             routineDao = db.routineDao(),
             workoutDao = db.workoutDao(),
@@ -77,6 +80,32 @@ class ProgramRepositoryTest {
         val rules = db.plannerDao().getRules()
         assertTrue(rules.filter { KinobodyProgram.isProgramRule(it.id) }.all { it.enabled == 0 })
         assertEquals("Kinobody A", db.routineDao().getById(KinobodyProgram.ROUTINE_A_ID)!!.routine.name)
+        assertSeededKinobodyRoutinesMatchPlan()
+    }
+
+    @Test
+    fun seededKinobodyRoutinesMatchLockedInPlanAndStayIdempotent() = runBlocking {
+        val proposed = programs.proposeKinobody(startMonday, gymId = GymDisplay.COTRELLE_ID)
+        programs.accept(proposed.id, sessionLive = false)
+        assertSeededKinobodyRoutinesMatchPlan()
+        val firstA = routineIds(KinobodyProgram.ROUTINE_A_ID)
+        val firstB = routineIds(KinobodyProgram.ROUTINE_B_ID)
+        val cycle = db.programCycleDao().get(proposed.id)!!
+        programs.materialise(cycle)
+        assertEquals(firstA, routineIds(KinobodyProgram.ROUTINE_A_ID))
+        assertEquals(firstB, routineIds(KinobodyProgram.ROUTINE_B_ID))
+        assertSeededKinobodyRoutinesMatchPlan()
+    }
+
+    @Test
+    fun legacyGenericKinobodyRoutinesRewriteToLockedInPlan() = runBlocking {
+        seedLegacyRoutine(KinobodyProgram.ROUTINE_A_ID, "Kinobody A", KinobodyProgram.WORKOUT_A)
+        seedLegacyRoutine(KinobodyProgram.ROUTINE_B_ID, "Kinobody B", KinobodyProgram.WORKOUT_B)
+        val proposed = programs.proposeKinobody(startMonday, gymId = GymDisplay.COTRELLE_ID)
+        programs.accept(proposed.id, sessionLive = false)
+        assertSeededKinobodyRoutinesMatchPlan()
+        assertTrue(routineIds(KinobodyProgram.ROUTINE_A_ID).none { it == "ex-barbell-back-squat" })
+        assertTrue(routineIds(KinobodyProgram.ROUTINE_B_ID).none { it == "ex-pull-up" })
     }
 
     @Test
@@ -109,5 +138,48 @@ class ProgramRepositoryTest {
         val monday = db.plannerDao().getOccurrencesBetween(startMonday, startMonday)
         assertTrue(monday.all { it.status == OccurrenceStatus.SKIPPED.name })
         assertEquals(0, db.microRoutineCheckinDao().count())
+    }
+
+    private suspend fun seedLegacyRoutine(
+        routineId: String,
+        name: String,
+        lifts: List<KinobodyProgram.LiftSpec>,
+    ) {
+        routines.create(name = name, id = routineId)
+        for (lift in lifts) {
+            val exercise = exercises.getById(lift.exerciseId) ?: continue
+            routines.addExercise(
+                routineId = routineId,
+                exercise = exercise,
+                targetSets = lift.sets,
+                targetReps = lift.reps,
+                targetWeightKg = null,
+                restSeconds = lift.restSeconds,
+            )
+        }
+    }
+
+    private suspend fun routineIds(routineId: String): List<String> =
+        db.routineDao().getById(routineId)!!.items
+            .sortedBy { it.item.sortOrder }
+            .map { it.item.exerciseId }
+
+    private suspend fun assertSeededKinobodyRoutinesMatchPlan() {
+        assertEquals(
+            KinobodyLongTermPlanSeed.WORKOUT_A.map { it.exerciseId },
+            routineIds(KinobodyProgram.ROUTINE_A_ID),
+        )
+        assertEquals(
+            KinobodyLongTermPlanSeed.WORKOUT_B.map { it.exerciseId },
+            routineIds(KinobodyProgram.ROUTINE_B_ID),
+        )
+        val hang = db.routineDao().getById(KinobodyProgram.ROUTINE_A_ID)!!
+            .items.single { it.item.exerciseId == "ex-dead-hang" }
+        assertEquals(20, hang.item.targetSeconds)
+        assertEquals(40, hang.item.targetSecondsMax)
+        val copenhagen = db.routineDao().getById(KinobodyProgram.ROUTINE_B_ID)!!
+            .items.single { it.item.exerciseId == "ex-copenhagen-plank-short-lever" }
+        assertEquals(15, copenhagen.item.targetSeconds)
+        assertEquals(30, copenhagen.item.targetSecondsMax)
     }
 }

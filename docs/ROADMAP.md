@@ -15,6 +15,11 @@
 > Executors verify current decisions in `docs/architecture/`, not by grepping
 > `Signed:` in this file.
 >
+> 24 Dec 2026 — Kinobody A/B routines and Today micro-routines now follow
+> Allen's locked-in 12-week plan. Missing plan lifts get dedicated workout
+> guides. Two heel-elevated stills are redrawn. Room stays v9. This packet
+> does not publish a phone build.
+>
 > 23 Dec 2026 — Account sync is unpaused after the live Temper project
 > passed 20/20 RLS, grant, and advisor checks. In-app delete stays off.
 > `debugLiveCode` 136. Room stays v9. This packet does not publish a

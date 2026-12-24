@@ -13,6 +13,8 @@ object WorkoutGuideCatalog {
         return fallback(exercise)
     }
 
+    fun hasDedicatedGuide(exerciseId: String): Boolean = exerciseId in GUIDES
+
     private fun fallback(exercise: Exercise): WorkoutGuide {
         val station = STATION_SETUP[exercise.equipment]
             ?: "Set the station before the first rep."
@@ -202,6 +204,231 @@ object WorkoutGuideCatalog {
                 "Lower under control.",
             ),
             tempo = "Step up, pause, lower. Breathe out as you stand.",
+        ),
+        "ex-dip" to WorkoutGuide(
+            setup = "Set the bars or rings so you can step or jump to a locked hang.",
+            cues = listOf(
+                "Keep the shoulders packed down.",
+                "Lower until the upper arms are about parallel.",
+                "Press up without shrugging.",
+            ),
+            tempo = "Two counts down, press up. Breathe in on the way down.",
+        ),
+        "ex-machine-chest-press" to WorkoutGuide(
+            setup = "Set the seat so the handles sit at mid-chest and plant both feet.",
+            cues = listOf(
+                "Keep the shoulder blades on the pad.",
+                "Press without slamming the elbows straight.",
+                "Return until the chest is loaded.",
+            ),
+            tempo = "Two counts in, press out. Breathe in as the handles return.",
+        ),
+        "ex-lateral-raise" to WorkoutGuide(
+            setup = "Stand tall with a dumbbell in each hand at the sides.",
+            cues = listOf(
+                "Raise to shoulder height with a soft elbow.",
+                "Lead with the elbows, not the hands.",
+                "Lower without swinging.",
+            ),
+            tempo = "Lift for one count, lower for two. Breathe out as the bells rise.",
+        ),
+        "ex-tricep-pushdown" to WorkoutGuide(
+            setup = "Set the cable high and take a shoulder-width grip.",
+            cues = listOf(
+                "Pin the elbows to the ribs.",
+                "Extend until the arms are straight.",
+                "Return without letting the elbows drift forward.",
+            ),
+            tempo = "Press down, pause, return for two counts. Breathe out on the press.",
+        ),
+        "ex-overhead-cable-triceps-extension" to WorkoutGuide(
+            setup = "Face away from the cable and hold the handle behind the head.",
+            cues = listOf(
+                "Keep the elbows pointing forward.",
+                "Stretch the triceps at the bottom.",
+                "Extend without flaring the ribs.",
+            ),
+            tempo = "Two counts down, extend up. Breathe in as the hands go behind the head.",
+        ),
+        "ex-single-leg-romanian-deadlift" to WorkoutGuide(
+            setup = "Stand on one leg with a dumbbell in the opposite hand.",
+            cues = listOf(
+                "Hinge at the hip and send the free leg back.",
+                "Keep the back flat and the hips square.",
+                "Stand by driving the floor away.",
+            ),
+            tempo = "Three counts down, stand up. Breathe in on the hinge.",
+        ),
+        "ex-romanian-deadlift" to WorkoutGuide(
+            setup = "Stand with the bar or bells at the thighs and the feet hip-width.",
+            cues = listOf(
+                "Soften the knees and push the hips back.",
+                "Keep the load close to the legs.",
+                "Stop when the hamstrings are loaded, then stand tall.",
+            ),
+            tempo = "Three counts down, stand up. Breathe in on the way down.",
+        ),
+        "ex-seated-cable-row" to WorkoutGuide(
+            setup = "Sit tall with the feet on the platform and a long spine.",
+            cues = listOf(
+                "Pull the handle to the lower ribs.",
+                "Squeeze the shoulder blades without leaning back hard.",
+                "Reach forward under control.",
+            ),
+            tempo = "Pull for one count, return for two. Breathe out on the pull.",
+        ),
+        "ex-chest-supported-dumbbell-row" to WorkoutGuide(
+            setup = "Lie chest-down on an incline bench with a dumbbell in each hand.",
+            cues = listOf(
+                "Row the elbows toward the hips.",
+                "Keep the chest on the pad.",
+                "Lower until the arms are long.",
+            ),
+            tempo = "Pull, pause, lower for two counts. Breathe out on the pull.",
+        ),
+        "ex-back-extension" to WorkoutGuide(
+            setup = "Set the 45-degree bench so the hips sit on the pad and the ankles lock.",
+            cues = listOf(
+                "Hinge until the torso is just below a straight line.",
+                "Keep the neck in line with the spine.",
+                "Rise to a straight line, not past it.",
+            ),
+            tempo = "Two counts down, stand up. Breathe in on the way down.",
+        ),
+        "ex-hyper-pro-45-degree-back-extension" to WorkoutGuide(
+            setup = "Set the Hyper Pro to 45 degrees and lock the ankles.",
+            cues = listOf(
+                "Keep the ribs down.",
+                "Hinge at the hips with a flat back.",
+                "Stop at a straight line from head to heel.",
+            ),
+            tempo = "Two counts down, rise up. Breathe in on the way down.",
+        ),
+        "ex-seated-leg-curl" to WorkoutGuide(
+            setup = "Sit with the knees lined up with the machine pivot and the pad on the lower calves.",
+            cues = listOf(
+                "Curl the heels toward the seat.",
+                "Keep the hips down.",
+                "Take three counts to straighten the knees.",
+            ),
+            tempo = "Curl up, then three counts down. Breathe out on the curl.",
+        ),
+        "ex-leg-extension" to WorkoutGuide(
+            setup = "Sit with the knees at the machine pivot and the pad on the lower shins.",
+            cues = listOf(
+                "Extend until the legs are straight without slamming the stack.",
+                "Keep the back on the pad.",
+                "Take three counts to lower.",
+            ),
+            tempo = "Lift, then three counts down. Breathe out as the legs straighten.",
+        ),
+        "ex-hyper-pro-hamstring-curl" to WorkoutGuide(
+            setup = "Set the Hyper Pro for the curl and lock the pad above the heels.",
+            cues = listOf(
+                "Curl through a full range you can control.",
+                "Keep the hips quiet.",
+                "Lower for three counts.",
+            ),
+            tempo = "Curl, then three counts down. Breathe out on the curl.",
+        ),
+        "ex-hyper-pro-leg-extension" to WorkoutGuide(
+            setup = "Set the Hyper Pro seat so the knees match the pivot.",
+            cues = listOf(
+                "Extend without kicking.",
+                "Keep the hips on the seat.",
+                "Lower for three counts.",
+            ),
+            tempo = "Lift, then three counts down. Breathe out as the legs straighten.",
+        ),
+        "ex-incline-dumbbell-curl" to WorkoutGuide(
+            setup = "Sit back on a low incline with the arms hanging long.",
+            cues = listOf(
+                "Curl without swinging the elbows forward.",
+                "Keep the upper arms still.",
+                "Lower to a full stretch.",
+            ),
+            tempo = "Curl for one count, lower for two. Breathe out on the curl.",
+        ),
+        "ex-cable-curl" to WorkoutGuide(
+            setup = "Stand facing a low cable with the handle in the hands.",
+            cues = listOf(
+                "Keep the elbows at the sides.",
+                "Curl until the forearms are vertical.",
+                "Lower without leaning back.",
+            ),
+            tempo = "Curl, pause, lower for two counts. Breathe out on the curl.",
+        ),
+        "ex-joint-circles" to WorkoutGuide(
+            setup = "Stand tall with space around you.",
+            cues = listOf(
+                "Circle the wrists, elbows, shoulders, hips, and ankles in turn.",
+                "Keep the circles smooth.",
+                "Stay tall through the ribs.",
+            ),
+            tempo = "Move slowly through each circle. Breathe evenly.",
+        ),
+        "ex-ankle-rocks" to WorkoutGuide(
+            setup = "Take a half-kneeling stance with the front foot flat.",
+            cues = listOf(
+                "Drive the front knee forward over the toes.",
+                "Keep the heel down.",
+                "Rock back and repeat.",
+            ),
+            tempo = "Rock forward for two counts, return. Breathe evenly.",
+        ),
+        "ex-90-90-hips" to WorkoutGuide(
+            setup = "Sit with both knees near 90 degrees, one shin in front and one to the side.",
+            cues = listOf(
+                "Sit tall.",
+                "Rotate the torso over the front shin if the hips allow.",
+                "Switch sides without collapsing.",
+            ),
+            tempo = "Hold or switch slowly. Breathe behind a tall spine.",
+        ),
+        "ex-couch-stretch" to WorkoutGuide(
+            setup = "Kneel with the rear foot up a wall or bench and the front foot planted.",
+            cues = listOf(
+                "Tuck the pelvis so the stretch sits in the rear hip.",
+                "Keep the ribs down.",
+                "Do not arch the low back.",
+            ),
+            tempo = "Hold still. Breathe slowly into the stretch.",
+        ),
+        "ex-dead-bug" to WorkoutGuide(
+            setup = "Lie on the back with the arms up and the hips and knees at 90 degrees.",
+            cues = listOf(
+                "Press the low back into the floor.",
+                "Reach the opposite arm and leg long.",
+                "Return without letting the ribs flare.",
+            ),
+            tempo = "Reach for two counts, return. Breathe out as the limbs reach.",
+        ),
+        "ex-calf-stretch" to WorkoutGuide(
+            setup = "Stand facing a wall with one foot back and the heel down.",
+            cues = listOf(
+                "Keep the back knee straight for the upper calf.",
+                "Then soften the knee for the soleus.",
+                "Keep the toes pointing forward.",
+            ),
+            tempo = "Hold still. Breathe evenly.",
+        ),
+        "ex-hamstring-stretch" to WorkoutGuide(
+            setup = "Hinge or sit and reach toward one long leg.",
+            cues = listOf(
+                "Keep the back long.",
+                "Stop when the hamstring is loaded, not when the spine rounds.",
+                "Flex the foot toward you.",
+            ),
+            tempo = "Hold still. Breathe into the back of the thigh.",
+        ),
+        "ex-hyper-pro-reverse-hyper" to WorkoutGuide(
+            setup = "Lie face-down on the Hyper Pro with the hips on the pad and the legs hanging.",
+            cues = listOf(
+                "Raise the legs to a straight line with the torso.",
+                "Do not swing.",
+                "Lower under control.",
+            ),
+            tempo = "Lift for one count, lower for two. Breathe out as the legs rise.",
         ),
     )
 }

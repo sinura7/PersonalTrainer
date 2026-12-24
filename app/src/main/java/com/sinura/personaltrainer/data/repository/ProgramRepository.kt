@@ -13,6 +13,7 @@ import com.sinura.personaltrainer.domain.DstGapPolicy
 import com.sinura.personaltrainer.domain.DstOverlapChoice
 import com.sinura.personaltrainer.domain.GymDisplay
 import com.sinura.personaltrainer.domain.GymSubstitution
+import com.sinura.personaltrainer.domain.KinobodyLongTermPlanSeed
 import com.sinura.personaltrainer.domain.KinobodyProgram
 import com.sinura.personaltrainer.domain.KinobodyRpt
 import com.sinura.personaltrainer.domain.MissedWorkDecision
@@ -221,10 +222,8 @@ class ProgramRepository(
                 isWarmup = false,
             )
         }
-        val target = KinobodyProgram.WORKOUT_A.plus(KinobodyProgram.WORKOUT_B)
-            .firstOrNull { it.exerciseId == exerciseId }
-            ?.reps
-            ?: 5
+        val spec = KinobodyLongTermPlanSeed.specMatching(exerciseId)
+        val target = spec?.let { KinobodyLongTermPlanSeed.targetReps(it) } ?: 5
         return KinobodyRpt.suggest(
             exerciseId = exerciseId,
             exerciseName = exercise.name,
@@ -305,28 +304,84 @@ class ProgramRepository(
     }
 
     private suspend fun ensureRoutines(gymId: String?) {
-        suspend fun fill(routineId: String, name: String, lifts: List<KinobodyProgram.LiftSpec>) {
-            routines.create(name = name, id = routineId)
-            val existing = routines.getById(routineId)?.exercises.orEmpty().map { it.exercise.id }.toSet()
-            for (lift in lifts) {
-                val sourceId = lift.exerciseId
-                val swap = gymId?.let { GymSubstitution.suggest(it, sourceId) }
-                val exerciseId = swap?.toExerciseId ?: sourceId
-                if (exerciseId in existing) continue
-                val exercise = exercises.getById(exerciseId) ?: continue
-                routines.addExercise(
-                    routineId = routineId,
-                    exercise = exercise,
-                    targetSets = lift.sets,
-                    targetReps = lift.reps,
-                    targetWeightKg = null,
-                    restSeconds = lift.restSeconds,
-                )
-            }
-        }
-        fill(KinobodyProgram.ROUTINE_A_ID, "Kinobody A", KinobodyProgram.WORKOUT_A)
-        fill(KinobodyProgram.ROUTINE_B_ID, "Kinobody B", KinobodyProgram.WORKOUT_B)
+        fill(
+            routineId = KinobodyProgram.ROUTINE_A_ID,
+            name = "Kinobody A",
+            lifts = KinobodyLongTermPlanSeed.WORKOUT_A,
+            legacyIds = KinobodyProgram.WORKOUT_A.map { it.exerciseId },
+            gymId = gymId,
+        )
+        fill(
+            routineId = KinobodyProgram.ROUTINE_B_ID,
+            name = "Kinobody B",
+            lifts = KinobodyLongTermPlanSeed.WORKOUT_B,
+            legacyIds = KinobodyProgram.WORKOUT_B.map { it.exerciseId },
+            gymId = gymId,
+        )
     }
+
+    private suspend fun fill(
+        routineId: String,
+        name: String,
+        lifts: List<KinobodyLongTermPlanSeed.LiftSpec>,
+        legacyIds: List<String>,
+        gymId: String?,
+    ) {
+        routines.create(name = name, id = routineId)
+        val desired = lifts.map { spec ->
+            DesiredLift(spec = spec, exerciseId = resolvedExerciseId(spec, gymId))
+        }
+        val current = routines.getById(routineId)?.exercises.orEmpty().sortedBy { it.sortOrder }
+        val currentIds = current.map { it.exercise.id }
+        val desiredIds = desired.map { it.exerciseId }
+        if (currentIds == desiredIds) return
+        val legacy = legacyIds.toSet()
+        val swappedLegacy = legacyIds.map { id ->
+            gymId?.let { GymSubstitution.suggest(it, id)?.toExerciseId } ?: id
+        }.toSet()
+        val rewrite = current.isEmpty() ||
+            currentIds.toSet() == legacy ||
+            currentIds.toSet() == swappedLegacy
+        if (rewrite) {
+            current.forEach { routines.removeExercise(it.id, routineId) }
+        }
+        val existing = if (rewrite) {
+            emptySet()
+        } else {
+            currentIds.toSet()
+        }
+        for (item in desired) {
+            if (item.exerciseId in existing) continue
+            val exercise = exercises.getById(item.exerciseId) ?: continue
+            routines.addExercise(
+                routineId = routineId,
+                exercise = exercise,
+                targetSets = item.spec.sets,
+                targetReps = KinobodyLongTermPlanSeed.targetReps(item.spec),
+                targetWeightKg = null,
+                restSeconds = item.spec.restSeconds,
+                targetSeconds = item.spec.holdSecondsMin,
+                targetSecondsMax = item.spec.holdSecondsMax,
+            )
+        }
+    }
+
+    private fun resolvedExerciseId(
+        spec: KinobodyLongTermPlanSeed.LiftSpec,
+        gymId: String?,
+    ): String {
+        val sourceId = spec.exerciseId
+        gymId?.let { GymSubstitution.suggest(it, sourceId)?.toExerciseId }?.let { return it }
+        if (gymId != null && GymDisplay.isHome(gymId)) {
+            spec.homeSwapId?.let { return it }
+        }
+        return sourceId
+    }
+
+    private data class DesiredLift(
+        val spec: KinobodyLongTermPlanSeed.LiftSpec,
+        val exerciseId: String,
+    )
 
     private fun strengthRule(cycleId: String, day: KinobodyProgram.PlannedDay, nowMs: Long) =
         ScheduleRule(
