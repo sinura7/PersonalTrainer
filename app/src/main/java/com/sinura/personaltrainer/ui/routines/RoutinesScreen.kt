@@ -224,22 +224,35 @@ internal fun RoutineRow(
                 },
                 onClick = onOpen,
             )
-            .padding(vertical = Metrics.space3),
+            .padding(vertical = Metrics.space2),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Metrics.space3),
+        horizontalArrangement = Arrangement.spacedBy(Metrics.space2),
     ) {
         Column(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(Metrics.space1),
         ) {
-            Text(
-                text = routine.name,
-                modifier = Modifier.testTag(PlanTags.routineName(routine.id)),
-                style = InstrumentType.title,
-                color = TextPrimary,
-                maxLines = Int.MAX_VALUE,
-                overflow = TextOverflow.Clip,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(Metrics.space2),
+            ) {
+                Text(
+                    text = routine.name,
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag(PlanTags.routineName(routine.id)),
+                    style = InstrumentType.title,
+                    color = TextPrimary,
+                    maxLines = Int.MAX_VALUE,
+                    overflow = TextOverflow.Clip,
+                )
+                Text(
+                    text = liftCountLabel(routine.exercises.size),
+                    style = InstrumentType.caption,
+                    color = TextTertiary,
+                )
+            }
             if (routine.exercises.isNotEmpty()) {
                 Row(horizontalArrangement = Arrangement.spacedBy(Metrics.space2)) {
                     routine.exercises.take(3).forEach { lift ->
@@ -303,4 +316,7 @@ private fun routineUpdatedLabel(routine: Routine, dateFormat: DateFormat, format
     if (routine.updatedAt <= 0L) return null
     return format.format(dateFormat.format(Date(routine.updatedAt)))
 }
+
+internal fun liftCountLabel(count: Int): String =
+    if (count == 1) "1 lift" else "$count lifts"
 

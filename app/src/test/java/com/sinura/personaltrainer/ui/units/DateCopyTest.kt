@@ -44,6 +44,8 @@ class DateCopyTest {
         assertEquals("Friday 1 January 2027", DateCopy.weekdayFullDate(january))
         assertEquals("Thursday 31 December", DateCopy.weekdayLong(december))
         assertEquals("Thu 31 Dec 2026", DateCopy.weekdayShort(december))
+        assertEquals("Thu 31", DateCopy.weekdayDay(december))
+        assertEquals("Fri 1", DateCopy.weekdayDay(january))
     }
 
     @Test
@@ -59,6 +61,7 @@ class DateCopyTest {
             DateCopy.dateTime(millis, ClockFormat.TWENTY_FOUR, utc),
         )
         assertEquals("Fri 2 Jan 2026", DateCopy.weekdayShort(LocalDate.of(2026, 1, 2)))
+        assertEquals("Fri 2", DateCopy.weekdayDay(LocalDate.of(2026, 1, 2)))
         assertFalse(DateCopy.dateTime(millis, ClockFormat.TWELVE, utc).startsWith("Jan 2"))
     }
 

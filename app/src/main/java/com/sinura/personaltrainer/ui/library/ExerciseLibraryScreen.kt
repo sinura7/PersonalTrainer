@@ -1,6 +1,5 @@
 package com.sinura.personaltrainer.ui.library
 
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -25,7 +24,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material3.AlertDialog
@@ -77,17 +75,14 @@ import com.sinura.personaltrainer.ui.components.GymStatusBanner
 import com.sinura.personaltrainer.ui.components.HairlineDivider
 import com.sinura.personaltrainer.ui.components.InstrumentChip
 import com.sinura.personaltrainer.ui.components.InstrumentRow
-import com.sinura.personaltrainer.ui.components.Kicker
 import com.sinura.personaltrainer.ui.components.OutlinedMarks
 import com.sinura.personaltrainer.ui.components.ScreenHeader
 import com.sinura.personaltrainer.ui.components.ScreenLoading
 import com.sinura.personaltrainer.ui.theme.Danger
-import com.sinura.personaltrainer.ui.theme.Hairline
 import com.sinura.personaltrainer.ui.theme.instrumentAnimateItem
 import com.sinura.personaltrainer.ui.theme.InstrumentType
 import com.sinura.personaltrainer.ui.theme.Metrics
 import com.sinura.personaltrainer.ui.theme.Pit
-import com.sinura.personaltrainer.ui.theme.Radius
 import com.sinura.personaltrainer.ui.theme.TextPrimary
 import com.sinura.personaltrainer.ui.theme.TextSecondary
 import com.sinura.personaltrainer.ui.theme.TextTertiary
@@ -157,7 +152,7 @@ private fun ExerciseLibraryContent(
                 title = "Library",
                 onBack = leave,
                 backTag = LibraryTags.BACK,
-                kickerTitle = true,
+                kickerTitle = false,
                 trailing = headerActions,
             )
             LibraryBrowseNotice(state = state, onRetry = viewModel::retryBrowseKeep,
@@ -378,14 +373,16 @@ private fun ExerciseLibraryContent(
                         ) {
                             if (state.needsAttention.isNotEmpty()) {
                                 item(key = "attention-header") {
-                                    Kicker(
+                                    Text(
                                         "Needs attention",
                                         modifier = Modifier.padding(
                                             start = Metrics.gutter,
                                             end = Metrics.gutter,
-                                            top = Metrics.space3,
+                                            top = Metrics.space4,
                                             bottom = Metrics.space2,
                                         ),
+                                        style = InstrumentType.caption,
+                                        color = TextSecondary,
                                     )
                                 }
                                 items(state.needsAttention, key = { "attention-${it.id}" }) { custom ->
@@ -609,9 +606,13 @@ private fun FamilyHeader(
 ) {
     InstrumentRow(
         title = family.label,
-        subtitle = "${family.members.size} variants",
         onClick = onClick,
     ) {
+        Text(
+            family.members.size.toString(),
+            style = InstrumentType.caption,
+            color = TextTertiary,
+        )
         Icon(
             if (expanded) OutlinedMarks.ExpandLess else OutlinedMarks.ExpandMore,
             contentDescription = if (expanded) "Collapse ${family.label}" else "Expand ${family.label}",
@@ -683,17 +684,11 @@ private fun LibraryRow(
                 verticalArrangement = Arrangement.spacedBy(Metrics.space1),
             ) {
                 Text(exercise.muscleGroup, style = InstrumentType.caption, color = TextSecondary)
-                Box(
-                    modifier = Modifier
-                        .border(Metrics.hairline, Hairline, RoundedCornerShape(Radius.xs))
-                        .padding(horizontal = Metrics.space2, vertical = Metrics.space1),
-                ) {
-                    Text(
-                        LoadTypeCopy.libraryTag(exercise).uppercase(),
-                        style = InstrumentType.kicker,
-                        color = TextTertiary,
-                    )
-                }
+                Text(
+                    LoadTypeCopy.libraryTag(exercise),
+                    style = InstrumentType.caption,
+                    color = TextTertiary,
+                )
             }
         }
     }

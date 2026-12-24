@@ -81,7 +81,7 @@ class PlanProgramLayoutRenderTest {
         compose.waitUntil(20_000) { viewModel?.uiState?.value?.programReviewNeeded == true }
         compose.onNodeWithTag(PlanTags.CONTENT)
             .performScrollToNode(hasTestTag(PlanTags.PROGRAM_ACCEPT))
-        compose.onNodeWithText("NEW PROGRAM FROM CHAT").assertIsDisplayed()
+        compose.onNodeWithText("New program from chat").assertIsDisplayed()
         compose.onNodeWithText("Back Extension to Hyper Pro back extension").assertIsDisplayed()
         compose.onAllNodesWithText(ProgramCopy.HOME_CHIP).fetchSemanticsNodes().let {
             assertTrue(it.isNotEmpty())
@@ -108,6 +108,10 @@ class PlanProgramLayoutRenderTest {
         }
         showPlan()
         compose.waitUntil(20_000) { viewModel?.uiState?.value?.activeProgramWeekLine != null }
+        compose.onNodeWithTag(PlanTags.CONTENT)
+            .performScrollToNode(hasTestTag(PlanTags.PROGRAM_WEEK_STRIP))
+        compose.onNodeWithTag(PlanTags.PROGRAM_WEEK_STRIP).assertIsDisplayed()
+        compose.onNodeWithTag(PlanTags.programWeekSegment(1)).assertIsDisplayed()
         compose.onNodeWithTag(PlanTags.CONTENT)
             .performScrollToNode(hasTestTag(PlanTags.day(startMonday.toEpochDay())))
         compose.onNodeWithText("Kinobody A").assertIsDisplayed()

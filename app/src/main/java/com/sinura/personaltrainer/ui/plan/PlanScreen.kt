@@ -61,11 +61,9 @@ import com.sinura.personaltrainer.ui.components.HairlineDivider
 import com.sinura.personaltrainer.ui.theme.Hairline
 import com.sinura.personaltrainer.ui.components.InstrumentChip
 import com.sinura.personaltrainer.ui.components.TemperIcons
-import com.sinura.personaltrainer.ui.components.Kicker
 import com.sinura.personaltrainer.ui.units.LocalWeightUnit
 import com.sinura.personaltrainer.ui.components.MetricCluster
 import com.sinura.personaltrainer.ui.components.PrimaryGymButton
-import com.sinura.personaltrainer.ui.start.StartSheetOpener
 import com.sinura.personaltrainer.ui.theme.Haptics
 import com.sinura.personaltrainer.ui.theme.InstrumentType
 import com.sinura.personaltrainer.ui.theme.Metrics
@@ -110,9 +108,10 @@ private fun BlockLine(
             horizontalArrangement = Arrangement.spacedBy(Metrics.space2),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Kicker(
+            Text(
                 if (complete) "Block complete" else "Week $week of ${block.weeks}",
                 modifier = Modifier.weight(1f),
+                style = InstrumentType.caption,
                 color = TextSecondary,
             )
             if (complete) {
@@ -179,7 +178,7 @@ private fun BlockReviewPanel(review: BlockReview) {
     GymCard {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(Metrics.space5),
+            horizontalArrangement = Arrangement.spacedBy(Metrics.space4),
         ) {
             MetricCluster(
                 value = review.daysTrained.toString(),
@@ -218,7 +217,7 @@ private fun BlockReviewPanel(review: BlockReview) {
         }
         if (review.movers.isNotEmpty()) {
             HairlineDivider(startIndent = 0.dp)
-            Kicker("Moved most")
+            Text("Moved most", style = InstrumentType.caption, color = TextSecondary)
             review.movers.forEach { mover ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -261,7 +260,6 @@ fun PlanScreen(
     onOpenRoutine: (String) -> Unit,
     onOpenRoutines: () -> Unit,
     onOpenDay: (Long, Boolean) -> Unit,
-    onOpenStartSheet: () -> Unit = {},
     onBuildWeek: () -> Unit = {},
     onOpenLive: (String, Boolean) -> Unit = { _, _ -> },
     /** One-shot day to scroll into view (Summary "Up next"); cleared through [onFocusDayHandled]. */
@@ -289,7 +287,7 @@ fun PlanScreen(
             .background(Pit),
     ) {
         if (state.isLoading) {
-            PlanWeekLoading(onOpenRoutines = onOpenRoutines, onOpenStartSheet = onOpenStartSheet)
+            PlanWeekLoading(onOpenRoutines = onOpenRoutines)
             return@Column
         }
 
@@ -331,7 +329,6 @@ fun PlanScreen(
                 // dated target. Keep these full labels in the same scrollable page.
                 PlanHeader(
                     onOpenRoutines = onOpenRoutines,
-                    onOpenStartSheet = onOpenStartSheet,
                     horizontalPadding = 0.dp,
                 )
             }
@@ -496,7 +493,6 @@ fun PlanScreen(
 @Composable
 internal fun PlanHeader(
     onOpenRoutines: () -> Unit,
-    onOpenStartSheet: () -> Unit = {},
     horizontalPadding: Dp = Metrics.gutter,
 ) {
     FlowRow(
@@ -507,10 +503,10 @@ internal fun PlanHeader(
                 start = horizontalPadding,
                 end = horizontalPadding,
                 top = Metrics.space2,
-                bottom = Metrics.space3,
+                bottom = Metrics.space4,
             ),
         horizontalArrangement = Arrangement.spacedBy(Metrics.space4),
-        verticalArrangement = Arrangement.spacedBy(Metrics.space3),
+        verticalArrangement = Arrangement.spacedBy(Metrics.space2),
     ) {
         Text(
             "Plan",
@@ -520,7 +516,6 @@ internal fun PlanHeader(
         )
         PlanHeaderActions(
             onOpenRoutines = onOpenRoutines,
-            onOpenStartSheet = onOpenStartSheet,
         )
     }
 }
@@ -528,12 +523,7 @@ internal fun PlanHeader(
 @Composable
 private fun PlanHeaderActions(
     onOpenRoutines: () -> Unit,
-    onOpenStartSheet: () -> Unit,
 ) {
-    StartSheetOpener(
-        onOpen = onOpenStartSheet,
-        modifier = Modifier.testTag(PlanTags.START_SHEET),
-    )
     val routinesLabel = stringResource(R.string.routines_title)
     TextButton(
         onClick = onOpenRoutines,
@@ -579,9 +569,9 @@ internal fun PlanAgendaRow(
                 Haptics.tickLight(view)
                 onOpen()
             }
-            .padding(vertical = Metrics.space3),
+            .padding(vertical = Metrics.space2),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Metrics.space3),
+        horizontalArrangement = Arrangement.spacedBy(Metrics.space2),
     ) {
         exercise?.let {
             Box(modifier = Modifier.testTag(PlanTags.agendaThumb(item.occurrence.id))) {
@@ -629,7 +619,7 @@ internal fun PlanRecoveryCommands(
     ) {
         when {
             hasProposals -> {
-                Kicker("Suggested")
+                Text("Suggested", style = InstrumentType.caption, color = TextSecondary)
                 Text(
                     "Nothing is pinned until you confirm.",
                     style = InstrumentType.caption,
@@ -730,7 +720,6 @@ object PlanTags {
     fun day(epochDay: Long): String = "plan-day-$epochDay"
     fun dayHeader(epochDay: Long): String = "plan-day-header-$epochDay"
     const val LIBRARY = "plan-library"
-    const val START_SHEET = "plan-start-sheet"
     const val REPLAY = "plan-replay"
     const val SUGGEST = "plan-suggest"
     const val USE_WEEK = "plan-use-week"
@@ -744,6 +733,8 @@ object PlanTags {
     const val PROGRAM_SWAP = "plan-program-swap"
     const val PROGRAM_SKIP = "plan-program-skip"
     const val PROGRAM_SWAP_CHIP = "plan-program-swap-chip"
+    const val PROGRAM_WEEK_STRIP = "plan-program-week-strip"
+    fun programWeekSegment(week: Int): String = "plan-program-week-$week"
     /** The Routines screen heading (v4 V3: routines left Plan for their own screen). */
     const val ROUTINES = "plan-routines"
     /** The Plan header button that pushes the Routines screen (v4 V3). */
