@@ -162,7 +162,7 @@ class PreviewBeginRenderTest {
 
     private fun sessions(): Int = runBlocking { deps.database.workoutDao().getAllSessions().size }
 
-    private fun openPreview(viaAgendaRow: Boolean = true, expectPreview: Boolean = true) {
+    private fun openPreview(viaAgendaRow: Boolean = false, expectPreview: Boolean = true) {
         compose.setContent {
             CompositionLocalProvider(LocalWeightUnit provides WeightUnit.KG, LocalTodayEpochDay provides today) {
                 PersonalTrainerTheme {

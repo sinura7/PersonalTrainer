@@ -115,8 +115,8 @@ class ActivityDetailCelebrationRenderTest {
                 }
             }
         }
-        compose.onNodeWithText(ActivityDetailCopy.kicker(celebration = true, session).uppercase()).assertIsDisplayed()
-        compose.onNodeWithText(ActivityDetailCopy.SAVED.uppercase()).assertIsDisplayed()
+        compose.onNodeWithText(ActivityDetailCopy.kicker(celebration = true, session)).assertIsDisplayed()
+        compose.onNodeWithText(ActivityDetailCopy.SAVED).assertIsDisplayed()
         }
     }
 
@@ -171,7 +171,7 @@ class ActivityDetailCelebrationRenderTest {
                 }
             }
         }
-        compose.onNodeWithText(ActivityDetailCopy.SAVED.uppercase()).assertDoesNotExist()
+        compose.onNodeWithText(ActivityDetailCopy.SAVED).assertDoesNotExist()
         }
     }
 }

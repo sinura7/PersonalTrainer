@@ -282,7 +282,7 @@ class RoutineEditorInitialExerciseRenderTest {
             words(if (index == 0) "2:30" else "1:15", scope)
             words(WeightConverter.formatLabel(if (index == 0) 102.5 else 27.5, unit), scope)
             listOf(SessionOrderCopy.WORK, SessionOrderCopy.REST, SessionOrderCopy.LOAD)
-                .forEach { words(it.uppercase(), scope) }
+                .forEach { words(it, scope) }
             capture(if (index == 0) "loaded-preview" else "hold-preview")
         }
         val hold = routine.exercises.last()

@@ -215,7 +215,7 @@ class WorkoutDockTimerRenderTest {
             ),
         )
         compose.onNodeWithTag(WorkoutTestTags.HOLD_CLOCK).assertIsDisplayed()
-        compose.onNode(hasText("HOLD"), useUnmergedTree = true).assertIsDisplayed()
+        compose.onNode(hasText("Hold"), useUnmergedTree = true).assertIsDisplayed()
         compose.onNode(hasText("0:25"), useUnmergedTree = true).assertIsDisplayed()
         compose.onNodeWithTag(STOP).assertDoesNotExist()
         compose.onNodeWithTag(WorkoutTestTags.REST_IDLE).assertDoesNotExist()
@@ -244,7 +244,7 @@ class WorkoutDockTimerRenderTest {
     fun theSetStopwatchTakesTheSlotAndStopsFromIt() {
         showDock(WorkoutDockTimer(show = true, restTotalSeconds = 120, stopwatchRunning = true, stopwatchElapsedSeconds = 12))
         compose.onNodeWithTag(WorkoutTestTags.HOLD_CLOCK).assertIsDisplayed()
-        compose.onNode(hasText("SET TIME"), useUnmergedTree = true).assertIsDisplayed()
+        compose.onNode(hasText("Set time"), useUnmergedTree = true).assertIsDisplayed()
         compose.onNode(hasText("0:12"), useUnmergedTree = true).assertIsDisplayed()
         compose.onNodeWithTag(WorkoutTestTags.REST_IDLE).assertDoesNotExist()
         compose.onNodeWithTag(STOP).performClick()

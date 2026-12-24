@@ -153,7 +153,7 @@ internal fun HomeStartPrompt(
         },
         beginLabel = when {
             labelOverridden -> confirmLabel
-            pickedGym != null -> stringResource(R.string.preview_begin_at, pickedGym.shortName) + " · Go to first lift"
+            pickedGym != null -> stringResource(R.string.preview_begin_at, pickedGym.shortName)
             else -> "Go to first lift"
         },
         onSwap = { exerciseId ->

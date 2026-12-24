@@ -19,6 +19,11 @@
 > Session Detail gym readout. Room stays v9. This packet does not publish a
 > phone build.
 >
+> 24 Dec 2026 — Walk-in UI polish: Today names the routine on Start, the
+> lineup preview keeps lift cards visible while weights load, the live
+> floor drops the duplicate set list, and the workout guide opens as a
+> bottom sheet. Room stays v9. This packet does not publish a phone build.
+>
 > 24 Dec 2026 — Kinobody A/B routines and Today micro-routines now follow
 > Allen's locked-in 12-week plan. Missing plan lifts get dedicated workout
 > guides. Two heel-elevated stills are redrawn. Room stays v9. This packet

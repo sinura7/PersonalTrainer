@@ -179,7 +179,7 @@ fun FloorInstrumentBar(
                 val density = LocalDensity.current
                 val measurer = rememberTextMeasurer()
                 val clockWidth = measurer.measure(clock, style = InstrumentType.numeralMd, softWrap = false).size.width
-                val labelWidth = measurer.measure(kicker.uppercase(), style = InstrumentType.kicker, softWrap = false).size.width
+                val labelWidth = measurer.measure(kicker, style = InstrumentType.kicker, softWrap = false).size.width
                 val decorations = Metrics.space2 * 2
                 val inline = clockWidth + labelWidth + with(density) { decorations.roundToPx() } <= clockSpace
                 val clockText: @Composable () -> Unit = {

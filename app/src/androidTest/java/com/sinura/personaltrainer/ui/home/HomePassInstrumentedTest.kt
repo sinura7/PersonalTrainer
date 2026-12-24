@@ -298,7 +298,7 @@ class HomePassInstrumentedTest {
             )
         }
         compose.onNodeWithTag(StartTags.START_TILE_WARMUP).performScrollTo().assertIsEnabled().performClick()
-        compose.onNodeWithText(ExtraEquipment.PICK.uppercase()).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(ExtraEquipment.PICK).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText(ExtraEquipment.NONE.label).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText(ExtraEquipment.MACHINES.label).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText(ExtraEquipment.MIXED.label).performScrollTo().assertIsDisplayed()

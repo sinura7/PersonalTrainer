@@ -98,7 +98,7 @@ class WorkoutFloorComponentsTest {
             )
         }
         compose.onNodeWithText("Leg Extension").assertIsDisplayed()
-        compose.onNodeWithText("MACHINE").assertIsDisplayed()
+        compose.onNodeWithText("Machine").assertIsDisplayed()
         compose.onNodeWithTag(WorkoutTestTags.SET_CONTEXT, useUnmergedTree = true).assertIsDisplayed()
         compose.onNodeWithText("2/3 working sets", useUnmergedTree = true).assertDoesNotExist()
         compose.onNodeWithTag(WorkoutTestTags.WORKING_CHIP).assertIsSelected()
@@ -372,7 +372,7 @@ class WorkoutFloorComponentsTest {
         var applied = 0
         show { NextSetRecommendation(rec = rec, loadClass = LoadClass.LOADED, unit = unit, applied = false, enabled = true, onApply = { applied += 1 }) }
         compose.onNodeWithTag(WorkoutTestTags.NEXT_SET).assertExists()
-        compose.onNodeWithText("NEXT SET").assertIsDisplayed()
+        compose.onNodeWithText("Next set").assertIsDisplayed()
         compose.onNodeWithText(SetMicroRecCopy.numbers(rec, LoadClass.LOADED, unit)).assertIsDisplayed()
         assertNotNull(SetMicroRecCopy.deltaLine(rec, LoadClass.LOADED, unit))
         if (rec.showApply && !rec.previewOnly) {
@@ -421,7 +421,7 @@ class WorkoutFloorComponentsTest {
             )
         }
         compose.onNodeWithTag(WorkoutTestTags.NEXT_SET_COMPACT).assertIsDisplayed()
-        compose.onNodeWithText("NEXT SET").assertDoesNotExist()
+        compose.onNodeWithText("Next set").assertDoesNotExist()
         compose.onNodeWithTag(WorkoutTestTags.MICRO_REC_WHY).assertIsDisplayed()
         compose.onNodeWithText(SetMicroRecCopy.numbers(rec, LoadClass.LOADED, unit)).assertIsDisplayed()
     }
@@ -477,7 +477,7 @@ class WorkoutFloorComponentsTest {
                 onOpenAll = {},
             )
         }
-        compose.onNodeWithText("SET HISTORY").assertIsDisplayed()
+        compose.onNodeWithText("Set history").assertIsDisplayed()
         // Each chip is spoken as one sentence, so its visible words are read unmerged.
         compose.onNodeWithText("70 × 10 @ 8", useUnmergedTree = true).assertIsDisplayed()
         // A resting chip no longer repeats the number its marker ring already shows; the
@@ -517,7 +517,7 @@ class WorkoutFloorComponentsTest {
             )
         }
         compose.onNodeWithTag(WorkoutTestTags.REST_BAR).assertExists()
-        compose.onNodeWithText("REST").assertIsDisplayed()
+        compose.onNodeWithText("Rest").assertIsDisplayed()
         compose.onNodeWithText("1:32").assertIsDisplayed()
         compose.onNodeWithText("Default 2:00").assertIsDisplayed()
         compose.onNodeWithTag(WorkoutTestTags.REST_MINUS).performClick()

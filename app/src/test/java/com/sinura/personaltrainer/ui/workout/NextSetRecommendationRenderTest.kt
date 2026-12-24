@@ -86,7 +86,7 @@ class NextSetRecommendationRenderTest {
     fun theCardNamesTheNextSetTheChangeInWordsAndItsReason() {
         showCard()
         compose.onNodeWithTag(WorkoutTestTags.NEXT_SET).assertIsDisplayed()
-        shown("NEXT SET")
+        shown("Next set")
         val numbers = compose.onNodeWithTag(WorkoutTestTags.MICRO_REC).assertIsDisplayed()
         numbers.assertTextEquals("70 lb × 10")
         assertEquals(listOf("Next set, 70 lb × 10"), numbers.spokenDescriptions())
@@ -234,7 +234,7 @@ class NextSetRecommendationRenderTest {
     fun theCompactStripKeepsTheNumbersWhyAndApply() {
         showCard(compact = true)
         compose.onNodeWithTag(WorkoutTestTags.NEXT_SET_COMPACT).assertIsDisplayed()
-        compose.onAllNodesWithText("NEXT SET", useUnmergedTree = true).assertCountEquals(0)
+        compose.onAllNodesWithText("Next set", useUnmergedTree = true).assertCountEquals(0)
         val numbers = compose.onNodeWithTag(WorkoutTestTags.MICRO_REC).assertTextEquals("70 lb × 10")
         assertEquals(listOf("Next set, 70 lb × 10"), numbers.spokenDescriptions())
         compose.onNodeWithTag(WorkoutTestTags.MICRO_REC_WHY).assertIsDisplayed().assertHeightIsAtLeast(Metrics.touchMin)

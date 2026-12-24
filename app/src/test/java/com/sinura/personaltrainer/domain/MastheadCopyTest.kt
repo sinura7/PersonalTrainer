@@ -14,7 +14,7 @@ class MastheadCopyTest {
     @Test
     fun trainingTodayNamesTheFocusAndTheLiftCount() {
         assertEquals(
-            "PUSH DAY · 4 LIFTS",
+            "Push day · 4 lifts",
             MastheadCopy.headline(day(SessionFocusKind.PUSH), loggedOnDay = false, liftCount = 4),
         )
     }
@@ -22,7 +22,7 @@ class MastheadCopyTest {
     @Test
     fun oneLiftIsSingular() {
         assertEquals(
-            "LEG DAY · 1 LIFT",
+            "Leg day · 1 lift",
             MastheadCopy.headline(day(SessionFocusKind.LEGS), loggedOnDay = false, liftCount = 1),
         )
     }
@@ -30,11 +30,11 @@ class MastheadCopyTest {
     @Test
     fun anUnresolvableRoutineDropsTheCountRatherThanGuessingIt() {
         assertEquals(
-            "PULL DAY",
+            "Pull day",
             MastheadCopy.headline(day(SessionFocusKind.PULL), loggedOnDay = false, liftCount = null),
         )
         assertEquals(
-            "PULL DAY",
+            "Pull day",
             MastheadCopy.headline(day(SessionFocusKind.PULL), loggedOnDay = false, liftCount = 0),
         )
     }
@@ -44,19 +44,19 @@ class MastheadCopyTest {
         val nouns = SessionFocusKind.entries.associateWith { kind ->
             MastheadCopy.headline(day(kind), loggedOnDay = false, liftCount = null)
         }
-        assertEquals("UPPER DAY", nouns.getValue(SessionFocusKind.UPPER))
-        assertEquals("LOWER BODY DAY", nouns.getValue(SessionFocusKind.LOWER))
-        assertEquals("PUSH DAY", nouns.getValue(SessionFocusKind.PUSH))
-        assertEquals("PULL DAY", nouns.getValue(SessionFocusKind.PULL))
-        assertEquals("LEG DAY", nouns.getValue(SessionFocusKind.LEGS))
-        assertEquals("FULL BODY DAY", nouns.getValue(SessionFocusKind.FULL_BODY))
-        assertEquals("RECOVERY DAY", nouns.getValue(SessionFocusKind.RECOVERY))
+        assertEquals("Upper day", nouns.getValue(SessionFocusKind.UPPER))
+        assertEquals("Lower body day", nouns.getValue(SessionFocusKind.LOWER))
+        assertEquals("Push day", nouns.getValue(SessionFocusKind.PUSH))
+        assertEquals("Pull day", nouns.getValue(SessionFocusKind.PULL))
+        assertEquals("Leg day", nouns.getValue(SessionFocusKind.LEGS))
+        assertEquals("Full body day", nouns.getValue(SessionFocusKind.FULL_BODY))
+        assertEquals("Recovery day", nouns.getValue(SessionFocusKind.RECOVERY))
     }
 
     @Test
     fun aRestDaySaysSo() {
         assertEquals(
-            "REST DAY",
+            "Rest day",
             MastheadCopy.headline(
                 day(SessionFocusKind.RECOVERY).copy(isRest = true),
                 loggedOnDay = false,
@@ -67,17 +67,17 @@ class MastheadCopyTest {
 
     @Test
     fun anEmptyWeekIsNotAFailureState() {
-        assertEquals("READY TO TRAIN", MastheadCopy.headline(null, loggedOnDay = false, liftCount = null))
+        assertEquals("Ready to train", MastheadCopy.headline(null, loggedOnDay = false, liftCount = null))
     }
 
     @Test
     fun havingTrainedOutranksTheePlan() {
-        // Once the session is done, "PUSH DAY" is a statement about something already behind you.
+        // Once the session is done, "Push day" is a statement about something already behind you.
         assertEquals(
-            "TRAINED TODAY",
+            "Trained today",
             MastheadCopy.headline(day(SessionFocusKind.PUSH), loggedOnDay = true, liftCount = 4),
         )
-        assertEquals("TRAINED TODAY", MastheadCopy.headline(null, loggedOnDay = true, liftCount = null))
+        assertEquals("Trained today", MastheadCopy.headline(null, loggedOnDay = true, liftCount = null))
     }
 
     @Test
@@ -105,7 +105,7 @@ class MastheadCopyTest {
             ),
         )
         assertEquals(
-            "PUSH DAY · 4 LIFTS",
+            "Push day · 4 lifts",
             MastheadCopy.headline(
                 day(SessionFocusKind.PUSH),
                 loggedOnDay = true,
@@ -139,7 +139,7 @@ class MastheadCopyTest {
             ),
         )
         assertEquals(
-            "CARDIO DAY",
+            "Cardio day",
             MastheadCopy.headline(
                 day(SessionFocusKind.RECOVERY).copy(isRest = true),
                 loggedOnDay = false,
@@ -205,7 +205,7 @@ class MastheadCopyTest {
             MastheadCopy.headlineLiftCount(listOf(cardio), leftover, routines),
         )
         assertEquals(
-            "CARDIO DAY",
+            "Cardio day",
             MastheadCopy.headline(
                 leftover,
                 loggedOnDay = false,
@@ -274,7 +274,7 @@ class MastheadCopyTest {
     }
 
     // D01 (design audit 16 Sept): Home browses the week, and the headline follows the selected
-    // day. "TRAINED TODAY" is reserved for today.
+    // day. "Trained today" is reserved for today.
 
     @Test
     fun aFinishedDayBehindYouIsCompleteNotToday() {
@@ -305,7 +305,7 @@ class MastheadCopyTest {
     @Test
     fun aFuturePlannedDayNamesItsSession() {
         assertEquals(
-            "PULL DAY · 5 LIFTS",
+            "Pull day · 5 lifts",
             MastheadCopy.headline(
                 day(SessionFocusKind.PULL),
                 loggedOnDay = false,
@@ -340,7 +340,7 @@ class MastheadCopyTest {
     @Test
     fun aRestDayBehindYouIsStillARestDay() {
         assertEquals(
-            "REST DAY",
+            "Rest day",
             MastheadCopy.headline(
                 day(SessionFocusKind.RECOVERY).copy(isRest = true),
                 loggedOnDay = false,
@@ -464,7 +464,7 @@ class ColdStartCopyTest {
         // hasPlan signal the first screen a new user sees reads REST DAY.
         val emptyWeekDay = restDay()
         assertEquals(
-            "READY TO TRAIN",
+            "Ready to train",
             MastheadCopy.headline(emptyWeekDay, loggedOnDay = false, liftCount = null, hasPlan = false),
         )
     }
@@ -472,7 +472,7 @@ class ColdStartCopyTest {
     @Test
     fun aPlannedRestDayStillSaysRestDay() {
         assertEquals(
-            "REST DAY",
+            "Rest day",
             MastheadCopy.headline(restDay(), loggedOnDay = false, liftCount = null, hasPlan = true),
         )
     }
@@ -480,7 +480,7 @@ class ColdStartCopyTest {
     @Test
     fun havingTrainedOutranksHavingNoPlan() {
         assertEquals(
-            "TRAINED TODAY",
+            "Trained today",
             MastheadCopy.headline(null, loggedOnDay = true, liftCount = null, hasPlan = false),
         )
     }

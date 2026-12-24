@@ -81,6 +81,7 @@ internal fun ExerciseHeader(
     canSwipeNext: Boolean = false,
     onSwap: (() -> Unit)? = null,
     canSwap: Boolean = false,
+    swapToName: String? = null,
 ) {
     val swipeModifier = modifier.liftHeaderSwipe(
         enabled = enabled && total > 1 && onSwipePrevious != null && onSwipeNext != null,
@@ -101,6 +102,7 @@ internal fun ExerciseHeader(
             enabled,
             onSwap,
             canSwap,
+            swapToName,
         )
         return
     }
@@ -163,7 +165,7 @@ internal fun ExerciseHeader(
                 onWarmup = onWarmup,
             )
             if (onSwap != null) {
-                HeaderSwapLink(enabled = enabled && canSwap, onSwap = onSwap)
+                HeaderSwapLink(enabled = enabled && canSwap, onSwap = onSwap, swapToName = swapToName)
             }
         }
     }
@@ -182,6 +184,7 @@ private fun FocusExerciseIdentity(
     enabled: Boolean,
     onSwap: (() -> Unit)?,
     canSwap: Boolean,
+    swapToName: String?,
 ) {
     Column(
         modifier = modifier.fillMaxWidth().testTag(WorkoutTestTags.CURRENT_LIFT),
@@ -229,7 +232,7 @@ private fun FocusExerciseIdentity(
         }
     }
     if (onSwap != null) {
-        HeaderSwapLink(enabled = enabled && canSwap, onSwap = onSwap)
+        HeaderSwapLink(enabled = enabled && canSwap, onSwap = onSwap, swapToName = swapToName)
     }
     }
 }
@@ -238,15 +241,35 @@ private fun FocusExerciseIdentity(
 private fun HeaderSwapLink(
     enabled: Boolean,
     onSwap: () -> Unit,
+    swapToName: String?,
     modifier: Modifier = Modifier,
 ) {
-    QuietButton(
-        text = CurrentLiftCopy.SWAP,
-        onClick = onSwap,
-        enabled = enabled,
-        modifier = modifier.testTag(WorkoutTestTags.LIFT_SWAP),
-        onClickLabel = CurrentLiftCopy.SWAP,
-    )
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = Metrics.touchMin)
+            .clip(RoundedCornerShape(Radius.sm))
+            .border(Metrics.hairline, Hairline, RoundedCornerShape(Radius.sm))
+            .background(Surface2)
+            .clickable(enabled = enabled, role = Role.Button, onClickLabel = CurrentLiftCopy.SWAP, onClick = onSwap)
+            .padding(horizontal = Metrics.space4, vertical = Metrics.space3)
+            .testTag(WorkoutTestTags.LIFT_SWAP),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            CurrentLiftCopy.SWAP,
+            style = InstrumentType.bodyStrong,
+            color = if (enabled) TextPrimary else TextDisabled,
+        )
+        Text(
+            CurrentLiftCopy.swapHint(swapToName),
+            style = InstrumentType.caption,
+            color = TextSecondary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
 }
 
 /**

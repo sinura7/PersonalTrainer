@@ -93,8 +93,8 @@ class IdentityBeforeMetricsInstrumentedTest {
             .assertTextContains("squat", substring = true)
         compose.onNodeWithTag(SessionLogTags.ROW)
             .assertTextContains("24 Aug", substring = true)
-        compose.onNodeWithText("SETS").assertIsDisplayed()
-        compose.onNodeWithText("MIN").assertIsDisplayed()
+        compose.onNodeWithText("sets").assertIsDisplayed()
+        compose.onNodeWithText("min").assertIsDisplayed()
     }
 
     private fun assertSessionStrip(fontScale: Float) {
@@ -141,12 +141,12 @@ class IdentityBeforeMetricsInstrumentedTest {
         compose.onNodeWithTag(SessionLiftTags.STRIP).assertIsDisplayed()
         compose.onNodeWithTag(SessionLiftTags.card(LONG_LIFT.id))
             .assert(hasContentDescription(value = "Romanian", substring = true))
-        compose.onNodeWithText("WORK", useUnmergedTree = true).assertIsDisplayed()
-        compose.onNodeWithText("REST", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithText("Work", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithText("Rest", useUnmergedTree = true).assertIsDisplayed()
         compose.onNodeWithTag(SessionLiftTags.card(LONG_LIFT.id)).performClick()
         compose.waitForIdle()
         compose.onNodeWithTag(SessionLiftTags.EDITOR).assertIsDisplayed()
-        compose.onNodeWithText(CompactLiftCopy.TARGET_WEIGHT.uppercase())
+        compose.onNodeWithText(CompactLiftCopy.TARGET_WEIGHT)
             .performScrollTo().assertIsDisplayed()
         org.junit.Assert.assertTrue(
             compose.onAllNodesWithText("lb").fetchSemanticsNodes().isNotEmpty(),

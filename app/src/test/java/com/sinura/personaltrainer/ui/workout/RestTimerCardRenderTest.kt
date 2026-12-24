@@ -113,12 +113,12 @@ class RestTimerCardRenderTest {
         val tile = tile(WorkoutTestTags.REST_IDLE, clock = "2:00").assert(isButton).assertHeightIsAtLeast(Metrics.touchMin)
         compose.onAllNodesWithText("0:45", useUnmergedTree = true).assertCountEquals(0)
         // The clock at rest is the length the next rest starts with, and says so (D11).
-        word("REST").assertIsDisplayed()
+        word("Rest").assertIsDisplayed()
         word("Default").assertIsDisplayed()
         assertEquals(listOf("Rest is not running. Default · 2:00. Tap to change duration."), tile.spokenDescriptions())
         // Dim at rest: the clock and its kicker are secondary ink, a numeral in the medium size.
         assertEquals(TextSecondary, inkOf("2:00"))
-        assertEquals(TextSecondary, inkOf("REST"))
+        assertEquals(TextSecondary, inkOf("Rest"))
         assertEquals(InstrumentType.numeralMd.fontSize, word("2:00").textLayout().layoutInput.style.fontSize)
         tile.performClick()
         assertEquals("an idle tap edits the planned length", 1, edits)
@@ -169,7 +169,7 @@ class RestTimerCardRenderTest {
         compose.onNodeWithTag(WorkoutTestTags.REST_BAR).assertIsDisplayed().assertHeightIsAtLeast(Metrics.commit)
         compose.onNodeWithTag(WorkoutTestTags.REST_IDLE).assertDoesNotExist()
         val tile = tile(WorkoutTestTags.REST_BAR, clock = "1:32").assert(isButton)
-        word("REST").assertIsDisplayed()
+        word("Rest").assertIsDisplayed()
         // The time left is the clock; the plan is said apart from it, in the idle card's word.
         // That it stays on one line is measured in RestTimerCardFitRenderTest.
         word("Default 2:00").assertIsDisplayed()
@@ -177,8 +177,8 @@ class RestTimerCardRenderTest {
         // Bright while it runs: the time in primary ink, the kicker in rest cyan. The kicker
         // is a label inside the tile, not a heading TalkBack would jump to.
         assertEquals(TextPrimary, inkOf("1:32"))
-        assertEquals(RestCyan, inkOf("REST"))
-        word("REST").assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Heading))
+        assertEquals(RestCyan, inkOf("Rest"))
+        word("Rest").assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Heading))
         compose.onNodeWithTag(WorkoutTestTags.START_REST).assertDoesNotExist()
         tile.performClick()
         assertEquals("a running tap opens the length sheet; there is no rest page", 1, edits)
@@ -218,14 +218,14 @@ class RestTimerCardRenderTest {
         showCard()
         val tile = tile(WorkoutTestTags.REST_BAR, clock = "0:11")
         assertEquals(listOf("Rest 0:11 remaining. Default · 2:00. Change rest length."), tile.spokenDescriptions())
-        assertEquals(RestCyan, inkOf("REST"))
+        assertEquals(RestCyan, inkOf("Rest"))
         remaining.value = 10
         compose.waitForIdle()
         assertEquals(
             listOf("Rest 0:10 remaining. Default · 2:00. Last ten seconds. Change rest length."),
             tile(WorkoutTestTags.REST_BAR, clock = "0:10").spokenDescriptions(),
         )
-        assertEquals(Warn, inkOf("REST"))
+        assertEquals(Warn, inkOf("Rest"))
     }
 
     @Test
@@ -258,10 +258,10 @@ class RestTimerCardRenderTest {
             completed.value = "rest-1"
             compose.settle()
             val tile = tile(WorkoutTestTags.REST_BAR, clock = "0:00")
-            word("BACK TO THE BAR").assertIsDisplayed()
+            word("Back to the bar").assertIsDisplayed()
             word("Rest complete").assertIsDisplayed()
             assertEquals(listOf("Back to the bar. Rest complete."), tile.spokenDescriptions())
-            assertEquals(PrGold, inkOf("BACK TO THE BAR"))
+            assertEquals(PrGold, inkOf("Back to the bar"))
             // Announced once, politely: the flash is the card's one live region.
             val live = compose.onAllNodes(liveRegions, useUnmergedTree = true).fetchSemanticsNodes()
             assertEquals(1, live.size)
@@ -273,7 +273,7 @@ class RestTimerCardRenderTest {
 
             compose.mainClock.advanceTimeBy(Motion.FINISHED_DWELL_MS - DWELL_MARGIN_MS)
             compose.settle()
-            word("BACK TO THE BAR").assertIsDisplayed()
+            word("Back to the bar").assertIsDisplayed()
             compose.mainClock.advanceTimeBy(DWELL_MARGIN_MS * 2)
             compose.settle()
             compose.onNodeWithTag(WorkoutTestTags.REST_IDLE).assertIsDisplayed()
@@ -284,18 +284,18 @@ class RestTimerCardRenderTest {
             afterWarmup.value = true
             compose.settle()
             compose.onNodeWithTag(WorkoutTestTags.REST_IDLE).assertIsDisplayed()
-            compose.onAllNodesWithText("BACK TO THE BAR", useUnmergedTree = true).assertCountEquals(0)
+            compose.onAllNodesWithText("Back to the bar", useUnmergedTree = true).assertCountEquals(0)
             // The next rest's finish flashes again.
             afterWarmup.value = false
             completed.value = "rest-2"
             compose.settle()
-            word("BACK TO THE BAR").assertIsDisplayed()
+            word("Back to the bar").assertIsDisplayed()
             // Starting the next rest during the flash shows the running clock at once.
             running.value = true
             remaining.value = 120
             compose.settle()
             tile(WorkoutTestTags.REST_BAR, clock = "2:00")
-            compose.onAllNodesWithText("BACK TO THE BAR", useUnmergedTree = true).assertCountEquals(0)
+            compose.onAllNodesWithText("Back to the bar", useUnmergedTree = true).assertCountEquals(0)
         } finally {
             compose.mainClock.autoAdvance = true
         }
@@ -306,7 +306,7 @@ class RestTimerCardRenderTest {
         afterWarmup.value = true
         showCard()
         val tile = tile(WorkoutTestTags.REST_IDLE, clock = "2:00")
-        word("WARM-UP").assertIsDisplayed()
+        word("Warm-up").assertIsDisplayed()
         word("Warm-ups do not start rest").assertIsDisplayed()
         compose.onAllNodesWithText("Planned", useUnmergedTree = true).assertCountEquals(0)
         assertEquals(
@@ -324,9 +324,9 @@ class RestTimerCardRenderTest {
         remaining.value = 92
         showCard()
         val tile = tile(WorkoutTestTags.REST_BAR, clock = "1:32")
-        word("REST").assertIsDisplayed()
+        word("Rest").assertIsDisplayed()
         word("Default 2:00").assertIsDisplayed()
-        compose.onAllNodesWithText("WARM-UP", useUnmergedTree = true).assertCountEquals(0)
+        compose.onAllNodesWithText("Warm-up", useUnmergedTree = true).assertCountEquals(0)
         compose.onAllNodesWithText("Warm-ups do not start rest", useUnmergedTree = true).assertCountEquals(0)
         assertEquals(listOf("Rest 1:32 remaining. Default · 2:00. Change rest length."), tile.spokenDescriptions())
     }

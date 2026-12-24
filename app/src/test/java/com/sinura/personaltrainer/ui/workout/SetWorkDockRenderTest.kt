@@ -85,15 +85,15 @@ class SetWorkDockRenderTest {
     fun aRunningHoldCountsDownToItsTargetAndHasNoStop() {
         showClock(elapsed = 5, remaining = 25, total = 30, hold = true)
         compose.onNodeWithTag(WorkoutTestTags.HOLD_CLOCK).assertIsDisplayed().assertHeightIsAtLeast(Metrics.logTimerRow)
-        word("HOLD").assertIsDisplayed()
+        word("Hold").assertIsDisplayed()
         // Remaining, not elapsed: the hold counts down to its target.
         word("0:25").assertIsDisplayed()
         compose.onAllNodesWithText("0:05", useUnmergedTree = true).assertCountEquals(0)
-        assertEquals(listOf("HOLD 0:25 remaining"), clockSpoken())
-        assertEquals(RestCyan, inkOf("HOLD"))
+        assertEquals(listOf("Hold 0:25 remaining"), clockSpoken())
+        assertEquals(RestCyan, inkOf("Hold"))
         // The time itself is primary ink, the brightest thing on the bar.
         assertEquals(TextPrimary, inkOf("0:25"))
-        word("HOLD").assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Heading))
+        word("Hold").assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Heading))
         compose.onNodeWithTag(STOP).assertDoesNotExist()
         compose.onAllNodes(liveRegions, useUnmergedTree = true).assertCountEquals(0)
     }
@@ -102,23 +102,23 @@ class SetWorkDockRenderTest {
     fun aRunningHoldNeverReadsZeroBeforeItsTarget() {
         showClock(elapsed = 30, remaining = 0, total = 30, hold = true)
         word("0:01").assertIsDisplayed()
-        assertEquals(listOf("HOLD 0:01 remaining"), clockSpoken())
+        assertEquals(listOf("Hold 0:01 remaining"), clockSpoken())
     }
 
     @Test
     fun aRunningHoldNeverCountsFromAboveItsTarget() {
         showClock(elapsed = 0, remaining = 35, total = 30, hold = true)
         word("0:30").assertIsDisplayed()
-        assertEquals(listOf("HOLD 0:30 remaining"), clockSpoken())
+        assertEquals(listOf("Hold 0:30 remaining"), clockSpoken())
     }
 
     @Test
     fun aHoldThatReachedItsTargetSaysDoneAndLogsWithTheElapsedTime() {
         showClock(elapsed = 32, remaining = 0, total = 30, hold = true, targetReached = true)
-        word("HOLD DONE").assertIsDisplayed()
+        word("Hold done").assertIsDisplayed()
         word("0:32").assertIsDisplayed()
-        assertEquals(listOf("HOLD DONE. Log hold with elapsed time."), clockSpoken())
-        assertEquals(PrGold, inkOf("HOLD DONE"))
+        assertEquals(listOf("Hold done. Log hold with elapsed time."), clockSpoken())
+        assertEquals(PrGold, inkOf("Hold done"))
     }
 
     /** GET READY (P2b): the same instrument, counting the lead-in down, with Cancel where Stop sits. */
@@ -138,12 +138,12 @@ class SetWorkDockRenderTest {
             )
         }
         compose.onNodeWithTag(WorkoutTestTags.HOLD_CLOCK).assertIsDisplayed().assertHeightIsAtLeast(Metrics.logTimerRow)
-        word("GET READY").assertIsDisplayed()
+        word("Get ready").assertIsDisplayed()
         word("0:04").assertIsDisplayed()
-        compose.onAllNodesWithText("HOLD", useUnmergedTree = true).assertCountEquals(0)
+        compose.onAllNodesWithText("Hold", useUnmergedTree = true).assertCountEquals(0)
         assertEquals(listOf("Get ready, 0:04, then the hold starts"), clockSpoken())
         // Not the last-ten-seconds warning colour: GET READY is the ordinary cyan.
-        assertEquals(RestCyan, inkOf("GET READY"))
+        assertEquals(RestCyan, inkOf("Get ready"))
         val cancel = compose.onNodeWithTag(STOP)
             .assertIsDisplayed()
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
@@ -158,11 +158,11 @@ class SetWorkDockRenderTest {
     fun theSetStopwatchCountsUpAndStopsFromTheBar() {
         showClock(elapsed = 12, hold = false, stoppable = true)
         compose.onNodeWithTag(WorkoutTestTags.HOLD_CLOCK).assertIsDisplayed().assertHeightIsAtLeast(Metrics.logTimerRow)
-        word("SET TIME").assertIsDisplayed()
+        word("Set time").assertIsDisplayed()
         word("0:12").assertIsDisplayed()
         assertEquals(listOf("Set time 0:12 elapsed"), clockSpoken())
         // The same instrument as a hold: a cyan kicker over a primary time.
-        assertEquals(RestCyan, inkOf("SET TIME"))
+        assertEquals(RestCyan, inkOf("Set time"))
         assertEquals(TextPrimary, inkOf("0:12"))
         val stop = compose.onNodeWithTag(STOP)
             .assertIsDisplayed()

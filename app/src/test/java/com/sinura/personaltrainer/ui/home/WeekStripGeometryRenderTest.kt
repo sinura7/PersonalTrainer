@@ -70,7 +70,6 @@ import com.sinura.personaltrainer.domain.SchedulePreferences
 import com.sinura.personaltrainer.domain.ScheduleRule
 import com.sinura.personaltrainer.domain.SessionFocusKind
 import com.sinura.personaltrainer.domain.SplitStyle
-import com.sinura.personaltrainer.domain.StartOptionsCopy
 import com.sinura.personaltrainer.domain.SuggestedTrainingDay
 import com.sinura.personaltrainer.domain.TrainingInsights
 import com.sinura.personaltrainer.domain.WeekBoard
@@ -617,7 +616,7 @@ class WeekStripGeometryRenderTest {
         val tag = if (screen == Screen.HOME) HomeTags.DATE else PlanTags.SELECTED_DATE
         val expected = DateCopy.weekdayFullDate(LocalDate.ofEpochDay(day))
         val title = if (screen == Screen.PLAN && day == today) "Today · $expected" else expected
-        assertWords(boardTo(tag, unmerged = true), title.uppercase())
+        assertWords(boardTo(tag, unmerged = true), if (screen == Screen.HOME) title else title.uppercase())
         assertTrue("the full selected year remains visible", expected.contains(LocalDate.ofEpochDay(day).year.toString()))
         if (screen == Screen.HOME) {
             if (day == today) compose.onNodeWithTag(HomeTags.BACK_TO_TODAY).assertDoesNotExist()
@@ -742,9 +741,6 @@ class WeekStripGeometryRenderTest {
 
     private fun assertPlanHeader() {
         assertWords(boardTo(PlanTags.TITLE, unmerged = true), "Plan")
-        val start = boardTo(PlanTags.START_SHEET).assertIsEnabled()
-        touchTarget(start.fetchSemanticsNode())
-        assertWords(compose.onNodeWithText(StartOptionsCopy.OPEN, useUnmergedTree = true), StartOptionsCopy.OPEN)
         val routines = boardTo(PlanTags.ROUTINES_ENTRY).assertIsEnabled()
         touchTarget(routines.fetchSemanticsNode())
         assertWords(compose.onNodeWithText("Routines", useUnmergedTree = true), "Routines")

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.ui.Alignment
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -31,6 +32,7 @@ import com.sinura.personaltrainer.domain.MicroRoutineItem
 import com.sinura.personaltrainer.domain.MicroRoutineItemKind
 import com.sinura.personaltrainer.domain.MicroRoutineSlot
 import com.sinura.personaltrainer.domain.Phase1Copy
+import com.sinura.personaltrainer.domain.WalkInLineup
 import com.sinura.personaltrainer.ui.components.CatalogStillThumb
 import com.sinura.personaltrainer.ui.components.GhostButton
 import com.sinura.personaltrainer.ui.components.GymCard
@@ -106,21 +108,47 @@ private fun SlotCard(
         modifier = modifier.testTag(tag),
         onClick = onOpen,
     ) {
-        Kicker(text = slot.title, asHeading = false)
-        Row(horizontalArrangement = Arrangement.spacedBy(Metrics.space1)) {
-            slot.items.take(4).forEach { item ->
-                CatalogStillThumb(
-                    imageKey = item.imageKey,
-                    size = ThumbSize.row,
-                    exerciseId = item.id,
-                )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Kicker(text = slot.title, asHeading = false, modifier = Modifier.weight(1f))
+            Text(
+                if (slot.complete) Phase1Copy.CHECKIN_DONE else "${slot.doneCount} of ${slot.items.size}",
+                style = InstrumentType.caption,
+                color = TextSecondary,
+            )
+        }
+        slot.items.chunked(3).forEach { rowItems ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(Metrics.space1),
+            ) {
+                rowItems.forEach { item ->
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(Metrics.space1),
+                    ) {
+                        CatalogStillThumb(
+                            imageKey = item.imageKey,
+                            size = ThumbSize.row,
+                            exerciseId = item.id,
+                        )
+                        Text(
+                            WalkInLineup.shortName(item.name),
+                            style = InstrumentType.caption,
+                            color = TextSecondary,
+                            maxLines = 2,
+                        )
+                    }
+                }
+                repeat(3 - rowItems.size) {
+                    Column(modifier = Modifier.weight(1f)) {}
+                }
             }
         }
-        Text(
-            if (slot.complete) Phase1Copy.CHECKIN_DONE else "${slot.doneCount} of ${slot.items.size}",
-            style = InstrumentType.caption,
-            color = if (slot.complete) Volt else TextSecondary,
-        )
     }
 }
 

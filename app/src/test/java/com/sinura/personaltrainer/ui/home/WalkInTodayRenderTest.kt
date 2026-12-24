@@ -59,6 +59,8 @@ class WalkInTodayRenderTest {
         compose.onNodeWithTag(WalkInTags.HERO).assertIsDisplayed()
         compose.onNodeWithTag(WalkInTags.STRIP).assertIsDisplayed()
         compose.onNodeWithText("Kinobody A").assertIsDisplayed()
+        compose.onNodeWithText("Today's workout").assertIsDisplayed()
+        compose.onNodeWithText("Start Kinobody A").assertIsDisplayed()
         compose.onNodeWithTag(WalkInTags.START).assertIsDisplayed().performClick()
         compose.onNodeWithTag(WalkInTags.gymPill(GymDisplay.HOME_ID)).performClick()
         assertEquals(1, started)

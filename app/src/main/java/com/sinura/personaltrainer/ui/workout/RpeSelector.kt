@@ -85,7 +85,7 @@ internal fun RpeSelector(
             // and small phones read "Effort"; Clear keeps its width and its one line.
             val fullHeading = remember(maxWidth, density, measurer) {
                 with(density) {
-                    val heading = measurer.measure(RpeCopy.LABEL.uppercase(), style = InstrumentType.kicker, softWrap = false).size.width
+                    val heading = measurer.measure(RpeCopy.LABEL, style = InstrumentType.kicker, softWrap = false).size.width
                     val clearPadding = ButtonDefaults.TextButtonContentPadding.let {
                         it.calculateLeftPadding(LayoutDirection.Ltr) + it.calculateRightPadding(LayoutDirection.Ltr)
                     }

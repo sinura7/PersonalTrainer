@@ -5,6 +5,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -25,6 +26,7 @@ import com.sinura.personaltrainer.domain.WeekBoardCell
 import com.sinura.personaltrainer.domain.Weekday
 import com.sinura.personaltrainer.testutil.awaitFirst
 import com.sinura.personaltrainer.ui.theme.PersonalTrainerTheme
+import com.sinura.personaltrainer.ui.units.DateCopy
 import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -96,6 +98,17 @@ class PlanWeekRowsRenderTest {
 
     private fun spoken(): String = compose.onNodeWithTag(PlanTags.dayHeader(day))
         .fetchSemanticsNode().config.getOrElse(SemanticsProperties.ContentDescription) { emptyList() }.joinToString()
+
+    @Test
+    fun dayHeaderPrintsTheDayNumberOnce() {
+        show(cell(DayFill.EMPTY, 0), onAdd = null)
+        val date = LocalDate.ofEpochDay(day)
+        val once = DateCopy.weekdayDay(date)
+        compose.onNodeWithText(once, useUnmergedTree = true).assertExists()
+        val doubled = DateCopy.weekdayShort(date) + " " + date.dayOfMonth
+        compose.onNodeWithText(doubled, useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithText(DateCopy.weekdayShort(date), useUnmergedTree = true).assertDoesNotExist()
+    }
 
     @Test
     fun suggestedRestDaySpeaksItsStatus() {

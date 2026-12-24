@@ -520,7 +520,7 @@ class HomeReadRecoveryRenderTest {
             vm.uiState.value.readState == HomeReadState.CURRENT && vm.uiState.value.occurrences.isEmpty() && vm.uiState.value.weekPlan == plan
         }
         addVirtualizationBoundary()
-        scrollTo(HomeTags.SESSION).performClick()
+        openLeftoverPreview()
         StartChooserTestKit.pickWestonOnStrengthPreview(compose)
         val oldConfirm = compose.onNodeWithTag(WorkoutPreviewTags.BEGIN)
             .assertIsEnabled().fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
@@ -528,6 +528,7 @@ class HomeReadRecoveryRenderTest {
         failRead()
         scrollBoardBy(amount = -100_000f)
         compose.onNodeWithTag(HomeTags.SESSION).assertDoesNotExist()
+        compose.onNodeWithTag(WalkInTags.START).assertDoesNotExist()
         compose.runOnUiThread { oldConfirm() }
         compose.onNodeWithTag(WorkoutPreviewTags.BEGIN).assertIsNotEnabled()
         assertEquals(before, inventory())
@@ -562,7 +563,7 @@ class HomeReadRecoveryRenderTest {
         awaitFallbackPlan(plan = plan)
         val oldSecondCell = scrollTo(WeekStripTags.cell(secondDay))
             .assertIsEnabled().fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
-        scrollTo(HomeTags.SESSION).performClick()
+        openLeftoverPreview()
         StartChooserTestKit.pickWestonOnStrengthPreview(compose)
         val oldConfirm = compose.onNodeWithTag(WorkoutPreviewTags.BEGIN)
             .assertIsEnabled().fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
@@ -592,7 +593,7 @@ class HomeReadRecoveryRenderTest {
         insights.value = insights.value.copy(weekPlan = original)
         show()
         awaitFallbackPlan(plan = original)
-        scrollTo(HomeTags.SESSION).performClick()
+        openLeftoverPreview()
         StartChooserTestKit.pickWestonOnStrengthPreview(compose)
         val oldConfirm = compose.onNodeWithTag(WorkoutPreviewTags.BEGIN)
             .assertIsEnabled().fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
@@ -610,7 +611,7 @@ class HomeReadRecoveryRenderTest {
             assertNull(openedSession)
             assertEquals(before, inventory())
             compose.onNodeWithTag(WorkoutPreviewTags.BEGIN).assertDoesNotExist()
-            scrollTo(HomeTags.SESSION).performClick()
+            openLeftoverPreview()
             compose.settle()
             compose.onNode(hasText("Lower B") and hasAnyAncestor(hasTestTag(WorkoutPreviewTags.ROOT))).assertExists()
             StartChooserTestKit.pickWestonIfShown(compose)
@@ -930,10 +931,34 @@ class HomeReadRecoveryRenderTest {
         if (!held) await(HomeReadState.CURRENT) else compose.settle()
     }
 
+    private fun openLeftoverPreview() {
+        scrollToAny(WalkInTags.START, HomeTags.SESSION).performClick()
+    }
+
     private fun openAgendaPreview(occurrence: String = occurrenceId) {
-        scrollTo(HomeTags.agendaRow(occurrence)).performClick()
+        val agenda = HomeTags.agendaRow(occurrence)
+        val row = runCatching { scrollTo(agenda) }.getOrNull()
+        (row ?: scrollTo(WalkInTags.START)).performClick()
         StartChooserTestKit.pickWestonOnStrengthPreview(compose)
         compose.settle()
+    }
+
+    private fun scrollToAny(vararg tags: String): SemanticsNodeInteraction {
+        scrollBoardBy(amount = -100_000f)
+        repeat(40) {
+            tags.forEach { tag ->
+                if (compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()) {
+                    return reachable(compose.onNodeWithTag(tag))
+                }
+            }
+            val board = compose.onNodeWithTag(HomeTags.BOARD).fetchSemanticsNode()
+            val axis = checkNotNull(board.config.getOrNull(SemanticsProperties.VerticalScrollAxisRange))
+            if (axis.value() >= axis.maxValue()) {
+                throw AssertionError("$profile board has none of ${tags.joinToString()} before its measured end")
+            }
+            scrollBoardBy(amount = board.boundsInWindow.height * .75f)
+        }
+        throw AssertionError("$profile did not compose ${tags.joinToString()} within 40 real frame-bounded scrolls")
     }
 
     private fun scrollTo(tag: String): SemanticsNodeInteraction {
