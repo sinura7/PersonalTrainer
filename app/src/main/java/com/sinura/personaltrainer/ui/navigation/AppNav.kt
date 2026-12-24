@@ -784,7 +784,6 @@ fun PersonalTrainerNav(
                         onOpenDay = { epochDay, add ->
                             navController.navigate(Route.PlanDay.create(epochDay, add))
                         },
-                        onOpenStartSheet = openStartSheet,
                         onBuildWeek = {
                             container.pendingCustomWeek.value = null
                             navController.navigate(Route.CustomWeek.path)

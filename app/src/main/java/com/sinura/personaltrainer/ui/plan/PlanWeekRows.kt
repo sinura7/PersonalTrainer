@@ -62,7 +62,7 @@ internal fun PlanWeekDayRow(
 ) {
     val date = LocalDate.ofEpochDay(cell.epochDay)
     val rest = cell.fill == DayFill.EMPTY && items.isEmpty()
-    val label = DateCopy.weekdayShort(date) + " " + date.dayOfMonth
+    val label = DateCopy.weekdayDay(date)
     val suggestedRest = rest && proposal?.isRest == true
     val status = when {
         !rest -> WeekBoard.status(cell)

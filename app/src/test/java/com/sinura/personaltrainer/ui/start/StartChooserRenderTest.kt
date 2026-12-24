@@ -106,7 +106,7 @@ class StartChooserRenderTest {
     fun sameChooserFromEveryTab() {
         val nav = ownedSource("ui/navigation/AppNav.kt")
         assertEquals("one chooser call site", 1, Regex("""\bStartChooser\(""").findAll(nav).count())
-        assertEquals("all four tabs share the opener", 4, Regex("""onOpenStartSheet = openStartSheet""").findAll(nav).count())
+        assertEquals("Home, Body and History share the opener", 3, Regex("""onOpenStartSheet = openStartSheet""").findAll(nav).count())
         val opener = nav.substringAfter("val openStartSheet = {").substringBefore("}")
         assertTrue("the opener asks the shared gate first, was $opener", "startGate.canEditStartChoice()" in opener && "startGate.dismissStart()" in opener)
         assertTrue("the chooser starts through the shared gate", "gate = startGate" in nav)
