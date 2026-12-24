@@ -19,6 +19,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -41,13 +42,14 @@ import com.sinura.personaltrainer.ui.components.GymSectionHeader
 import com.sinura.personaltrainer.ui.components.HairlineDivider
 import com.sinura.personaltrainer.ui.components.QuietButton
 import com.sinura.personaltrainer.ui.theme.InstrumentType
-import com.sinura.personaltrainer.ui.theme.heatColor
 import com.sinura.personaltrainer.ui.components.LineTrend
 import com.sinura.personaltrainer.domain.PersonalRecordKind
 import com.sinura.personaltrainer.domain.PersonalRecords
 import com.sinura.personaltrainer.ui.theme.Metrics
 import com.sinura.personaltrainer.ui.theme.TextPrimary
 import com.sinura.personaltrainer.ui.theme.TextSecondary
+import com.sinura.personaltrainer.ui.theme.TextTertiary
+import com.sinura.personaltrainer.ui.theme.Volt
 import com.sinura.personaltrainer.ui.units.DateCopy
 import com.sinura.personaltrainer.ui.units.LocalClockFormat
 import java.time.DayOfWeek
@@ -218,7 +220,12 @@ internal fun BodyweightTrendCard(
                         stringResource(R.string.body_bodyweight_change, sign + shown(kotlin.math.abs(delta)), unit.suffix, DateCopy.civilDate(first.epochDay)),
                         style = InstrumentType.caption, color = TextSecondary,
                     )
-                    LineTrend(values = recent.map { WeightConverter.toDisplayValue(it.kg, unit) }, height = Metrics.space8)
+                    LineTrend(
+                        values = recent.map { WeightConverter.toDisplayValue(it.kg, unit) },
+                        height = Metrics.space8 + Metrics.space7,
+                        startLabel = DateCopy.civilDate(first.epochDay),
+                        endLabel = DateCopy.civilDate(latest.epochDay),
+                    )
                 }
             }
         }
@@ -297,6 +304,11 @@ internal fun WeeklyVolumeCard(
 ) {
     Column(modifier.fillMaxWidth().testTag(BodyTrendTags.VOLUME), verticalArrangement = Arrangement.spacedBy(Metrics.space2)) {
         GymSectionHeader(stringResource(R.string.body_trend_volume))
+        Text(
+            "Last 8 weeks · this week on the right",
+            style = InstrumentType.caption,
+            color = TextTertiary,
+        )
         GroupedList {
             if (!readState(BodyTrendTags.VOLUME, read, onRetry)) return@GroupedList
             if (weeks.isEmpty()) {
@@ -315,7 +327,7 @@ internal fun WeeklyVolumeCard(
                     horizontalArrangement = Arrangement.spacedBy(Metrics.space2),
                 ) {
                     Text(row.muscle.displayName, style = InstrumentType.body, color = TextPrimary, modifier = Modifier.weight(1f))
-                    HeatBars(row.sets, peak)
+                    WeeklySetBars(row.sets, peak)
                     Text(row.thisWeek.toString(), style = InstrumentType.bodyStrong, color = TextPrimary)
                 }
             }
@@ -357,13 +369,35 @@ internal fun WeeklyVolumeCard(
     }
 }
 
-/** Weekly bars in the muscle heat colours, newest on the right. The numbers carry the meaning. */
+/** Weekly utility bars, newest on the right. Empty weeks stay empty; this week is brighter. */
 @Composable
-private fun HeatBars(sets: List<Int>, peak: Int) {
-    Row(Modifier.height(Metrics.space6), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(Metrics.space1)) {
-        sets.forEach { v ->
-            val frac = v.toFloat() / peak
-            Box(Modifier.width(Metrics.space2).height(Metrics.space6 * (frac * 0.85f + 0.15f)).background(heatColor(frac)))
+private fun WeeklySetBars(sets: List<Int>, peak: Int) {
+    Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(Metrics.space1)) {
+        Row(
+            Modifier.height(Metrics.space6),
+            verticalAlignment = Alignment.Bottom,
+            horizontalArrangement = Arrangement.spacedBy(Metrics.space1),
+        ) {
+            sets.forEachIndexed { index, value ->
+                val frac = if (peak > 0) value.toFloat() / peak else 0f
+                val current = index == sets.lastIndex
+                Box(
+                    Modifier
+                        .width(Metrics.space2)
+                        .height(if (value > 0) Metrics.space6 * frac.coerceAtLeast(0.08f) else Metrics.hairline)
+                        .background(
+                            when {
+                                value <= 0 -> Color.Transparent
+                                current -> Volt
+                                else -> TextTertiary
+                            },
+                        ),
+                )
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(Metrics.space2)) {
+            Text("0", style = InstrumentType.caption, color = TextTertiary)
+            Text(peak.toString(), style = InstrumentType.caption, color = TextTertiary)
         }
     }
 }

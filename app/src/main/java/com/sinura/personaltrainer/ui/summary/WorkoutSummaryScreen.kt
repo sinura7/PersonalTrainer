@@ -458,7 +458,11 @@ private fun SummaryHeading(summary: WorkoutSummary) {
         DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(summary.performedAtMs))
     }
     Column(verticalArrangement = Arrangement.spacedBy(Metrics.space1)) {
-        Kicker(stringResource(R.string.summary_kicker))
+        Text(
+            stringResource(R.string.summary_kicker),
+            style = InstrumentType.caption,
+            color = TextTertiary,
+        )
         Text(summary.title, style = InstrumentType.display, color = TextPrimary)
         Row(horizontalArrangement = Arrangement.spacedBy(Metrics.space2)) {
             Text(dateLabel, style = InstrumentType.caption, color = TextTertiary)
@@ -513,49 +517,74 @@ private fun SummaryFacts(summary: WorkoutSummary, unit: WeightUnit) {
     val prLabel = summary.recordCount.toString()
     FlowRow(
         modifier = Modifier.fillMaxWidth().testTag(SummaryTags.FACTS),
-        horizontalArrangement = Arrangement.spacedBy(Metrics.space3),
-        verticalArrangement = Arrangement.spacedBy(Metrics.space3),
-        maxItemsInEachRow = 3,
+        horizontalArrangement = Arrangement.spacedBy(Metrics.space4),
+        verticalArrangement = Arrangement.spacedBy(Metrics.space2),
     ) {
-        StatTile(
+        SummaryFact(
             label = stringResource(R.string.summary_sets),
             value = summary.workingSets.toString(),
-            modifier = Modifier.testTag(SummaryTags.WORKING_SETS),
+            tag = SummaryTags.WORKING_SETS,
         )
         if (summary.volumeKg > 0.0) {
-            StatTile(
+            SummaryFact(
                 label = stringResource(R.string.summary_volume),
                 value = volumeWhole,
                 unit = unit.suffix,
-                modifier = Modifier.testTag(SummaryTags.HEADLINE),
+                tag = SummaryTags.HEADLINE,
             )
         }
         if (summary.bodyweightReps > 0) {
-            StatTile(
+            SummaryFact(
                 label = stringResource(R.string.summary_bodyweight_reps),
                 value = summary.bodyweightReps.toString(),
-                modifier = Modifier.testTag(SummaryTags.BODYWEIGHT_REPS),
-                spokenOverride = "Bodyweight reps ${summary.bodyweightReps}",
+                tag = SummaryTags.BODYWEIGHT_REPS,
+                spoken = "Bodyweight reps ${summary.bodyweightReps}",
             )
         }
-        StatTile(
+        SummaryFact(
             label = stringResource(
                 if (summary.recordCount == 1) R.string.summary_prs else R.string.summary_prs_plural,
             ),
             value = prLabel,
+            tag = SummaryTags.PR_COUNT,
             valueColor = if (summary.recordCount > 0) PrGold else TextPrimary,
-            modifier = Modifier.testTag(SummaryTags.PR_COUNT),
         )
     }
 }
 
 @Composable
-private fun SummaryFact(label: String, value: String, tag: String, spoken: String = "$label $value") {
+private fun SummaryFact(
+    label: String,
+    value: String,
+    tag: String,
+    unit: String? = null,
+    spoken: String? = null,
+    valueColor: Color = TextPrimary,
+) {
+    val description = spoken ?: buildString {
+        append(label)
+        append(", ")
+        append(value)
+        if (!unit.isNullOrBlank()) {
+            append(' ')
+            append(unit)
+        }
+    }
     Column(
-        modifier = Modifier.testTag(tag).semantics(mergeDescendants = true) { contentDescription = spoken },
+        modifier = Modifier.testTag(tag).semantics(mergeDescendants = true) { contentDescription = description },
         verticalArrangement = Arrangement.spacedBy(Metrics.space1),
     ) {
-        Text(value, style = InstrumentType.numeralMd, color = TextPrimary)
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text(value, style = InstrumentType.numeralMd, color = valueColor)
+            if (!unit.isNullOrBlank()) {
+                Text(
+                    unit,
+                    modifier = Modifier.padding(start = Metrics.space1),
+                    style = InstrumentType.unit,
+                    color = TextSecondary,
+                )
+            }
+        }
         Text(label, style = InstrumentType.caption, color = TextTertiary)
     }
 }

@@ -66,6 +66,34 @@ class SessionGymEditTest {
     }
 
     @Test
+    fun savedWestonSessionDoesNotResolveAsUnassigned() = runBlocking {
+        val fixture = seedTestWorkout(
+            deps = deps,
+            loggedSets = listOf(TestSetInput(100.0, 5)),
+            finish = true,
+            gymId = TestGymIds.WESTON,
+        )
+        val stored = checkNotNull(deps.workoutRepository.getSession(fixture.session.id))
+        assertEquals(TestGymIds.WESTON, stored.gymId)
+        val gyms = deps.gymRepository.observeGyms().awaitFirst { it.isNotEmpty() }
+        val gym = resolvedSessionGym(stored.gymId, gyms)
+        assertEquals("Anytime Fitness Weston", gym?.name)
+        assertEquals(
+            "Anytime Fitness Weston",
+            sessionGymDisplayName(stored.gymId, gym, "Unassigned"),
+        )
+        assertEquals(
+            "Unassigned",
+            sessionGymDisplayName(null, null, "Unassigned"),
+        )
+        // A catalog miss is not Unassigned: the session still names a gym id.
+        assertEquals(
+            TestGymIds.WESTON,
+            sessionGymDisplayName(TestGymIds.WESTON, gym = null, unassignedLabel = "Unassigned"),
+        )
+    }
+
+    @Test
     fun commitPendingGymMovesFinishedSessionToUnassigned() = runBlocking {
         val fixture = seedTestWorkout(
             deps = deps,

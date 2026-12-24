@@ -109,6 +109,10 @@ class PlanProgramLayoutRenderTest {
         showPlan()
         compose.waitUntil(20_000) { viewModel?.uiState?.value?.activeProgramWeekLine != null }
         compose.onNodeWithTag(PlanTags.CONTENT)
+            .performScrollToNode(hasTestTag(PlanTags.PROGRAM_WEEK_STRIP))
+        compose.onNodeWithTag(PlanTags.PROGRAM_WEEK_STRIP).assertIsDisplayed()
+        compose.onNodeWithTag(PlanTags.programWeekSegment(1)).assertIsDisplayed()
+        compose.onNodeWithTag(PlanTags.CONTENT)
             .performScrollToNode(hasTestTag(PlanTags.day(startMonday.toEpochDay())))
         compose.onNodeWithText("Kinobody A").assertIsDisplayed()
         assertTrue(compose.onAllNodesWithText(ProgramCopy.ZONE2).fetchSemanticsNodes().isNotEmpty())

@@ -3,6 +3,7 @@ package com.sinura.personaltrainer.ui.routines
 import android.app.Application
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -98,6 +99,7 @@ class RoutinesScreenRenderTest {
         compose.settle()
         compose.onNodeWithTag(PlanTags.routine(a)).assertIsDisplayed()
         compose.onNodeWithTag(PlanTags.routine(b)).assertIsDisplayed()
+        assertTrue(compose.onAllNodesWithText("0 lifts").fetchSemanticsNodes().size == 2)
         compose.onNodeWithTag(RoutinesTags.NEW_ROUTINE).assertIsDisplayed()
         compose.onNodeWithTag(RoutinesTags.BACK).performClick()
         assertEquals(1, backs)

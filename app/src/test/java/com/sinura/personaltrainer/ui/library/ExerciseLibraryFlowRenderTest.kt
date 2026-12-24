@@ -164,7 +164,7 @@ class ExerciseLibraryFlowRenderTest {
             !vm.uiState.value.isLoading && vm.uiState.value.visibleExercises.map { it.id } == listOf(custom.id)
         }
         words(longName)
-        words(LoadTypeCopy.libraryTag(custom).uppercase())
+        words(LoadTypeCopy.libraryTag(custom))
         assertEquals(Role.Button, compose.onNodeWithTag(LibraryTags.lift(custom.id))
             .fetchSemanticsNode().config[SemanticsProperties.Role])
         capture("filtered-preview")

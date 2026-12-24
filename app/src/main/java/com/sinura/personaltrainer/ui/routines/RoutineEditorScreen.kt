@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -30,6 +31,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
@@ -60,7 +62,6 @@ import com.sinura.personaltrainer.ui.components.FieldComplaint
 import com.sinura.personaltrainer.ui.components.GymErrorBanner
 import com.sinura.personaltrainer.ui.components.HairlineDivider
 import com.sinura.personaltrainer.ui.components.InstrumentRow
-import com.sinura.personaltrainer.ui.components.Kicker
 import com.sinura.personaltrainer.ui.components.PinnedDock
 import com.sinura.personaltrainer.ui.components.PrimaryGymButton
 import com.sinura.personaltrainer.ui.components.ScreenHeader
@@ -68,6 +69,7 @@ import com.sinura.personaltrainer.ui.components.SecondaryGymButton
 import com.sinura.personaltrainer.ui.theme.InstrumentType
 import com.sinura.personaltrainer.ui.theme.Metrics
 import com.sinura.personaltrainer.ui.theme.TextPrimary
+import com.sinura.personaltrainer.ui.theme.TextSecondary
 import com.sinura.personaltrainer.ui.theme.TextTertiary
 import com.sinura.personaltrainer.ui.theme.Volt
 
@@ -202,7 +204,7 @@ fun RoutineEditorScreen(
                 top = Metrics.space2,
                 bottom = Metrics.space7,
             ),
-            verticalArrangement = Arrangement.spacedBy(Metrics.space1),
+            verticalArrangement = Arrangement.spacedBy(Metrics.space2),
         ) {
             item(key = "name") {
                 RoutineTitleField(name = state.name, onNameChange = viewModel::onNameChange)
@@ -299,10 +301,24 @@ fun RoutineEditorScreen(
                 }
             } else {
                 item(key = "lifts-label") {
-                    Kicker(
-                        SessionOrderCopy.sectionLabel(exercises.size),
-                        modifier = Modifier.padding(top = Metrics.space4, bottom = Metrics.space1),
-                    )
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = Metrics.space4, bottom = Metrics.space1),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            "Session",
+                            modifier = Modifier.weight(1f),
+                            style = InstrumentType.caption,
+                            color = TextSecondary,
+                        )
+                        Text(
+                            liftCountLabel(exercises.size),
+                            style = InstrumentType.caption,
+                            color = TextTertiary,
+                        )
+                    }
                 }
                 item(key = "lifts-strip") {
                     val targetExerciseId = exercises.firstOrNull { it.id == expandedLiftId }?.exercise?.id
@@ -540,7 +556,7 @@ internal fun RoutineEditorHeader(onBack: () -> Unit) {
         subtitleModifier = Modifier.testTag(RoutineEditorTags.SCOPE),
         onBack = onBack,
         backTag = RoutineEditorTags.BACK,
-        kickerTitle = true,
+        kickerTitle = false,
     )
 }
 
@@ -575,7 +591,7 @@ private fun PasteWorkoutBlock(
         modifier = Modifier.padding(top = Metrics.space4),
         verticalArrangement = Arrangement.spacedBy(Metrics.space2),
     ) {
-        Kicker(WorkoutPasteCopy.FIELD_LABEL)
+        Text(WorkoutPasteCopy.FIELD_LABEL, style = InstrumentType.caption, color = TextSecondary)
         Text(WorkoutPasteCopy.HINT, style = InstrumentType.caption, color = TextTertiary)
         OutlinedTextField(
             value = text,
@@ -606,9 +622,9 @@ private fun UnmatchedPasteBlock(
         modifier = Modifier
             .padding(top = Metrics.space4)
             .testTag(RoutineEditorTags.UNMATCHED),
-        verticalArrangement = Arrangement.spacedBy(Metrics.space1),
+        verticalArrangement = Arrangement.spacedBy(Metrics.space2),
     ) {
-        Kicker(WorkoutPasteCopy.UNMATCHED)
+        Text(WorkoutPasteCopy.UNMATCHED, style = InstrumentType.caption, color = TextSecondary)
         Text(WorkoutPasteCopy.UNMATCHED_BODY, style = InstrumentType.caption, color = TextTertiary)
         items.forEach { item ->
             InstrumentRow(

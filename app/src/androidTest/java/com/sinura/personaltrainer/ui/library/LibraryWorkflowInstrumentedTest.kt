@@ -370,7 +370,8 @@ class LibraryWorkflowInstrumentedTest {
         checkNotNull(checkpoint.checkpoint.draft)
     }
     private fun openMixedComposer() {
-        tap(PlanTags.START_SHEET)
+        tap("navigation-home")
+        tap("home-start")
         tap(com.sinura.personaltrainer.ui.start.StartTags.LOG_MIXED)
         awaitTag("composer-title")
         compose.waitUntil(30_000) { compose.onAllNodes(hasTestTag("composer-title") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
@@ -395,7 +396,7 @@ class LibraryWorkflowInstrumentedTest {
         capture("activity-picker-query-before-close")
         InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
         compose.waitUntil(30_000) { compose.onAllNodesWithTag("picker-search").fetchSemanticsNodes().isEmpty() }
-        tap(ComposerTags.CANCEL); awaitTag(PlanTags.START_SHEET)
+        tap(ComposerTags.CANCEL); awaitTag("home-start")
         assertInventory()
         openMixedComposer()
         compose.onNodeWithTag("composer-title").assertTextContains("  Synthetic P10 mixed draft  ")

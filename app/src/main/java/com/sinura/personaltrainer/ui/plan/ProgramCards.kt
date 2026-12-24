@@ -1,10 +1,13 @@
 package com.sinura.personaltrainer.ui.plan
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -13,19 +16,38 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import com.sinura.personaltrainer.domain.GymSubstitution
 import com.sinura.personaltrainer.domain.ProgramCopy
 import com.sinura.personaltrainer.domain.ProgramMissedWork
 import com.sinura.personaltrainer.ui.components.GymCard
-import com.sinura.personaltrainer.ui.components.Kicker
 import com.sinura.personaltrainer.ui.components.PrimaryGymButton
 import com.sinura.personaltrainer.ui.components.SecondaryGymButton
+import com.sinura.personaltrainer.ui.theme.Hairline
 import com.sinura.personaltrainer.ui.theme.InstrumentType
 import com.sinura.personaltrainer.ui.theme.Metrics
 import com.sinura.personaltrainer.ui.theme.Radius
 import com.sinura.personaltrainer.ui.theme.Surface3
 import com.sinura.personaltrainer.ui.theme.TextPrimary
 import com.sinura.personaltrainer.ui.theme.TextSecondary
+import com.sinura.personaltrainer.ui.theme.Volt
+import com.sinura.personaltrainer.ui.theme.VoltDim
+
+private val WEEK_OF_TWELVE = Regex("""Week (\d+) of 12""")
+
+internal fun programWeekNumber(weekLine: String): Int? =
+    WEEK_OF_TWELVE.find(weekLine)?.groupValues?.get(1)?.toIntOrNull()?.coerceIn(1, 12)
+
+@Composable
+private fun PlanSectionLabel(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text,
+        modifier = modifier,
+        style = InstrumentType.caption,
+        color = TextSecondary,
+    )
+}
 
 @Composable
 internal fun ProgramReviewCard(
@@ -39,7 +61,7 @@ internal fun ProgramReviewCard(
 ) {
     GymCard {
         Column(verticalArrangement = Arrangement.spacedBy(Metrics.space2)) {
-            Kicker(ProgramCopy.NEW_FROM_CHAT)
+            PlanSectionLabel(ProgramCopy.NEW_FROM_CHAT)
             Text(programName, style = InstrumentType.title, color = TextPrimary)
             Text(
                 ProgramCopy.ACTIVE_STAYS,
@@ -100,10 +122,14 @@ internal fun ProgramWeekCard(
     gymName: String?,
     onBuild: (() -> Unit)?,
 ) {
+    val week = programWeekNumber(weekLine)
     GymCard {
         Column(verticalArrangement = Arrangement.spacedBy(Metrics.space2)) {
-            Kicker("Program")
+            PlanSectionLabel("Program")
             Text(weekLine, style = InstrumentType.body, color = TextPrimary)
+            if (week != null) {
+                ProgramWeekStrip(currentWeek = week)
+            }
             gymName?.let {
                 Text(it, style = InstrumentType.caption, color = TextSecondary)
             }
@@ -119,6 +145,44 @@ internal fun ProgramWeekCard(
 }
 
 @Composable
+internal fun ProgramWeekStrip(currentWeek: Int) {
+    val week = currentWeek.coerceIn(1, 12)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag(PlanTags.PROGRAM_WEEK_STRIP)
+            .semantics { contentDescription = "Week $week of 12" },
+        horizontalArrangement = Arrangement.spacedBy(Metrics.space1),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        repeat(12) { index ->
+            val segmentWeek = index + 1
+            val shape = RoundedCornerShape(Radius.xs)
+            val fill = when {
+                segmentWeek < week -> VoltDim
+                segmentWeek == week -> Volt
+                else -> Surface3
+            }
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(Metrics.space1)
+                    .clip(shape)
+                    .background(fill)
+                    .then(
+                        if (segmentWeek > week) {
+                            Modifier.border(Metrics.hairline, Hairline, shape)
+                        } else {
+                            Modifier
+                        },
+                    )
+                    .testTag(PlanTags.programWeekSegment(segmentWeek)),
+            )
+        }
+    }
+}
+
+@Composable
 internal fun ProgramMissedCard(
     overdueCount: Int,
     warning: String?,
@@ -129,7 +193,7 @@ internal fun ProgramMissedCard(
 ) {
     GymCard {
         Column(verticalArrangement = Arrangement.spacedBy(Metrics.space2)) {
-            Kicker("Missed program day")
+            PlanSectionLabel("Missed program day")
             Text(
                 if (overdueCount == 1) {
                     "One planned program session was not done."

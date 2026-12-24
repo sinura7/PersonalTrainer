@@ -41,9 +41,9 @@ internal object PlanWeekState {
 
 /** Loading: the header stays, rows are skeletons. */
 @Composable
-internal fun PlanWeekLoading(onOpenRoutines: () -> Unit, onOpenStartSheet: () -> Unit) {
+internal fun PlanWeekLoading(onOpenRoutines: () -> Unit) {
     Column(modifier = Modifier.testTag(PlanWeekTags.LOADING)) {
-        PlanHeader(onOpenRoutines = onOpenRoutines, onOpenStartSheet = onOpenStartSheet)
+        PlanHeader(onOpenRoutines = onOpenRoutines)
         ScreenSkeleton(cards = 4)
     }
 }

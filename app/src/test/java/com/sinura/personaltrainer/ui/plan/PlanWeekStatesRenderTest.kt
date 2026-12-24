@@ -35,7 +35,7 @@ class PlanWeekStatesRenderTest {
     @Test
     fun loadingKeepsTheHeaderAndDrawsSkeletonRows() {
         compose.setContent {
-            PersonalTrainerTheme { PlanWeekLoading(onOpenRoutines = {}, onOpenStartSheet = {}) }
+            PersonalTrainerTheme { PlanWeekLoading(onOpenRoutines = {}) }
         }
         compose.onNodeWithTag(PlanWeekTags.LOADING).assertExists()
         compose.onNodeWithTag(PlanTags.TITLE, useUnmergedTree = true).assertExists()

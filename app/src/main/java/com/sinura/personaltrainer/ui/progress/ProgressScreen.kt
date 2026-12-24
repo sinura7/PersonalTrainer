@@ -49,6 +49,7 @@ import com.sinura.personaltrainer.domain.BodyHeatCopy
 import com.sinura.personaltrainer.domain.BodyHeatSnapshot
 import com.sinura.personaltrainer.domain.CanonicalMuscle
 import com.sinura.personaltrainer.domain.Exercise
+import com.sinura.personaltrainer.domain.Gym
 import com.sinura.personaltrainer.domain.GymFilter
 import com.sinura.personaltrainer.domain.HeatWindow
 import com.sinura.personaltrainer.domain.MuscleLoadSummary
@@ -70,7 +71,6 @@ import com.sinura.personaltrainer.ui.components.InstrumentChoiceGroup
 import com.sinura.personaltrainer.ui.components.InstrumentRow
 import com.sinura.personaltrainer.ui.components.Kicker
 import com.sinura.personaltrainer.ui.components.MetricCluster
-import com.sinura.personaltrainer.ui.components.ScreenLoading
 import com.sinura.personaltrainer.ui.components.SecondaryGymButton
 import com.sinura.personaltrainer.ui.start.StartSheetOpener
 import com.sinura.personaltrainer.ui.theme.InstrumentType
@@ -80,6 +80,7 @@ import com.sinura.personaltrainer.ui.theme.Pit
 import com.sinura.personaltrainer.ui.theme.Surface3
 import com.sinura.personaltrainer.ui.theme.TextPrimary
 import com.sinura.personaltrainer.ui.theme.TextSecondary
+import com.sinura.personaltrainer.ui.theme.TextTertiary
 import com.sinura.personaltrainer.ui.units.LocalWeightUnit
 
 @Composable
@@ -182,25 +183,27 @@ fun ProgressScreen(
             window = state.window,
             onSelectWindow = viewModel::setWindow,
             onOpenStartSheet = onOpenStartSheet,
-        )
-        GymFilterRow(
             gyms = activeGyms,
-            selected = gymFilter,
-            onSelect = viewModel::setGymFilter,
-            modifier = Modifier.padding(horizontal = Metrics.gutter),
+            gymFilter = gymFilter,
+            onSelectGym = viewModel::setGymFilter,
         )
         if (gymFilter !is GymFilter.All) {
             Text(
                 stringResource(R.string.gym_records_filter_caption),
                 modifier = Modifier.padding(horizontal = Metrics.gutter),
                 style = InstrumentType.caption,
-                color = TextSecondary,
+                color = TextTertiary,
             )
         }
 
         when {
             state.isLoading -> {
-                ScreenLoading()
+                Text(
+                    "Loading the map",
+                    modifier = Modifier.padding(Metrics.gutter).testTag(BodyTags.LOADING),
+                    style = InstrumentType.body,
+                    color = TextSecondary,
+                )
             }
 
             state.error != null -> {
@@ -243,13 +246,6 @@ fun ProgressScreen(
                                 onAction = viewModel::retry,
                             )
                         }
-                    }
-                    item(key = "capability-check") {
-                        InstrumentRow(
-                            title = Phase1Copy.CAPABILITY_ENTRY,
-                            subtitle = "Week 1 baseline and Week 12",
-                            onClick = onOpenCapabilityCheck,
-                        )
                     }
                     item(key = "map") {
                         BodyMapCard(
@@ -343,6 +339,13 @@ fun ProgressScreen(
                             onRetry = viewModel::retryTrends,
                         )
                     }
+                    item(key = "capability-check") {
+                        InstrumentRow(
+                            title = Phase1Copy.CAPABILITY_ENTRY,
+                            subtitle = "Week 1 baseline and Week 12",
+                            onClick = onOpenCapabilityCheck,
+                        )
+                    }
                     if (state.recommendations.isNotEmpty()) {
                         item(key = "recommended-header") {
                             GymSectionHeader(
@@ -409,6 +412,9 @@ internal fun BodyWindowPicker(
     window: HeatWindow,
     onSelectWindow: (HeatWindow) -> Unit,
     onOpenStartSheet: () -> Unit = {},
+    gyms: List<Gym> = emptyList(),
+    gymFilter: GymFilter = GymFilter.All,
+    onSelectGym: (GymFilter) -> Unit = {},
 ) {
     Column(
         modifier = Modifier
@@ -417,9 +423,9 @@ internal fun BodyWindowPicker(
                 start = Metrics.gutter,
                 end = Metrics.gutter,
                 top = Metrics.space2,
-                bottom = Metrics.space2,
+                bottom = Metrics.space1,
             ),
-        verticalArrangement = Arrangement.spacedBy(Metrics.space2),
+        verticalArrangement = Arrangement.spacedBy(Metrics.space1),
     ) {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
@@ -447,6 +453,13 @@ internal fun BodyWindowPicker(
                     modifier = Modifier.testTag(BodyTags.window(entry)),
                 )
             }
+        }
+        if (gyms.isNotEmpty()) {
+            GymFilterRow(
+                gyms = gyms,
+                selected = gymFilter,
+                onSelect = onSelectGym,
+            )
         }
     }
 }

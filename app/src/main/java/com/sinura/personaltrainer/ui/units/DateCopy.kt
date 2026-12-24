@@ -34,6 +34,8 @@ object DateCopy {
         DateTimeFormatter.ofPattern("EEEE d MMMM yyyy", LOCALE)
     private val WEEKDAY_SHORT: DateTimeFormatter =
         DateTimeFormatter.ofPattern("EEE d MMM yyyy", LOCALE)
+    private val WEEKDAY_DAY: DateTimeFormatter =
+        DateTimeFormatter.ofPattern("EEE d", LOCALE)
     private val DAY_MONTH_YEAR: DateTimeFormatter =
         DateTimeFormatter.ofPattern("d MMM yyyy", LOCALE)
     private val CIVIL_DATE: DateTimeFormatter =
@@ -61,6 +63,9 @@ object DateCopy {
     fun weekdayFullDate(day: LocalDate): String = WEEKDAY_FULL_DATE.format(day)
 
     fun weekdayShort(day: LocalDate): String = WEEKDAY_SHORT.format(day)
+
+    /** Plan week rows: weekday plus day of month, once. [weekdayShort] already carries the day. */
+    fun weekdayDay(day: LocalDate): String = WEEKDAY_DAY.format(day)
 
     /** Uses the available attributed date, without inventing a captured clock time. */
     fun civilDate(epochDay: Long): String = CIVIL_DATE.format(LocalDate.ofEpochDay(epochDay))
