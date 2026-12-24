@@ -305,7 +305,7 @@ class SessionDetailRestoredGraphRenderTest {
         assertEquals("the actual Detail uses the resource font scale", font, actualContent.layoutInfo.density.fontScale, .001f)
         assertEquals("the actual Detail uses the resource layout direction", layoutDirection, actualContent.layoutInfo.layoutDirection)
         host.readable(host.words("270"), "270")
-        host.readable(host.words("WORKING VOLUME"), "WORKING VOLUME")
+        host.readable(host.words("Working volume"), "Working volume")
         host.capture("restored-detail-receipt-before-row-inspection")
 
         // Both distinct prescriptions have to remain readable. Keeping a unique key while

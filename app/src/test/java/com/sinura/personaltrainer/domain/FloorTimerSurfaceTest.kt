@@ -34,7 +34,7 @@ class FloorTimerSurfaceTest {
     @Test
     fun instrumentStatePrefersHoldThenStopwatchThenRestThenPlanned() {
         assertEquals(
-            "HOLD 0:12",
+            "Hold 0:12",
             FloorTimerSurface.instrumentState(
                 holdRunning = true,
                 holdElapsedSeconds = 12,
@@ -78,7 +78,7 @@ class FloorTimerSurfaceTest {
             ),
         )
         assertEquals(
-            "HOLD 0:30",
+            "Hold 0:30",
             FloorTimerSurface.holdBarClock(
                 remainingSeconds = 30,
                 targetReached = false,

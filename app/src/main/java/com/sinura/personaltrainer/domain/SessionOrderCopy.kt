@@ -19,6 +19,7 @@ object SessionOrderCopy {
     const val EMPTY_PREVIEW = "No lifts yet"
     const val READY = "Ready"
     const val FREE_WORKOUT = "Start a workout"
+    const val START_SOMETHING_ELSE = "Start something else"
     const val START_ROW = "Start"
     const val SAVE_ROUTINE = "Save"
     const val ADD_EXTRA = PlanDayCopy.ADD_EXTRA

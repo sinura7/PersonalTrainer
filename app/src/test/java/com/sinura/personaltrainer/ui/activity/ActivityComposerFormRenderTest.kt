@@ -102,7 +102,7 @@ class ActivityComposerFormRenderTest {
                 }
             }
         }
-        compose.onNodeWithText(ComposerCopy.DRAFT_NOT_SAVED.uppercase()).assertIsDisplayed()
+        compose.onNodeWithText(ComposerCopy.DRAFT_NOT_SAVED).assertIsDisplayed()
         compose.onNodeWithTag(ComposerTags.SAVE).assertIsDisplayed()
         assertTrue(vm.uiState.value.canSave)
     }

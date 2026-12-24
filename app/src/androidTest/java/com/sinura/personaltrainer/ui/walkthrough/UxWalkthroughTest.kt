@@ -82,6 +82,8 @@ import com.sinura.personaltrainer.ui.components.NumberEntryTags
 import com.sinura.personaltrainer.ui.history.HistoryTags
 import com.sinura.personaltrainer.ui.home.HomeStartTags
 import com.sinura.personaltrainer.ui.home.HomeTags
+import com.sinura.personaltrainer.ui.home.WalkInTags
+import com.sinura.personaltrainer.ui.workout.WorkoutGuideTags
 import com.sinura.personaltrainer.ui.plan.CardioPickTags
 import com.sinura.personaltrainer.ui.intro.ColdStartIntroTags
 import com.sinura.personaltrainer.ui.onboarding.CATALOG_MISSING_MESSAGE
@@ -531,7 +533,11 @@ class UxWalkthroughTest {
                 compose.onAllNodesWithTag("navigation-home").fetchSemanticsNodes().isNotEmpty()
         }
         awaitHomeReady()
+        harnessWaitUntil(30_000) {
+            compose.onAllNodesWithTag(WalkInTags.HERO).fetchSemanticsNodes().isNotEmpty()
+        }
         shot("onboarding-accepted-home")
+        shot("today-walkin-hero")
     }
 
     private fun flowMainTabs() {
@@ -539,7 +545,7 @@ class UxWalkthroughTest {
         val tabRole = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)
         for (label in listOf("Today", "Plan", "Body", "History", "Settings")) {
             dismissTransientOverlays()
-            compose.onNode(hasText(label.uppercase()) and tabRole).performClick()
+            compose.onNode(hasText(label) and tabRole).performClick()
             when (label) {
                 "Plan" -> awaitPlanTabReadyForCapture()
                 else -> {
@@ -605,6 +611,17 @@ class UxWalkthroughTest {
         compose.onNodeWithTag(WorkoutTestTags.CONTENT)
             .performScrollToNode(hasTestTag(WorkoutTestTags.liftCard(primaryLift.id)))
         shot("strength-live-entry")
+        compose.onNodeWithTag(WorkoutTestTags.CONTENT)
+            .performScrollToNode(hasTestTag(WorkoutGuideTags.TOGGLE))
+        compose.onNodeWithTag(WorkoutGuideTags.TOGGLE).performClick()
+        harnessWaitUntil(15_000) {
+            compose.onAllNodesWithTag(WorkoutGuideTags.DRAWER).fetchSemanticsNodes().isNotEmpty()
+        }
+        shot("workout-guide-sheet")
+        compose.onNodeWithText("Hide workout guide").performClick()
+        harnessWaitUntil(15_000) {
+            compose.onAllNodesWithTag(WorkoutGuideTags.DRAWER).fetchSemanticsNodes().isEmpty()
+        }
         repeat(3) { index ->
             logWorkingSet(weightKg = 60.0 + index, reps = 5 + index, rpe = 7 + index)
             awaitSetLoggedRestIdle(setNumber = index + 1, expectPlannedRest = index < 2)
@@ -887,7 +904,8 @@ class UxWalkthroughTest {
         shot("start-gym-chosen")
         compose.onNodeWithTag(StartTags.routine(walkthroughRoutineId)).performScrollTo().performClick()
         harnessWaitUntil(30_000) {
-            compose.onAllNodes(hasTestTag(WorkoutPreviewTags.ROOT)).fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodes(hasTestTag(WorkoutPreviewTags.ROOT)).fetchSemanticsNodes().isNotEmpty() &&
+                compose.onAllNodes(hasTestTag(WorkoutPreviewTags.LIFT)).fetchSemanticsNodes().isNotEmpty()
         }
         shot("preview-weights-weston")
         compose.onNodeWithTag(WorkoutPreviewTags.GYM_CHANGE).performClick()
@@ -898,7 +916,8 @@ class UxWalkthroughTest {
             hasAnyAncestor(hasTestTag("gym-pick-sheet"))
         compose.onNode(majorMacInSheet, useUnmergedTree = true).performScrollTo().performClick()
         harnessWaitUntil(30_000) {
-            compose.onAllNodes(hasTestTag(WorkoutPreviewTags.ROOT)).fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodes(hasTestTag(WorkoutPreviewTags.ROOT)).fetchSemanticsNodes().isNotEmpty() &&
+                compose.onAllNodes(hasTestTag(WorkoutPreviewTags.LIFT)).fetchSemanticsNodes().isNotEmpty()
         }
         shot("preview-weights-majormac")
         compose.onNodeWithTag(WorkoutPreviewTags.GYM_CHANGE).performClick()
@@ -1205,7 +1224,7 @@ class UxWalkthroughTest {
 
     private fun awaitSummaryScreenForCapture() {
         harnessWaitUntil(60_000) {
-            compose.onAllNodesWithText("WORKOUT SAVED").fetchSemanticsNodes().isNotEmpty() &&
+            compose.onAllNodesWithText("Workout saved").fetchSemanticsNodes().isNotEmpty() &&
                 compose.onAllNodesWithTag(SummaryTags.CONTENT).fetchSemanticsNodes().isNotEmpty() &&
                 compose.onAllNodesWithTag(SummaryTags.FACTS).fetchSemanticsNodes().isNotEmpty()
         }
@@ -1244,7 +1263,7 @@ class UxWalkthroughTest {
         compose.onNodeWithText("Finish workout?").assertIsDisplayed()
         compose.onNodeWithText("Finish and see summary").performClick()
         harnessWaitUntil(30_000) {
-            compose.onAllNodesWithText("WORKOUT SAVED").fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithText("Workout saved").fetchSemanticsNodes().isNotEmpty()
         }
     }
 
@@ -1320,7 +1339,7 @@ class UxWalkthroughTest {
             "settings" -> "Settings"
             else -> error("Unknown tab $path")
         }
-        val tab = hasText(label.uppercase()) and tabRole
+        val tab = hasText(label) and tabRole
         harnessWaitUntil(tabWaitTimeoutMs) {
             compose.onAllNodes(tab).fetchSemanticsNodes().isNotEmpty()
         }

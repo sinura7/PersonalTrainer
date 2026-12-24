@@ -140,7 +140,7 @@ class FrontendShellInstrumentedTest(
             assertTrue("navigation width floor: ${tab.label}", box.width / density >= 47.9f)
             assertTrue("navigation height floor: ${tab.label}", box.height / density >= 47.9f)
             val layouts = mutableListOf<TextLayoutResult>()
-            compose.onNodeWithText(tab.label.uppercase(), useUnmergedTree = true)
+            compose.onNodeWithText(tab.label, useUnmergedTree = true)
                 .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
             assertTrue("label layout exists", layouts.isNotEmpty())
             if (layouts.any { it.hasVisualOverflow }) NativeArtifacts.write(

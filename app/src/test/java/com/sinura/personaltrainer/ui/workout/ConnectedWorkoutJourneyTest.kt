@@ -263,7 +263,7 @@ class ConnectedWorkoutJourneyTest {
         assertEquals(FLOOR_LIFT_ID, highlight.exerciseId)
         assertEquals(kg(80.0), checkNotNull(highlight.topSet).weightKg, EPSILON)
         assertEquals(11, checkNotNull(highlight.topSet).reps)
-        compose.onNodeWithText("WORKOUT SAVED").assertIsDisplayed()
+        compose.onNodeWithText("Workout saved").assertIsDisplayed()
         val setLine = SetCopy.setLine(kg(80.0), 11, LoadClass.LOADED, WeightUnit.LBS)
         compose.onAllNodes(hasScrollAction()).onFirst().performScrollToNode(hasText("Top set $setLine"))
         compose.onNodeWithText("Top set $setLine").assertIsDisplayed()

@@ -133,7 +133,7 @@ class RpeSelectorRenderTest {
         showTrack()
         // "RPE" alone was unfamiliar (D12): the heading names effort; since P2a it is needed on
         // a working set, and TalkBack says so.
-        val heading = compose.onNode(hasText("EFFORT"), useUnmergedTree = true)
+        val heading = compose.onNode(hasText("Effort"), useUnmergedTree = true)
             .assertIsDisplayed()
             .assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
         assertEquals(listOf("Effort, needed for a working set"), heading.spokenDescriptions())
@@ -209,7 +209,7 @@ class RpeSelectorRenderTest {
         compose.onAllNodesWithText("Max effort").assertCountEquals(0)
         // In the ends' row, so choosing costs no height on every set; the heading stays put.
         assertEquals(height, compose.onNodeWithTag(HOST).getBoundsInRoot().height)
-        compose.onNode(hasText("EFFORT"), useUnmergedTree = true).assertIsDisplayed()
+        compose.onNode(hasText("Effort"), useUnmergedTree = true).assertIsDisplayed()
         // The chosen chip already says this aloud; the line is not a second stop for TalkBack.
         meaning.assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.HideFromAccessibility))
         rpe = 10
@@ -237,7 +237,7 @@ class RpeSelectorRenderTest {
     }
 
     /**
-     * The heading reads "EFFORT" at every size (spoken "Effort, needed for a working set")
+     * The heading reads "Effort" at every size (spoken "Effort, needed for a working set")
      * whether or not a value is chosen: choosing
      * then leaves Clear a whole 48 dp button on one line, and the track does not grow. With the
      * long heading Clear was squeezed to 25 dp across five lines at font 2.0.
@@ -245,11 +245,11 @@ class RpeSelectorRenderTest {
     private fun assertChoosingAtLargeText(fontScale: Float) {
         showTrack(fontScale = fontScale)
         val height = compose.onNodeWithTag(HOST).getBoundsInRoot().height
-        val heading = compose.onNode(hasText("EFFORT"), useUnmergedTree = true).assertIsDisplayed()
+        val heading = compose.onNode(hasText("Effort"), useUnmergedTree = true).assertIsDisplayed()
         assertEquals(listOf("Effort, needed for a working set"), heading.spokenDescriptions())
         rpe = 8
         compose.waitForIdle()
-        compose.onNode(hasText("EFFORT"), useUnmergedTree = true).assertIsDisplayed()
+        compose.onNode(hasText("Effort"), useUnmergedTree = true).assertIsDisplayed()
         compose.onNodeWithTag(WorkoutTestTags.RPE_CLEAR)
             .assertIsDisplayed()
             .assertWidthIsAtLeast(Metrics.touchMin)

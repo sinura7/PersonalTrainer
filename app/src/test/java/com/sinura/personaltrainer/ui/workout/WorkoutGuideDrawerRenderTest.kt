@@ -48,12 +48,15 @@ class WorkoutGuideDrawerRenderTest {
                 )
             }
         }
-        compose.onNodeWithTag(WorkoutGuideTags.TOGGLE).assertIsDisplayed().performClick()
+        compose.onNodeWithTag(WorkoutGuideTags.TOGGLE).assertIsDisplayed()
+        compose.onNodeWithText("Workout guide").assertIsDisplayed()
+        compose.onNodeWithText("Show").assertIsDisplayed()
+        compose.onNodeWithTag(WorkoutGuideTags.TOGGLE).performClick()
         compose.onNodeWithTag(WorkoutGuideTags.DRAWER).assertIsDisplayed()
         compose.onNodeWithText("Setup").assertIsDisplayed()
         compose.onNodeWithText("Form cues").assertIsDisplayed()
         compose.onNodeWithText("Tempo and breathing").assertIsDisplayed()
-        compose.onNodeWithTag(WorkoutGuideTags.TOGGLE).performClick()
+        compose.onNodeWithText("Hide workout guide").performClick()
         compose.onNodeWithTag(WorkoutGuideTags.DRAWER).assertDoesNotExist()
     }
 }

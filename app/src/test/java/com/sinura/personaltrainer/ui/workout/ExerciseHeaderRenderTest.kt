@@ -151,7 +151,7 @@ class ExerciseHeaderRenderTest {
         assertEquals(0, switched)
         assertEquals(0, details)
         // The lift is one spoken stop, read from its own words, and says nothing twice.
-        assertEquals(listOf(EquipmentType.MACHINE.label.uppercase(), "Leg Extension"), words().mergedTexts())
+        assertEquals(listOf(EquipmentType.MACHINE.label, "Leg Extension"), words().mergedTexts())
         assertTrue(words().spokenDescriptions().isEmpty())
     }
 
@@ -189,7 +189,7 @@ class ExerciseHeaderRenderTest {
     fun equipmentAndSetPositionAreWordsBesideThePicture() {
         showHeader()
         compose.onNodeWithText("Leg Extension", useUnmergedTree = true).assertIsDisplayed()
-        compose.onNodeWithText(EquipmentType.MACHINE.label.uppercase(), useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithText(EquipmentType.MACHINE.label, useUnmergedTree = true).assertIsDisplayed()
         compose.onNodeWithTag(WorkoutTestTags.SET_CONTEXT, useUnmergedTree = true)
             .assertIsDisplayed()
             .assert(hasText(SET_CONTEXT))
@@ -243,8 +243,8 @@ class ExerciseHeaderRenderTest {
     fun anAddedWeightLiftSaysWhatItsWeightMeansUnderTheName() {
         showHeader(lift = floorLift(targetSets = 3, equipment = EquipmentType.BODYWEIGHT, loadType = LoadType.BODYWEIGHT_PLUS))
         val line = CurrentLiftCopy.secondaryLine(EquipmentType.BODYWEIGHT.label, WeightMeaning.ADDED)
-        compose.onNodeWithText(line.uppercase(), useUnmergedTree = true).assertIsDisplayed()
-        assertTrue(line.uppercase() in words().mergedTexts())
+        compose.onNodeWithText(line, useUnmergedTree = true).assertIsDisplayed()
+        assertTrue(line in words().mergedTexts())
     }
 
     @Test

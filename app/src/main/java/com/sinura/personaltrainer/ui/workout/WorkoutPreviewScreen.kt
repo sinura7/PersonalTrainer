@@ -37,7 +37,6 @@ import com.sinura.personaltrainer.ui.components.CatalogStillThumb
 import com.sinura.personaltrainer.ui.components.GhostButton
 import com.sinura.personaltrainer.ui.components.GymCard
 import com.sinura.personaltrainer.ui.components.PrimaryButton
-import com.sinura.personaltrainer.ui.components.ScreenLoading
 import com.sinura.personaltrainer.ui.components.TemperIcons
 import com.sinura.personaltrainer.ui.components.ThumbSize
 import com.sinura.personaltrainer.ui.theme.InstrumentType
@@ -296,21 +295,24 @@ internal fun WorkoutPreviewContent(
                 .padding(horizontal = Metrics.gutter, vertical = Metrics.space3),
             verticalArrangement = Arrangement.spacedBy(Metrics.space3),
         ) {
+            // Hints can arrive after the lineup. Keep the lift cards on screen so the
+            // preview never opens as a blank band under the gym row.
             if (model.hintsLoading && model.lifts.isNotEmpty()) {
-                ScreenLoading(
-                    modifier = Modifier.fillMaxWidth().testTag(WorkoutPreviewTags.LOADING),
-                    cards = model.lifts.size.coerceAtMost(3),
+                Text(
+                    "Loading last weights",
+                    style = InstrumentType.caption,
+                    color = TextSecondary,
+                    modifier = Modifier.testTag(WorkoutPreviewTags.LOADING),
                 )
-            } else {
-                model.lifts.forEachIndexed { index, lift ->
-                    PreviewLiftCard(
-                        number = index + 1,
-                        lift = lift,
-                        unit = unit,
-                        onSwap = onSwap,
-                        onUndoSwap = onUndoSwap,
-                    )
-                }
+            }
+            model.lifts.forEachIndexed { index, lift ->
+                PreviewLiftCard(
+                    number = index + 1,
+                    lift = lift,
+                    unit = unit,
+                    onSwap = onSwap,
+                    onUndoSwap = onUndoSwap,
+                )
             }
             contextContent?.invoke()
         }
@@ -329,14 +331,14 @@ internal fun WorkoutPreviewContent(
                     modifier = Modifier.fillMaxWidth().testTag(WorkoutPreviewTags.ADD_LIFT),
                 )
             } else {
-                val target = WorkoutPreview.target(first, unit)
+                val gymBegin = gymShortName != null
                 PrimaryButton(
-                    label = beginLabel ?: stringResource(R.string.preview_begin, first.name),
-                    subLabel = if (first.warmup) {
-                        stringResource(R.string.preview_begin_sub, target)
-                    } else {
-                        stringResource(R.string.preview_begin_sub_working, target)
+                    label = when {
+                        gymBegin -> beginLabel?.substringBefore(" · ")
+                            ?: stringResource(R.string.preview_begin_at, gymShortName.orEmpty())
+                        else -> beginLabel ?: stringResource(R.string.preview_begin, first.name)
                     },
+                    subLabel = stringResource(R.string.preview_begin_first_lift, first.name),
                     onClick = onBegin,
                     state = beginState,
                     modifier = Modifier.fillMaxWidth().testTag(WorkoutPreviewTags.BEGIN),
@@ -379,7 +381,7 @@ private fun PreviewLiftCard(
                 verticalArrangement = Arrangement.spacedBy(Metrics.space1),
             ) {
             Text(
-                "$number  ${lift.name}", style = InstrumentType.bodyStrong, color = TextPrimary,
+                "$number. ${lift.name}", style = InstrumentType.bodyStrong, color = TextPrimary,
                 maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
             if (lift.stationBadge.isNotBlank() || lift.equipmentLabel.isNotBlank()) {
@@ -417,7 +419,7 @@ private fun PreviewLiftCard(
                 )
             } else if (lift.swapToName != null && onSwap != null) {
                 GhostButton(
-                    label = "Swap",
+                    label = "Swap to ${lift.swapToName}",
                     onClick = { onSwap(lift.exerciseId) },
                     modifier = Modifier.testTag(WorkoutPreviewTags.swap(lift.exerciseId)),
                 )

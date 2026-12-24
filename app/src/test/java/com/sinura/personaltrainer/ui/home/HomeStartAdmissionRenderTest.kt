@@ -743,7 +743,7 @@ class HomeStartAdmissionRenderTest {
         profile = "412x840-font10-actual-home"
         createGraph(plannedDay = today, visual = true)
         show(withNavigation = true)
-        val planned = boardNode(HomeTags.agendaRow(checkNotNull(occurrenceId)))
+        val planned = compose.onNodeWithTag(WalkInTags.START).assertIsDisplayed()
         compose.onNodeWithTag(HomeTags.START).assertIsDisplayed()
         val navigation = compose.onNodeWithTag("primary-navigation").assertIsDisplayed().fetchSemanticsNode().boundsInWindow
         val start = compose.onNodeWithTag(HomeTags.START).fetchSemanticsNode().boundsInWindow

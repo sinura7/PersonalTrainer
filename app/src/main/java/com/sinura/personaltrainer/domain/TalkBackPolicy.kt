@@ -9,7 +9,7 @@ package com.sinura.personaltrainer.domain
  */
 object TalkBackPolicy {
     const val REST_FINISHED_KICKER = "Back to the bar"
-    const val REST_RUNNING_KICKER = "REST"
+    const val REST_RUNNING_KICKER = "Rest"
     const val BODYWEIGHT_TYPED_TITLE = "Bodyweight"
     const val BODYWEIGHT_TYPED_SPOKEN = "Type bodyweight"
     const val BODYWEIGHT_TYPED_HELPER = "A whole number in the unit on the wheel."

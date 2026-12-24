@@ -128,13 +128,12 @@ object InstrumentType {
     val caption = style(Inter, FontWeight.Normal, 12.sp, 16.sp)
 
     /**
-     * The instrument label voice: REST, LAST 7 DAYS, VOLUME.
+     * The instrument label voice: Rest, Last 7 days, Volume.
      *
-     * Always uppercase at the call site, and always tracked — the old UI set its all-caps
-     * micro-labels with no letter-spacing at all, which is what made them look cramped
-     * rather than deliberate.
+     * Sentence case, muted, and lighter than titles. Tracking stays modest so mixed-case
+     * labels do not look stretched.
      */
-    val kicker = style(Inter, FontWeight.SemiBold, 11.sp, 13.sp, 0.88.sp)
+    val kicker = style(Inter, FontWeight.Medium, 11.sp, 13.sp, 0.sp)
 
     /** Role tags (MAIN, WARM-UP, PR, …). Uppercase at the call site. */
     val roleTag = style(Inter, FontWeight.SemiBold, 9.sp, 11.sp, 0.7.sp)

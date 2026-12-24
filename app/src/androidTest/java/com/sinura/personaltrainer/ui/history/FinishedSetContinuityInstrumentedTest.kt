@@ -227,7 +227,7 @@ class FinishedSetContinuityInstrumentedTest {
             compose.onNodeWithTag("record-source-WEIGHT").performClick()
             awaitTag(SessionDetailTestTags.CONTENT)
             compose.onNodeWithText(checkNotNull(read { container.workoutRepository.getSession(sessionId) }).routineName.orEmpty()).assertIsDisplayed()
-            compose.onNodeWithText("WORKOUT COMPLETE").assertDoesNotExist()
+            compose.onNodeWithText("Workout complete").assertDoesNotExist()
             assertEquals(corrected, read { checkNotNull(container.workoutRepository.getSession(sessionId)).sets.single() })
             val displayed = SetTableLine.fromLog(corrected, LoadClass.LOADED, WeightUnit.LBS)
             val recordedRow = hasContentDescription("Recorded working ${displayed.extras}, ${displayed.line}") and

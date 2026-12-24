@@ -89,9 +89,9 @@ class FrontendBaselineCaptureTest {
                     compose.onNodeWithText("Not now").performClick()
                 }
             }
-            compose.onNode(hasText(label.uppercase()) and tabRole).performClick()
+            compose.onNode(hasText(label) and tabRole).performClick()
             val loaded = when (label) {
-                "Today" -> hasText("TRAINED TODAY")
+                "Today" -> hasText("Trained today")
                 "Body" -> hasTestTag("body-map")
                 // The loaded week draws seven day rows; their headers carry plan-day-header-<epochDay>.
                 "Plan" -> androidx.compose.ui.test.SemanticsMatcher("a Plan day row header") { node ->

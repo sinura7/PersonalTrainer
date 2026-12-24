@@ -47,6 +47,7 @@ internal fun HomeBoardLayout(
     todayStart: TodayDockStart? = null,
     onResume: (() -> Unit)? = null,
     onBuildWeek: (() -> Unit)? = null,
+    walkInHeroVisible: Boolean = false,
     content: LazyListScope.() -> Unit,
 ) {
     Column(modifier = modifier.fillMaxSize()) {
@@ -64,7 +65,12 @@ internal fun HomeBoardLayout(
             HairlineDivider(startIndent = 0.dp)
             val padded = Modifier.fillMaxWidth().padding(horizontal = Metrics.gutter, vertical = Metrics.space2)
             // With Today's own Start in front, the generic start sheet steps back to text.
-            val rank = if (primary && startRank != FreeStartRank.HIDDEN) FreeStartRank.TEXT else startRank
+            // The walk-in hero already holds the one primary action, so the dock stays a quiet link.
+            val rank = when {
+                walkInHeroVisible && startRank != FreeStartRank.HIDDEN -> FreeStartRank.TEXT
+                primary && startRank != FreeStartRank.HIDDEN -> FreeStartRank.TEXT
+                else -> startRank
+            }
             // A short window (landscape, large fonts) cannot spare two stacked rows of dock.
             val windowHeight = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
             if (primary && windowHeight < COMPACT_DOCK_HEIGHT) {
@@ -72,13 +78,23 @@ internal fun HomeBoardLayout(
                     verticalAlignment = Alignment.CenterVertically) {
                     Box(modifier = Modifier.weight(1f)) { TodayPrimaryAction(todayStart = todayStart, onResume = onResume, onBuildWeek = onBuildWeek) }
                     if (rank != FreeStartRank.HIDDEN) {
-                        Box(modifier = Modifier.weight(1f)) { HomeStartAction(rank = rank, onStartFree = onStartFree) }
+                        Box(modifier = Modifier.weight(1f)) {
+                            HomeStartAction(
+                                rank = rank,
+                                onStartFree = onStartFree,
+                                label = if (walkInHeroVisible) SessionOrderCopy.START_SOMETHING_ELSE else SessionOrderCopy.FREE_WORKOUT,
+                            )
+                        }
                     }
                 }
             } else {
                 Column(modifier = padded, verticalArrangement = Arrangement.spacedBy(Metrics.space1)) {
                     TodayPrimaryAction(todayStart = todayStart, onResume = onResume, onBuildWeek = onBuildWeek)
-                    HomeStartAction(rank = rank, onStartFree = onStartFree)
+                    HomeStartAction(
+                        rank = rank,
+                        onStartFree = onStartFree,
+                        label = if (walkInHeroVisible) SessionOrderCopy.START_SOMETHING_ELSE else SessionOrderCopy.FREE_WORKOUT,
+                    )
                 }
             }
         }
@@ -106,17 +122,21 @@ internal fun homeStartRank(
 }
 
 @Composable
-internal fun HomeStartAction(rank: FreeStartRank, onStartFree: () -> Unit) {
+internal fun HomeStartAction(
+    rank: FreeStartRank,
+    onStartFree: () -> Unit,
+    label: String = SessionOrderCopy.FREE_WORKOUT,
+) {
     val modifier = Modifier.testTag(HomeTags.START)
-        .semantics { contentDescription = SessionOrderCopy.FREE_WORKOUT }
+        .semantics { contentDescription = label }
     when (rank) {
         FreeStartRank.HIDDEN -> Unit
         FreeStartRank.PRIMARY -> PrimaryGymButton(
-            text = SessionOrderCopy.FREE_WORKOUT, onClick = onStartFree,
+            text = label, onClick = onStartFree,
             modifier = modifier, height = Metrics.control,
         )
         FreeStartRank.SECONDARY -> SecondaryGymButton(
-            text = SessionOrderCopy.FREE_WORKOUT, onClick = onStartFree,
+            text = label, onClick = onStartFree,
             modifier = modifier, height = Metrics.control,
         )
         FreeStartRank.TEXT -> TextButton(
@@ -124,7 +144,7 @@ internal fun HomeStartAction(rank: FreeStartRank, onStartFree: () -> Unit) {
             modifier = modifier.fillMaxWidth().heightIn(min = Metrics.control),
             contentPadding = PaddingValues(0.dp),
         ) {
-            Text(text = SessionOrderCopy.FREE_WORKOUT, style = InstrumentType.bodyStrong,
+            Text(text = label, style = InstrumentType.bodyStrong,
                 color = TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }

@@ -255,11 +255,11 @@ class ActiveWorkoutJourneyInstrumentedTest {
             }
         }
         compose.waitUntil(15_000) {
-            compose.onAllNodesWithText("WORKOUT SAVED")
+            compose.onAllNodesWithText("Workout saved")
                 .fetchSemanticsNodes().isNotEmpty()
         }
 
-        compose.onNodeWithText("WORKOUT SAVED").assertIsDisplayed()
+        compose.onNodeWithText("Workout saved").assertIsDisplayed()
         compose.onNodeWithText(fixture.routineName).assertIsDisplayed()
         val volumeLabel = WeightConverter.formatVolumeLabel(
             live.work().volumeKg,
@@ -295,7 +295,7 @@ class ActiveWorkoutJourneyInstrumentedTest {
             compose.onAllNodes(hasTestTag("navigation-home")).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag("navigation-home").assertIsSelected()
-        compose.onNodeWithText("WORKOUT SAVED").assertDoesNotExist()
+        compose.onNodeWithText("Workout saved").assertDoesNotExist()
         compose.onNodeWithTag(LiveSessionBarTestTags.ROOT).assertDoesNotExist()
         assertNull(runBlocking(Dispatchers.IO) { container.workoutRepository.getInProgress() })
         assertEquals(finished, runBlocking(Dispatchers.IO) { container.workoutRepository.getSession(fixture.sessionId) })
@@ -345,13 +345,13 @@ class ActiveWorkoutJourneyInstrumentedTest {
             }
         }
         compose.waitUntil(15_000) {
-            compose.onAllNodesWithText("WORKOUT SAVED")
+            compose.onAllNodesWithText("Workout saved")
                 .fetchSemanticsNodes().isNotEmpty()
         }
-        compose.onNodeWithText("WORKOUT SAVED").assertIsDisplayed()
+        compose.onNodeWithText("Workout saved").assertIsDisplayed()
         compose.activityRule.scenario.recreate()
         compose.waitUntil(15_000) {
-            compose.onAllNodesWithText("WORKOUT SAVED")
+            compose.onAllNodesWithText("Workout saved")
                 .fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithContentDescription("kg volume, 500 kg").assertIsDisplayed()

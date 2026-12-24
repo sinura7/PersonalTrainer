@@ -81,7 +81,7 @@ class PlanProgramLayoutRenderTest {
         compose.waitUntil(20_000) { viewModel?.uiState?.value?.programReviewNeeded == true }
         compose.onNodeWithTag(PlanTags.CONTENT)
             .performScrollToNode(hasTestTag(PlanTags.PROGRAM_ACCEPT))
-        compose.onNodeWithText("NEW PROGRAM FROM CHAT").assertIsDisplayed()
+        compose.onNodeWithText("New program from chat").assertIsDisplayed()
         compose.onNodeWithText("Back Extension to Hyper Pro back extension").assertIsDisplayed()
         compose.onAllNodesWithText(ProgramCopy.HOME_CHIP).fetchSemanticsNodes().let {
             assertTrue(it.isNotEmpty())

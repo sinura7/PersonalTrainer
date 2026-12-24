@@ -71,6 +71,7 @@ import com.sinura.personaltrainer.domain.WarmupRamp
 import com.sinura.personaltrainer.domain.coach.TempoCoachTip
 import com.sinura.personaltrainer.domain.WeightDraftSource
 import com.sinura.personaltrainer.domain.WalkInLineup
+import com.sinura.personaltrainer.domain.WorkoutPaste
 import com.sinura.personaltrainer.domain.WorkoutAdvance
 import com.sinura.personaltrainer.domain.WorkoutProgressCalculator
 import com.sinura.personaltrainer.R
@@ -889,7 +890,7 @@ private fun ActiveWorkoutContent(
                             start = Metrics.gutter,
                             end = Metrics.gutter,
                             top = Metrics.space3,
-                            bottom = Metrics.space7,
+                            bottom = Metrics.space8,
                         ),
                         // Compact entry, effort and saved-work regions share a quiet rhythm.
                         // The dock stays separate; secondary context lives in Set options.
@@ -943,6 +944,12 @@ private fun ActiveWorkoutContent(
                                         canSwipeNext = nextId != null,
                                         onSwap = viewModel::requestSwap,
                                         canSwap = logged.isEmpty(),
+                                        swapToName = session.gymId?.let { gymId ->
+                                            val catalog = WorkoutPaste.catalogExercises()
+                                                .associateBy { it.id } +
+                                                session.exercises.associate { it.exercise.id to it.exercise }
+                                            WalkInLineup.alternative(gymId, currentLift.exercise.id, catalog)?.name
+                                        },
                                     )
                                 }
                                 if (restBarShown) {
@@ -1115,20 +1122,6 @@ private fun ActiveWorkoutContent(
                                         exercise = currentLift.exercise,
                                         expanded = guideOpen,
                                         onToggle = { guideOpen = !guideOpen },
-                                    )
-                                }
-                                item(key = "set-log-rows") {
-                                    FloorSetLogRows(
-                                        plannedSets = currentLift.targetSets,
-                                        loggedSets = logged.count { !it.isWarmup },
-                                        targetLabel = currentLift.targetSeconds?.let { "${it}s hold" }
-                                            ?: "${currentLift.targetReps} reps",
-                                        onLogCurrent = { viewModel.performPrimary(primaryState.value) },
-                                        enabled = entryEnabled,
-                                        rptDropPercents = WalkInLineup.rptDropPercents(
-                                            currentLift.exercise.id,
-                                            currentLift.targetSets,
-                                        ),
                                     )
                                 }
                             }

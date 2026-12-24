@@ -118,8 +118,7 @@
     </plurals>
     <string name="preview_begin">Begin with %1$s</string>
     <string name="preview_begin_at">Begin at %1$s</string>
-    <string name="preview_begin_sub">Warm-up 1 · %1$s</string>
-    <string name="preview_begin_sub_working">Set 1 · %1$s</string>
+    <string name="preview_begin_first_lift">First lift: %1$s</string>
     <string name="preview_reorder">Reorder or swap</string>
     <string name="preview_first_time">First time</string>
     <string name="preview_last">Last %1$s</string>

@@ -46,11 +46,13 @@ class WorkoutPreviewStatesRenderTest {
     }
 
     @Test
-    fun loadingHintsShowTheSkeletonAndKeepBeginAvailable() {
+    fun loadingHintsKeepLiftCardsAndBeginAvailable() {
         show(lifts = listOf(lift(name = "Bench Press", hint = null)), loading = true)
-        // The skeleton holds back briefly so a fast read never flashes it.
-        compose.mainClock.advanceTimeBy(milliseconds = 2_000)
         compose.onNodeWithTag(WorkoutPreviewTags.LOADING).assertExists()
+        compose.onNodeWithTag(WorkoutPreviewTags.LIFT).assertIsDisplayed()
+        compose.onAllNodesWithText("Bench Press", substring = true).fetchSemanticsNodes().let {
+            org.junit.Assert.assertTrue(it.isNotEmpty())
+        }
         compose.onNodeWithTag(WorkoutPreviewTags.BEGIN).performClick()
         assertEquals(1, begins)
     }
