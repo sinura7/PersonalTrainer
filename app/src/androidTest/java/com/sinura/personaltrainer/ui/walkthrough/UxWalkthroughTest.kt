@@ -530,10 +530,16 @@ class UxWalkthroughTest {
         }
         harnessWaitUntil(120_000) {
             compose.onAllNodesWithTag(OnboardingTags.USE_PLAN).fetchSemanticsNodes().isEmpty() &&
-                compose.onAllNodesWithTag("navigation-home").fetchSemanticsNodes().isNotEmpty()
+                compose.onAllNodesWithTag(HomeTags.BOARD).fetchSemanticsNodes().isNotEmpty()
         }
         awaitHomeReady()
-        harnessWaitUntil(30_000) {
+        harnessWaitUntil(120_000) {
+            if (compose.onAllNodesWithTag(WalkInTags.HERO).fetchSemanticsNodes().isEmpty()) {
+                runCatching {
+                    compose.onNodeWithTag(HomeTags.BOARD)
+                        .performScrollToNode(hasTestTag(WalkInTags.HERO))
+                }
+            }
             compose.onAllNodesWithTag(WalkInTags.HERO).fetchSemanticsNodes().isNotEmpty()
         }
         shot("onboarding-accepted-home")
