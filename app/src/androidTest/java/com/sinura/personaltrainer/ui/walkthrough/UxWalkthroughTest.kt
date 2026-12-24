@@ -1205,7 +1205,7 @@ class UxWalkthroughTest {
 
     private fun awaitSummaryScreenForCapture() {
         harnessWaitUntil(60_000) {
-            compose.onAllNodesWithText("WORKOUT SAVED").fetchSemanticsNodes().isNotEmpty() &&
+            compose.onAllNodesWithText("Workout saved").fetchSemanticsNodes().isNotEmpty() &&
                 compose.onAllNodesWithTag(SummaryTags.CONTENT).fetchSemanticsNodes().isNotEmpty() &&
                 compose.onAllNodesWithTag(SummaryTags.FACTS).fetchSemanticsNodes().isNotEmpty()
         }
@@ -1244,7 +1244,7 @@ class UxWalkthroughTest {
         compose.onNodeWithText("Finish workout?").assertIsDisplayed()
         compose.onNodeWithText("Finish and see summary").performClick()
         harnessWaitUntil(30_000) {
-            compose.onAllNodesWithText("WORKOUT SAVED").fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithText("Workout saved").fetchSemanticsNodes().isNotEmpty()
         }
     }
 
