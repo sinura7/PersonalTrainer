@@ -286,8 +286,8 @@ class PlanViewModel @JvmOverloads constructor(
             programGymName = com.sinura.personaltrainer.domain.GymDisplay.name(gymId),
             programSubstitutions = com.sinura.personaltrainer.domain.GymSubstitution.suggestAll(
                 gymId,
-                com.sinura.personaltrainer.domain.KinobodyProgram.WORKOUT_A.map { it.exerciseId } +
-                    com.sinura.personaltrainer.domain.KinobodyProgram.WORKOUT_B.map { it.exerciseId },
+                com.sinura.personaltrainer.domain.KinobodyLongTermPlanSeed.WORKOUT_A.map { it.exerciseId } +
+                    com.sinura.personaltrainer.domain.KinobodyLongTermPlanSeed.WORKOUT_B.map { it.exerciseId },
             ),
             programMissedCount = if (activeCycle != null) programOverdue.size else 0,
             programMissedWarning = null,

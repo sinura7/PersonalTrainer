@@ -360,6 +360,19 @@ object KinobodyLongTermPlanSeed {
         LiftDay.B -> WORKOUT_B
     }
 
+    fun specMatching(exerciseId: String): LiftSpec? =
+        (WORKOUT_A + WORKOUT_B).firstOrNull { spec ->
+            spec.exerciseId == exerciseId ||
+                spec.homeSwapId == exerciseId ||
+                exerciseId in spec.gymAlternateIds
+        }
+
+    fun targetReps(spec: LiftSpec): Int =
+        spec.rpt.firstOrNull()?.repsMax
+            ?: spec.repsMax
+            ?: spec.repsMin
+            ?: 8
+
     fun liftOn(week: Int, weekday: Weekday): LiftDay? {
         require(week in 1..WEEKS) { "week must be 1..$WEEKS, was $week" }
         if (weekday != Weekday.MONDAY && weekday != Weekday.WEDNESDAY && weekday != Weekday.FRIDAY) {

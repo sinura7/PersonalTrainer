@@ -101,6 +101,8 @@ object GymSubstitution {
     private val ANYTIME_INVENTORY: Set<String> = (
         KinobodyProgram.WORKOUT_A.map { it.exerciseId } +
             KinobodyProgram.WORKOUT_B.map { it.exerciseId } +
+            KinobodyLongTermPlanSeed.WORKOUT_A.map { it.exerciseId } +
+            KinobodyLongTermPlanSeed.WORKOUT_B.map { it.exerciseId } +
             PAIRS.map { it.anytimeId } +
             listOf(
                 "ex-barbell-back-squat",
@@ -130,6 +132,10 @@ object GymSubstitution {
             "ex-hyper-pro-hamstring-curl",
             "ex-hyper-pro-leg-extension",
             "ex-hyper-pro-bulgarian-split-squat",
+            "ex-slant-board-atg-split-squat",
+            "ex-slant-board-soleus-raise",
+            "ex-slant-board-tibialis-raise",
+            "ex-banded-pallof-press",
         )
         ).toSet()
 }
