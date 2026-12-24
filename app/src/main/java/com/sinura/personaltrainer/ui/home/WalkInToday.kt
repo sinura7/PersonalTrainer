@@ -90,7 +90,7 @@ fun WalkInHeroCard(
             color = TextSecondary,
         )
         PrimaryButton(
-            label = "Start",
+            label = "Start $title",
             onClick = onStart,
             modifier = Modifier.fillMaxWidth().testTag(WalkInTags.START),
         )

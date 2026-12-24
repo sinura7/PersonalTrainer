@@ -617,7 +617,7 @@ class WeekStripGeometryRenderTest {
         val tag = if (screen == Screen.HOME) HomeTags.DATE else PlanTags.SELECTED_DATE
         val expected = DateCopy.weekdayFullDate(LocalDate.ofEpochDay(day))
         val title = if (screen == Screen.PLAN && day == today) "Today · $expected" else expected
-        assertWords(boardTo(tag, unmerged = true), title.uppercase())
+        assertWords(boardTo(tag, unmerged = true), if (screen == Screen.HOME) title else title.uppercase())
         assertTrue("the full selected year remains visible", expected.contains(LocalDate.ofEpochDay(day).year.toString()))
         if (screen == Screen.HOME) {
             if (day == today) compose.onNodeWithTag(HomeTags.BACK_TO_TODAY).assertDoesNotExist()

@@ -45,10 +45,10 @@ object MastheadCopy {
         if (!hasPlan || day == null) {
             return if (relation == DayRelation.PAST) NOTHING_LOGGED else READY_TO_TRAIN
         }
-        if (day.isRest) return "REST DAY"
+        if (day.isRest) return "Rest day"
         val noun = nounFor(day.focusKind)
         if (liftCount == null || liftCount <= 0) return noun
-        return "$noun · $liftCount ${if (liftCount == 1) "LIFT" else "LIFTS"}"
+        return "$noun · $liftCount ${if (liftCount == 1) "lift" else "lifts"}"
     }
 
     /**
@@ -81,20 +81,20 @@ object MastheadCopy {
             (it.rule?.modality ?: ScheduleModality.STRENGTH) == ScheduleModality.STRENGTH
         } ?: startable.first()
         val noun = item.rule?.focusKind?.let { nounFor(it) } ?: when (item.rule?.modality) {
-            ScheduleModality.CARDIO -> "CARDIO DAY"
-            ScheduleModality.MIXED -> "MIXED DAY"
-            else -> "STRENGTH DAY"
+            ScheduleModality.CARDIO -> "Cardio day"
+            ScheduleModality.MIXED -> "Mixed day"
+            else -> "Strength day"
         }
         val strength = (item.rule?.modality ?: ScheduleModality.STRENGTH) ==
             ScheduleModality.STRENGTH
         if (!strength || liftCount == null || liftCount <= 0) return noun
-        return "$noun · $liftCount ${if (liftCount == 1) "LIFT" else "LIFTS"}"
+        return "$noun · $liftCount ${if (liftCount == 1) "lift" else "lifts"}"
     }
 
-    const val TRAINED_TODAY = "TRAINED TODAY"
-    const val TRAINING_COMPLETE = "TRAINING COMPLETE"
-    const val READY_TO_TRAIN = "READY TO TRAIN"
-    const val NOTHING_LOGGED = "NOTHING LOGGED"
+    const val TRAINED_TODAY = "Trained today"
+    const val TRAINING_COMPLETE = "Training complete"
+    const val READY_TO_TRAIN = "Ready to train"
+    const val NOTHING_LOGGED = "Nothing logged"
 
     /** Beside the date line whenever another day of the week is selected. */
     const val BACK_TO_TODAY = "Back to today"
@@ -108,13 +108,13 @@ object MastheadCopy {
         todayEpochDay.takeIf { it != selectedEpochDay && it in weekStartEpochDay..weekStartEpochDay + 6 }
 
     private fun nounFor(kind: SessionFocusKind): String = when (kind) {
-        SessionFocusKind.UPPER -> "UPPER DAY"
-        SessionFocusKind.LOWER -> "LOWER BODY DAY"
-        SessionFocusKind.PUSH -> "PUSH DAY"
-        SessionFocusKind.PULL -> "PULL DAY"
-        SessionFocusKind.LEGS -> "LEG DAY"
-        SessionFocusKind.FULL_BODY -> "FULL BODY DAY"
-        SessionFocusKind.RECOVERY -> "RECOVERY DAY"
+        SessionFocusKind.UPPER -> "Upper day"
+        SessionFocusKind.LOWER -> "Lower body day"
+        SessionFocusKind.PUSH -> "Push day"
+        SessionFocusKind.PULL -> "Pull day"
+        SessionFocusKind.LEGS -> "Leg day"
+        SessionFocusKind.FULL_BODY -> "Full body day"
+        SessionFocusKind.RECOVERY -> "Recovery day"
     }
 }
 

@@ -116,15 +116,15 @@ class HoldWorkTest {
 
     @Test
     fun dockClockIsHoldThenDone() {
-        assertEquals("HOLD 0:18", HoldWork.dockClock(18, targetReached = false))
+        assertEquals("Hold 0:18", HoldWork.dockClock(18, targetReached = false))
         assertEquals(HoldWork.DONE, HoldWork.dockClock(30, targetReached = true))
-        assertEquals("HOLD DONE", HoldWork.DONE)
+        assertEquals("Hold done", HoldWork.DONE)
     }
 
     @Test
     fun liveHoldClockIsNeverIdleZero() {
         assertEquals(
-            "HOLD 0:30",
+            "Hold 0:30",
             HoldWork.liveDockClock(
                 remainingSeconds = 30,
                 targetReached = false,
@@ -133,7 +133,7 @@ class HoldWorkTest {
             ),
         )
         assertEquals(
-            "HOLD 0:01",
+            "Hold 0:01",
             HoldWork.liveDockClock(
                 remainingSeconds = 0,
                 targetReached = false,

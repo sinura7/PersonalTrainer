@@ -330,7 +330,7 @@ class ConnectedWorkoutJourneyInstrumentedTest {
         compose.onNodeWithTag(EndWorkoutTags.SAVE).performClick()
         awaitTag(SummaryTags.DONE)
         assertNoBlockingDialogs()
-        compose.onNodeWithText("WORKOUT SAVED").assertIsDisplayed()
+        compose.onNodeWithText("Workout saved").assertIsDisplayed()
         compose.onNodeWithTag(WorkoutTestTags.LOG_READINESS).assertDoesNotExist()
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).assertDoesNotExist()
         compose.onNodeWithText(fixture.routineName).assertIsDisplayed()

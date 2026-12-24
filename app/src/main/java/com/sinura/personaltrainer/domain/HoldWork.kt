@@ -24,7 +24,7 @@ object HoldWork {
      */
     const val LEAD_IN_DEFAULT_SECONDS = 5
     val LEAD_IN_CHOICES: List<Int> = listOf(3, 5, 10)
-    const val LEAD_IN_KICKER = "GET READY"
+    const val LEAD_IN_KICKER = "Get ready"
 
     /** The nearest offered lead-in to [requested]; the default when nothing is asked. */
     fun leadInSeconds(requested: Int?): Int {
@@ -131,7 +131,7 @@ object HoldWork {
     fun deadlineElapsedRealtime(startElapsedRealtime: Long, totalSeconds: Int): Long =
         startElapsedRealtime + totalSeconds.coerceAtLeast(0) * 1_000L
 
-    const val DONE = "HOLD DONE"
+    const val DONE = "Hold done"
 
     /**
      * Elapsed readout for persistence and [HoldTimerUiState.clock].
@@ -169,7 +169,7 @@ object HoldWork {
         return "$HOLD_KICKER ${clock(liveDockSeconds(remainingSeconds, false, running, totalSeconds))}"
     }
 
-    const val HOLD_KICKER = "HOLD"
+    const val HOLD_KICKER = "Hold"
 
     fun nextSeconds(current: Int, direction: Int): Int =
         (current + direction * STEP_SECONDS).coerceIn(MIN_SECONDS, MAX_SECONDS)

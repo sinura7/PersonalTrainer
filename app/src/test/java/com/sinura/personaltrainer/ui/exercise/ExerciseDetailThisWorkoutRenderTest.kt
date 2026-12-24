@@ -278,7 +278,7 @@ class ExerciseDetailThisWorkoutRenderTest {
         capture("unreadable-workout-360x640-font1.0")
         assertTrue("Details must load when the workout in progress cannot be read", loaded)
         // The screen past its spinner: its first section, the lift's records.
-        compose.onNode(hasText("RECORDS")).assertIsDisplayed()
+        compose.onNode(hasText("Records")).assertIsDisplayed()
         assertNoCard("when the workout in progress cannot be read", frame = null)
     }
 
@@ -517,7 +517,7 @@ class ExerciseDetailThisWorkoutRenderTest {
         const val WAIT_MS = 20_000L
 
         /** The heading, as the kicker draws it: the app's own words for a live workout (StartOptionsSheet). */
-        const val KICKER = "SESSION IN PROGRESS"
+        const val KICKER = "Session in progress"
 
         /** How long a Details that will never show the cells is given to show them. */
         const val STATS_WAIT_MS = 5_000L

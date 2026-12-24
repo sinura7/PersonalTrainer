@@ -249,7 +249,7 @@ class FloorRestAndCoachWiringRenderTest {
         compose.onNodeWithTag(WorkoutTestTags.START_SET_CLOCK).performClick()
         compose.waitUntil(timeoutMillis = WAIT_MS) { vm.setStopwatch.value.running }
         compose.onNodeWithTag(WorkoutTestTags.HOLD_CLOCK).assertIsDisplayed()
-        compose.onNode(hasText("SET TIME"), useUnmergedTree = true).assertIsDisplayed()
+        compose.onNode(hasText("Set time"), useUnmergedTree = true).assertIsDisplayed()
         compose.onNodeWithTag(WorkoutTestTags.REST_IDLE).assertDoesNotExist()
         compose.onNodeWithTag(STOP).performClick()
         compose.waitUntil(timeoutMillis = WAIT_MS) { !vm.setStopwatch.value.running }
@@ -273,7 +273,7 @@ class FloorRestAndCoachWiringRenderTest {
         // hand-over on a controllable clock, the render holds what the dock draws at the tap.
         compose.onNodeWithTag(WorkoutTestTags.HOLD_CLOCK).assertIsDisplayed()
         compose.onNode(hasText(HoldWork.LEAD_IN_KICKER), useUnmergedTree = true).assertIsDisplayed()
-        compose.onAllNodes(hasText("HOLD"), useUnmergedTree = true).assertCountEquals(0)
+        compose.onAllNodes(hasText("Hold"), useUnmergedTree = true).assertCountEquals(0)
         compose.onNodeWithTag(STOP).assertIsDisplayed().assert(hasText(SetStopwatchCopy.CANCEL_LEAD_IN))
         assertTrue("the hold's target is armed behind the lead-in", vm.holdTimer.value.totalSeconds == target)
     }

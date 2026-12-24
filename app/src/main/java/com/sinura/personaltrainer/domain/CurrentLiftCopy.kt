@@ -10,7 +10,11 @@ object CurrentLiftCopy {
     const val CURRENT = "Current"
     const val SWITCHER_TITLE = "Lifts"
     const val SESSION_NOTES = "Session notes"
-    const val SWAP = "Swap lift…"
+    const val SWAP = "Swap lift"
+    const val SWAP_CHOOSE = "Choose from alternatives"
+
+    fun swapHint(swapToName: String?): String =
+        swapToName?.takeIf { it.isNotBlank() } ?: SWAP_CHOOSE
     const val REMOVE = "Remove lift"
     const val SKIP = "Skip for now"
     const val SWITCH = "Switch exercise"

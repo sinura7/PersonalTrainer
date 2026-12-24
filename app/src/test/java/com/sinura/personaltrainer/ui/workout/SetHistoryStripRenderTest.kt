@@ -186,7 +186,7 @@ class SetHistoryStripRenderTest {
     @Test
     fun editOpensEverySavedSet() {
         showStrip()
-        compose.onNodeWithText("SET HISTORY").assertIsDisplayed()
+        compose.onNodeWithText("Set history").assertIsDisplayed()
         val edit = compose.onNodeWithTag(WorkoutTestTags.VIEW_SETS)
         assertEquals(listOf("Edit saved sets"), edit.spokenDescriptions())
         // Said once: the short visible "Edit" is not read after the full name, and the

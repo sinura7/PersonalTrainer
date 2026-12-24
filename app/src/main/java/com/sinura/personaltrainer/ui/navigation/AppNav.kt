@@ -1095,7 +1095,7 @@ internal fun InstrumentNavBar(
             val widthPixels = with(density) { maxWidth.toPx() }
             val labelWidths = tabs.associateWith { tab ->
                 measurer.measure(
-                    text = AnnotatedString(tab.label.uppercase()),
+                    text = AnnotatedString(tab.label),
                     style = InstrumentType.kicker,
                     softWrap = false,
                 ).size.width
@@ -1191,7 +1191,7 @@ private fun NavTab(
         }
         val label: @Composable (Modifier) -> Unit = { labelModifier ->
             Text(
-                text = tab.label.uppercase(), style = InstrumentType.kicker,
+                text = tab.label, style = InstrumentType.kicker,
                 color = content, textAlign = TextAlign.Center,
                 modifier = labelModifier.padding(horizontal = Metrics.space1),
             )

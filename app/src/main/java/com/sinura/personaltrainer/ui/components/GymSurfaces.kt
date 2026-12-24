@@ -73,11 +73,10 @@ import com.sinura.personaltrainer.ui.theme.Volt
 import com.sinura.personaltrainer.ui.units.LocalWeightUnit
 
 /**
- * The instrument label voice: REST, LAST 7 DAYS, VOLUME.
+ * The instrument label voice: Rest, Last 7 days, Volume.
  *
- * Always uppercased here rather than at the call site, so the tracking in
- * [InstrumentType.kicker] is never applied to mixed-case text — tracked lowercase looks
- * like a mistake, tracked caps look machined.
+ * Sentence case, muted, lighter than titles. Call sites pass the words they want shown;
+ * this no longer forces ALL CAPS.
  */
 @Composable
 fun Kicker(
@@ -88,7 +87,7 @@ fun Kicker(
     asHeading: Boolean = true,
 ) {
     Text(
-        text.uppercase(),
+        text,
         modifier = if (asHeading) modifier.semantics { heading() } else modifier,
         style = InstrumentType.kicker,
         color = color,

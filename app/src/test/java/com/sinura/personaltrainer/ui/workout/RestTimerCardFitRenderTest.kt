@@ -82,14 +82,14 @@ class RestTimerCardFitRenderTest {
     @Test
     fun besideItsControlsTheCardsWordsStayWholeAndItKeepsItsHeightWhenRestStarts() {
         showCard()
-        assertWholeOnOneLine("REST")
+        assertWholeOnOneLine("Rest")
         assertWholeOnOneLine("2:00")
         assertWholeOnOneLine("Default")
         assertBesideTheClock(cardTag = WorkoutTestTags.REST_IDLE, clock = "2:00", controlTag = WorkoutTestTags.START_SET_CLOCK)
         val idle = compose.onNodeWithTag(WorkoutTestTags.REST_IDLE).getBoundsInRoot().height
         running.value = true
         compose.waitForIdle()
-        assertWholeOnOneLine("REST")
+        assertWholeOnOneLine("Rest")
         assertWholeOnOneLine("1:32")
         assertWholeOnOneLine("Default 2:00")
         assertBesideTheClock(cardTag = WorkoutTestTags.REST_BAR, clock = "1:32", controlTag = WorkoutTestTags.REST_MINUS)

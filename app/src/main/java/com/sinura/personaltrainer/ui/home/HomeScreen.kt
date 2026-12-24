@@ -90,7 +90,6 @@ import com.sinura.personaltrainer.ui.units.DateCopy
 import com.sinura.personaltrainer.ui.update.DebugUpdateBanner
 import com.sinura.personaltrainer.ui.update.rememberDebugUpdatePort
 import java.time.LocalDate
-import java.util.Locale
 import java.util.UUID
 
 @Composable
@@ -785,6 +784,7 @@ fun HomeScreen(
             setupComplete = state.setupComplete,
         ),
         onStartFree = openStartSheet,
+        walkInHeroVisible = walkInHeroVisible,
     ) {
         if (state.readProblem != null) {
             item(key = "home-read-recovery") {
@@ -953,9 +953,19 @@ fun HomeScreen(
         }
         item(key = "home-day-board") {
             Column(verticalArrangement = Arrangement.spacedBy(Metrics.space2)) {
+                val heroRoutineId = todayStartRoutine?.id
+                val agendaBesideHero = if (walkInHeroVisible && heroRoutineId != null) {
+                    selectedAgenda.filter { it.rule?.routineId != heroRoutineId }
+                } else {
+                    selectedAgenda
+                }
+                val hideHeroDuplicateAgenda = walkInHeroVisible &&
+                    agendaBesideHero.isEmpty() &&
+                    stillOpen.isEmpty() &&
+                    offPlanLogged.isEmpty()
                 when (daySurface) {
-                    HomeToday.Surface.AGENDA -> DailyAgendaCard(
-                        items = selectedAgenda,
+                    HomeToday.Surface.AGENDA -> if (!hideHeroDuplicateAgenda) DailyAgendaCard(
+                        items = agendaBesideHero,
                         sessionLive = sessionLive,
                         onStartOccurrence = { id ->
                             if (viewModel.canEditStartChoice() && viewModel.dismissStart()) {
@@ -988,7 +998,7 @@ fun HomeScreen(
                         onStartFree = openStartSheet,
                         showStartAction = false,
                         routines = state.routines,
-                        kicker = dayKicker,
+                        kicker = if (walkInHeroVisible) "Also today" else dayKicker,
                         stillOpen = stillOpen,
                         today = today,
                         quietStart = state.missedWorkPrompt,
@@ -1002,7 +1012,7 @@ fun HomeScreen(
                         onOpenSession = onOpenSession,
                         onOpenActivity = onOpenActivity,
                     )
-                    HomeToday.Surface.WEEK_FALLBACK -> ThisWeekCard(
+                    HomeToday.Surface.WEEK_FALLBACK -> if (!walkInHeroVisible) ThisWeekCard(
                         day = leftoverDay,
                         nextDay = nextDay,
                         loggedToday = loggedSelected,
@@ -1321,7 +1331,7 @@ internal fun HomeMasthead(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             val dateText: @Composable (Modifier) -> Unit = { textModifier -> Text(
-                text = dateLine.uppercase(Locale.ENGLISH),
+                text = dateLine,
                 style = InstrumentType.kicker,
                 color = TextSecondary,
                 modifier = textModifier
