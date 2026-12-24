@@ -1122,6 +1122,7 @@ private fun ActiveWorkoutContent(
                                         exercise = currentLift.exercise,
                                         expanded = guideOpen,
                                         onToggle = { guideOpen = !guideOpen },
+                                        gym = sessionGym,
                                     )
                                 }
                             }

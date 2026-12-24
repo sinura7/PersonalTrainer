@@ -1027,15 +1027,23 @@ class ActiveWorkoutViewModelTest {
         vm.awaitState { it.draft.rpe == 8 && it.canLog }
         val laggingUi = StandardTestDispatcher()
         Dispatchers.setMain(laggingUi)
-        vm.setRpe(9)
-        vm.logSet()
-        laggingUi.scheduler.advanceUntilIdle()
-        dispatcher.scheduler.advanceUntilIdle()
-        val session = awaitSession(fixture.session.id) {
-            it.sets.size == 2 && it.sets.last { row -> !row.isWarmup }.rpe == 9
+        try {
+            vm.setRpe(9)
+            vm.logSet()
+            laggingUi.scheduler.advanceUntilIdle()
+            dispatcher.scheduler.advanceUntilIdle()
+            val session = awaitSession(fixture.session.id) {
+                it.sets.size == 2 && it.sets.last { row -> !row.isWarmup }.rpe == 9
+            }
+            assertEquals(9, session.sets.last { row -> !row.isWarmup }.rpe)
+        } finally {
+            // persist() is launched on Dispatchers.Main. While Main is the lagging
+            // scheduler, that child stays queued unless this clock is advanced.
+            // Drain it before restoring the unconfined Main, or tearDown's
+            // cancelAndJoin waits on a Cancelling child that can never resume.
+            laggingUi.scheduler.advanceUntilIdle()
+            Dispatchers.setMain(dispatcher)
         }
-        assertEquals(9, session.sets.last { row -> !row.isWarmup }.rpe)
-        Dispatchers.setMain(dispatcher)
     }
 
     @Test

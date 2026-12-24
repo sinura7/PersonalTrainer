@@ -13,6 +13,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -159,20 +160,22 @@ fun ExerciseThumb(
     size: Dp = ThumbSize.row,
     showBadge: Boolean = true,
     artPadding: Dp = Metrics.space1,
+    gymId: String? = LocalExerciseGymId.current,
 ) {
     val (primary, _) = thumbMuscles(exercise)
     val view = thumbViewFor(primary)
     val pose = poseFor(exercise.movementKey)
     val art = keyedArtwork(exercise.imageKey) ?: artworkFor(pose = pose, view = view)
     val resources = LocalResources.current
-    val gymId = LocalExerciseGymId.current
     val media = LocalExerciseMediaStore.current
+    val revision = media?.revision?.collectAsStateWithLifecycle()?.value ?: 0L
     val resolved = media?.resolve(exercise.id, gymId, exercise.imageKey)
     val filePath = resolved?.filePath
     val still by produceState<ImageBitmap?>(
         initialValue = ThumbCache.peek(art, ThumbCache.THUMB_SAMPLE),
         key1 = art,
         key2 = filePath,
+        key3 = revision,
     ) {
         val fromFile = filePath?.let { path ->
             withContext(Dispatchers.IO) {

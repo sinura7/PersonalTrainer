@@ -12,6 +12,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -40,12 +41,14 @@ fun CatalogStillThumb(
     modifier: Modifier = Modifier,
     size: Dp = ThumbSize.row,
     exerciseId: String? = null,
+    forceCatalog: Boolean = false,
 ) {
     val art = keyedArtwork(imageKey)
     val resources = LocalResources.current
     val gymId = LocalExerciseGymId.current
     val media = LocalExerciseMediaStore.current
-    val filePath = if (exerciseId != null) {
+    val revision = media?.revision?.collectAsStateWithLifecycle()?.value ?: 0L
+    val filePath = if (!forceCatalog && exerciseId != null) {
         media?.resolve(exerciseId, gymId, imageKey)?.filePath
     } else {
         null
@@ -54,6 +57,7 @@ fun CatalogStillThumb(
         initialValue = art?.let { ThumbCache.peek(it, ThumbCache.THUMB_SAMPLE) },
         key1 = art,
         key2 = filePath,
+        key3 = revision,
     ) {
         val fromFile = filePath?.let { path ->
             withContext(Dispatchers.IO) {
