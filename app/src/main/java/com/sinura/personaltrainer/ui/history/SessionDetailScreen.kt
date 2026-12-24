@@ -69,7 +69,6 @@ import com.sinura.personaltrainer.ui.components.GymUndoHost
 import com.sinura.personaltrainer.ui.components.HairlineDivider
 import com.sinura.personaltrainer.ui.components.InstrumentMenu
 import com.sinura.personaltrainer.ui.components.InstrumentMenuItem
-import com.sinura.personaltrainer.ui.components.Kicker
 import com.sinura.personaltrainer.ui.components.GymBadge
 import com.sinura.personaltrainer.ui.components.GymBadgeSize
 import com.sinura.personaltrainer.ui.components.GymBadgeVisual
@@ -189,7 +188,7 @@ fun SessionDetailScreen(
     // v4 V5 (3.5): editing is explicit. Saved across process death; read mode by default.
     var editMode by rememberSaveable { mutableStateOf(false) }
     var gymPickerOpen by rememberSaveable { mutableStateOf(false) }
-    val gyms by viewModel.gyms.collectAsStateWithLifecycle()
+    val gyms = state.gyms
     var addingToExerciseId by rememberSaveable { mutableStateOf<String?>(null) }
     var addingSessionId by rememberSaveable { mutableStateOf<String?>(null) }
     val addDrafts = rememberSaveableStateHolder()
@@ -391,7 +390,12 @@ fun SessionDetailScreen(
                     ) {
                         item(key = "gym") {
                             val effectiveId = effectiveSessionGymId(session.gymId, state.pendingGymEdit)
-                            val gym = gyms.firstOrNull { it.id == effectiveId }
+                            val gym = resolvedSessionGym(effectiveId, gyms)
+                            val gymLabel = sessionGymDisplayName(
+                                effectiveId,
+                                gym,
+                                stringResource(R.string.gym_unassigned_label),
+                            )
                             if (editMode) {
                                 GroupedList {
                                     InstrumentRow(
@@ -403,7 +407,7 @@ fun SessionDetailScreen(
                                             GymBadge(
                                                 badge = gym?.badge ?: com.sinura.personaltrainer.domain.GymCopy.UNASSIGNED_TAG,
                                                 size = GymBadgeSize.Large,
-                                                visual = if (gym == null) GymBadgeVisual.Unassigned else GymBadgeVisual.Normal,
+                                                visual = if (effectiveId == null) GymBadgeVisual.Unassigned else GymBadgeVisual.Normal,
                                             )
                                         },
                                         trailing = {
@@ -418,13 +422,13 @@ fun SessionDetailScreen(
                                 }
                             } else {
                                 Row(
-                                    modifier = Modifier.fillMaxWidth(),
+                                    modifier = Modifier.fillMaxWidth().testTag(SessionDetailTestTags.GYM_ROW),
                                     horizontalArrangement = Arrangement.spacedBy(Metrics.space2),
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
-                                    GymTag(gym = gym)
+                                    GymTag(gym = gym, unassigned = effectiveId == null)
                                     Text(
-                                        gym?.name ?: stringResource(R.string.gym_unassigned_label),
+                                        gymLabel,
                                         style = InstrumentType.body,
                                         color = TextSecondary,
                                     )
@@ -895,7 +899,7 @@ private fun SessionReceipt(
                 color = TextSecondary,
             )
         }
-        Kicker("Working volume")
+        Text("Working volume", style = InstrumentType.caption, color = TextSecondary)
         HairlineDivider(startIndent = 0.dp)
         Row(
             modifier = Modifier.fillMaxWidth(),

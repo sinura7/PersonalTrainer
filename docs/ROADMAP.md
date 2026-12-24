@@ -15,6 +15,10 @@
 > Executors verify current decisions in `docs/architecture/`, not by grepping
 > `Signed:` in this file.
 >
+> 24 Dec 2026 — Body and History utility charts, Session Summary strip, and
+> Session Detail gym readout. Room stays v9. This packet does not publish a
+> phone build.
+>
 > 24 Dec 2026 — Walk-in UI polish: Today names the routine on Start, the
 > lineup preview keeps lift cards visible while weights load, the live
 > floor drops the duplicate set list, and the workout guide opens as a

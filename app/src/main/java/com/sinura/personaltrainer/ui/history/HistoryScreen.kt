@@ -72,9 +72,7 @@ import com.sinura.personaltrainer.ui.components.GymChip
 import com.sinura.personaltrainer.ui.components.GymErrorBanner
 import com.sinura.personaltrainer.ui.components.GymPickerList
 import com.sinura.personaltrainer.ui.components.HairlineDivider
-import com.sinura.personaltrainer.ui.components.Kicker
 import com.sinura.personaltrainer.ui.components.QuietButton
-import com.sinura.personaltrainer.ui.components.ScreenLoading
 import com.sinura.personaltrainer.ui.components.SessionLogRow
 import com.sinura.personaltrainer.ui.components.SecondaryGymButton
 import com.sinura.personaltrainer.ui.components.rememberWeekStripState
@@ -150,9 +148,9 @@ fun HistoryScreen(
             modifier = Modifier.fillMaxSize().testTag(HistoryTags.LIST),
             contentPadding = PaddingValues(
                 start = Metrics.gutter, end = Metrics.gutter,
-                top = Metrics.space3, bottom = Metrics.space7,
+                top = Metrics.space2, bottom = Metrics.space7,
             ),
-            verticalArrangement = Arrangement.spacedBy(Metrics.space3),
+            verticalArrangement = Arrangement.spacedBy(Metrics.space2),
         ) {
             item(key = "heading") {
                 FlowRow(
@@ -198,7 +196,14 @@ fun HistoryScreen(
             }
             when {
                 state.isLoading || !navigationReady || state.selection != requestedPeriod ->
-                    item(key = "loading") { ScreenLoading() }
+                    item(key = "loading") {
+                        Text(
+                            "Loading history",
+                            style = InstrumentType.body,
+                            color = TextSecondary,
+                            modifier = Modifier.testTag(HistoryTags.LOADING),
+                        )
+                    }
                 state.unavailable -> item(key = "unavailable") {
                     EmptyState(
                         scene = EmptyScene.RETRY,
@@ -234,14 +239,6 @@ fun HistoryScreen(
                             }
                             QuietButton(text = "Current", onClick = viewModel::showCurrentPeriod, plain = true,
                                 modifier = Modifier.testTag(HistoryTags.CURRENT))
-                        }
-                    }
-                    item(key = "lifetime-actions") {
-                        FlowRow(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(Metrics.space2),
-                            verticalArrangement = Arrangement.spacedBy(Metrics.space1),
-                        ) {
                             QuietButton(text = HistoryCopy.LIFETIME_BLOCKS, onClick = { secondary = BLOCKS },
                                 plain = true, maxLines = Int.MAX_VALUE,
                                 modifier = Modifier.testTag(HistoryTags.LIFETIME_BLOCKS))
@@ -291,11 +288,13 @@ fun HistoryScreen(
                     }
                     state.monthGroups.forEach { group ->
                         stickyHeader(key = "month-${group.month}") {
-                            Kicker(
+                            Text(
                                 text = DateCopy.monthYear(group.month.toYearMonth()),
+                                style = InstrumentType.caption,
+                                color = TextTertiary,
                                 modifier = Modifier.fillMaxWidth().background(Pit)
                                     .testTag(HistoryTags.monthHeader(group.month))
-                                    .padding(top = Metrics.space3, bottom = Metrics.kickerGap),
+                                    .padding(top = Metrics.space2, bottom = Metrics.space1),
                             )
                         }
                         itemsIndexed(group.entries, key = { _, entry -> "${entry.kind}:${entry.id}" }) { index, entry ->
@@ -442,7 +441,7 @@ internal fun HorizonPicker(
     onRetry: () -> Unit = {},
     onOpenBodyRecords: () -> Unit = {},
 ) {
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Metrics.space3)) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Metrics.space2)) {
         FlowRow(
             modifier = Modifier.fillMaxWidth().selectableGroup(),
             horizontalArrangement = Arrangement.spacedBy(Metrics.space1),
@@ -452,7 +451,6 @@ internal fun HorizonPicker(
                 HistoryPeriodChoice(entry = entry, selected = horizon == entry, onSelect = { onSelect(entry) })
             }
         }
-        Text(HistoryCopy.HORIZON_CAPTION, style = InstrumentType.caption, color = TextTertiary)
         totals?.let { numbers ->
             val title = range?.let(DateCopy::periodRange) ?: HistoryCopy.windowTitle(horizon)
             val dayLabel = if (numbers.trainedDays == 1) "day" else "days"
@@ -469,14 +467,14 @@ internal fun HorizonPicker(
             Column(
                 modifier = Modifier.fillMaxWidth().testTag(HistoryTags.READOUT)
                     .semantics { contentDescription = spoken },
-                verticalArrangement = Arrangement.spacedBy(Metrics.space3),
+                verticalArrangement = Arrangement.spacedBy(Metrics.space2),
             ) {
                 Text(title, style = InstrumentType.title, color = TextPrimary,
                     modifier = Modifier.testTag(HistoryTags.RANGE_TITLE).semantics { heading() })
                 FlowRow(
                     modifier = Modifier.fillMaxWidth().testTag(HistoryTags.FACTS),
-                    horizontalArrangement = Arrangement.spacedBy(Metrics.space4),
-                    verticalArrangement = Arrangement.spacedBy(Metrics.space3),
+                    horizontalArrangement = Arrangement.spacedBy(Metrics.space3),
+                    verticalArrangement = Arrangement.spacedBy(Metrics.space2),
                 ) {
                     HistoryMetric(value = numbers.sessionCount.toString(), label = HistoryCopy.sessionsLabel(numbers.sessionCount),
                         modifier = Modifier.testTag(HistoryTags.SESSION_COUNT), prominent = true)
@@ -645,6 +643,7 @@ private const val BLOCKS = "blocks"
 object HistoryTags {
     const val RECORDS_ON_BODY = "history-records-on-body"
     const val LIST = "history-period-list"
+    const val LOADING = "history-period-loading"
     const val STALE_RETRY = "history-stale-retry"
     const val DAY = "history-horizon-day"
     const val WEEK = "history-horizon-week"

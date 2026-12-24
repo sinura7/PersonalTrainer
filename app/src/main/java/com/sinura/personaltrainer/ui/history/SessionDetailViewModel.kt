@@ -69,6 +69,8 @@ data class SessionDetailUiState(
     val notesSave: NotesSaveState = NotesSaveState(),
     val notesExiting: Boolean = false,
     val pendingGymEdit: PendingGymEdit = PendingGymEdit.Unchanged,
+    val gyms: List<Gym> = emptyList(),
+    val gymsReady: Boolean = false,
 )
 
 sealed interface PendingGymEdit {
@@ -79,6 +81,19 @@ sealed interface PendingGymEdit {
 internal fun effectiveSessionGymId(sessionGymId: String?, pending: PendingGymEdit): String? = when (pending) {
     PendingGymEdit.Unchanged -> sessionGymId
     is PendingGymEdit.Selected -> pending.gymId
+}
+
+/**
+ * Resolve the gym a saved session should show. A missing catalog row is not Unassigned:
+ * Unassigned is only the honest label when the session itself has no gym id.
+ */
+internal fun resolvedSessionGym(gymId: String?, gyms: List<Gym>): Gym? =
+    gymId?.let { id -> gyms.firstOrNull { it.id == id } }
+
+internal fun sessionGymDisplayName(gymId: String?, gym: Gym?, unassignedLabel: String): String = when {
+    gymId == null -> unassignedLabel
+    gym != null -> gym.name
+    else -> gymId
 }
 
 /**
@@ -260,8 +275,15 @@ class SessionDetailViewModel internal constructor(
     }
     private val pendingGymEdit = MutableStateFlow<PendingGymEdit>(PendingGymEdit.Unchanged)
 
-    val gyms: StateFlow<List<Gym>> =
+    private data class GymCatalog(val gyms: List<Gym> = emptyList(), val ready: Boolean = false)
+
+    private val gymCatalog: StateFlow<GymCatalog> =
         container.gymRepository.observeGyms()
+            .map { GymCatalog(gyms = it, ready = true) }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), GymCatalog())
+
+    val gyms: StateFlow<List<Gym>> =
+        gymCatalog.map { it.gyms }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     private val repeatGymId = MutableStateFlow<String?>(null)
@@ -279,7 +301,9 @@ class SessionDetailViewModel internal constructor(
         repeatGymId.value = null
     }
 
-    val uiState: StateFlow<SessionDetailUiState> = combine(load, sessionNotes.text, sessionNotes.saveState, notesExiting, pendingGymEdit) { load, typed, save, exiting, pendingGym ->
+    val uiState: StateFlow<SessionDetailUiState> = combine(
+        load, sessionNotes.text, sessionNotes.saveState, notesExiting, pendingGymEdit,
+    ) { load, typed, save, exiting, pendingGym ->
         SessionDetailUiState(
             isLoading = load.isLoading,
             missing = load.missing,
@@ -292,6 +316,12 @@ class SessionDetailViewModel internal constructor(
         )
     }.combine(container.workoutDraftCache.finishing) { state, finishing ->
         state.copy(notesExiting = state.notesExiting || sessionId in finishing)
+    }.combine(gymCatalog) { state, catalog ->
+        state.copy(
+            gyms = catalog.gyms,
+            gymsReady = catalog.ready,
+            isLoading = state.isLoading || (!state.failed && !state.missing && state.session != null && !catalog.ready),
+        )
     }
         .stateIn(
             scope = viewModelScope,
