@@ -368,7 +368,10 @@ class SyncEngine(
         if (local != null && !SyncRevision.remoteWins(localVersion, remoteVersion)) {
             return remote.updatedAtMs
         }
-        val merged = remote.toEntity().copy(gymId = local?.gymId)
+        // Remote gym_id wins when present. A null remote value keeps the local
+        // assignment so older cloud rows, written before the column existed,
+        // cannot wipe a gym already stored on the phone.
+        val merged = remote.toEntity().copy(gymId = remote.gymId ?: local?.gymId)
         activityDao.upsertSessionInPlace(merged)
         return remote.updatedAtMs
     }

@@ -430,7 +430,19 @@ class ActivityRepository(
         dao.getAllTemplateGraphs().map { it.toDomain() }
 
     suspend fun moveSessionToGym(sessionId: String, gymId: String?) {
-        dao.setSessionGym(sessionId, gymId)
+        val existing = dao.getSessionRow(sessionId) ?: return
+        val nowMs = System.currentTimeMillis()
+        dao.updateSession(
+            existing.copy(
+                gymId = gymId,
+                updatedAtMs = nowMs,
+                revision = existing.revision + 1,
+            ),
+        )
+        if (existing.status != "ACTIVE") {
+            syncAuthoring?.onActivitySessionCommitted(sessionId, ActivityStatus.COMPLETED)
+            syncAuthoring?.requestSyncAfterCommit()
+        }
     }
 
     private companion object {

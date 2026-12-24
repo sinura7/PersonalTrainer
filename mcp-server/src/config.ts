@@ -1,5 +1,7 @@
 export type AdapterKind = 'memory' | 'supabase';
 
+export type SupabaseAuthMode = 'service_role' | 'password' | 'access_token';
+
 export interface ServerConfig {
   adapter: AdapterKind;
   userId: string | null;
@@ -7,6 +9,19 @@ export interface ServerConfig {
   supabaseAnonKey: string | null;
   supabaseAccessToken: string | null;
   supabaseServiceRoleKey: string | null;
+  supabaseEmail: string | null;
+  supabasePassword: string | null;
+}
+
+export interface ResolvedSupabaseConfig {
+  url: string;
+  userId: string;
+  key: string;
+  accessToken: string | null;
+  usingServiceRole: boolean;
+  authMode: SupabaseAuthMode;
+  email: string | null;
+  password: string | null;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
@@ -19,16 +34,12 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
     supabaseAnonKey: env.SUPABASE_ANON_KEY?.trim() || null,
     supabaseAccessToken: env.SUPABASE_ACCESS_TOKEN?.trim() || null,
     supabaseServiceRoleKey: env.SUPABASE_SERVICE_ROLE_KEY?.trim() || null,
+    supabaseEmail: env.SUPABASE_EMAIL?.trim() || null,
+    supabasePassword: env.SUPABASE_PASSWORD?.trim() || null,
   };
 }
 
-export function assertSupabaseConfig(config: ServerConfig): {
-  url: string;
-  userId: string;
-  key: string;
-  accessToken: string | null;
-  usingServiceRole: boolean;
-} {
+export function assertSupabaseConfig(config: ServerConfig): ResolvedSupabaseConfig {
   if (!config.supabaseUrl) {
     throw new Error('SUPABASE_URL is required when TEMPER_MCP_ADAPTER=supabase.');
   }
@@ -42,11 +53,37 @@ export function assertSupabaseConfig(config: ServerConfig): {
       key: config.supabaseServiceRoleKey,
       accessToken: config.supabaseServiceRoleKey,
       usingServiceRole: true,
+      authMode: 'service_role',
+      email: null,
+      password: null,
     };
   }
+
+  const hasEmail = Boolean(config.supabaseEmail);
+  const hasPassword = Boolean(config.supabasePassword);
+  if (hasEmail !== hasPassword) {
+    throw new Error('Set both SUPABASE_EMAIL and SUPABASE_PASSWORD, or neither.');
+  }
+
+  if (hasEmail && hasPassword) {
+    if (!config.supabaseAnonKey) {
+      throw new Error('SUPABASE_ANON_KEY is required with SUPABASE_EMAIL and SUPABASE_PASSWORD.');
+    }
+    return {
+      url: config.supabaseUrl,
+      userId: config.userId,
+      key: config.supabaseAnonKey,
+      accessToken: null,
+      usingServiceRole: false,
+      authMode: 'password',
+      email: config.supabaseEmail,
+      password: config.supabasePassword,
+    };
+  }
+
   if (!config.supabaseAnonKey || !config.supabaseAccessToken) {
     throw new Error(
-      'Set SUPABASE_ACCESS_TOKEN and SUPABASE_ANON_KEY, or SUPABASE_SERVICE_ROLE_KEY, for the supabase adapter.',
+      'Set SUPABASE_EMAIL and SUPABASE_PASSWORD, or SUPABASE_ACCESS_TOKEN and SUPABASE_ANON_KEY, or SUPABASE_SERVICE_ROLE_KEY, for the supabase adapter.',
     );
   }
   return {
@@ -55,12 +92,20 @@ export function assertSupabaseConfig(config: ServerConfig): {
     key: config.supabaseAnonKey,
     accessToken: config.supabaseAccessToken,
     usingServiceRole: false,
+    authMode: 'access_token',
+    email: null,
+    password: null,
   };
 }
 
 /** Keys that must never appear in tool results or logs. */
 export function secretEnvNames(): string[] {
-  return ['SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_ACCESS_TOKEN', 'SUPABASE_ANON_KEY'];
+  return [
+    'SUPABASE_SERVICE_ROLE_KEY',
+    'SUPABASE_ACCESS_TOKEN',
+    'SUPABASE_ANON_KEY',
+    'SUPABASE_PASSWORD',
+  ];
 }
 
 export function redactSecrets(text: string, env: NodeJS.ProcessEnv = process.env): string {
