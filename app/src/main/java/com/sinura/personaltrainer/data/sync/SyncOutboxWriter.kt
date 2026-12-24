@@ -31,7 +31,12 @@ class SyncOutboxWriter(
         val session = graph.session
         if (session.status == "ACTIVE") return
         val sessionRow = session.toRemote(userId)
-        enqueue(SyncEntityType.ACTIVITY_SESSION, session.id, SyncOutboxOperation.UPSERT, encodeSync(sessionRow))
+        enqueue(
+            SyncEntityType.ACTIVITY_SESSION,
+            session.id,
+            SyncOutboxOperation.UPSERT,
+            encodeSyncKeepingNulls(sessionRow),
+        )
         val updatedAtMs = session.updatedAtMs
         graph.blocks.forEach { blockGraph ->
             val block = blockGraph.block
@@ -88,6 +93,7 @@ class SyncOutboxWriter(
             createdAtMs = deletedAtMs,
             updatedAtMs = updatedAtMs,
             revision = revision,
+            gymId = null,
             deletedAtMs = deletedAtMs,
         )
         enqueue(

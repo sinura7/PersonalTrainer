@@ -267,6 +267,17 @@ class SyncAuthoring(
             cycles = programCycleDao?.getAll().orEmpty(),
             benchmarks = capabilityBenchmarkDao?.getAll().orEmpty(),
         )
+        enqueueCompletedActivitySessions(userId)
         requestSync()
+    }
+
+    /** Re-queue finished sessions so a newly added remote gym_id column can fill in. */
+    private suspend fun enqueueCompletedActivitySessions(userId: String) {
+        activityDao.getAllGraphs()
+            .map { it.session }
+            .filter { it.status == "COMPLETED" }
+            .forEach { session ->
+                outbox.enqueueCompletedSession(activityDao, session.id, userId)
+            }
     }
 }

@@ -40,6 +40,7 @@ data class RemoteActivitySessionRow(
     @SerializedName("created_at_ms") val createdAtMs: Long,
     @SerializedName("updated_at_ms") val updatedAtMs: Long,
     val revision: Long,
+    @SerializedName("gym_id") val gymId: String? = null,
     @SerializedName("deleted_at_ms") val deletedAtMs: Long? = null,
 )
 
@@ -193,6 +194,7 @@ internal fun ActivitySessionEntity.toRemote(userId: String, deletedAtMs: Long? =
         createdAtMs = createdAtMs,
         updatedAtMs = updatedAtMs,
         revision = revision,
+        gymId = gymId,
         deletedAtMs = deletedAtMs,
     )
 
@@ -318,6 +320,7 @@ internal fun RemoteActivitySessionRow.toEntity(): ActivitySessionEntity = Activi
     updatedAtMs = updatedAtMs,
     revision = revision,
     liveToken = null,
+    gymId = gymId,
 )
 
 internal fun RemoteScheduleRuleRow.toEntity(): ScheduleRuleEntity = ScheduleRuleEntity(

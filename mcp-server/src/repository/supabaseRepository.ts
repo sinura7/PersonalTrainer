@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { ownerGyms } from '../domain/gyms.js';
+import { createRefreshingFetch, type SupabaseUserSession } from '../supabaseAuth.js';
 import type {
   ExerciseRecord,
   GymEquipmentRecord,
@@ -25,6 +26,7 @@ export interface SupabaseAdapterOptions {
   userId: string;
   usingServiceRole: boolean;
   client?: SupabaseClient;
+  session?: SupabaseUserSession;
 }
 
 type QueryResult<T> = { data: T[] | null; error: { message: string; code?: string } | null };
@@ -47,9 +49,11 @@ export class SupabaseTemperRepository implements TemperRepository {
       options.client ??
       createClient(options.url, options.key, {
         auth: { persistSession: false, autoRefreshToken: false },
-        ...(options.accessToken
-          ? { global: { headers: { Authorization: `Bearer ${options.accessToken}` } } }
-          : {}),
+        ...(options.session
+          ? { global: { fetch: createRefreshingFetch(options.session) } }
+          : options.accessToken
+            ? { global: { headers: { Authorization: `Bearer ${options.accessToken}` } } }
+            : {}),
       });
   }
 

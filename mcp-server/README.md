@@ -48,9 +48,11 @@ Copy `.env.example`. Defaults are safe:
 | `TEMPER_MCP_ADAPTER` | `memory` (default, seeded, no network) or `supabase` |
 | `TEMPER_USER_ID` | Allen's Supabase user id. Required for `supabase`. Every query filters this value. |
 | `SUPABASE_URL` | Temper Account project URL |
-| `SUPABASE_ANON_KEY` | Publishable key, used with a user access token |
-| `SUPABASE_ACCESS_TOKEN` | User-scoped token. Preferred. RLS applies. |
-| `SUPABASE_SERVICE_ROLE_KEY` | Server-side only. Never put this in MCP client config or chat. If used, queries still filter `TEMPER_USER_ID`. |
+| `SUPABASE_ANON_KEY` | Publishable key, used with email/password or a user access token |
+| `SUPABASE_EMAIL` | Temper Account email. Preferred for a long-lived local stdio server. RLS applies. |
+| `SUPABASE_PASSWORD` | Temper Account password. Never log this. The server renews the session before the access token expires. |
+| `SUPABASE_ACCESS_TOKEN` | User-scoped token. RLS applies. Expires after about an hour. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-side only. Never put this in MCP client config or chat. If used, queries still filter `TEMPER_USER_ID`. Live Temper Account currently grants tables to `authenticated`, so prefer email/password. |
 
 The memory adapter is what tests use. It does not call live Supabase.
 
@@ -117,7 +119,7 @@ Example Cursor / Claude Desktop stdio config. Use the memory adapter until propo
 }
 ```
 
-For the Supabase adapter, add `TEMPER_USER_ID`, `SUPABASE_URL`, and either a user token pair or the service-role key **only in the server env**. Do not paste keys into tool arguments.
+For the Supabase adapter, add `TEMPER_USER_ID`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_EMAIL` plus `SUPABASE_PASSWORD` **only in the server env**. A static `SUPABASE_ACCESS_TOKEN` still works. Do not paste keys or passwords into tool arguments.
 
 ## Data the adapter reads
 
@@ -135,7 +137,7 @@ Also:
 
 If `gyms` is missing, `gym_list` falls back to the five seeded owner gyms.
 
-Proposal writes use `program_proposals` and `program_proposal_versions` from `src/schema/phase-2-mcp-proposal-ddl.sql`. That SQL is **not** applied to the live project in this packet.
+Proposal writes use `program_proposals` and `program_proposal_versions` from `src/schema/phase-2-mcp-proposal-ddl.sql`. History reads `activity_sessions.gym_id` after `docs/supabase/activity-sessions-gym-id.sql` is applied. Neither SQL file is applied to the live project in this packet.
 
 ## Safety
 
