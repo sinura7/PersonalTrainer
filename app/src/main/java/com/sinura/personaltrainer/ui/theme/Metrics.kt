@@ -12,8 +12,9 @@ import androidx.compose.ui.unit.dp
  * express hierarchy at all — the distance between two unrelated sections equalled the
  * page margin.
  *
- * Here a section owns the whitespace above it ([sectionGap] 28) and cards inside a section
+ * Here a section owns the whitespace above it ([sectionGap] 24) and cards inside a section
  * sit close together ([cardGap] 8), so grouping is visible before a single word is read.
+ * Named steps stay on the 4 / 8 / 16 / 24 / 32 / 48 grid.
  *
  * Touch sizes are floors, not suggestions. [commit] and the stepper plates exist because
  * this is used one-handed, sweating, with a bar loaded; density gains are never taken out
@@ -28,6 +29,7 @@ object Metrics {
     val space6: Dp = 24.dp
     val space7: Dp = 32.dp
     val space8: Dp = 40.dp
+    val space9: Dp = 48.dp
 
     /** Screen margin. Tighter than the 20dp it replaces; the 4dp goes to the numerals. */
     val gutter: Dp = space4
@@ -38,7 +40,7 @@ object Metrics {
     val cardGap: Dp = space2
 
     /** Between sections. */
-    val sectionGap: Dp = 28.dp
+    val sectionGap: Dp = space6
 
     /** Between a section's kicker and its content. */
     val kickerGap: Dp = space2
@@ -98,7 +100,7 @@ object Metrics {
     val restBarProgress: Dp = 4.dp
 
     /** Today hero and done cards. */
-    val heroCardPadding: Dp = 18.dp
+    val heroCardPadding: Dp = space4
 
     /** Dock prelude line height matches [InstrumentType.caption]. */
     val dockPreludeGap: Dp = space2
@@ -109,11 +111,11 @@ object Metrics {
 
     val gymPlateGap: Dp = space2
 
-    val gymPlatePaddingTop: Dp = 10.dp
+    val gymPlatePaddingTop: Dp = space2
 
     val gymPlatePaddingBottom: Dp = space2
 
-    val gymPlateCheck: Dp = space3 + hairline
+    val gymPlateCheck: Dp = space4
 
     val gymPlateMinCell: Dp = 56.dp
 
@@ -122,9 +124,9 @@ object Metrics {
 
     val startTileMinWidth: Dp = 156.dp
 
-    val startTilePaddingH: Dp = 13.dp
+    val startTilePaddingH: Dp = space4
 
-    val startTilePaddingV: Dp = 11.dp
+    val startTilePaddingV: Dp = space2
 
     val filterChipPaddingH: Dp = startTilePaddingH
 

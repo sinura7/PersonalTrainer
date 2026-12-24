@@ -87,6 +87,8 @@ data class OnboardingUiState(
     val preparingPlan: Boolean = false,
     /** Display unit for the bodyweight wheel. Pending until apply; abandon leaves DataStore. */
     val weightUnit: WeightUnit = WeightUnit.LBS,
+    /** Live catalog so the Kinobody preview can name lifts instead of placeholder ids. */
+    val catalog: List<Exercise> = emptyList(),
 ) {
     val questionNumber: Int
         get() {
@@ -203,6 +205,7 @@ class OnboardingViewModel @JvmOverloads constructor(
             preparingPlan = preparingPlan,
             existingProgram = flags.existingProgram,
             weightUnit = flags.weightUnit,
+            catalog = exercises,
         )
     }.stateIn(
         scope = viewModelScope,

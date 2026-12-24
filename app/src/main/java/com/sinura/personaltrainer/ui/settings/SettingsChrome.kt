@@ -26,7 +26,7 @@ internal fun SettingsHeader() {
         modifier = Modifier
             .fillMaxWidth()
             .background(Pit)
-            .padding(horizontal = Metrics.gutter, vertical = Metrics.space3),
+            .padding(horizontal = Metrics.gutter, vertical = Metrics.space4),
         style = InstrumentType.display,
         color = TextPrimary,
         maxLines = 1,

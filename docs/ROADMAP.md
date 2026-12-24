@@ -15,6 +15,11 @@
 > Executors verify current decisions in `docs/architecture/`, not by grepping
 > `Signed:` in this file.
 >
+> 24 Dec 2026 — Settings, Gyms, Start gym picker, and Onboarding now use
+> the flat sentence-case layout. Onboarding preview shows the Kinobody
+> 12-week alternating A/B plan. Room stays v9. `debugLiveCode` stays 136.
+> This packet does not publish a phone build.
+>
 > 24 Dec 2026 — Body and History utility charts, Session Summary strip, and
 > Session Detail gym readout. Room stays v9. This packet does not publish a
 > phone build.

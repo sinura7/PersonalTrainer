@@ -21,6 +21,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import com.sinura.personaltrainer.R
@@ -37,6 +39,7 @@ import com.sinura.personaltrainer.ui.components.PrimaryGymButton
 import com.sinura.personaltrainer.ui.theme.Danger
 import com.sinura.personaltrainer.ui.theme.InstrumentType
 import com.sinura.personaltrainer.ui.theme.Metrics
+import com.sinura.personaltrainer.ui.theme.TextPrimary
 import kotlinx.coroutines.launch
 
 private const val MAX_GYM_NAME_LEN = 60
@@ -95,9 +98,19 @@ internal fun GymEditSheet(
             Modifier
                 .fillMaxWidth()
                 .padding(horizontal = Metrics.gutter)
-                .padding(bottom = Metrics.space8),
-            verticalArrangement = Arrangement.spacedBy(Metrics.space3),
+                .padding(bottom = Metrics.space9),
+            verticalArrangement = Arrangement.spacedBy(Metrics.space4),
         ) {
+            Text(
+                text = if (gym == null) {
+                    stringResource(R.string.gym_settings_add)
+                } else {
+                    gym.name
+                },
+                style = InstrumentType.title,
+                color = TextPrimary,
+                modifier = Modifier.semantics { heading() },
+            )
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it; error = null },

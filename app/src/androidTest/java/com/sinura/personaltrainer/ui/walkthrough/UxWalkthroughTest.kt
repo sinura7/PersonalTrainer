@@ -530,11 +530,21 @@ class UxWalkthroughTest {
         }
         harnessWaitUntil(120_000) {
             compose.onAllNodesWithTag(OnboardingTags.USE_PLAN).fetchSemanticsNodes().isEmpty() &&
-                compose.onAllNodesWithTag("navigation-home").fetchSemanticsNodes().isNotEmpty()
+                compose.onAllNodesWithTag(HomeTags.BOARD).fetchSemanticsNodes().isNotEmpty()
         }
         awaitHomeReady()
-        harnessWaitUntil(30_000) {
-            compose.onAllNodesWithTag(WalkInTags.HERO).fetchSemanticsNodes().isNotEmpty()
+        // Default setup is four spaced days: Mon/Wed/Fri/Sat. On a rest day Home
+        // still shows the gym pills, and the walk-in hero stays hidden because
+        // today's leftover does not belong on a day that routine is not pinned to.
+        harnessWaitUntil(120_000) {
+            if (compose.onAllNodesWithTag(WalkInTags.HERO).fetchSemanticsNodes().isEmpty()) {
+                runCatching {
+                    compose.onNodeWithTag(HomeTags.BOARD)
+                        .performScrollToNode(hasTestTag(WalkInTags.HERO))
+                }
+            }
+            compose.onAllNodesWithTag(WalkInTags.HERO).fetchSemanticsNodes().isNotEmpty() ||
+                compose.onAllNodesWithTag(WalkInTags.GYM_PILLS).fetchSemanticsNodes().isNotEmpty()
         }
         shot("onboarding-accepted-home")
         shot("today-walkin-hero")

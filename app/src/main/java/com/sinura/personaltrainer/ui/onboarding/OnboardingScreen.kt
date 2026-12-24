@@ -44,7 +44,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.sinura.personaltrainer.domain.BlueprintRoutine
 import com.sinura.personaltrainer.domain.CustomWeekPolicy
+import com.sinura.personaltrainer.domain.Exercise
 import com.sinura.personaltrainer.domain.OnboardingAnswers
+import com.sinura.personaltrainer.domain.OnboardingKinobodyPreview
 import com.sinura.personaltrainer.domain.OnboardingPreviewCopy
 import com.sinura.personaltrainer.domain.PlanBlueprint
 import com.sinura.personaltrainer.domain.SchedulePreferences
@@ -218,7 +220,7 @@ private data class Choice(
 private fun ChoiceStep(title: String, blurb: String, options: List<Choice>, modifier: Modifier = Modifier) {
     LazyColumn(
         modifier = modifier,
-        contentPadding = PaddingValues(bottom = Metrics.space8),
+        contentPadding = PaddingValues(bottom = Metrics.space9),
         verticalArrangement = Arrangement.spacedBy(Metrics.sectionGap),
     ) {
         item { QuestionTitle(title, blurb) }
@@ -245,7 +247,7 @@ private fun ExperienceStep(selected: TrainingAge, onSelect: (TrainingAge) -> Uni
     val view = LocalView.current
     LazyColumn(
         modifier = modifier,
-        contentPadding = PaddingValues(bottom = Metrics.space8),
+        contentPadding = PaddingValues(bottom = Metrics.space9),
         verticalArrangement = Arrangement.spacedBy(Metrics.sectionGap),
     ) {
         item {
@@ -292,7 +294,7 @@ private fun ExperienceStep(selected: TrainingAge, onSelect: (TrainingAge) -> Uni
                         style = InstrumentType.numeralLg,
                         color = if (on) Volt else TextPrimary,
                     )
-                    Kicker("LIFTS", asHeading = false)
+                    Kicker("Lifts", asHeading = false)
                 }
             }
         }
@@ -334,7 +336,7 @@ private fun PlaceStep(
                     }
                     .padding(Metrics.cardPadding),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Metrics.space3),
+                horizontalArrangement = Arrangement.spacedBy(Metrics.space4),
             ) {
                 Column(
                     modifier = Modifier.weight(1f),
@@ -489,21 +491,25 @@ private fun PreviewStep(
     var pendingFullWeek by rememberSaveable { mutableStateOf(false) }
     LazyColumn(
         modifier = modifier,
-        contentPadding = PaddingValues(bottom = Metrics.space8),
+        contentPadding = PaddingValues(bottom = Metrics.space9),
         verticalArrangement = Arrangement.spacedBy(Metrics.sectionGap),
     ) {
         item {
             QuestionTitle(
                 "Here's your block",
                 plan?.let {
-                    buildString {
-                        append(OnboardingPreviewCopy.headline(state.answers, it))
-                        append(". ")
-                        append("${TrainingBlock.DEFAULT_WEEKS} weeks of ${it.splitStyle.displayName}.")
-                        val why = OnboardingPreviewCopy.why(state.answers, it)
-                        if (why.isNotBlank()) {
-                            append(" ")
-                            append(why)
+                    if (state.answers.focus != TrainingFocus.CARDIO) {
+                        "${OnboardingKinobodyPreview.TITLE}. ${OnboardingKinobodyPreview.WEEK_LINE}"
+                    } else {
+                        buildString {
+                            append(OnboardingPreviewCopy.headline(state.answers, it))
+                            append(". ")
+                            append("${TrainingBlock.DEFAULT_WEEKS} weeks of ${it.splitStyle.displayName}.")
+                            val why = OnboardingPreviewCopy.why(state.answers, it)
+                            if (why.isNotBlank()) {
+                                append(" ")
+                                append(why)
+                            }
                         }
                     }
                 } ?: when {
@@ -514,16 +520,20 @@ private fun PreviewStep(
             )
         }
         if (plan != null) {
-            item { WeekLine(plan) }
+            if (state.answers.focus != TrainingFocus.CARDIO) {
+                item { KinobodyPreviewBlock(catalog = state.catalog) }
+            } else {
+                item { WeekLine(plan) }
+                items(plan.routines, key = { it.key }) { routine ->
+                    RoutineCard(routine)
+                }
+            }
             item {
                 Text(
                     OnboardingPreviewCopy.FOOTER,
                     style = InstrumentType.caption,
                     color = TextTertiary,
                 )
-            }
-            items(plan.routines, key = { it.key }) { routine ->
-                RoutineCard(routine)
             }
         }
         if (state.existingProgram) {
@@ -571,6 +581,58 @@ private fun PreviewStep(
 }
 
 @Composable
+private fun KinobodyPreviewBlock(catalog: List<Exercise>) {
+    Column(verticalArrangement = Arrangement.spacedBy(Metrics.space4)) {
+        Text(
+            OnboardingKinobodyPreview.TITLE,
+            style = InstrumentType.title,
+            color = TextPrimary,
+        )
+        Text(
+            OnboardingKinobodyPreview.WEEK_LINE,
+            style = InstrumentType.body,
+            color = TextSecondary,
+        )
+        Text(
+            OnboardingKinobodyPreview.DELOAD_LINE,
+            style = InstrumentType.caption,
+            color = TextTertiary,
+        )
+        OnboardingKinobodyPreview.workouts(catalog).forEach { workout ->
+            GymCard {
+                Kicker(workout.title)
+                workout.lifts.forEach { lift ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(Metrics.space4),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            lift.name,
+                            modifier = Modifier.weight(1f),
+                            style = InstrumentType.body,
+                            color = TextPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                            "${lift.sets} × ${lift.repsLabel}",
+                            style = InstrumentType.caption,
+                            color = TextSecondary,
+                        )
+                    }
+                }
+            }
+        }
+        Text(
+            OnboardingKinobodyPreview.APPLY_CAPTION,
+            style = InstrumentType.caption,
+            color = TextTertiary,
+        )
+    }
+}
+
+@Composable
 private fun WeekLine(plan: PlanBlueprint) {
     GroupedList {
         plan.days.forEachIndexed { index, day ->
@@ -588,7 +650,7 @@ private fun RoutineCard(routine: BlueprintRoutine) {
         routine.lifts.forEach { lift ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(Metrics.space3),
+                horizontalArrangement = Arrangement.spacedBy(Metrics.space4),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(

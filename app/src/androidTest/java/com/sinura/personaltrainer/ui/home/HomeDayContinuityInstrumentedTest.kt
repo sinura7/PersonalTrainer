@@ -50,7 +50,6 @@ import java.io.File
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
-import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -252,7 +251,7 @@ class HomeDayContinuityInstrumentedTest {
         compose.waitUntil(30000) {
             compose.onAllNodes(hasTestTag(HomeTags.DATE), useUnmergedTree = true).fetchSemanticsNodes().any {
                 (it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text) ?: emptyList())
-                    .any { text -> text.text == DateCopy.weekdayFullDate(LocalDate.ofEpochDay(day)).uppercase(Locale.ENGLISH) }
+                    .any { text -> text.text == DateCopy.weekdayFullDate(LocalDate.ofEpochDay(day)) }
             }
         }
         compose.onNodeWithTag(HomeTags.DATE, useUnmergedTree = true).assertIsDisplayed()
