@@ -82,6 +82,7 @@ import com.sinura.personaltrainer.ui.components.NumberEntryTags
 import com.sinura.personaltrainer.ui.history.HistoryTags
 import com.sinura.personaltrainer.ui.home.HomeStartTags
 import com.sinura.personaltrainer.ui.home.HomeTags
+import com.sinura.personaltrainer.ui.home.MicroRoutineTags
 import com.sinura.personaltrainer.ui.home.WalkInTags
 import com.sinura.personaltrainer.ui.workout.WorkoutGuideTags
 import com.sinura.personaltrainer.ui.plan.CardioPickTags
@@ -572,6 +573,29 @@ class UxWalkthroughTest {
             }
             val composeCaptureTag = if (label == "Plan") PlanTags.CONTENT else null
             shot("tab-${label.lowercase()}", composeCaptureTag = composeCaptureTag)
+            if (label == "Today") captureMorningMicroGuide()
+        }
+    }
+
+    private fun captureMorningMicroGuide() {
+        runCatching {
+            compose.onNodeWithTag(HomeTags.BOARD)
+                .performScrollToNode(hasTestTag(MicroRoutineTags.MORNING))
+        }
+        if (compose.onAllNodesWithTag(MicroRoutineTags.MORNING).fetchSemanticsNodes().isEmpty()) return
+        compose.onNodeWithTag(MicroRoutineTags.MORNING).performClick()
+        harnessWaitUntil(15_000) {
+            compose.onAllNodesWithTag(MicroRoutineTags.SHEET).fetchSemanticsNodes().isNotEmpty()
+        }
+        shot("today-morning-micro-guide", composeCaptureTag = MicroRoutineTags.SHEET)
+        harnessWaitUntil(15_000) {
+            compose.onAllNodesWithTag(MicroRoutineTags.CLOSE).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag(MicroRoutineTags.CLOSE).performScrollTo()
+        compose.onNodeWithTag(MicroRoutineTags.CLOSE).assertIsDisplayed()
+        compose.onNodeWithTag(MicroRoutineTags.CLOSE).performClick()
+        harnessWaitUntil(15_000) {
+            compose.onAllNodesWithTag(MicroRoutineTags.SHEET).fetchSemanticsNodes().isEmpty()
         }
     }
 

@@ -2,10 +2,21 @@ package com.sinura.personaltrainer.domain
 
 /** User-facing Phase 4 strings. No em dashes, en dashes, or tildes. */
 object Phase1Copy {
-    const val MORNING_TITLE = "Morning (10 min)"
-    const val EVENING_TITLE = "Evening (10 min)"
+    val MORNING_TITLE: String
+        get() = slotTitle(MicroRoutineSlot.MORNING)
+    val EVENING_TITLE: String
+        get() = slotTitle(MicroRoutineSlot.EVENING)
     const val MARK_ALL_DONE = "Mark all done"
     const val CHECKIN_DONE = "Done"
+    const val MARK_DONE = "Mark done"
+    const val UNDO = "Undo"
+    const val START_TIMER = "Start timer"
+    const val HOW_TO = "How to do it"
+    const val ALL_STEPS = "All steps"
+    const val ALL_STEPS_HINT = "Tap any step to view guide"
+    const val VIEWING = "Viewing"
+    const val SWITCH_SIDES = "Switch sides"
+    const val START_OTHER_SIDE = "Start other side"
     const val STREAK_NONE = "No streak yet"
     const val MAP_KICKER = "Map"
     const val LIST_KICKER = "List"
@@ -24,6 +35,20 @@ object Phase1Copy {
     const val SAVE_WEEK12 = "Save Week 12"
     const val HOLD_START = "Start hold"
     const val HOLD_SKIP = "Mark hold done"
+
+    fun slotName(slot: MicroRoutineSlot): String = when (slot) {
+        MicroRoutineSlot.MORNING -> "Morning"
+        MicroRoutineSlot.EVENING -> "Evening"
+    }
+
+    fun slotTitle(slot: MicroRoutineSlot): String =
+        "${slotName(slot)} (${MicroRoutineCatalog.estimatedMinutes(slot)} min)"
+
+    fun slotProgress(slot: MicroRoutineSlot, done: Int, total: Int): String =
+        "${MicroRoutineCatalog.estimatedMinutes(slot)} min · $done of $total done"
+
+    fun stepLabel(index: Int, total: Int): String = "Step ${index + 1} of $total"
+
     const val LOCAL_CYCLE_ID = "cycle-local"
 
     fun streakLabel(days: Int): String = when {

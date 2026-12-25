@@ -1,13 +1,16 @@
 package com.sinura.personaltrainer.ui.home
 
-import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.ui.Alignment
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -19,30 +22,29 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import com.sinura.personaltrainer.domain.HoldWork
+import com.sinura.personaltrainer.domain.MicroRoutineCatalog
 import com.sinura.personaltrainer.domain.MicroRoutineItem
-import com.sinura.personaltrainer.domain.MicroRoutineItemKind
 import com.sinura.personaltrainer.domain.MicroRoutineSlot
 import com.sinura.personaltrainer.domain.Phase1Copy
-import com.sinura.personaltrainer.domain.WalkInLineup
+import com.sinura.personaltrainer.domain.WorkoutGuideCatalog
 import com.sinura.personaltrainer.ui.components.CatalogStillThumb
 import com.sinura.personaltrainer.ui.components.GhostButton
-import com.sinura.personaltrainer.ui.components.GymCard
-import com.sinura.personaltrainer.ui.components.ThumbSize
-import com.sinura.personaltrainer.ui.components.InstrumentRow
-import com.sinura.personaltrainer.ui.components.Kicker
 import com.sinura.personaltrainer.ui.components.PrimaryButton
 import com.sinura.personaltrainer.ui.components.SecondaryButton
+import com.sinura.personaltrainer.ui.components.ThumbSize
+import com.sinura.personaltrainer.ui.theme.Hairline
 import com.sinura.personaltrainer.ui.theme.InstrumentType
 import com.sinura.personaltrainer.ui.theme.Metrics
+import com.sinura.personaltrainer.ui.theme.Radius
+import com.sinura.personaltrainer.ui.theme.Surface2
 import com.sinura.personaltrainer.ui.theme.Surface3
 import com.sinura.personaltrainer.ui.theme.TextPrimary
 import com.sinura.personaltrainer.ui.theme.TextSecondary
@@ -56,6 +58,12 @@ object MicroRoutineTags {
     const val SHEET = "home-micro-sheet"
     const val MARK_ALL = "home-micro-mark-all"
     const val STREAK = "home-micro-streak"
+    const val FOCUSED = "home-micro-focused"
+    const val START_TIMER = "home-micro-start-timer"
+    const val MARK_DONE = "home-micro-mark-done"
+    const val GUIDE = "home-micro-guide"
+    const val ALL_STEPS = "home-micro-all-steps"
+    const val CLOSE = "home-micro-close"
     fun itemTag(slot: MicroRoutineSlot, itemId: String): String = "home-micro-${slot.name}-$itemId"
 }
 
@@ -104,16 +112,31 @@ private fun SlotCard(
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    GymCard(
-        modifier = modifier.testTag(tag),
-        onClick = onOpen,
+    val shape = RoundedCornerShape(Radius.md)
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(Surface2)
+            .border(Metrics.hairline, Hairline, shape)
+            .clickable(role = Role.Button, onClick = onOpen)
+            .padding(Metrics.space2)
+            .testTag(tag),
+        verticalArrangement = Arrangement.spacedBy(Metrics.space2),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Kicker(text = slot.title, asHeading = false, modifier = Modifier.weight(1f))
+            Text(
+                slot.title,
+                style = InstrumentType.bodyStrong,
+                color = TextPrimary,
+                modifier = Modifier.weight(1f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
             Text(
                 if (slot.complete) Phase1Copy.CHECKIN_DONE else "${slot.doneCount} of ${slot.items.size}",
                 style = InstrumentType.caption,
@@ -137,10 +160,12 @@ private fun SlotCard(
                             exerciseId = item.id,
                         )
                         Text(
-                            WalkInLineup.shortName(item.name),
-                            style = InstrumentType.caption,
+                            item.shortName,
+                            style = InstrumentType.roleTag,
                             color = TextSecondary,
                             maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            textAlign = TextAlign.Center,
                         )
                     }
                 }
@@ -162,7 +187,9 @@ fun MicroRoutineCheckinSheet(
 ) {
     if (slot == null) return
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var holdItemId by remember { mutableStateOf<String?>(null) }
+    var focusedId by remember(slot.slot) { mutableStateOf<String?>(null) }
+    var timerRunning by remember(slot.slot) { mutableStateOf(false) }
+    val focused = focusedItem(slot, focusedId)
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         containerColor = Surface3,
@@ -172,60 +199,228 @@ fun MicroRoutineCheckinSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = Metrics.gutter)
                 .padding(bottom = Metrics.space7),
-            verticalArrangement = Arrangement.spacedBy(Metrics.space3),
+            verticalArrangement = Arrangement.spacedBy(Metrics.space4),
         ) {
-            Text(slot.title, style = InstrumentType.heroTitle, color = TextPrimary)
-            slot.items.forEach { item ->
-                val done = item.id in slot.completedIds
-                InstrumentRow(
-                    title = item.name,
-                    subtitle = itemCaption(item),
-                    checked = done,
-                    onCheckedChange = {
-                        if (item.isHold && !done) holdItemId = item.id else onToggle(item.id)
-                    },
-                    leading = { MicroRoutineKindMark(kind = item.kind, done = done) },
-                    modifier = Modifier.testTag(MicroRoutineTags.itemTag(slot.slot, item.id)),
+            Column(verticalArrangement = Arrangement.spacedBy(Metrics.space1)) {
+                Text(
+                    Phase1Copy.slotName(slot.slot),
+                    style = InstrumentType.heroTitle,
+                    color = TextPrimary,
+                )
+                Text(
+                    Phase1Copy.slotProgress(slot.slot, slot.doneCount, slot.items.size),
+                    style = InstrumentType.caption,
+                    color = TextSecondary,
                 )
             }
-            val hold = slot.items.firstOrNull { it.id == holdItemId }
-            if (hold != null) {
-                HoldCheckinClock(
-                    item = hold,
-                    onFinished = {
-                        onToggle(hold.id)
-                        holdItemId = null
+            if (focused != null) {
+                FocusedStepCard(
+                    slot = slot,
+                    item = focused,
+                    timerRunning = timerRunning,
+                    onTimerRunning = { timerRunning = it },
+                    onComplete = {
+                        onToggle(focused.id)
+                        timerRunning = false
+                        focusedId = nextIncompleteId(slot, focused.id)
                     },
-                    onSkip = {
-                        onToggle(hold.id)
-                        holdItemId = null
+                    onUndo = {
+                        onToggle(focused.id)
+                        timerRunning = false
                     },
                 )
             }
-            PrimaryButton(
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag(MicroRoutineTags.ALL_STEPS),
+                verticalArrangement = Arrangement.spacedBy(Metrics.space2),
+            ) {
+                Text(Phase1Copy.ALL_STEPS, style = InstrumentType.bodyStrong, color = TextPrimary)
+                Text(Phase1Copy.ALL_STEPS_HINT, style = InstrumentType.caption, color = TextSecondary)
+                slot.items.forEach { item ->
+                    StepRow(
+                        slot = slot.slot,
+                        item = item,
+                        done = item.id in slot.completedIds,
+                        viewing = item.id == focused?.id,
+                        onFocus = {
+                            focusedId = item.id
+                            timerRunning = false
+                        },
+                    )
+                }
+            }
+            SecondaryButton(
                 label = Phase1Copy.MARK_ALL_DONE,
                 onClick = onMarkAll,
                 modifier = Modifier.testTag(MicroRoutineTags.MARK_ALL),
             )
-            GhostButton(label = "Close", onClick = onDismiss)
+            GhostButton(
+                label = "Close",
+                onClick = onDismiss,
+                modifier = Modifier.testTag(MicroRoutineTags.CLOSE),
+            )
         }
+    }
+}
+
+@Composable
+private fun FocusedStepCard(
+    slot: MicroRoutineSlotUi,
+    item: MicroRoutineItem,
+    timerRunning: Boolean,
+    onTimerRunning: (Boolean) -> Unit,
+    onComplete: () -> Unit,
+    onUndo: () -> Unit,
+) {
+    val done = item.id in slot.completedIds
+    val index = slot.items.indexOfFirst { it.id == item.id }.coerceAtLeast(0)
+    val guide = WorkoutGuideCatalog.dedicatedGuide(item.id)
+    val shape = RoundedCornerShape(Radius.md)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(Surface2)
+            .border(Metrics.hairline, Volt, shape)
+            .padding(Metrics.cardPadding)
+            .testTag(MicroRoutineTags.FOCUSED),
+        verticalArrangement = Arrangement.spacedBy(Metrics.space3),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        CatalogStillThumb(
+            imageKey = item.imageKey,
+            size = ThumbSize.guide,
+            exerciseId = item.id,
+        )
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(Metrics.space1),
+        ) {
+            Text(
+                Phase1Copy.stepLabel(index, slot.items.size),
+                style = InstrumentType.caption,
+                color = TextSecondary,
+            )
+            Text(item.name, style = InstrumentType.title, color = TextPrimary)
+            Text(
+                MicroRoutineCatalog.timingLabel(item),
+                style = InstrumentType.caption,
+                color = TextSecondary,
+            )
+        }
+        if (guide != null) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag(MicroRoutineTags.GUIDE),
+                verticalArrangement = Arrangement.spacedBy(Metrics.space2),
+            ) {
+                Text(Phase1Copy.HOW_TO, style = InstrumentType.bodyStrong, color = TextPrimary)
+                Text(guide.setup, style = InstrumentType.body, color = TextPrimary)
+                guide.cues.forEachIndexed { cueIndex, cue ->
+                    Text(
+                        "${cueIndex + 1}. $cue",
+                        style = InstrumentType.body,
+                        color = TextPrimary,
+                    )
+                }
+                Text(guide.tempo, style = InstrumentType.caption, color = TextSecondary)
+            }
+        }
+        if (item.isHold && !done) {
+            HoldCheckinClock(
+                item = item,
+                running = timerRunning,
+                onRunningChange = onTimerRunning,
+                onFinished = onComplete,
+            )
+        }
+        if (done) {
+            SecondaryButton(
+                label = Phase1Copy.UNDO,
+                onClick = onUndo,
+                modifier = Modifier.testTag(MicroRoutineTags.MARK_DONE),
+            )
+        } else {
+            SecondaryButton(
+                label = Phase1Copy.MARK_DONE,
+                onClick = onComplete,
+                modifier = Modifier.testTag(MicroRoutineTags.MARK_DONE),
+            )
+        }
+    }
+}
+
+@Composable
+private fun StepRow(
+    slot: MicroRoutineSlot,
+    item: MicroRoutineItem,
+    done: Boolean,
+    viewing: Boolean,
+    onFocus: () -> Unit,
+) {
+    val shape = RoundedCornerShape(Radius.md)
+    val border = if (viewing) Volt else Hairline
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(Surface2)
+            .border(Metrics.hairline, border, shape)
+            .clickable(role = Role.Button, onClick = onFocus)
+            .padding(Metrics.space3)
+            .testTag(MicroRoutineTags.itemTag(slot, item.id)),
+        horizontalArrangement = Arrangement.spacedBy(Metrics.space3),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        CatalogStillThumb(
+            imageKey = item.imageKey,
+            size = ThumbSize.row,
+            exerciseId = item.id,
+        )
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(Metrics.space1),
+        ) {
+            Text(item.name, style = InstrumentType.bodyStrong, color = TextPrimary)
+            Text(
+                MicroRoutineCatalog.timingLabel(item),
+                style = InstrumentType.caption,
+                color = TextSecondary,
+            )
+        }
+        Text(
+            when {
+                done -> Phase1Copy.CHECKIN_DONE
+                viewing -> Phase1Copy.VIEWING
+                else -> MicroRoutineCatalog.listDurationLabel(item)
+            },
+            style = InstrumentType.caption,
+            color = if (done || viewing) Volt else TextSecondary,
+        )
     }
 }
 
 @Composable
 private fun HoldCheckinClock(
     item: MicroRoutineItem,
+    running: Boolean,
+    onRunningChange: (Boolean) -> Unit,
     onFinished: () -> Unit,
-    onSkip: () -> Unit,
 ) {
     val target = item.seconds ?: HoldWork.DEFAULT_SECONDS
+    val sides = if (item.perSide) 2 else 1
     var leadIn by remember(item.id) { mutableIntStateOf(HoldWork.LEAD_IN_DEFAULT_SECONDS) }
     var remaining by remember(item.id) { mutableIntStateOf(target) }
-    var started by remember(item.id) { mutableStateOf(false) }
-    LaunchedEffect(item.id, started) {
-        if (!started) return@LaunchedEffect
+    var sideIndex by remember(item.id) { mutableIntStateOf(0) }
+    var awaitingSwitch by remember(item.id) { mutableStateOf(false) }
+    LaunchedEffect(item.id, running, sideIndex, awaitingSwitch) {
+        if (!running || awaitingSwitch) return@LaunchedEffect
         while (leadIn > 0) {
             delay(1_000)
             leadIn -= 1
@@ -234,62 +429,88 @@ private fun HoldCheckinClock(
             delay(1_000)
             remaining -= 1
         }
-        onFinished()
-    }
-    Column(verticalArrangement = Arrangement.spacedBy(Metrics.space2)) {
-        Text(
-            when {
-                !started -> "${item.name}: ${target}s"
-                leadIn > 0 -> "${HoldWork.LEAD_IN_KICKER} $leadIn"
-                else -> "${item.name}: ${remaining}s"
-            },
-            style = InstrumentType.body,
-            color = TextPrimary,
-        )
-        if (!started) {
-            SecondaryButton(label = Phase1Copy.HOLD_START, onClick = { started = true })
+        if (sideIndex + 1 < sides) {
+            awaitingSwitch = true
+            onRunningChange(false)
+        } else {
+            onFinished()
         }
-        GhostButton(label = Phase1Copy.HOLD_SKIP, onClick = onSkip)
     }
-}
-
-@Composable
-fun MicroRoutineKindMark(
-    kind: MicroRoutineItemKind,
-    done: Boolean,
-    modifier: Modifier = Modifier,
-) {
-    val ink = if (done) Volt else TextSecondary
-    Canvas(
-        modifier = modifier
-            .size(Metrics.icon)
-            .semantics {
-                contentDescription = kind.name.lowercase()
-                role = Role.Image
-            },
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(Metrics.space2),
     ) {
-        val w = size.width
-        val h = size.height
-        when (kind) {
-            MicroRoutineItemKind.STRETCH -> {
-                drawLine(ink, Offset(w * 0.2f, h * 0.7f), Offset(w * 0.8f, h * 0.3f), strokeWidth = w * 0.12f)
+        if (running || awaitingSwitch) {
+            Text(
+                clockCaption(
+                    item = item,
+                    running = running,
+                    awaitingSwitch = awaitingSwitch,
+                    leadIn = leadIn,
+                    remaining = remaining,
+                    sideIndex = sideIndex,
+                    sides = sides,
+                ),
+                style = InstrumentType.body,
+                color = TextPrimary,
+            )
+        }
+        when {
+            awaitingSwitch -> {
+                PrimaryButton(
+                    label = Phase1Copy.START_OTHER_SIDE,
+                    onClick = {
+                        sideIndex = 1
+                        leadIn = HoldWork.LEAD_IN_DEFAULT_SECONDS
+                        remaining = target
+                        awaitingSwitch = false
+                        onRunningChange(true)
+                    },
+                    modifier = Modifier.testTag(MicroRoutineTags.START_TIMER),
+                )
             }
-            MicroRoutineItemKind.CORE -> {
-                drawRect(ink, topLeft = Offset(w * 0.28f, h * 0.28f), size = Size(w * 0.44f, h * 0.44f))
+            !running -> {
+                PrimaryButton(
+                    label = MicroRoutineCatalog.startTimerLabel(item),
+                    onClick = {
+                        leadIn = HoldWork.LEAD_IN_DEFAULT_SECONDS
+                        remaining = target
+                        onRunningChange(true)
+                    },
+                    modifier = Modifier.testTag(MicroRoutineTags.START_TIMER),
+                )
             }
-            MicroRoutineItemKind.HOLD -> {
-                drawCircle(ink, radius = w * 0.28f, center = Offset(w * 0.5f, h * 0.5f))
-            }
-            MicroRoutineItemKind.MOBILITY -> {
-                drawLine(ink, Offset(w * 0.5f, h * 0.15f), Offset(w * 0.5f, h * 0.85f), strokeWidth = w * 0.12f)
-                drawLine(ink, Offset(w * 0.15f, h * 0.5f), Offset(w * 0.85f, h * 0.5f), strokeWidth = w * 0.12f)
-            }
+        }
+        if (running || awaitingSwitch) {
+            GhostButton(label = Phase1Copy.HOLD_SKIP, onClick = onFinished)
         }
     }
 }
 
-private fun itemCaption(item: MicroRoutineItem): String = when {
-    item.seconds != null -> "${item.seconds}s"
-    item.reps != null -> "${item.reps} reps"
-    else -> ""
+private fun focusedItem(slot: MicroRoutineSlotUi, focusedId: String?): MicroRoutineItem? {
+    focusedId?.let { id -> slot.items.firstOrNull { it.id == id } }?.let { return it }
+    return slot.items.firstOrNull { it.id !in slot.completedIds } ?: slot.items.firstOrNull()
+}
+
+private fun nextIncompleteId(slot: MicroRoutineSlotUi, completedId: String): String? {
+    val remaining = slot.items.filter { it.id != completedId && it.id !in slot.completedIds }
+    return remaining.firstOrNull()?.id
+}
+
+private fun clockCaption(
+    item: MicroRoutineItem,
+    running: Boolean,
+    awaitingSwitch: Boolean,
+    leadIn: Int,
+    remaining: Int,
+    sideIndex: Int,
+    sides: Int,
+): String {
+    val side = if (sides > 1) " · side ${sideIndex + 1} of $sides" else ""
+    return when {
+        awaitingSwitch -> Phase1Copy.SWITCH_SIDES
+        !running -> MicroRoutineCatalog.timingLabel(item)
+        leadIn > 0 -> "${HoldWork.LEAD_IN_KICKER} $leadIn$side"
+        else -> "${remaining}s$side"
+    }
 }

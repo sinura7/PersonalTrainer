@@ -13,6 +13,8 @@ object WorkoutGuideCatalog {
         return fallback(exercise)
     }
 
+    fun dedicatedGuide(exerciseId: String): WorkoutGuide? = GUIDES[exerciseId]
+
     fun hasDedicatedGuide(exerciseId: String): Boolean = exerciseId in GUIDES
 
     private fun fallback(exercise: Exercise): WorkoutGuide {

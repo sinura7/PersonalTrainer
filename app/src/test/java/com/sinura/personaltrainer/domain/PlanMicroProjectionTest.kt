@@ -14,6 +14,8 @@ class PlanMicroProjectionTest {
         val eveningPast = PlanMicroProjection.evening(today - 1, today, emptyList())
         val morningFuture = PlanMicroProjection.morning(today + 1, today, emptyList())
         assertEquals(Phase1Copy.MORNING_TITLE, morningToday.title)
+        assertEquals("Morning (6 min)", morningToday.title)
+        assertFalse(morningToday.title.contains("10 min"))
         assertEquals(PlanMicroProjection.PLANNED, morningToday.caption)
         assertTrue(morningToday.interactive)
         assertEquals(PlanMicroProjection.NOT_LOGGED, eveningPast.caption)

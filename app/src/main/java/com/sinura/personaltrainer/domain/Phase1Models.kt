@@ -1,6 +1,6 @@
 package com.sinura.personaltrainer.domain
 
-/** Morning or evening 10-minute micro-routine slot. */
+/** Morning or evening micro-routine slot. */
 enum class MicroRoutineSlot {
     MORNING,
     EVENING,
