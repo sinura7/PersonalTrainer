@@ -15,6 +15,11 @@
 > Executors verify current decisions in `docs/architecture/`, not by grepping
 > `Signed:` in this file.
 >
+> 25 Dec 2026 — Morning and Evening check-in shows each move's still,
+> guide, and computed minutes, with per-side timing named in full. Today
+> card labels stay whole words. Room stays v9. `debugLiveCode` stays 140.
+> This packet does not publish a phone build.
+>
 > 25 Dec 2026 — Plan retires leftover Upper/Lower weekly strength when
 > Kinobody A/B is active, including phones that already accepted the
 > program, and shows daily Morning and Evening micro-routines. Room stays

@@ -1,49 +1,154 @@
 package com.sinura.personaltrainer.ui.home
 
 import android.app.Application
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Surface
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.sinura.personaltrainer.domain.MicroRoutineCatalog
 import com.sinura.personaltrainer.domain.MicroRoutineSlot
 import com.sinura.personaltrainer.domain.MicroRoutineStatus
 import com.sinura.personaltrainer.domain.Phase1Copy
 import com.sinura.personaltrainer.ui.theme.PersonalTrainerTheme
+import com.sinura.personaltrainer.ui.theme.Pit
+import java.io.File
+import java.io.FileOutputStream
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowDialog
 
 @RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = Application::class, qualifiers = "w360dp-h800dp-xhdpi")
 class MicroRoutineCardsRenderTest {
-    @get:Rule val compose = createComposeRule()
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test
-    fun eveningCardShowsAllFiveStillsIncludingCopenhagen() {
+    fun eveningCardShowsWholeWordShortNamesAndComputedTitle() {
         compose.setContent {
             PersonalTrainerTheme {
-                MicroRoutineCards(
-                    ui = MicroRoutineHomeUi(
-                        morning = slot(MicroRoutineSlot.MORNING, Phase1Copy.MORNING_TITLE, MicroRoutineCatalog.MORNING),
-                        evening = slot(MicroRoutineSlot.EVENING, Phase1Copy.EVENING_TITLE, MicroRoutineCatalog.EVENING),
-                        streakDays = 0,
-                        streakLabel = Phase1Copy.STREAK_NONE,
-                    ),
-                    onOpenSlot = {},
-                )
+                Surface(modifier = Modifier.fillMaxSize(), color = Pit) {
+                    MicroRoutineCards(
+                        ui = homeUi(),
+                        onOpenSlot = {},
+                    )
+                }
             }
         }
         compose.onNodeWithTag(MicroRoutineTags.EVENING).assertIsDisplayed()
-        compose.onNodeWithText("Copenhagen plank").assertIsDisplayed()
+        compose.onNodeWithText("Copenh").assertIsDisplayed()
+        compose.onNodeWithText("Hamstring").assertIsDisplayed()
+        compose.onNodeWithText("Tibialis").assertIsDisplayed()
+        compose.onNodeWithText("Calf").assertIsDisplayed()
         compose.onAllNodesWithText("0 of 5").fetchSemanticsNodes().let { nodes ->
-            org.junit.Assert.assertTrue(nodes.isNotEmpty())
+            assertTrue(nodes.isNotEmpty())
         }
         compose.onNodeWithText(Phase1Copy.EVENING_TITLE).assertIsDisplayed()
+        compose.onNodeWithText(Phase1Copy.MORNING_TITLE).assertIsDisplayed()
+        capture("today-cards")
     }
+
+    @Test
+    fun morningSheetShowsStillGuideTimerAndComputedProgress() {
+        compose.setContent {
+            PersonalTrainerTheme {
+                Surface(modifier = Modifier.fillMaxSize(), color = Pit) {
+                    MicroRoutineCheckinSheet(
+                        slot = slot(
+                            MicroRoutineSlot.MORNING,
+                            Phase1Copy.MORNING_TITLE,
+                            MicroRoutineCatalog.MORNING,
+                        ),
+                        onToggle = {},
+                        onMarkAll = {},
+                        onDismiss = {},
+                    )
+                }
+            }
+        }
+        compose.waitUntil(10_000) {
+            compose.onAllNodesWithText(Phase1Copy.MARK_ALL_DONE).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag(MicroRoutineTags.SHEET).assertIsDisplayed()
+        compose.onAllNodesWithText("Morning").fetchSemanticsNodes().let { assertTrue(it.isNotEmpty()) }
+        compose.onNodeWithText("6 min · 0 of 5 done").assertIsDisplayed()
+        compose.onNodeWithText("Step 1 of 5").assertIsDisplayed()
+        compose.onAllNodesWithText("Joint circles").fetchSemanticsNodes().let { assertTrue(it.isNotEmpty()) }
+        compose.onNodeWithText(Phase1Copy.HOW_TO).assertIsDisplayed()
+        compose.onNodeWithText("Stand tall with space around you.").assertIsDisplayed()
+        compose.onNodeWithText("1. Circle the wrists, elbows, shoulders, hips, and ankles in turn.")
+            .assertIsDisplayed()
+        compose.onNodeWithTag(MicroRoutineTags.START_TIMER).assertIsDisplayed()
+        compose.onNodeWithTag(MicroRoutineTags.MARK_DONE).assertIsDisplayed()
+        compose.onNodeWithText(Phase1Copy.ALL_STEPS).performScrollTo().assertIsDisplayed()
+        compose.onAllNodesWithText("Ankle rocks").fetchSemanticsNodes().let { assertTrue(it.isNotEmpty()) }
+        compose.onAllNodesWithText("30s per side (60s total)").fetchSemanticsNodes().let {
+            assertTrue(it.isNotEmpty())
+        }
+        capture("morning-guide-sheet")
+    }
+
+    @Test
+    fun tappingAStepFocusesItsGuideAndPerSideTimerLabel() {
+        compose.setContent {
+            PersonalTrainerTheme {
+                Surface(modifier = Modifier.fillMaxSize(), color = Pit) {
+                    MicroRoutineCheckinSheet(
+                        slot = slot(
+                            MicroRoutineSlot.EVENING,
+                            Phase1Copy.EVENING_TITLE,
+                            MicroRoutineCatalog.EVENING,
+                        ),
+                        onToggle = {},
+                        onMarkAll = {},
+                        onDismiss = {},
+                    )
+                }
+            }
+        }
+        compose.waitUntil(10_000) {
+            compose.onAllNodesWithText("Dead hang").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithText("6 min · 0 of 5 done").assertIsDisplayed()
+        compose.onAllNodesWithText("30s hold · Pull-up bar").fetchSemanticsNodes().let {
+            assertTrue(it.isNotEmpty())
+        }
+        compose.onNodeWithTag(MicroRoutineTags.itemTag(MicroRoutineSlot.EVENING, "ex-copenhagen-plank-short-lever"))
+            .performScrollTo()
+            .performClick()
+        compose.waitUntil(10_000) {
+            compose.onAllNodesWithText("Step 5 of 5").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithText("Step 5 of 5").performScrollTo().assertIsDisplayed()
+        compose.onAllNodesWithText("20s per side (40s total) · Bench").fetchSemanticsNodes().let {
+            assertTrue(it.isNotEmpty())
+        }
+        compose.onNodeWithText("Start timer · 20s / side").assertIsDisplayed()
+        compose.onNodeWithText("Set a bench beside you and rest the top knee on the pad.")
+            .assertIsDisplayed()
+        capture("evening-copenhagen-guide")
+    }
+
+    private fun homeUi() = MicroRoutineHomeUi(
+        morning = slot(MicroRoutineSlot.MORNING, Phase1Copy.MORNING_TITLE, MicroRoutineCatalog.MORNING),
+        evening = slot(MicroRoutineSlot.EVENING, Phase1Copy.EVENING_TITLE, MicroRoutineCatalog.EVENING),
+        streakDays = 0,
+        streakLabel = Phase1Copy.STREAK_NONE,
+    )
 
     private fun slot(
         slot: MicroRoutineSlot,
@@ -56,4 +161,25 @@ class MicroRoutineCardsRenderTest {
         completedIds = emptySet(),
         status = MicroRoutineStatus.PENDING,
     )
+
+    private fun capture(name: String) {
+        val bitmap = compose.runOnIdle {
+            val decor = ShadowDialog.getLatestDialog()?.takeIf { it.isShowing }?.window?.decorView
+                ?: compose.activity.window.decorView
+            val out = Bitmap.createBitmap(
+                decor.width.coerceAtLeast(1),
+                decor.height.coerceAtLeast(1),
+                Bitmap.Config.ARGB_8888,
+            )
+            decor.draw(Canvas(out))
+            out
+        }
+        try {
+            val dir = File("build/screen-renders/micro-routine-guide").apply { mkdirs() }
+            FileOutputStream(File(dir, "$name.png")).use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            assertTrue(bitmap.width > 0 && bitmap.height > 0)
+        } finally {
+            bitmap.recycle()
+        }
+    }
 }

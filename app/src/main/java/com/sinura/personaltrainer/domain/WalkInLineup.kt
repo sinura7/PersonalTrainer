@@ -121,12 +121,27 @@ data class WalkInLineup(
         }
 
         fun shortName(name: String): String {
+            MICRO_SHORT_NAMES[name]?.let { return it }
             val trimmed = name
                 .removePrefix("Hyper Pro ")
                 .removePrefix("Slant-Board ")
+                .removePrefix("Slant-board ")
                 .removePrefix("Heel-Elevated ")
             return if (trimmed.length <= 16) trimmed else trimmed.split(" ").take(2).joinToString(" ")
         }
+
+        private val MICRO_SHORT_NAMES = mapOf(
+            "Joint circles" to "Joint circles",
+            "Ankle rocks" to "Ankle rocks",
+            "90/90 hips" to "90/90 hips",
+            "Couch stretch" to "Couch stretch",
+            "Dead bug" to "Dead bug",
+            "Dead hang" to "Dead hang",
+            "Calf stretch" to "Calf",
+            "Hamstring stretch" to "Hamstring",
+            "Slant-board tibialis raise" to "Tibialis",
+            "Copenhagen plank short-lever" to "Copenh",
+        )
 
         fun stationBadge(gymId: String, exercise: Exercise): String {
             val gym = when {

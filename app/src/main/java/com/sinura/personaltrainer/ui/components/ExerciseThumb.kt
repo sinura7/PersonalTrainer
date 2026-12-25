@@ -65,6 +65,8 @@ object ThumbSize {
     val picker = 72.dp
     /** Cardio picker still inside a horizontal card. */
     val cardioStill = 96.dp
+    /** Focused micro-routine movement still. */
+    val guide = 112.dp
     /** Horizontal cardio pick card. */
     val cardioCard = 128.dp
 }

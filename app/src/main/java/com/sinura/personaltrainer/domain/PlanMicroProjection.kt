@@ -1,8 +1,7 @@
 package com.sinura.personaltrainer.domain
 
 /**
- * Plan-tab projection of the daily 10-minute Morning and Evening
- * micro-routines.
+ * Plan-tab projection of the daily Morning and Evening micro-routines.
  *
  * These rows are not schedule occurrences and never become strength
  * sessions. Past unlogged slots stay "Not logged" so they cannot inflate

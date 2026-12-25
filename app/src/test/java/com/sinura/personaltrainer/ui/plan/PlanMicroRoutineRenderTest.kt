@@ -13,6 +13,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.core.app.ApplicationProvider
 import com.sinura.personaltrainer.FakeAppDependencies
@@ -88,7 +89,7 @@ class PlanMicroRoutineRenderTest {
             compose.onAllNodesWithText(Phase1Copy.MARK_ALL_DONE).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag(MicroRoutineTags.SHEET).assertIsDisplayed()
-        compose.onNodeWithText(Phase1Copy.MARK_ALL_DONE).performClick()
+        compose.onNodeWithText(Phase1Copy.MARK_ALL_DONE).performScrollTo().performClick()
         compose.waitUntil(10_000) {
             runBlocking {
                 deps.phase1Repository.checkin(todayEpoch, MicroRoutineSlot.MORNING)?.status ==

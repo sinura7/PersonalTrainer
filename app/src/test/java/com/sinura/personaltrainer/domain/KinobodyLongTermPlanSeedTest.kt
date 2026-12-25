@@ -108,8 +108,18 @@ class KinobodyLongTermPlanSeedTest {
         )
         assertEquals(5, KinobodyLongTermPlanSeed.MORNING_MICRO.items.size)
         assertEquals(5, KinobodyLongTermPlanSeed.EVENING_MICRO.items.size)
-        assertEquals(10, KinobodyLongTermPlanSeed.MORNING_MICRO.targetMinutes)
-        assertEquals(10, KinobodyLongTermPlanSeed.EVENING_MICRO.targetMinutes)
+        assertEquals(
+            MicroRoutineCatalog.estimatedMinutes(MicroRoutineSlot.MORNING),
+            KinobodyLongTermPlanSeed.MORNING_MICRO.targetMinutes,
+        )
+        assertEquals(
+            MicroRoutineCatalog.estimatedMinutes(MicroRoutineSlot.EVENING),
+            KinobodyLongTermPlanSeed.EVENING_MICRO.targetMinutes,
+        )
+        assertEquals(6, KinobodyLongTermPlanSeed.MORNING_MICRO.targetMinutes)
+        assertEquals(6, KinobodyLongTermPlanSeed.EVENING_MICRO.targetMinutes)
+        assertTrue(KinobodyLongTermPlanSeed.MORNING_MICRO.items.any { it.perSide })
+        assertTrue(KinobodyLongTermPlanSeed.EVENING_MICRO.items.any { it.equipmentNote == "Pull-up bar" })
         val tuesday = KinobodyLongTermPlanSeed.day(1, Weekday.TUESDAY)
         val thursday = KinobodyLongTermPlanSeed.day(1, Weekday.THURSDAY)
         val saturday = KinobodyLongTermPlanSeed.day(1, Weekday.SATURDAY)

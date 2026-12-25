@@ -73,7 +73,11 @@ object KinobodyLongTermPlanSeed {
         val exerciseId: String,
         val seconds: Int,
         val label: String,
-    )
+        val perSide: Boolean = false,
+        val equipmentNote: String? = null,
+    ) {
+        val totalSeconds: Int get() = if (perSide) seconds * 2 else seconds
+    }
 
     data class MicroRoutine(
         val slot: MicroRoutineSlot,
@@ -161,29 +165,58 @@ object KinobodyLongTermPlanSeed {
         notes = "Saturday only, 15 to 25 minutes",
     )
 
-    val MORNING_MICRO = MicroRoutine(
+    val MORNING_MICRO = microRoutine(
         slot = MicroRoutineSlot.MORNING,
-        title = "Morning 10-min micro-routine",
-        targetMinutes = 10,
+        name = "Morning",
         items = listOf(
-            MicroItem("morning-joint-circles", "ex-joint-circles", 60, "Joint circles"),
-            MicroItem("morning-ankle-rocks", "ex-ankle-rocks", 60, "Ankle rocks"),
-            MicroItem("morning-90-90", "ex-90-90-hips", 60, "90/90 hips"),
-            MicroItem("morning-couch", "ex-couch-stretch", 60, "Couch stretch"),
-            MicroItem("morning-dead-bug", "ex-dead-bug", 60, "Dead bug"),
+            MicroItem(id = "morning-joint-circles", exerciseId = "ex-joint-circles", seconds = 60, label = "Joint circles"),
+            MicroItem(id = "morning-ankle-rocks", exerciseId = "ex-ankle-rocks", seconds = 30, label = "Ankle rocks", perSide = true),
+            MicroItem(id = "morning-90-90", exerciseId = "ex-90-90-hips", seconds = 30, label = "90/90 hips", perSide = true),
+            MicroItem(id = "morning-couch", exerciseId = "ex-couch-stretch", seconds = 30, label = "Couch stretch", perSide = true),
+            MicroItem(id = "morning-dead-bug", exerciseId = "ex-dead-bug", seconds = 60, label = "Dead bug"),
         ),
     )
 
-    val EVENING_MICRO = MicroRoutine(
+    val EVENING_MICRO = microRoutine(
         slot = MicroRoutineSlot.EVENING,
-        title = "Evening 10-min micro-routine",
-        targetMinutes = 10,
+        name = "Evening",
         items = listOf(
-            MicroItem("evening-dead-hang", "ex-dead-hang", 30, "Dead hang"),
-            MicroItem("evening-calf", "ex-calf-stretch", 45, "Calf stretch"),
-            MicroItem("evening-hamstring", "ex-hamstring-stretch", 45, "Hamstring stretch"),
-            MicroItem("evening-tibialis", "ex-slant-board-tibialis-raise", 40, "Slant-board tibialis raise"),
-            MicroItem("evening-copenhagen", "ex-copenhagen-plank-short-lever", 20, "Copenhagen plank short-lever"),
+            MicroItem(
+                id = "evening-dead-hang",
+                exerciseId = "ex-dead-hang",
+                seconds = 30,
+                label = "Dead hang",
+                equipmentNote = "Pull-up bar",
+            ),
+            MicroItem(
+                id = "evening-calf",
+                exerciseId = "ex-calf-stretch",
+                seconds = 45,
+                label = "Calf stretch",
+                perSide = true,
+            ),
+            MicroItem(
+                id = "evening-hamstring",
+                exerciseId = "ex-hamstring-stretch",
+                seconds = 45,
+                label = "Hamstring stretch",
+                perSide = true,
+            ),
+            MicroItem(
+                id = "evening-tibialis",
+                exerciseId = "ex-slant-board-tibialis-raise",
+                seconds = 40,
+                label = "Slant-board tibialis raise",
+                equipmentNote = "Slant board",
+            ),
+            MicroItem(
+                id = "evening-copenhagen",
+                exerciseId = "ex-copenhagen-plank-short-lever",
+                seconds = 20,
+                label = "Copenhagen plank short-lever",
+                perSide = true,
+                equipmentNote = "Bench",
+            ),
         ),
     )
 
@@ -466,6 +499,32 @@ object KinobodyLongTermPlanSeed {
         add("Work is lunch cardio and backup")
         add("Tuesday and Thursday evenings stay free")
         add("Week 12 capability benchmark")
+    }
+
+    private fun microRoutine(
+        slot: MicroRoutineSlot,
+        name: String,
+        items: List<MicroItem>,
+    ): MicroRoutine {
+        val minutes = MicroRoutineCatalog.estimatedMinutes(
+            items.map { item ->
+                MicroRoutineItem(
+                    id = item.exerciseId,
+                    name = item.label,
+                    kind = MicroRoutineItemKind.HOLD,
+                    seconds = item.seconds,
+                    imageKey = item.exerciseId.replace('-', '_'),
+                    perSide = item.perSide,
+                    equipmentNote = item.equipmentNote,
+                )
+            },
+        )
+        return MicroRoutine(
+            slot = slot,
+            title = "$name ${minutes}-min micro-routine",
+            targetMinutes = minutes,
+            items = items,
+        )
     }
 
     private fun LiftSpec.asDeload(): LiftSpec = copy(

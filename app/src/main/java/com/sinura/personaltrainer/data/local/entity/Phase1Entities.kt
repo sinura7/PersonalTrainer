@@ -5,7 +5,7 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 
 /**
- * Daily morning/evening 10-minute micro-routine check-in.
+ * Daily morning/evening micro-routine check-in.
  *
  * Kept separate from strength workout sessions and from missed-workout
  * tracking: a skipped evening stretch is not a missed lift day.
@@ -24,7 +24,7 @@ data class MicroRoutineCheckinEntity(
     val slot: String,
     /** PENDING, COMPLETED, or SKIPPED. */
     val status: String,
-    /** JSON array of completed item ids for this 10-minute slot. */
+    /** JSON array of completed item ids for this slot. */
     val completedItemsJson: String,
     val zoneId: String,
     val offsetSeconds: Int,
