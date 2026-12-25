@@ -217,6 +217,7 @@ class FakeAppDependencies(
         routines = routineRepository,
         exercises = exerciseRepository,
         time = time,
+        planner = plannerRepository,
     )
     override val scheduleRepository: ScheduleRepository = ScheduleRepository(database.scheduleDao())
     override val goalRepository: GoalRepository = GoalRepository(database.goalDao())

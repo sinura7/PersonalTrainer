@@ -13,6 +13,9 @@ import com.sinura.personaltrainer.domain.CustomWeekPolicy
 import com.sinura.personaltrainer.domain.DayBlockOrder
 import com.sinura.personaltrainer.domain.DailyAgenda
 import com.sinura.personaltrainer.domain.ExistingLayoutMatcher
+import com.sinura.personaltrainer.domain.MicroRoutineCheckinDay
+import com.sinura.personaltrainer.domain.MicroRoutineSlot
+import com.sinura.personaltrainer.domain.MicroRoutineStatus
 import com.sinura.personaltrainer.domain.MissedWorkChoice
 import com.sinura.personaltrainer.domain.MissedWorkDecision
 import com.sinura.personaltrainer.domain.MissedWorkPolicy
@@ -42,6 +45,7 @@ import com.sinura.personaltrainer.domain.WeeklySchedulePlanner
 import com.sinura.personaltrainer.domain.ActivitySession
 import com.sinura.personaltrainer.domain.WorkoutSession
 import com.sinura.personaltrainer.logging.AppLog
+import com.sinura.personaltrainer.ui.home.MicroRoutineHome
 import com.sinura.personaltrainer.util.runCatchingCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -95,6 +99,7 @@ data class PlanUiState(
     val programMissedWarning: String? = null,
     val proposedProgramId: String? = null,
     val activeProgramStartEpochDay: Long? = null,
+    val microCheckins: List<MicroRoutineCheckinDay> = emptyList(),
 ) {
     val sessionLive: Boolean get() = inProgress != null || liveActivity != null
 }
@@ -116,6 +121,11 @@ class PlanViewModel @JvmOverloads constructor(
 ) : AppViewModel(application, container) {
     internal val missedWork = MissedWorkForm(
         (container as? com.sinura.personaltrainer.AppContainer)?.missedWorkDrafts, viewModelScope,
+    )
+    internal val microRoutines = MicroRoutineHome(
+        container = container,
+        scope = viewModelScope,
+        todayEpochDay = ::todayEpochDay,
     )
     private val actionError = MutableStateFlow<String?>(null)
     private val proposals = MutableStateFlow<List<SuggestedTrainingDay>>(emptyList())
@@ -183,8 +193,21 @@ class PlanViewModel @JvmOverloads constructor(
                 container.plannerRepository.observeRules(),
                 container.plannerRepository.observeDecisions(),
                 container.programRepository.observeCycles(),
-            ) { occurrences, rules, decisions, cycles ->
-                PlannerSnapshot(occurrences, rules, decisions, cycles)
+                container.phase1Repository.observeCheckins(),
+            ) { occurrences, rules, decisions, cycles, checkins ->
+                PlannerSnapshot(
+                    occurrences,
+                    rules,
+                    decisions,
+                    cycles,
+                    checkins.map { row ->
+                        MicroRoutineCheckinDay(
+                            localEpochDay = row.localEpochDay,
+                            slot = MicroRoutineSlot.fromStorage(row.slot),
+                            status = MicroRoutineStatus.fromStorage(row.status),
+                        )
+                    },
+                )
             },
         ) { previewed, error, planner -> Triple(previewed, error, planner) },
     ) { current, livePair, settings, extras ->
@@ -293,6 +316,7 @@ class PlanViewModel @JvmOverloads constructor(
             programMissedWarning = null,
             proposedProgramId = proposed?.id,
             activeProgramStartEpochDay = activeCycle?.startEpochDay,
+            microCheckins = planner.microCheckins,
         )
     }
         // Off the main thread. This transform walks every finished session to build the logged
@@ -334,6 +358,11 @@ class PlanViewModel @JvmOverloads constructor(
                 if (!pending) return@collect
                 container.pendingAnswerReplay.value = false
                 replayStoredAnswers()
+            }
+        }
+        viewModelScope.launch {
+            runCatchingCancellable {
+                container.programRepository.reconcileActiveStandaloneSchedule()
             }
         }
     }
@@ -817,6 +846,7 @@ class PlanViewModel @JvmOverloads constructor(
         val rules: List<com.sinura.personaltrainer.domain.ScheduleRule>,
         val decisions: List<MissedWorkDecision>,
         val cycles: List<com.sinura.personaltrainer.data.local.entity.ProgramCycleEntity> = emptyList(),
+        val microCheckins: List<MicroRoutineCheckinDay> = emptyList(),
     )
 
     private data class SettingsAndBlock(

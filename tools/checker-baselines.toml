@@ -13,7 +13,7 @@ state_members = 1
 # Compact History uses fully named metric/layout arguments, reducing skipped calls.
 # 179 -> 178 and 44 -> 43 on V2 (#571): the retired start sheets took one mixed and one lambda call site with them.
 # Refresh V1 kit merged with G2: kit composables plus coach-key when blocks.
-required_args_mixed = 184
+required_args_mixed = 183
 # G3 onto G2+F1 trunk: one additional declined trailing-lambda call site.
 required_args_lambda = 47
 # Home required-read recovery: indexing generic sealed types makes DataHealth visible.

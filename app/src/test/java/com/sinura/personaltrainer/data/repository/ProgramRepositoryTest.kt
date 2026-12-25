@@ -3,16 +3,23 @@ package com.sinura.personaltrainer.data.repository
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import com.sinura.personaltrainer.data.local.TemperDatabase
+import com.sinura.personaltrainer.data.local.entity.ScheduleOccurrenceEntity
+import com.sinura.personaltrainer.data.local.entity.ScheduleRuleEntity
+import com.sinura.personaltrainer.data.local.entity.ScheduleSlotEntity
+import com.sinura.personaltrainer.data.local.entity.WorkoutSessionEntity
 import com.sinura.personaltrainer.domain.GymDisplay
 import com.sinura.personaltrainer.domain.KinobodyLongTermPlanSeed
 import com.sinura.personaltrainer.domain.KinobodyProgram
 import com.sinura.personaltrainer.domain.OccurrenceStatus
 import com.sinura.personaltrainer.domain.ProgramCycleStatus
 import com.sinura.personaltrainer.domain.ProgramMissedWork
+import com.sinura.personaltrainer.domain.ScheduleKind
 import com.sinura.personaltrainer.reminder.NoOpReminderScheduler
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -48,7 +55,12 @@ class ProgramRepositoryTest {
             catalogDao = db.catalogDao(),
             database = db,
         )
-        programs = ProgramRepository(db, routines, exercises)
+        programs = ProgramRepository(
+            database = db,
+            routines = routines,
+            exercises = exercises,
+            planner = planner,
+        )
     }
 
     @After
@@ -140,6 +152,149 @@ class ProgramRepositoryTest {
         assertEquals(0, db.microRoutineCheckinDao().count())
     }
 
+    @Test
+    fun acceptRetiresLeftoverUpperLowerRulesAndKeepsCompletedHistory() = runBlocking {
+        val upper = routines.create(name = "Upper A", id = "routine-upper-a")
+        seedStandaloneStrength(
+            ruleId = "rule-upper-a",
+            routineId = upper.id,
+            weekday = 1,
+            epochDay = startMonday,
+            createdAtMs = 1_000L,
+            status = OccurrenceStatus.SKIPPED.name,
+        )
+        seedStandaloneStrength(
+            ruleId = "rule-upper-a-dup",
+            routineId = upper.id,
+            weekday = 1,
+            epochDay = startMonday,
+            createdAtMs = 1_001L,
+            status = OccurrenceStatus.PLANNED.name,
+        )
+        seedStandaloneStrength(
+            ruleId = "rule-lower-a",
+            routineId = routines.create(name = "Lower A", id = "routine-lower-a").id,
+            weekday = 2,
+            epochDay = startMonday + 1,
+            createdAtMs = 1_002L,
+            status = OccurrenceStatus.PLANNED.name,
+        )
+        db.workoutDao().upsertSession(
+            WorkoutSessionEntity(
+                id = "session-upper-done",
+                routineId = upper.id,
+                routineName = "Upper A",
+                date = 2_000L,
+                notes = "",
+                durationMinutes = 40,
+                startedAt = 2_000L,
+                finishedAt = 3_000L,
+            ),
+        )
+        seedStandaloneStrength(
+            ruleId = "rule-upper-b-done",
+            routineId = routines.create(name = "Upper B", id = "routine-upper-b").id,
+            weekday = 4,
+            epochDay = startMonday + 3,
+            createdAtMs = 1_003L,
+            status = OccurrenceStatus.DONE.name,
+            completedActivityId = "session-upper-done",
+        )
+        db.scheduleDao().upsert(
+            ScheduleSlotEntity(
+                id = "slot-upper-a",
+                position = 0,
+                routineId = upper.id,
+                focusKind = null,
+                anchorDay = 0,
+                createdAt = 1_000L,
+                updatedAt = 1_000L,
+            ),
+        )
+        db.plannerDao().upsertRule(
+            ScheduleRuleEntity(
+                id = "rule-aux-golf",
+                weekday = 6,
+                hour = 9,
+                minute = 0,
+                modality = "STRENGTH",
+                zonePolicy = "FOLLOW_DEVICE",
+                fixedZoneId = null,
+                routineId = null,
+                templateId = ScheduleKind.aux("golf"),
+                focusKind = null,
+                reminderOffsetMinutes = 0,
+                enabled = 1,
+                createdAtMs = 1_004L,
+                updatedAtMs = 1_004L,
+            ),
+        )
+
+        val proposed = programs.proposeKinobody(startMonday, id = "cycle-clean")
+        programs.accept(proposed.id, sessionLive = false)
+
+        assertNull(db.plannerDao().getRule("rule-upper-a"))
+        assertNull(db.plannerDao().getRule("rule-upper-a-dup"))
+        assertNull(db.plannerDao().getRule("rule-lower-a"))
+        assertTrue(db.plannerDao().getOccurrencesForRule("rule-upper-a").isEmpty())
+        assertTrue(db.plannerDao().getOccurrencesForRule("rule-upper-a-dup").isEmpty())
+        assertTrue(db.plannerDao().getOccurrencesForRule("rule-lower-a").isEmpty())
+        val kept = db.plannerDao().getRule("rule-upper-b-done")
+        assertNotNull(kept)
+        assertEquals(0, kept!!.enabled)
+        assertEquals(OccurrenceStatus.DONE.name, db.plannerDao().getOccurrencesForRule("rule-upper-b-done").single().status)
+        assertEquals("session-upper-done", db.workoutDao().getSessionRow("session-upper-done")!!.id)
+        assertNull(db.scheduleDao().getById("slot-upper-a"))
+        assertEquals(1, db.plannerDao().getRule("rule-aux-golf")!!.enabled)
+        assertTrue(db.plannerDao().getRules().any { KinobodyProgram.isProgramRule(it.id) })
+    }
+
+    @Test
+    fun reconcileClearsAlreadyActiveLeftoversAndKeepsLaterAdHocWork() = runBlocking {
+        val proposed = programs.proposeKinobody(startMonday, id = "cycle-live")
+        programs.accept(proposed.id, sessionLive = false)
+        val programCreated = db.plannerDao().getRules()
+            .filter { KinobodyProgram.isProgramRule(it.id) }
+            .minOf { it.createdAtMs }
+        val upper = routines.create(name = "Upper A", id = "routine-upper-a")
+        seedStandaloneStrength(
+            ruleId = "rule-upper-a",
+            routineId = upper.id,
+            weekday = 1,
+            epochDay = startMonday,
+            createdAtMs = programCreated - 5_000L,
+            status = OccurrenceStatus.PLANNED.name,
+        )
+        seedStandaloneStrength(
+            ruleId = "rule-lower-b",
+            routineId = routines.create(name = "Lower B", id = "routine-lower-b").id,
+            weekday = 5,
+            epochDay = startMonday + 4,
+            createdAtMs = programCreated - 4_000L,
+            status = OccurrenceStatus.SKIPPED.name,
+        )
+        val adHoc = routines.create(name = "Arms extra", id = "routine-arms-extra")
+        seedStandaloneStrength(
+            ruleId = "rule-arms-extra",
+            routineId = adHoc.id,
+            weekday = 2,
+            epochDay = startMonday + 1,
+            createdAtMs = programCreated + 5_000L,
+            status = OccurrenceStatus.PLANNED.name,
+        )
+
+        assertTrue(programs.reconcileActiveStandaloneSchedule())
+        programs.reconcileActiveStandaloneSchedule()
+
+        assertNull(db.plannerDao().getRule("rule-upper-a"))
+        assertNull(db.plannerDao().getRule("rule-lower-b"))
+        assertTrue(db.plannerDao().getOccurrencesForRule("rule-upper-a").isEmpty())
+        assertTrue(db.plannerDao().getOccurrencesForRule("rule-lower-b").isEmpty())
+        assertEquals(1, db.plannerDao().getRule("rule-arms-extra")!!.enabled)
+        assertEquals(1, db.plannerDao().getOccurrencesForRule("rule-arms-extra").size)
+        assertTrue(db.plannerDao().getRules().any { KinobodyProgram.slotOf(it.id) == "strength" })
+    }
+
     private suspend fun seedLegacyRoutine(
         routineId: String,
         name: String,
@@ -181,5 +336,50 @@ class ProgramRepositoryTest {
             .items.single { it.item.exerciseId == "ex-copenhagen-plank-short-lever" }
         assertEquals(15, copenhagen.item.targetSeconds)
         assertEquals(30, copenhagen.item.targetSecondsMax)
+    }
+
+    private suspend fun seedStandaloneStrength(
+        ruleId: String,
+        routineId: String,
+        weekday: Int,
+        epochDay: Long,
+        createdAtMs: Long,
+        status: String,
+        completedActivityId: String? = null,
+    ) {
+        db.plannerDao().upsertRule(
+            ScheduleRuleEntity(
+                id = ruleId,
+                weekday = weekday,
+                hour = 18,
+                minute = 0,
+                modality = "STRENGTH",
+                zonePolicy = "FOLLOW_DEVICE",
+                fixedZoneId = null,
+                routineId = routineId,
+                templateId = null,
+                focusKind = null,
+                reminderOffsetMinutes = 0,
+                enabled = 1,
+                createdAtMs = createdAtMs,
+                updatedAtMs = createdAtMs,
+            ),
+        )
+        db.plannerDao().upsertOccurrence(
+            ScheduleOccurrenceEntity(
+                id = "occ-$ruleId-$epochDay",
+                ruleId = ruleId,
+                status = status,
+                instantMs = createdAtMs,
+                zoneId = "UTC",
+                offsetSeconds = 0,
+                localEpochDay = epochDay,
+                hour = 18,
+                minute = 0,
+                completedActivityId = completedActivityId,
+                createdAtMs = createdAtMs,
+                updatedAtMs = createdAtMs,
+            ),
+        )
     }
 }

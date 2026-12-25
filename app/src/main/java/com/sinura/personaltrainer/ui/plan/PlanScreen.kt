@@ -28,7 +28,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.res.stringResource
@@ -49,6 +51,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.sinura.personaltrainer.domain.DailyAgenda
 import com.sinura.personaltrainer.domain.AgendaItem
+import com.sinura.personaltrainer.domain.MicroRoutineSlot
+import com.sinura.personaltrainer.domain.PlanMicroProjection
 import com.sinura.personaltrainer.domain.ProgramPlanLabels
 import com.sinura.personaltrainer.domain.Exercise
 import com.sinura.personaltrainer.domain.LighterWeek
@@ -76,6 +80,7 @@ import com.sinura.personaltrainer.domain.SetCopy
 import com.sinura.personaltrainer.domain.TrainingBlock
 import com.sinura.personaltrainer.ui.theme.Radius
 import com.sinura.personaltrainer.ui.theme.Volt
+import com.sinura.personaltrainer.ui.home.MicroRoutineCheckinSheet
 import kotlinx.coroutines.flow.first
 
 /**
@@ -268,6 +273,8 @@ fun PlanScreen(
     viewModel: PlanViewModel = viewModel(),
 ) {
     val state = viewModel.uiState.collectAsStateWithLifecycle().value
+    val microUi by viewModel.microRoutines.ui.collectAsStateWithLifecycle()
+    var microSlot by rememberSaveable { mutableStateOf<String?>(null) }
     val missedWork by viewModel.missedWork.snapshot.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel) { viewModel.missedWork.readRetained() }
     val navigateToEditor by viewModel.navigateToEditor.collectAsStateWithLifecycle()
@@ -481,6 +488,11 @@ fun PlanScreen(
                         startEpochDay = state.activeProgramStartEpochDay,
                         epochDay = cell.epochDay,
                     ),
+                    morning = PlanMicroProjection.morning(cell.epochDay, today, state.microCheckins),
+                    evening = PlanMicroProjection.evening(cell.epochDay, today, state.microCheckins),
+                    onOpenMicro = { item ->
+                        if (item.interactive) microSlot = item.slot.name
+                    },
                 )
             }
         }
@@ -488,6 +500,24 @@ fun PlanScreen(
 
     MissedWorkPreviewSheet(form = viewModel.missedWork,
         routines = state.routines, onReviewCurrent = viewModel::reviewMissedWork)
+
+    val openMicroSlot = microSlot?.let { name ->
+        runCatching { MicroRoutineSlot.valueOf(name) }.getOrNull()
+    }
+    MicroRoutineCheckinSheet(
+        slot = when (openMicroSlot) {
+            MicroRoutineSlot.MORNING -> microUi.morning
+            MicroRoutineSlot.EVENING -> microUi.evening
+            null -> null
+        },
+        onToggle = { itemId ->
+            openMicroSlot?.let { viewModel.microRoutines.toggleItem(it, itemId) }
+        },
+        onMarkAll = {
+            openMicroSlot?.let { viewModel.microRoutines.markAllDone(it) }
+        },
+        onDismiss = { microSlot = null },
+    )
 }
 
 @Composable
@@ -740,6 +770,7 @@ object PlanTags {
     /** The Plan header button that pushes the Routines screen (v4 V3). */
     const val ROUTINES_ENTRY = "plan-routines-entry"
     fun agenda(occurrenceId: String): String = "plan-agenda-$occurrenceId"
+    fun micro(epochDay: Long, slot: String): String = "plan-micro-$epochDay-$slot"
     fun agendaThumb(occurrenceId: String): String = "plan-agenda-thumb-$occurrenceId"
     fun routine(id: String): String = "plan-routine-$id"
     fun routineName(id: String): String = "plan-routine-name-$id"

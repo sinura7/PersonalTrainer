@@ -15,6 +15,11 @@
 > Executors verify current decisions in `docs/architecture/`, not by grepping
 > `Signed:` in this file.
 >
+> 25 Dec 2026 — Plan retires leftover Upper/Lower weekly strength when
+> Kinobody A/B is active, including phones that already accepted the
+> program, and shows daily Morning and Evening micro-routines. Room stays
+> v9. `debugLiveCode` stays 139. This packet does not publish a phone build.
+>
 > 24 Dec 2026 — MCP prep: proposal SQL is idempotent, the local MCP server
 > can sign in with email and password and renew the session, and
 > `activity_sessions.gym_id` syncs to Supabase. Room stays v9.

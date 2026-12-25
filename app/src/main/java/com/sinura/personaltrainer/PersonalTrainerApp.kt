@@ -129,6 +129,7 @@ class PersonalTrainerApp : Application() {
             try {
                 PendingOccurrence.restore(container)
                 container.plannerRepository.importSlotsIfNeeded()
+                container.programRepository.reconcileActiveStandaloneSchedule()
                 ensureCurrentWeekBlocking()
             } catch (error: CancellationException) {
                 throw error

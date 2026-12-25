@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.sinura.personaltrainer.R
 import com.sinura.personaltrainer.domain.AgendaItem
 import com.sinura.personaltrainer.domain.DayFill
+import com.sinura.personaltrainer.domain.PlanMicroItem
 import com.sinura.personaltrainer.domain.ProgramPlanLabels
 import com.sinura.personaltrainer.domain.Routine
 import com.sinura.personaltrainer.domain.ScheduleKind
@@ -59,6 +60,9 @@ internal fun PlanWeekDayRow(
     onOpenDay: () -> Unit,
     onAddToDay: (() -> Unit)? = null,
     deload: Boolean = false,
+    morning: PlanMicroItem? = null,
+    evening: PlanMicroItem? = null,
+    onOpenMicro: ((PlanMicroItem) -> Unit)? = null,
 ) {
     val date = LocalDate.ofEpochDay(cell.epochDay)
     val rest = cell.fill == DayFill.EMPTY && items.isEmpty()
@@ -129,6 +133,9 @@ internal fun PlanWeekDayRow(
                 }
             }
         }
+        morning?.let { item ->
+            PlanMicroRow(item = item, onOpen = onOpenMicro)
+        }
         items.forEach { item ->
             val routine = item.rule?.takeUnless {
                 it.modality == ScheduleModality.CARDIO || ScheduleKind.cardioType(it.templateId) != null
@@ -141,6 +148,46 @@ internal fun PlanWeekDayRow(
                 title = copy.title,
                 caption = copy.caption,
             )
+        }
+        evening?.let { item ->
+            PlanMicroRow(item = item, onOpen = onOpenMicro)
+        }
+    }
+}
+
+@Composable
+internal fun PlanMicroRow(
+    item: PlanMicroItem,
+    onOpen: ((PlanMicroItem) -> Unit)?,
+) {
+    val clickable = item.interactive && onOpen != null
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = Metrics.touchMin)
+            .testTag(PlanTags.micro(item.epochDay, item.slot.name))
+            .then(
+                if (clickable) {
+                    Modifier.clickable(role = Role.Button, onClickLabel = item.title) {
+                        onOpen?.invoke(item)
+                    }
+                } else {
+                    Modifier
+                },
+            )
+            .padding(vertical = Metrics.space2)
+            .semantics {
+                contentDescription = "${item.title}, ${item.caption}"
+            },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Metrics.space2),
+    ) {
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(Metrics.space1),
+        ) {
+            Text(text = item.title, style = InstrumentType.title, color = TextPrimary)
+            Text(text = item.caption, style = InstrumentType.caption, color = TextSecondary)
         }
     }
 }
