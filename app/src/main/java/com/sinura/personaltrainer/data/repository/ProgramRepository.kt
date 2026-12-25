@@ -26,6 +26,7 @@ import com.sinura.personaltrainer.domain.ProgramDeload
 import com.sinura.personaltrainer.domain.ProgramHistoryScope
 import com.sinura.personaltrainer.domain.ProgramMissedWork
 import com.sinura.personaltrainer.domain.ProgramSplitKind
+import com.sinura.personaltrainer.domain.ProgramStandaloneCleanup
 import com.sinura.personaltrainer.domain.ScheduleKind
 import com.sinura.personaltrainer.domain.ScheduleModality
 import com.sinura.personaltrainer.domain.ScheduleOccurrence
@@ -51,6 +52,7 @@ class ProgramRepository(
     private val time: TimePort = JvmTime,
     private val syncAuthoring: SyncAuthoring? = null,
     private val nowMillis: () -> Long = { System.currentTimeMillis() },
+    private val planner: PlannerRepository? = null,
 ) {
     fun observeCycles(): Flow<List<ProgramCycleEntity>> =
         database.programCycleDao().observeAll()
@@ -163,8 +165,29 @@ class ProgramRepository(
             syncAuthoring?.onProgramCycleUpserted(accepted)
         }
         val count = materialise(accepted, deviceZoneId, now)
+        retireStandaloneStrength(cutoffMs = now)
         syncAuthoring?.requestSyncAfterCommit()
         return AcceptOutcome.Accepted(accepted, count)
+    }
+
+    /**
+     * Idempotent cleanup for phones that already accepted Kinobody A/B
+     * before leftover Upper / Lower rules were retired on accept.
+     */
+    suspend fun reconcileActiveStandaloneSchedule(): Boolean {
+        val cycle = active() ?: return false
+        if (ProgramSplitKind.fromStorage(cycle.splitKind) != ProgramSplitKind.KINOBODY_AB) {
+            return false
+        }
+        val rules = database.plannerDao().getRules().map { it.toDomain() }
+        val occurrences = database.plannerDao().getAllOccurrences().map { it.toDomain() }
+        val cutoff = ProgramStandaloneCleanup.cutoffMs(
+            cycleId = cycle.id,
+            rules = rules,
+            occurrences = occurrences,
+            fallbackMs = cycle.updatedAtMs,
+        )
+        return retireStandaloneStrength(cutoffMs = cutoff)
     }
 
     suspend fun materialise(
@@ -284,6 +307,61 @@ class ProgramRepository(
         }
         syncAuthoring?.requestSyncAfterCommit()
         return proposal
+    }
+
+    private suspend fun retireStandaloneStrength(cutoffMs: Long): Boolean {
+        val rules = database.plannerDao().getRules().map { it.toDomain() }
+        val leftover = ProgramStandaloneCleanup.leftoverRules(rules, cutoffMs)
+        val slots = database.scheduleDao().getAll().mapNotNull { it.toDomain() }
+        val leftoverSlots = ProgramStandaloneCleanup.leftoverSlots(slots, cutoffMs)
+        if (leftover.isEmpty() && leftoverSlots.isEmpty()) return false
+        val now = nowMillis()
+        val plannerRepo = planner
+        if (plannerRepo != null) {
+            plannerRepo.retireLeftoverStandaloneStrength(leftover.map { it.id }, now)
+        } else {
+            retireLeftoverWithoutPlanner(leftover.map { it.id }, now)
+        }
+        if (leftoverSlots.isNotEmpty()) {
+            database.withTransaction {
+                leftoverSlots.forEach { slot ->
+                    database.scheduleDao().deleteById(slot.id)
+                }
+            }
+        }
+        return true
+    }
+
+    /**
+     * Test fallback when [planner] is omitted. Production always injects
+     * [PlannerRepository] so leftover reminders cancel with the rows.
+     */
+    private suspend fun retireLeftoverWithoutPlanner(ruleIds: List<String>, nowMs: Long) {
+        if (ruleIds.isEmpty()) return
+        database.withTransaction {
+            for (ruleId in ruleIds.distinct()) {
+                val occs = database.plannerDao().getOccurrencesForRule(ruleId)
+                var keptHistory = false
+                for (row in occs) {
+                    if (ProgramStandaloneCleanup.isCompletedHistory(row.toDomain())) {
+                        keptHistory = true
+                        continue
+                    }
+                    database.plannerDao().deleteOccurrence(row.id)
+                }
+                if (keptHistory) {
+                    val current = database.plannerDao().getRule(ruleId) ?: continue
+                    if (current.enabled != 0) {
+                        database.plannerDao().upsertRule(
+                            current.copy(enabled = 0, updatedAtMs = nowMs),
+                        )
+                    }
+                } else {
+                    database.plannerDao().deleteRule(ruleId)
+                }
+            }
+            syncAuthoring?.onScheduleChanged()
+        }
     }
 
     private suspend fun skipFutureProgramWork(cycleId: String, nowMs: Long) {

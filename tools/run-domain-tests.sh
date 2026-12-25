@@ -119,12 +119,14 @@ interface SharedPreferences {
     fun contains(key: String): Boolean
     fun getLong(key: String, defValue: Long): Long
     fun getInt(key: String, defValue: Int): Int
+    fun getBoolean(key: String, defValue: Boolean): Boolean
     fun getString(key: String, defValue: String?): String?
     fun edit(): Editor
 
     interface Editor {
         fun putLong(key: String, value: Long): Editor
         fun putInt(key: String, value: Int): Editor
+        fun putBoolean(key: String, value: Boolean): Editor
         fun putString(key: String, value: String?): Editor
         fun clear(): Editor
         fun apply()

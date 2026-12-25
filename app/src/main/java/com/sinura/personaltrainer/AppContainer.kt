@@ -354,6 +354,7 @@ class AppContainer(context: Context) : AppDependencies {
         exercises = exerciseRepository,
         time = time,
         syncAuthoring = syncAuthoring,
+        planner = plannerRepository,
     )
     /** The week the user pinned. Nothing else in the app is allowed to write it. */
     override val scheduleRepository: ScheduleRepository = ScheduleRepository(database.scheduleDao())

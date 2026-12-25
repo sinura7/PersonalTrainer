@@ -16,6 +16,7 @@ import com.sinura.personaltrainer.domain.MissedWorkPolicy
 import com.sinura.personaltrainer.domain.MoveToToday
 import com.sinura.personaltrainer.domain.OccurrenceGenerator
 import com.sinura.personaltrainer.domain.OccurrenceStatus
+import com.sinura.personaltrainer.domain.ProgramStandaloneCleanup
 import com.sinura.personaltrainer.domain.ReminderDecision
 import com.sinura.personaltrainer.domain.ReminderDelivery
 import com.sinura.personaltrainer.domain.ReminderDeliveryStatus
@@ -311,6 +312,44 @@ class PlannerRepository(
                 dao.deleteRule(ruleId)
             }
         }
+    }
+
+    /**
+     * Retires leftover standalone weekly strength after a Kinobody cycle
+     * is active. Completed occurrences stay so CASCADE cannot wipe logged
+     * history. Uncompleted rows, including skipped leftovers, are removed
+     * so Plan no longer lists them.
+     */
+    suspend fun retireLeftoverStandaloneStrength(
+        ruleIds: Collection<String>,
+        nowMs: Long = time.nowMillis(),
+    ) {
+        if (ruleIds.isEmpty()) return
+        database.withTransaction {
+            for (ruleId in ruleIds.distinct()) {
+                val occs = dao.getOccurrencesForRule(ruleId)
+                var keptHistory = false
+                for (row in occs) {
+                    val occurrence = row.toDomain()
+                    if (ProgramStandaloneCleanup.isCompletedHistory(occurrence)) {
+                        keptHistory = true
+                        continue
+                    }
+                    cancelReminders(row.id)
+                    dao.deleteOccurrence(row.id)
+                }
+                val current = dao.getRule(ruleId)?.toDomain() ?: continue
+                if (keptHistory) {
+                    if (current.enabled) {
+                        dao.upsertRule(current.copy(enabled = false, updatedAtMs = nowMs).toEntity())
+                    }
+                } else {
+                    dao.deleteRule(ruleId)
+                }
+            }
+            notifyScheduleSync()
+        }
+        syncAuthoring?.requestSyncAfterCommit()
     }
 
     suspend fun ensureWeek(
