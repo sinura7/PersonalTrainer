@@ -63,6 +63,7 @@ object MicroRoutineTags {
     const val MARK_DONE = "home-micro-mark-done"
     const val GUIDE = "home-micro-guide"
     const val ALL_STEPS = "home-micro-all-steps"
+    const val CLOSE = "home-micro-close"
     fun itemTag(slot: MicroRoutineSlot, itemId: String): String = "home-micro-${slot.name}-$itemId"
 }
 
@@ -258,7 +259,11 @@ fun MicroRoutineCheckinSheet(
                 onClick = onMarkAll,
                 modifier = Modifier.testTag(MicroRoutineTags.MARK_ALL),
             )
-            GhostButton(label = "Close", onClick = onDismiss)
+            GhostButton(
+                label = "Close",
+                onClick = onDismiss,
+                modifier = Modifier.testTag(MicroRoutineTags.CLOSE),
+            )
         }
     }
 }
