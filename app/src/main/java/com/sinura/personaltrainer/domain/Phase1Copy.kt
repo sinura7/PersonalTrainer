@@ -6,15 +6,13 @@ object Phase1Copy {
         get() = slotTitle(MicroRoutineSlot.MORNING)
     val EVENING_TITLE: String
         get() = slotTitle(MicroRoutineSlot.EVENING)
-    const val MARK_ALL_DONE = "Mark all done"
     const val CHECKIN_DONE = "Done"
     const val MARK_DONE = "Mark done"
     const val UNDO = "Undo"
     const val START_TIMER = "Start timer"
     const val HOW_TO = "How to do it"
-    const val ALL_STEPS = "All steps"
-    const val ALL_STEPS_HINT = "Tap any step to view guide"
-    const val VIEWING = "Viewing"
+    const val CLOSE = "Close"
+    const val DO_REPS = "Do the reps slowly, then mark done."
     const val SWITCH_SIDES = "Switch sides"
     const val START_OTHER_SIDE = "Start other side"
     const val STREAK_NONE = "No streak yet"
@@ -45,7 +43,18 @@ object Phase1Copy {
         "${slotName(slot)} (${MicroRoutineCatalog.estimatedMinutes(slot)} min)"
 
     fun slotProgress(slot: MicroRoutineSlot, done: Int, total: Int): String =
-        "${MicroRoutineCatalog.estimatedMinutes(slot)} min · $done of $total done"
+        "${durationLabel(slot)} · ${doneLabel(done, total)}"
+
+    fun durationLabel(slot: MicroRoutineSlot): String =
+        "${MicroRoutineCatalog.estimatedMinutes(slot)} min"
+
+    fun doneLabel(done: Int, total: Int): String = "$done of $total done"
+
+    fun perSideHold(seconds: Int): String =
+        "Hold on one side for ${seconds}s, then switch to the other side."
+
+    fun perSideReps(reps: Int): String =
+        "Do $reps reps on one side, then switch to the other side."
 
     fun stepLabel(index: Int, total: Int): String = "Step ${index + 1} of $total"
 

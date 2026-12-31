@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -86,10 +87,13 @@ class PlanMicroRoutineRenderTest {
         }
         compose.onNodeWithTag(PlanTags.micro(todayEpoch, MicroRoutineSlot.MORNING.name)).performClick()
         compose.waitUntil(10_000) {
-            compose.onAllNodesWithText(Phase1Copy.MARK_ALL_DONE).fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithTag(MicroRoutineTags.MARK_DONE).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag(MicroRoutineTags.SHEET).assertIsDisplayed()
-        compose.onNodeWithText(Phase1Copy.MARK_ALL_DONE).performScrollTo().performClick()
+        repeat(6) {
+            compose.onNodeWithTag(MicroRoutineTags.MARK_DONE).performClick()
+            compose.waitForIdle()
+        }
         compose.waitUntil(10_000) {
             runBlocking {
                 deps.phase1Repository.checkin(todayEpoch, MicroRoutineSlot.MORNING)?.status ==
@@ -118,7 +122,7 @@ class PlanMicroRoutineRenderTest {
         }
         compose.onNodeWithTag(PlanTags.micro(yesterday, MicroRoutineSlot.MORNING.name)).performClick()
         compose.waitForIdle()
-        assertTrue(compose.onAllNodesWithText(Phase1Copy.MARK_ALL_DONE).fetchSemanticsNodes().isEmpty())
+        assertTrue(compose.onAllNodesWithTag(MicroRoutineTags.SHEET).fetchSemanticsNodes().isEmpty())
         val state = checkNotNull(viewModel).uiState.value
         val weekStart = WeekBoard.weekStartEpochDay(today.toEpochDay(), state.preferences.weekStart)
         val cells = WeekBoard.forWeek(weekStart, state.occurrences, state.rules)

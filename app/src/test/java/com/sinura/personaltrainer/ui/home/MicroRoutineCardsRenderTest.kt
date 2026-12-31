@@ -8,7 +8,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -79,33 +82,34 @@ class MicroRoutineCardsRenderTest {
                             MicroRoutineCatalog.MORNING,
                         ),
                         onToggle = {},
-                        onMarkAll = {},
                         onDismiss = {},
                     )
                 }
             }
         }
         compose.waitUntil(10_000) {
-            compose.onAllNodesWithText(Phase1Copy.MARK_ALL_DONE).fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithTag(MicroRoutineTags.CLOSE).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag(MicroRoutineTags.SHEET).assertIsDisplayed()
         compose.onAllNodesWithText("Morning").fetchSemanticsNodes().let { assertTrue(it.isNotEmpty()) }
         compose.onNodeWithText("8 min · 0 of 6 done").assertIsDisplayed()
+        compose.onNodeWithTag(MicroRoutineTags.STRIP).assertIsDisplayed()
         compose.onNodeWithText("Step 1 of 6").assertIsDisplayed()
         compose.onAllNodesWithText("Joint Circles").fetchSemanticsNodes().let { assertTrue(it.isNotEmpty()) }
-        compose.onNodeWithText(Phase1Copy.HOW_TO).assertIsDisplayed()
+        compose.onNodeWithText(Phase1Copy.HOW_TO).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Stand tall with space around you.").assertIsDisplayed()
         compose.onNodeWithText("1. Circle the wrists, elbows, shoulders, hips, and ankles in turn.")
             .assertIsDisplayed()
         compose.onNodeWithTag(MicroRoutineTags.START_TIMER).assertIsDisplayed()
         compose.onNodeWithTag(MicroRoutineTags.MARK_DONE).assertIsDisplayed()
-        compose.onNodeWithText(Phase1Copy.ALL_STEPS).performScrollTo().assertIsDisplayed()
-        compose.onAllNodesWithText("Ankle Rocks").fetchSemanticsNodes().let { assertTrue(it.isNotEmpty()) }
+        compose.onNodeWithTag(MicroRoutineTags.CLOSE).assertIsDisplayed()
+        compose.onAllNodesWithText("Ankle rocks").fetchSemanticsNodes().let { assertTrue(it.isNotEmpty()) }
         compose.onAllNodesWithText("60s").fetchSemanticsNodes().let {
             assertTrue(it.isNotEmpty())
         }
-        compose.onNodeWithTag(MicroRoutineTags.itemTag(MicroRoutineSlot.MORNING, "ex-banded-standing-hip-flexion"))
-            .performScrollTo()
+        compose.onNodeWithTag(MicroRoutineTags.STRIP)
+            .performScrollToNode(hasTestTag(MicroRoutineTags.chipTag(MicroRoutineSlot.MORNING, "ex-banded-standing-hip-flexion")))
+        compose.onNodeWithTag(MicroRoutineTags.chipTag(MicroRoutineSlot.MORNING, "ex-banded-standing-hip-flexion"))
             .performClick()
         compose.waitUntil(10_000) {
             compose.onAllNodesWithText("Step 6 of 6").fetchSemanticsNodes().isNotEmpty()
@@ -113,7 +117,7 @@ class MicroRoutineCardsRenderTest {
         compose.onAllNodesWithText("10 reps per side · Mini band").fetchSemanticsNodes().let {
             assertTrue(it.isNotEmpty())
         }
-        compose.onNodeWithText("Do the reps slowly, then mark done.").assertIsDisplayed()
+        compose.onNodeWithText(Phase1Copy.perSideReps(10)).assertIsDisplayed()
         compose.onNodeWithTag(MicroRoutineTags.START_TIMER).assertDoesNotExist()
         capture("morning-guide-sheet")
     }
@@ -130,21 +134,19 @@ class MicroRoutineCardsRenderTest {
                             MicroRoutineCatalog.EVENING,
                         ),
                         onToggle = {},
-                        onMarkAll = {},
                         onDismiss = {},
                     )
                 }
             }
         }
         compose.waitUntil(10_000) {
-            compose.onAllNodesWithText("Dead Hang").fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithTag(MicroRoutineTags.CLOSE).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithText("7 min · 0 of 7 done").assertIsDisplayed()
-        compose.onAllNodesWithText("30s hold · Pull-up bar").fetchSemanticsNodes().let {
-            assertTrue(it.isNotEmpty())
-        }
-        compose.onNodeWithTag(MicroRoutineTags.itemTag(MicroRoutineSlot.EVENING, "ex-copenhagen-plank-short-lever"))
-            .performScrollTo()
+        compose.onNodeWithText("Step 1 of 7").assertIsDisplayed()
+        compose.onNodeWithTag(MicroRoutineTags.STRIP)
+            .performScrollToNode(hasTestTag(MicroRoutineTags.chipTag(MicroRoutineSlot.EVENING, "ex-copenhagen-plank-short-lever")))
+        compose.onNodeWithTag(MicroRoutineTags.chipTag(MicroRoutineSlot.EVENING, "ex-copenhagen-plank-short-lever"))
             .performClick()
         compose.waitUntil(10_000) {
             compose.onAllNodesWithText("Step 4 of 7").fetchSemanticsNodes().isNotEmpty()
@@ -153,7 +155,7 @@ class MicroRoutineCardsRenderTest {
         compose.onAllNodesWithText("20s per side (40s total) · Bench").fetchSemanticsNodes().let {
             assertTrue(it.isNotEmpty())
         }
-        compose.onNodeWithText("Start timer · 20s / side").assertIsDisplayed()
+        compose.onNodeWithText(Phase1Copy.START_TIMER).assertIsDisplayed()
         compose.onNodeWithText("Set a bench beside you and rest the top knee on the pad.")
             .assertIsDisplayed()
         capture("evening-copenhagen-guide")

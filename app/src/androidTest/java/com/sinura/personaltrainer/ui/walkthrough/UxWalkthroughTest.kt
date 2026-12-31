@@ -591,7 +591,6 @@ class UxWalkthroughTest {
         harnessWaitUntil(15_000) {
             compose.onAllNodesWithTag(MicroRoutineTags.CLOSE).fetchSemanticsNodes().isNotEmpty()
         }
-        compose.onNodeWithTag(MicroRoutineTags.CLOSE).performScrollTo()
         compose.onNodeWithTag(MicroRoutineTags.CLOSE).assertIsDisplayed()
         compose.onNodeWithTag(MicroRoutineTags.CLOSE).performClick()
         harnessWaitUntil(15_000) {

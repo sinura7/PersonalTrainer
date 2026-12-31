@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -115,20 +116,21 @@ class WeeklyPlanRenderTest {
                     MicroRoutineCheckinSheet(
                         slot = slot(MicroRoutineSlot.MORNING, Phase1Copy.MORNING_TITLE, MicroRoutineCatalog.MORNING),
                         onToggle = {},
-                        onMarkAll = {},
                         onDismiss = {},
                     )
                 }
             }
         }
         compose.waitUntil(10_000) {
-            compose.onAllNodesWithText(Phase1Copy.MARK_ALL_DONE).fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithTag(MicroRoutineTags.CLOSE).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithText("8 min · 0 of 6 done").assertIsDisplayed()
         capture("morning-sheet")
+        compose.onNodeWithTag(MicroRoutineTags.STRIP)
+            .performScrollToNode(hasTestTag(MicroRoutineTags.chipTag(MicroRoutineSlot.MORNING, "ex-banded-standing-hip-flexion")))
         compose.onNodeWithTag(
-            MicroRoutineTags.itemTag(MicroRoutineSlot.MORNING, "ex-banded-standing-hip-flexion"),
-        ).performScrollTo().performClick()
+            MicroRoutineTags.chipTag(MicroRoutineSlot.MORNING, "ex-banded-standing-hip-flexion"),
+        ).performClick()
         compose.waitUntil(10_000) {
             compose.onAllNodesWithText("Banded Standing Hip Flexion").fetchSemanticsNodes().isNotEmpty()
         }
@@ -148,7 +150,6 @@ class WeeklyPlanRenderTest {
                     MicroRoutineCheckinSheet(
                         slot = slot(MicroRoutineSlot.EVENING, Phase1Copy.EVENING_TITLE, MicroRoutineCatalog.EVENING),
                         onToggle = {},
-                        onMarkAll = {},
                         onDismiss = {},
                     )
                 }
@@ -158,7 +159,9 @@ class WeeklyPlanRenderTest {
             compose.onAllNodesWithText("Couch Stretch with pelvic tuck").fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithText("7 min · 0 of 7 done").assertIsDisplayed()
-        compose.onAllNodesWithText("Side Plank").fetchSemanticsNodes().let { assertTrue(it.isNotEmpty()) }
+        compose.onNodeWithTag(MicroRoutineTags.STRIP)
+            .performScrollToNode(hasTestTag(MicroRoutineTags.chipTag(MicroRoutineSlot.EVENING, "ex-side-plank")))
+        compose.onNodeWithTag(MicroRoutineTags.chipTag(MicroRoutineSlot.EVENING, "ex-side-plank")).assertIsDisplayed()
         capture("evening-sheet")
     }
 

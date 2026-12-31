@@ -45,6 +45,8 @@ fun CatalogStillThumb(
     forceCatalog: Boolean = false,
     playPreview: Boolean = false,
     framed: Boolean = true,
+    fill: Boolean = false,
+    contentScale: ContentScale = ContentScale.Fit,
 ) {
     if (playPreview && exerciseId != null && MoveKitPreviewCatalog.hasPreview(exerciseId)) {
         MoveKitPreviewThumb(
@@ -52,6 +54,8 @@ fun CatalogStillThumb(
             imageKey = imageKey,
             modifier = modifier,
             size = size,
+            fill = fill,
+            contentScale = contentScale,
         )
         return
     }
@@ -79,17 +83,15 @@ fun CatalogStillThumb(
         value = fromFile ?: art?.let { ThumbCache.load(resources, it, ThumbCache.THUMB_SAMPLE) }
     }
     val shape = RoundedCornerShape(Radius.xs)
+    val sized = if (fill) modifier.fillMaxSize() else modifier.size(size)
     val frame = if (framed) {
-        modifier
-            .size(size)
+        sized
             .clip(shape)
             .background(Pit)
             .border(Metrics.hairline, Hairline, shape)
             .clearAndSetSemantics { }
     } else {
-        modifier
-            .size(size)
-            .clearAndSetSemantics { }
+        sized.clearAndSetSemantics { }
     }
     Box(
         modifier = frame,
@@ -101,8 +103,8 @@ fun CatalogStillThumb(
                 contentDescription = null,
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(Metrics.space1),
-                contentScale = ContentScale.Fit,
+                    .then(if (fill) Modifier else Modifier.padding(Metrics.space1)),
+                contentScale = contentScale,
             )
         }
     }

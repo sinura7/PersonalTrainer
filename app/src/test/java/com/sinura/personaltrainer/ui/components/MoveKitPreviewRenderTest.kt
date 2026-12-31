@@ -12,6 +12,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -88,8 +90,9 @@ class MoveKitPreviewRenderTest {
     fun morningGuideShowsMoveKitPreviewOnDeadBug() {
         MoveKitPreviewRuntime.testFramePath = frame("dead-bug-frame.png")
         showMorningSheet()
-        compose.onNodeWithTag(MicroRoutineTags.itemTag(MicroRoutineSlot.MORNING, "ex-dead-bug"))
-            .performScrollTo()
+        compose.onNodeWithTag(MicroRoutineTags.STRIP)
+            .performScrollToNode(hasTestTag(MicroRoutineTags.chipTag(MicroRoutineSlot.MORNING, "ex-dead-bug")))
+        compose.onNodeWithTag(MicroRoutineTags.chipTag(MicroRoutineSlot.MORNING, "ex-dead-bug"))
             .performClick()
         compose.waitUntil(10_000) {
             compose.onAllNodesWithText("Dead Bug").fetchSemanticsNodes().isNotEmpty()
@@ -117,8 +120,9 @@ class MoveKitPreviewRenderTest {
     fun morningGuideFallsBackToPosterWhenOffline() {
         MoveKitPreviewRuntime.forceOffline = true
         showMorningSheet()
-        compose.onNodeWithTag(MicroRoutineTags.itemTag(MicroRoutineSlot.MORNING, "ex-dead-bug"))
-            .performScrollTo()
+        compose.onNodeWithTag(MicroRoutineTags.STRIP)
+            .performScrollToNode(hasTestTag(MicroRoutineTags.chipTag(MicroRoutineSlot.MORNING, "ex-dead-bug")))
+        compose.onNodeWithTag(MicroRoutineTags.chipTag(MicroRoutineSlot.MORNING, "ex-dead-bug"))
             .performClick()
         compose.waitUntil(10_000) {
             compose.onAllNodesWithText("Dead Bug").fetchSemanticsNodes().isNotEmpty()
@@ -200,14 +204,13 @@ class MoveKitPreviewRenderTest {
                             status = MicroRoutineStatus.PENDING,
                         ),
                         onToggle = {},
-                        onMarkAll = {},
                         onDismiss = {},
                     )
                 }
             }
         }
         compose.waitUntil(10_000) {
-            compose.onAllNodesWithText(Phase1Copy.MARK_ALL_DONE).fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithTag(MicroRoutineTags.CLOSE).fetchSemanticsNodes().isNotEmpty()
         }
     }
 
