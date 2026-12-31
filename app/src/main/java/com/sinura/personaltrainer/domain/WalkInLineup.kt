@@ -133,6 +133,7 @@ data class WalkInLineup(
         private val MICRO_SHORT_NAMES = mapOf(
             "Joint circles" to "Joint circles",
             "Ankle rocks" to "Ankle rocks",
+            "90/90 hip switches" to "90/90",
             "90/90 hips" to "90/90 hips",
             "Couch stretch" to "Couch stretch",
             "Dead bug" to "Dead bug",

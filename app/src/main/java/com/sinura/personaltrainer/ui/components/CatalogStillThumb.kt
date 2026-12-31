@@ -22,6 +22,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Dp
+import com.sinura.personaltrainer.domain.MoveKitPreviewCatalog
 import com.sinura.personaltrainer.ui.theme.Hairline
 import com.sinura.personaltrainer.ui.theme.Metrics
 import com.sinura.personaltrainer.ui.theme.Pit
@@ -42,7 +43,18 @@ fun CatalogStillThumb(
     size: Dp = ThumbSize.row,
     exerciseId: String? = null,
     forceCatalog: Boolean = false,
+    playPreview: Boolean = false,
+    framed: Boolean = true,
 ) {
+    if (playPreview && exerciseId != null && MoveKitPreviewCatalog.hasPreview(exerciseId)) {
+        MoveKitPreviewThumb(
+            exerciseId = exerciseId,
+            imageKey = imageKey,
+            modifier = modifier,
+            size = size,
+        )
+        return
+    }
     val art = keyedArtwork(imageKey)
     val resources = LocalResources.current
     val gymId = LocalExerciseGymId.current
@@ -67,13 +79,20 @@ fun CatalogStillThumb(
         value = fromFile ?: art?.let { ThumbCache.load(resources, it, ThumbCache.THUMB_SAMPLE) }
     }
     val shape = RoundedCornerShape(Radius.xs)
-    Box(
-        modifier = modifier
+    val frame = if (framed) {
+        modifier
             .size(size)
             .clip(shape)
             .background(Pit)
             .border(Metrics.hairline, Hairline, shape)
-            .clearAndSetSemantics { },
+            .clearAndSetSemantics { }
+    } else {
+        modifier
+            .size(size)
+            .clearAndSetSemantics { }
+    }
+    Box(
+        modifier = frame,
         contentAlignment = Alignment.Center,
     ) {
         still?.let { bitmap ->

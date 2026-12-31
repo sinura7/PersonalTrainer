@@ -64,8 +64,8 @@ object MicroRoutineCatalog {
         ),
         item(
             "ex-90-90-hips",
-            "90/90 hips",
-            "90/90 hips",
+            "90/90 hip switches",
+            "90/90",
             MicroRoutineItemKind.MOBILITY,
             30,
             perSide = true,

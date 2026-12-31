@@ -159,6 +159,12 @@ internal fun AboutSection(
                     onClick = onOpenPrivacy,
                     modifier = Modifier.testTag(SettingsTags.ABOUT_PRIVACY),
                 )
+                HairlineDivider(startIndent = Metrics.rowIconHairline)
+                InstrumentRow(
+                    title = LegalCopy.MOVEKIT_ATTRIBUTION_ROW,
+                    subtitle = LegalCopy.MOVEKIT_ATTRIBUTION,
+                    modifier = Modifier.testTag(SettingsTags.ABOUT_MOVEKIT),
+                )
             }
         }
         if (BuildConfig.DEBUG) {

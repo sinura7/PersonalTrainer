@@ -22,8 +22,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
 | 2 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
 
 ### New to lifting · 1 day · Muscle → Full Body
 
@@ -35,8 +35,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
 | 2 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 
 ### New to lifting · 1 day · Athletic → Full Body
 
@@ -59,9 +59,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 120s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
 | 4 | Barbell Back Squat | Barbell | 3 × 8 | 90s |
 
 ### New to lifting · 1 day · General → Full Body
@@ -74,8 +74,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
 | 2 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 
 ### New to lifting · 2 days · Strength → Full Body
 
@@ -87,17 +87,17 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
 | 2 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 3 × 8 | 120s |
-| 2 | Overhead Press | Barbell | 3 × 8 | 120s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 2 days · Muscle → Full Body
 
@@ -109,17 +109,17 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
 | 2 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 3 × 8 | 120s |
-| 2 | Overhead Press | Barbell | 3 × 8 | 120s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 2 days · Athletic → Full Body
 
@@ -139,9 +139,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 3 × 8 | 120s |
-| 2 | Overhead Press | Barbell | 3 × 8 | 120s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 2 days · Resilience → Full Body
 
@@ -151,9 +151,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 120s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
 | 4 | Barbell Back Squat | Barbell | 3 × 8 | 90s |
 
 **Full Body B**
@@ -161,9 +161,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
-| 2 | Overhead Press | Barbell | 3 × 8 | 120s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 8 | 120s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 2 days · General → Full Body
 
@@ -175,17 +175,17 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
 | 2 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 3 × 8 | 120s |
-| 2 | Overhead Press | Barbell | 3 × 8 | 120s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 3 days · Strength → Full Body
 
@@ -197,17 +197,17 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
 | 2 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 3 × 8 | 120s |
-| 2 | Overhead Press | Barbell | 3 × 8 | 120s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 3 days · Muscle → Full Body
 
@@ -219,17 +219,17 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
 | 2 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 3 × 8 | 120s |
-| 2 | Overhead Press | Barbell | 3 × 8 | 120s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 3 days · Athletic → Full Body
 
@@ -249,9 +249,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 3 × 8 | 120s |
-| 2 | Overhead Press | Barbell | 3 × 8 | 120s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 3 days · Resilience → Full Body
 
@@ -261,9 +261,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 120s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
 | 4 | Barbell Back Squat | Barbell | 3 × 8 | 90s |
 
 **Full Body B**
@@ -271,9 +271,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
-| 2 | Overhead Press | Barbell | 3 × 8 | 120s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 8 | 120s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 3 days · General → Full Body
 
@@ -285,17 +285,17 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
 | 2 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 3 × 8 | 120s |
-| 2 | Overhead Press | Barbell | 3 × 8 | 120s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 4 days · Strength → Upper / Lower
 
@@ -306,8 +306,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 120s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 120s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 10 | 90s |
 
 **Lower Body**
@@ -315,9 +315,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Leg Press | Machine | 3 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 120s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Machine Leg Press | Machine | 3 × 8 | 90s |
 
 ### New to lifting · 4 days · Muscle → Upper / Lower
 
@@ -328,8 +328,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 120s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 120s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 10 | 90s |
 
 **Lower Body**
@@ -337,9 +337,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Leg Curl | Machine | 3 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 120s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Lying Leg Curl | Machine | 3 × 12 | 60s |
 
 ### New to lifting · 4 days · Athletic → Upper / Lower
 
@@ -350,17 +350,17 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 120s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 120s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 4 days · Resilience → Upper / Lower
@@ -372,17 +372,17 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 120s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 120s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 10 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
-| 3 | Hip Thrust | Barbell | 3 × 12 | 60s |
+| 3 | Barbell Hip Thrust | Barbell | 3 × 12 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 4 days · General → Upper / Lower
@@ -394,8 +394,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 120s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 120s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 10 | 90s |
 
 **Lower Body**
@@ -403,9 +403,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Leg Curl | Machine | 3 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 120s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Lying Leg Curl | Machine | 3 × 12 | 60s |
 
 ### New to lifting · 5 days · Strength → Upper / Lower
 
@@ -416,8 +416,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 120s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 120s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 10 | 90s |
 
 **Lower Body**
@@ -425,9 +425,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Leg Press | Machine | 3 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 120s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Machine Leg Press | Machine | 3 × 8 | 90s |
 
 ### New to lifting · 5 days · Muscle → Upper / Lower
 
@@ -438,8 +438,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 120s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 120s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 10 | 90s |
 
 **Lower Body**
@@ -447,9 +447,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Leg Curl | Machine | 3 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 120s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Lying Leg Curl | Machine | 3 × 12 | 60s |
 
 ### New to lifting · 5 days · Athletic → Upper / Lower
 
@@ -460,17 +460,17 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 120s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 120s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 5 days · Resilience → Upper / Lower
@@ -482,17 +482,17 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 120s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 120s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 10 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
-| 3 | Hip Thrust | Barbell | 3 × 12 | 60s |
+| 3 | Barbell Hip Thrust | Barbell | 3 × 12 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 5 days · General → Upper / Lower
@@ -504,8 +504,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 120s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 120s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 10 | 90s |
 
 **Lower Body**
@@ -513,9 +513,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Leg Curl | Machine | 3 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 120s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Lying Leg Curl | Machine | 3 × 12 | 60s |
 
 ### New to lifting · 6 days · Strength → Upper / Lower
 
@@ -526,8 +526,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 120s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 120s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 10 | 90s |
 
 **Lower Body**
@@ -535,9 +535,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Leg Press | Machine | 3 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 120s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Machine Leg Press | Machine | 3 × 8 | 90s |
 
 ### New to lifting · 6 days · Muscle → Upper / Lower
 
@@ -548,8 +548,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 120s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 120s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 10 | 90s |
 
 **Lower Body**
@@ -557,9 +557,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Leg Curl | Machine | 3 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 120s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Lying Leg Curl | Machine | 3 × 12 | 60s |
 
 ### New to lifting · 6 days · Athletic → Upper / Lower
 
@@ -570,17 +570,17 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 120s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 120s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 6 days · Resilience → Upper / Lower
@@ -592,17 +592,17 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 120s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 120s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 10 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
-| 3 | Hip Thrust | Barbell | 3 × 12 | 60s |
+| 3 | Barbell Hip Thrust | Barbell | 3 × 12 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 6 days · General → Upper / Lower
@@ -614,8 +614,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 120s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 120s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 10 | 90s |
 
 **Lower Body**
@@ -623,9 +623,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Leg Curl | Machine | 3 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 120s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Lying Leg Curl | Machine | 3 × 12 | 60s |
 
 ### New to lifting · 7 days · Strength → Upper / Lower
 
@@ -636,8 +636,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 120s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 120s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 10 | 90s |
 
 **Lower Body**
@@ -645,9 +645,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Leg Press | Machine | 3 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 120s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Machine Leg Press | Machine | 3 × 8 | 90s |
 
 ### New to lifting · 7 days · Muscle → Upper / Lower
 
@@ -658,8 +658,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 120s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 120s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 10 | 90s |
 
 **Lower Body**
@@ -667,9 +667,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Leg Curl | Machine | 3 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 120s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Lying Leg Curl | Machine | 3 × 12 | 60s |
 
 ### New to lifting · 7 days · Athletic → Upper / Lower
 
@@ -680,17 +680,17 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 120s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 120s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 7 days · Resilience → Upper / Lower
@@ -702,17 +702,17 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 120s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 120s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 10 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
-| 3 | Hip Thrust | Barbell | 3 × 12 | 60s |
+| 3 | Barbell Hip Thrust | Barbell | 3 × 12 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
 ### New to lifting · 7 days · General → Upper / Lower
@@ -724,8 +724,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 120s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 120s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 120s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 10 | 90s |
 
 **Lower Body**
@@ -733,9 +733,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 120s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Leg Curl | Machine | 3 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 120s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Lying Leg Curl | Machine | 3 × 12 | 60s |
 
 ### On and off · 1 day · Strength → Full Body
 
@@ -747,9 +747,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 4 × 5 | 180s |
 | 2 | Barbell Bench Press | Barbell | 4 × 5 | 180s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
-| 5 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 5 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 
 ### On and off · 1 day · Muscle → Full Body
 
@@ -761,9 +761,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 4 × 8 | 90s |
 | 2 | Barbell Bench Press | Barbell | 4 × 8 | 90s |
-| 3 | Barbell Row | Barbell | 3 × 10 | 75s |
-| 4 | Overhead Press | Barbell | 3 × 10 | 75s |
-| 5 | Romanian Deadlift | Barbell | 3 × 10 | 75s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 10 | 75s |
+| 4 | Barbell Overhead Press | Barbell | 3 × 10 | 75s |
+| 5 | Barbell Romanian Deadlift | Barbell | 3 × 10 | 75s |
 
 ### On and off · 1 day · Athletic → Full Body
 
@@ -777,7 +777,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 2 | Barbell Bench Press | Barbell | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
-| 5 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 5 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
 
 ### On and off · 1 day · Resilience → Full Body
 
@@ -787,9 +787,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 4 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 4 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 4 × 8 | 90s |
-| 3 | Barbell Row | Barbell | 3 × 10 | 75s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 10 | 75s |
 | 4 | Barbell Back Squat | Barbell | 3 × 10 | 75s |
 | 5 | Back Extension | Bodyweight | 3 × 10 | 60s |
 
@@ -803,9 +803,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 4 × 5 | 150s |
 | 2 | Barbell Bench Press | Barbell | 4 × 5 | 150s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Overhead Press | Barbell | 3 × 8 | 90s |
-| 5 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
+| 5 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
 
 ### On and off · 2 days · Strength → Full Body
 
@@ -817,19 +817,19 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 4 × 5 | 180s |
 | 2 | Barbell Bench Press | Barbell | 4 × 5 | 180s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
-| 5 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 5 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 4 × 5 | 180s |
-| 2 | Overhead Press | Barbell | 4 × 5 | 180s |
+| 2 | Barbell Overhead Press | Barbell | 4 × 5 | 180s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 5 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 ### On and off · 2 days · Muscle → Full Body
 
@@ -841,19 +841,19 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 4 × 8 | 90s |
 | 2 | Barbell Bench Press | Barbell | 4 × 8 | 90s |
-| 3 | Barbell Row | Barbell | 3 × 10 | 75s |
-| 4 | Overhead Press | Barbell | 3 × 10 | 75s |
-| 5 | Romanian Deadlift | Barbell | 3 × 10 | 75s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 10 | 75s |
+| 4 | Barbell Overhead Press | Barbell | 3 × 10 | 75s |
+| 5 | Barbell Romanian Deadlift | Barbell | 3 × 10 | 75s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 4 × 8 | 90s |
-| 2 | Overhead Press | Barbell | 4 × 8 | 90s |
+| 2 | Barbell Overhead Press | Barbell | 4 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
-| 5 | Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
+| 5 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
 
 ### On and off · 2 days · Athletic → Full Body
 
@@ -867,16 +867,16 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 2 | Barbell Bench Press | Barbell | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
-| 5 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 5 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 4 × 5 | 150s |
-| 2 | Overhead Press | Barbell | 4 × 5 | 150s |
+| 2 | Barbell Overhead Press | Barbell | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
 
 ### On and off · 2 days · Resilience → Full Body
@@ -887,9 +887,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 4 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 4 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 4 × 8 | 90s |
-| 3 | Barbell Row | Barbell | 3 × 10 | 75s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 10 | 75s |
 | 4 | Barbell Back Squat | Barbell | 3 × 10 | 75s |
 | 5 | Back Extension | Bodyweight | 3 × 10 | 60s |
 
@@ -898,9 +898,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 4 × 8 | 90s |
-| 2 | Overhead Press | Barbell | 4 × 8 | 90s |
-| 3 | Barbell Row | Barbell | 3 × 10 | 75s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
+| 2 | Barbell Overhead Press | Barbell | 4 × 8 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 10 | 75s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
 | 5 | Decline Sit-Up | Bodyweight | 3 × 10 | 60s |
 
 ### On and off · 2 days · General → Full Body
@@ -913,19 +913,19 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 4 × 5 | 150s |
 | 2 | Barbell Bench Press | Barbell | 4 × 5 | 150s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Overhead Press | Barbell | 3 × 8 | 90s |
-| 5 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
+| 5 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 4 × 5 | 150s |
-| 2 | Overhead Press | Barbell | 4 × 5 | 150s |
+| 2 | Barbell Overhead Press | Barbell | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 60s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 5 | Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 5 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
 
 ### On and off · 3 days · Strength → Full Body
 
@@ -937,19 +937,19 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 180s |
 | 2 | Barbell Bench Press | Barbell | 3 × 5 | 180s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
-| 5 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 5 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 3 × 5 | 180s |
-| 2 | Overhead Press | Barbell | 3 × 5 | 180s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 5 | 180s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 5 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 ### On and off · 3 days · Muscle → Full Body
 
@@ -961,19 +961,19 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 90s |
 | 2 | Barbell Bench Press | Barbell | 3 × 8 | 90s |
-| 3 | Barbell Row | Barbell | 3 × 10 | 75s |
-| 4 | Overhead Press | Barbell | 3 × 10 | 75s |
-| 5 | Romanian Deadlift | Barbell | 3 × 10 | 75s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 10 | 75s |
+| 4 | Barbell Overhead Press | Barbell | 3 × 10 | 75s |
+| 5 | Barbell Romanian Deadlift | Barbell | 3 × 10 | 75s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 3 × 8 | 90s |
-| 2 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
-| 5 | Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
+| 5 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
 
 ### On and off · 3 days · Athletic → Full Body
 
@@ -987,16 +987,16 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 2 | Barbell Bench Press | Barbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
-| 5 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 5 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 3 × 5 | 150s |
-| 2 | Overhead Press | Barbell | 3 × 5 | 150s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
 
 ### On and off · 3 days · Resilience → Full Body
@@ -1007,9 +1007,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 90s |
-| 3 | Barbell Row | Barbell | 3 × 10 | 75s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 10 | 75s |
 | 4 | Barbell Back Squat | Barbell | 3 × 10 | 75s |
 | 5 | Back Extension | Bodyweight | 3 × 10 | 60s |
 
@@ -1018,9 +1018,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 8 | 90s |
-| 2 | Overhead Press | Barbell | 3 × 8 | 90s |
-| 3 | Barbell Row | Barbell | 3 × 10 | 75s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 10 | 75s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
 | 5 | Decline Sit-Up | Bodyweight | 3 × 10 | 60s |
 
 ### On and off · 3 days · General → Full Body
@@ -1033,19 +1033,19 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 150s |
 | 2 | Barbell Bench Press | Barbell | 3 × 5 | 150s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Overhead Press | Barbell | 3 × 8 | 90s |
-| 5 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
+| 5 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 3 × 5 | 150s |
-| 2 | Overhead Press | Barbell | 3 × 5 | 150s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 60s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 5 | Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 5 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
 
 ### On and off · 4 days · Strength → Upper / Lower
 
@@ -1056,19 +1056,19 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 180s |
-| 2 | Barbell Row | Barbell | 3 × 5 | 180s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 5 | 180s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 12 | 90s |
-| 5 | Dip | Bodyweight | 3 × 9 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 180s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 180s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Leg Press | Machine | 3 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 180s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Machine Leg Press | Machine | 3 × 8 | 90s |
 | 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
 ### On and off · 4 days · Muscle → Upper / Lower
@@ -1080,8 +1080,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 90s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 3 | Overhead Press | Barbell | 3 × 10 | 75s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 10 | 75s |
 | 4 | Lat Pulldown | Cable | 3 × 12 | 60s |
 | 5 | Barbell Curl | Barbell | 3 × 12 | 60s |
 
@@ -1090,9 +1090,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 90s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
-| 4 | Leg Curl | Machine | 3 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
+| 4 | Lying Leg Curl | Machine | 3 × 12 | 60s |
 | 5 | Standing Calf Raise | Machine | 3 × 12 | 60s |
 
 ### On and off · 4 days · Athletic → Upper / Lower
@@ -1104,18 +1104,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 150s |
-| 2 | Barbell Row | Barbell | 3 × 5 | 150s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
-| 5 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 5 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 150s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 150s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
 
@@ -1128,8 +1128,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 90s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 3 | Overhead Press | Barbell | 3 × 10 | 75s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 10 | 75s |
 | 4 | Lat Pulldown | Cable | 3 × 12 | 60s |
 | 5 | Barbell Curl | Barbell | 3 × 12 | 60s |
 
@@ -1137,11 +1137,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Barbell Back Squat | Barbell | 3 × 8 | 90s |
-| 3 | Hip Thrust | Barbell | 3 × 12 | 60s |
+| 3 | Barbell Hip Thrust | Barbell | 3 × 12 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 10 | 60s |
-| 5 | Leg Curl | Machine | 3 × 12 | 60s |
+| 5 | Lying Leg Curl | Machine | 3 × 12 | 60s |
 
 ### On and off · 4 days · General → Upper / Lower
 
@@ -1152,8 +1152,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 150s |
-| 2 | Barbell Row | Barbell | 3 × 5 | 150s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 5 | 150s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 12 | 60s |
 | 5 | Barbell Curl | Barbell | 3 × 12 | 60s |
 
@@ -1162,9 +1162,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 150s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Leg Curl | Machine | 3 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 150s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Lying Leg Curl | Machine | 3 × 12 | 60s |
 | 5 | Standing Calf Raise | Machine | 3 × 12 | 60s |
 
 ### On and off · 5 days · Strength → Upper / Lower
@@ -1176,19 +1176,19 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 180s |
-| 2 | Barbell Row | Barbell | 3 × 5 | 180s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 5 | 180s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 12 | 90s |
-| 5 | Dip | Bodyweight | 3 × 9 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 180s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 180s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Leg Press | Machine | 3 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 180s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Machine Leg Press | Machine | 3 × 8 | 90s |
 | 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
 ### On and off · 5 days · Muscle → Push / Pull / Legs
@@ -1200,18 +1200,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 90s |
-| 2 | Overhead Press | Barbell | 3 × 8 | 90s |
-| 3 | Chest Fly | Dumbbell | 3 × 12 | 60s |
-| 4 | Tricep Pushdown | Cable | 3 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 3 × 12 | 60s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 4 | Cable Bar Pushdown | Cable | 3 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 3 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Barbell Row | Barbell | 3 × 8 | 90s |
+| 1 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
 | 2 | Lat Pulldown | Cable | 3 × 8 | 90s |
-| 3 | Face Pull | Cable | 3 × 12 | 60s |
+| 3 | Cable Rope Face Pull | Cable | 3 × 12 | 60s |
 | 4 | Barbell Curl | Barbell | 3 × 12 | 60s |
 | 5 | Barbell Shrug | Barbell | 3 × 12 | 60s |
 
@@ -1220,9 +1220,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 90s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
-| 3 | Leg Press | Machine | 3 × 10 | 75s |
-| 4 | Leg Curl | Machine | 3 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 3 | Machine Leg Press | Machine | 3 × 10 | 75s |
+| 4 | Lying Leg Curl | Machine | 3 × 12 | 60s |
 | 5 | Standing Calf Raise | Machine | 3 × 12 | 60s |
 
 ### On and off · 5 days · Athletic → Upper / Lower
@@ -1234,18 +1234,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 150s |
-| 2 | Barbell Row | Barbell | 3 × 5 | 150s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
-| 5 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 5 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 150s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 150s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
 
@@ -1258,8 +1258,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 90s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 3 | Overhead Press | Barbell | 3 × 10 | 75s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 10 | 75s |
 | 4 | Lat Pulldown | Cable | 3 × 12 | 60s |
 | 5 | Barbell Curl | Barbell | 3 × 12 | 60s |
 
@@ -1267,11 +1267,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Barbell Back Squat | Barbell | 3 × 8 | 90s |
-| 3 | Hip Thrust | Barbell | 3 × 12 | 60s |
+| 3 | Barbell Hip Thrust | Barbell | 3 × 12 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 10 | 60s |
-| 5 | Leg Curl | Machine | 3 × 12 | 60s |
+| 5 | Lying Leg Curl | Machine | 3 × 12 | 60s |
 
 ### On and off · 5 days · General → Push / Pull / Legs
 
@@ -1282,18 +1282,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 150s |
-| 2 | Overhead Press | Barbell | 3 × 5 | 150s |
-| 3 | Chest Fly | Dumbbell | 3 × 12 | 60s |
-| 4 | Tricep Pushdown | Cable | 3 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 3 × 12 | 60s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 5 | 150s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 4 | Cable Bar Pushdown | Cable | 3 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 3 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Barbell Row | Barbell | 3 × 5 | 150s |
+| 1 | Barbell Bent-Over Row | Barbell | 3 × 5 | 150s |
 | 2 | Lat Pulldown | Cable | 3 × 10 | 90s |
-| 3 | Face Pull | Cable | 3 × 12 | 60s |
+| 3 | Cable Rope Face Pull | Cable | 3 × 12 | 60s |
 | 4 | Barbell Curl | Barbell | 3 × 12 | 60s |
 | 5 | Barbell Shrug | Barbell | 3 × 12 | 60s |
 
@@ -1302,9 +1302,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 150s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 150s |
-| 3 | Leg Press | Machine | 3 × 8 | 90s |
-| 4 | Leg Curl | Machine | 3 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 150s |
+| 3 | Machine Leg Press | Machine | 3 × 8 | 90s |
+| 4 | Lying Leg Curl | Machine | 3 × 12 | 60s |
 | 5 | Standing Calf Raise | Machine | 3 × 12 | 60s |
 
 ### On and off · 6 days · Strength → Upper / Lower
@@ -1316,19 +1316,19 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 180s |
-| 2 | Barbell Row | Barbell | 3 × 5 | 180s |
-| 3 | Overhead Press | Barbell | 2 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 5 | 180s |
+| 3 | Barbell Overhead Press | Barbell | 2 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 2 × 12 | 90s |
-| 5 | Dip | Bodyweight | 2 × 9 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 2 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 180s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 180s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
-| 4 | Leg Press | Machine | 2 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 180s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
+| 4 | Machine Leg Press | Machine | 2 × 8 | 90s |
 | 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
 
 ### On and off · 6 days · Muscle → Push / Pull / Legs
@@ -1340,18 +1340,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 90s |
-| 2 | Overhead Press | Barbell | 3 × 8 | 90s |
-| 3 | Chest Fly | Dumbbell | 2 × 12 | 60s |
-| 4 | Tricep Pushdown | Cable | 2 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 2 × 12 | 60s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 2 × 12 | 60s |
+| 4 | Cable Bar Pushdown | Cable | 2 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 2 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Barbell Row | Barbell | 3 × 8 | 90s |
+| 1 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
 | 2 | Lat Pulldown | Cable | 3 × 8 | 90s |
-| 3 | Face Pull | Cable | 2 × 12 | 60s |
+| 3 | Cable Rope Face Pull | Cable | 2 × 12 | 60s |
 | 4 | Barbell Curl | Barbell | 2 × 12 | 60s |
 | 5 | Barbell Shrug | Barbell | 2 × 12 | 60s |
 
@@ -1360,9 +1360,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 90s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
-| 3 | Leg Press | Machine | 2 × 10 | 75s |
-| 4 | Leg Curl | Machine | 2 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 3 | Machine Leg Press | Machine | 2 × 10 | 75s |
+| 4 | Lying Leg Curl | Machine | 2 × 12 | 60s |
 | 5 | Standing Calf Raise | Machine | 2 × 12 | 60s |
 
 ### On and off · 6 days · Athletic → Upper / Lower
@@ -1374,18 +1374,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 150s |
-| 2 | Barbell Row | Barbell | 3 × 5 | 150s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 2 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 2 × 12 | 90s |
-| 5 | Overhead Press | Barbell | 2 × 8 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 2 × 12 | 90s |
+| 5 | Barbell Overhead Press | Barbell | 2 × 8 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 150s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 150s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 2 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 2 × 8 | 90s |
 
@@ -1398,8 +1398,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 90s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 3 | Overhead Press | Barbell | 2 × 10 | 75s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Overhead Press | Barbell | 2 × 10 | 75s |
 | 4 | Lat Pulldown | Cable | 2 × 12 | 60s |
 | 5 | Barbell Curl | Barbell | 2 × 12 | 60s |
 
@@ -1407,11 +1407,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Barbell Back Squat | Barbell | 3 × 8 | 90s |
-| 3 | Hip Thrust | Barbell | 2 × 12 | 60s |
+| 3 | Barbell Hip Thrust | Barbell | 2 × 12 | 60s |
 | 4 | Back Extension | Bodyweight | 2 × 10 | 60s |
-| 5 | Leg Curl | Machine | 2 × 12 | 60s |
+| 5 | Lying Leg Curl | Machine | 2 × 12 | 60s |
 
 ### On and off · 6 days · General → Push / Pull / Legs
 
@@ -1422,18 +1422,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 150s |
-| 2 | Overhead Press | Barbell | 3 × 5 | 150s |
-| 3 | Chest Fly | Dumbbell | 2 × 12 | 60s |
-| 4 | Tricep Pushdown | Cable | 2 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 2 × 12 | 60s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 5 | 150s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 2 × 12 | 60s |
+| 4 | Cable Bar Pushdown | Cable | 2 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 2 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Barbell Row | Barbell | 3 × 5 | 150s |
+| 1 | Barbell Bent-Over Row | Barbell | 3 × 5 | 150s |
 | 2 | Lat Pulldown | Cable | 3 × 10 | 90s |
-| 3 | Face Pull | Cable | 2 × 12 | 60s |
+| 3 | Cable Rope Face Pull | Cable | 2 × 12 | 60s |
 | 4 | Barbell Curl | Barbell | 2 × 12 | 60s |
 | 5 | Barbell Shrug | Barbell | 2 × 12 | 60s |
 
@@ -1442,9 +1442,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 150s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 150s |
-| 3 | Leg Press | Machine | 2 × 8 | 90s |
-| 4 | Leg Curl | Machine | 2 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 150s |
+| 3 | Machine Leg Press | Machine | 2 × 8 | 90s |
+| 4 | Lying Leg Curl | Machine | 2 × 12 | 60s |
 | 5 | Standing Calf Raise | Machine | 2 × 12 | 60s |
 
 ### On and off · 7 days · Strength → Upper / Lower
@@ -1456,19 +1456,19 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 180s |
-| 2 | Barbell Row | Barbell | 3 × 5 | 180s |
-| 3 | Overhead Press | Barbell | 2 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 5 | 180s |
+| 3 | Barbell Overhead Press | Barbell | 2 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 2 × 12 | 90s |
-| 5 | Dip | Bodyweight | 2 × 9 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 2 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 180s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 180s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
-| 4 | Leg Press | Machine | 2 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 180s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
+| 4 | Machine Leg Press | Machine | 2 × 8 | 90s |
 | 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
 
 ### On and off · 7 days · Muscle → Push / Pull / Legs
@@ -1480,18 +1480,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 90s |
-| 2 | Overhead Press | Barbell | 3 × 8 | 90s |
-| 3 | Chest Fly | Dumbbell | 2 × 12 | 60s |
-| 4 | Tricep Pushdown | Cable | 2 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 2 × 12 | 60s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 2 × 12 | 60s |
+| 4 | Cable Bar Pushdown | Cable | 2 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 2 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Barbell Row | Barbell | 3 × 8 | 90s |
+| 1 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
 | 2 | Lat Pulldown | Cable | 3 × 8 | 90s |
-| 3 | Face Pull | Cable | 2 × 12 | 60s |
+| 3 | Cable Rope Face Pull | Cable | 2 × 12 | 60s |
 | 4 | Barbell Curl | Barbell | 2 × 12 | 60s |
 | 5 | Barbell Shrug | Barbell | 2 × 12 | 60s |
 
@@ -1500,9 +1500,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 90s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
-| 3 | Leg Press | Machine | 2 × 10 | 75s |
-| 4 | Leg Curl | Machine | 2 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 3 | Machine Leg Press | Machine | 2 × 10 | 75s |
+| 4 | Lying Leg Curl | Machine | 2 × 12 | 60s |
 | 5 | Standing Calf Raise | Machine | 2 × 12 | 60s |
 
 ### On and off · 7 days · Athletic → Upper / Lower
@@ -1514,18 +1514,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 150s |
-| 2 | Barbell Row | Barbell | 3 × 5 | 150s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 2 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 2 × 12 | 90s |
-| 5 | Overhead Press | Barbell | 2 × 8 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 2 × 12 | 90s |
+| 5 | Barbell Overhead Press | Barbell | 2 × 8 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 150s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 150s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 2 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 2 × 8 | 90s |
 
@@ -1538,8 +1538,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 90s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 3 | Overhead Press | Barbell | 2 × 10 | 75s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Overhead Press | Barbell | 2 × 10 | 75s |
 | 4 | Lat Pulldown | Cable | 2 × 12 | 60s |
 | 5 | Barbell Curl | Barbell | 2 × 12 | 60s |
 
@@ -1547,11 +1547,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Barbell Back Squat | Barbell | 3 × 8 | 90s |
-| 3 | Hip Thrust | Barbell | 2 × 12 | 60s |
+| 3 | Barbell Hip Thrust | Barbell | 2 × 12 | 60s |
 | 4 | Back Extension | Bodyweight | 2 × 10 | 60s |
-| 5 | Leg Curl | Machine | 2 × 12 | 60s |
+| 5 | Lying Leg Curl | Machine | 2 × 12 | 60s |
 
 ### On and off · 7 days · General → Push / Pull / Legs
 
@@ -1562,18 +1562,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 150s |
-| 2 | Overhead Press | Barbell | 3 × 5 | 150s |
-| 3 | Chest Fly | Dumbbell | 2 × 12 | 60s |
-| 4 | Tricep Pushdown | Cable | 2 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 2 × 12 | 60s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 5 | 150s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 2 × 12 | 60s |
+| 4 | Cable Bar Pushdown | Cable | 2 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 2 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Barbell Row | Barbell | 3 × 5 | 150s |
+| 1 | Barbell Bent-Over Row | Barbell | 3 × 5 | 150s |
 | 2 | Lat Pulldown | Cable | 3 × 10 | 90s |
-| 3 | Face Pull | Cable | 2 × 12 | 60s |
+| 3 | Cable Rope Face Pull | Cable | 2 × 12 | 60s |
 | 4 | Barbell Curl | Barbell | 2 × 12 | 60s |
 | 5 | Barbell Shrug | Barbell | 2 × 12 | 60s |
 
@@ -1582,9 +1582,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 150s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 150s |
-| 3 | Leg Press | Machine | 2 × 8 | 90s |
-| 4 | Leg Curl | Machine | 2 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 150s |
+| 3 | Machine Leg Press | Machine | 2 × 8 | 90s |
+| 4 | Lying Leg Curl | Machine | 2 × 12 | 60s |
 | 5 | Standing Calf Raise | Machine | 2 × 12 | 60s |
 
 ### Training regularly · 1 day · Strength → Full Body
@@ -1597,10 +1597,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 4 × 5 | 180s |
 | 2 | Barbell Bench Press | Barbell | 4 × 5 | 180s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
-| 5 | Overhead Press | Barbell | 3 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 5 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 ### Training regularly · 1 day · Muscle → Full Body
 
@@ -1612,10 +1612,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 4 × 8 | 90s |
 | 2 | Barbell Bench Press | Barbell | 4 × 8 | 90s |
-| 3 | Barbell Row | Barbell | 3 × 10 | 75s |
-| 4 | Overhead Press | Barbell | 3 × 10 | 75s |
-| 5 | Romanian Deadlift | Barbell | 3 × 10 | 75s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 10 | 75s |
+| 4 | Barbell Overhead Press | Barbell | 3 × 10 | 75s |
+| 5 | Barbell Romanian Deadlift | Barbell | 3 × 10 | 75s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 1 day · Athletic → Full Body
 
@@ -1629,8 +1629,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 2 | Barbell Bench Press | Barbell | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
-| 5 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 5 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 ### Training regularly · 1 day · Resilience → Full Body
 
@@ -1640,12 +1640,12 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 4 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 4 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 4 × 8 | 90s |
-| 3 | Barbell Row | Barbell | 3 × 10 | 75s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 10 | 75s |
 | 4 | Barbell Back Squat | Barbell | 3 × 10 | 75s |
 | 5 | Back Extension | Bodyweight | 3 × 10 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 1 day · General → Full Body
 
@@ -1657,10 +1657,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 4 × 5 | 150s |
 | 2 | Barbell Bench Press | Barbell | 4 × 5 | 150s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Overhead Press | Barbell | 3 × 8 | 90s |
-| 5 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
+| 5 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 2 days · Strength → Full Body
 
@@ -1672,21 +1672,21 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 4 × 5 | 180s |
 | 2 | Barbell Bench Press | Barbell | 4 × 5 | 180s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
-| 5 | Overhead Press | Barbell | 3 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 5 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 4 × 5 | 180s |
-| 2 | Overhead Press | Barbell | 4 × 5 | 180s |
+| 2 | Barbell Overhead Press | Barbell | 4 × 5 | 180s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 5 | Dip | Bodyweight | 3 × 9 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 ### Training regularly · 2 days · Muscle → Full Body
 
@@ -1698,21 +1698,21 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 4 × 8 | 90s |
 | 2 | Barbell Bench Press | Barbell | 4 × 8 | 90s |
-| 3 | Barbell Row | Barbell | 3 × 10 | 75s |
-| 4 | Overhead Press | Barbell | 3 × 10 | 75s |
-| 5 | Romanian Deadlift | Barbell | 3 × 10 | 75s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 10 | 75s |
+| 4 | Barbell Overhead Press | Barbell | 3 × 10 | 75s |
+| 5 | Barbell Romanian Deadlift | Barbell | 3 × 10 | 75s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 4 × 8 | 90s |
-| 2 | Overhead Press | Barbell | 4 × 8 | 90s |
+| 2 | Barbell Overhead Press | Barbell | 4 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
-| 5 | Chest Fly | Dumbbell | 3 × 12 | 60s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 60s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
+| 5 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 60s |
 
 ### Training regularly · 2 days · Athletic → Full Body
 
@@ -1726,19 +1726,19 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 2 | Barbell Bench Press | Barbell | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
-| 5 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 5 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 4 × 5 | 150s |
-| 2 | Overhead Press | Barbell | 4 × 5 | 150s |
+| 2 | Barbell Overhead Press | Barbell | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 ### Training regularly · 2 days · Resilience → Full Body
 
@@ -1748,23 +1748,23 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 4 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 4 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 4 × 8 | 90s |
-| 3 | Barbell Row | Barbell | 3 × 10 | 75s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 10 | 75s |
 | 4 | Barbell Back Squat | Barbell | 3 × 10 | 75s |
 | 5 | Back Extension | Bodyweight | 3 × 10 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 4 × 8 | 90s |
-| 2 | Overhead Press | Barbell | 4 × 8 | 90s |
-| 3 | Barbell Row | Barbell | 3 × 10 | 75s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
+| 2 | Barbell Overhead Press | Barbell | 4 × 8 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 10 | 75s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
 | 5 | Decline Sit-Up | Bodyweight | 3 × 10 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 2 days · General → Full Body
 
@@ -1776,21 +1776,21 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 4 × 5 | 150s |
 | 2 | Barbell Bench Press | Barbell | 4 × 5 | 150s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Overhead Press | Barbell | 3 × 8 | 90s |
-| 5 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
+| 5 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 4 × 5 | 150s |
-| 2 | Overhead Press | Barbell | 4 × 5 | 150s |
+| 2 | Barbell Overhead Press | Barbell | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 60s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 5 | Chest Fly | Dumbbell | 3 × 12 | 60s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 60s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 5 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 60s |
 
 ### Training regularly · 3 days · Strength → Full Body
 
@@ -1802,21 +1802,21 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 180s |
 | 2 | Barbell Bench Press | Barbell | 3 × 5 | 180s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
-| 5 | Overhead Press | Barbell | 3 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 5 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 3 × 5 | 180s |
-| 2 | Overhead Press | Barbell | 3 × 5 | 180s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 5 | 180s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 5 | Dip | Bodyweight | 3 × 9 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 ### Training regularly · 3 days · Muscle → Full Body
 
@@ -1828,21 +1828,21 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 90s |
 | 2 | Barbell Bench Press | Barbell | 3 × 8 | 90s |
-| 3 | Barbell Row | Barbell | 3 × 10 | 75s |
-| 4 | Overhead Press | Barbell | 3 × 10 | 75s |
-| 5 | Romanian Deadlift | Barbell | 3 × 10 | 75s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 10 | 75s |
+| 4 | Barbell Overhead Press | Barbell | 3 × 10 | 75s |
+| 5 | Barbell Romanian Deadlift | Barbell | 3 × 10 | 75s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 3 × 8 | 90s |
-| 2 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
-| 5 | Chest Fly | Dumbbell | 3 × 12 | 60s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 60s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
+| 5 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 60s |
 
 ### Training regularly · 3 days · Athletic → Full Body
 
@@ -1856,19 +1856,19 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 2 | Barbell Bench Press | Barbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
-| 5 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 5 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 3 × 5 | 150s |
-| 2 | Overhead Press | Barbell | 3 × 5 | 150s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 ### Training regularly · 3 days · Resilience → Full Body
 
@@ -1878,23 +1878,23 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 90s |
-| 3 | Barbell Row | Barbell | 3 × 10 | 75s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 10 | 75s |
 | 4 | Barbell Back Squat | Barbell | 3 × 10 | 75s |
 | 5 | Back Extension | Bodyweight | 3 × 10 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 8 | 90s |
-| 2 | Overhead Press | Barbell | 3 × 8 | 90s |
-| 3 | Barbell Row | Barbell | 3 × 10 | 75s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 10 | 75s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
 | 5 | Decline Sit-Up | Bodyweight | 3 × 10 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 3 days · General → Full Body
 
@@ -1906,21 +1906,21 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 150s |
 | 2 | Barbell Bench Press | Barbell | 3 × 5 | 150s |
-| 3 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 4 | Overhead Press | Barbell | 3 × 8 | 90s |
-| 5 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 3 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 4 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
+| 5 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Conventional Deadlift | Barbell | 3 × 5 | 150s |
-| 2 | Overhead Press | Barbell | 3 × 5 | 150s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 60s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 5 | Chest Fly | Dumbbell | 3 × 12 | 60s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 60s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 5 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 60s |
 
 ### Training regularly · 4 days · Strength → Upper / Lower
 
@@ -1931,20 +1931,20 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 180s |
-| 2 | Barbell Row | Barbell | 3 × 5 | 180s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 5 | 180s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 12 | 90s |
-| 5 | Dip | Bodyweight | 3 × 9 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 180s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 180s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Leg Press | Machine | 3 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 180s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Machine Leg Press | Machine | 3 × 8 | 90s |
 | 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
 | 6 | Standing Calf Raise | Machine | 3 × 12 | 90s |
 
@@ -1957,22 +1957,22 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 90s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 3 | Overhead Press | Barbell | 3 × 10 | 75s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 10 | 75s |
 | 4 | Lat Pulldown | Cable | 3 × 12 | 60s |
 | 5 | Barbell Curl | Barbell | 3 × 12 | 60s |
-| 6 | Tricep Pushdown | Cable | 3 × 12 | 60s |
+| 6 | Cable Bar Pushdown | Cable | 3 × 12 | 60s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 90s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
-| 4 | Leg Curl | Machine | 3 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
+| 4 | Lying Leg Curl | Machine | 3 × 12 | 60s |
 | 5 | Standing Calf Raise | Machine | 3 × 12 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 4 days · Athletic → Upper / Lower
 
@@ -1983,22 +1983,22 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 150s |
-| 2 | Barbell Row | Barbell | 3 × 5 | 150s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
-| 5 | Overhead Press | Barbell | 3 × 8 | 90s |
-| 6 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 5 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
+| 6 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 150s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 150s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 ### Training regularly · 4 days · Resilience → Upper / Lower
 
@@ -2009,21 +2009,21 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 90s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 3 | Overhead Press | Barbell | 3 × 10 | 75s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 10 | 75s |
 | 4 | Lat Pulldown | Cable | 3 × 12 | 60s |
 | 5 | Barbell Curl | Barbell | 3 × 12 | 60s |
-| 6 | Tricep Pushdown | Cable | 3 × 12 | 60s |
+| 6 | Cable Bar Pushdown | Cable | 3 × 12 | 60s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Barbell Back Squat | Barbell | 3 × 8 | 90s |
-| 3 | Hip Thrust | Barbell | 3 × 12 | 60s |
+| 3 | Barbell Hip Thrust | Barbell | 3 × 12 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 10 | 60s |
-| 5 | Leg Curl | Machine | 3 × 12 | 60s |
+| 5 | Lying Leg Curl | Machine | 3 × 12 | 60s |
 | 6 | Hanging Leg Raise | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 4 days · General → Upper / Lower
@@ -2035,22 +2035,22 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 150s |
-| 2 | Barbell Row | Barbell | 3 × 5 | 150s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 5 | 150s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 12 | 60s |
 | 5 | Barbell Curl | Barbell | 3 × 12 | 60s |
-| 6 | Tricep Pushdown | Cable | 3 × 12 | 60s |
+| 6 | Cable Bar Pushdown | Cable | 3 × 12 | 60s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 150s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Leg Curl | Machine | 3 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 150s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Lying Leg Curl | Machine | 3 × 12 | 60s |
 | 5 | Standing Calf Raise | Machine | 3 × 12 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 5 days · Strength → Upper / Lower
 
@@ -2061,20 +2061,20 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 180s |
-| 2 | Barbell Row | Barbell | 3 × 5 | 180s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 5 | 180s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 12 | 90s |
-| 5 | Dip | Bodyweight | 3 × 9 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 180s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 180s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Leg Press | Machine | 3 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 180s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Machine Leg Press | Machine | 3 × 8 | 90s |
 | 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
 | 6 | Standing Calf Raise | Machine | 3 × 12 | 90s |
 
@@ -2087,33 +2087,33 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 90s |
-| 2 | Overhead Press | Barbell | 3 × 8 | 90s |
-| 3 | Chest Fly | Dumbbell | 3 × 12 | 60s |
-| 4 | Tricep Pushdown | Cable | 3 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 3 × 12 | 60s |
-| 6 | Face Pull | Cable | 3 × 12 | 60s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 4 | Cable Bar Pushdown | Cable | 3 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 3 × 12 | 60s |
+| 6 | Cable Rope Face Pull | Cable | 3 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Barbell Row | Barbell | 3 × 8 | 90s |
+| 1 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
 | 2 | Lat Pulldown | Cable | 3 × 8 | 90s |
-| 3 | Face Pull | Cable | 3 × 12 | 60s |
+| 3 | Cable Rope Face Pull | Cable | 3 × 12 | 60s |
 | 4 | Barbell Curl | Barbell | 3 × 12 | 60s |
 | 5 | Barbell Shrug | Barbell | 3 × 12 | 60s |
-| 6 | Straight-Arm Pulldown | Cable | 3 × 12 | 60s |
+| 6 | Straight-Arm Lat Pulldown | Cable | 3 × 12 | 60s |
 
 **Legs**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 90s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
-| 3 | Leg Press | Machine | 3 × 10 | 75s |
-| 4 | Leg Curl | Machine | 3 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 3 | Machine Leg Press | Machine | 3 × 10 | 75s |
+| 4 | Lying Leg Curl | Machine | 3 × 12 | 60s |
 | 5 | Standing Calf Raise | Machine | 3 × 12 | 60s |
-| 6 | Hip Thrust | Barbell | 3 × 12 | 60s |
+| 6 | Barbell Hip Thrust | Barbell | 3 × 12 | 60s |
 
 ### Training regularly · 5 days · Athletic → Upper / Lower
 
@@ -2124,22 +2124,22 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 150s |
-| 2 | Barbell Row | Barbell | 3 × 5 | 150s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
-| 5 | Overhead Press | Barbell | 3 × 8 | 90s |
-| 6 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 5 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
+| 6 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 150s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 150s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 ### Training regularly · 5 days · Resilience → Upper / Lower
 
@@ -2150,21 +2150,21 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 90s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 3 | Overhead Press | Barbell | 3 × 10 | 75s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 10 | 75s |
 | 4 | Lat Pulldown | Cable | 3 × 12 | 60s |
 | 5 | Barbell Curl | Barbell | 3 × 12 | 60s |
-| 6 | Tricep Pushdown | Cable | 3 × 12 | 60s |
+| 6 | Cable Bar Pushdown | Cable | 3 × 12 | 60s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Barbell Back Squat | Barbell | 3 × 8 | 90s |
-| 3 | Hip Thrust | Barbell | 3 × 12 | 60s |
+| 3 | Barbell Hip Thrust | Barbell | 3 × 12 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 10 | 60s |
-| 5 | Leg Curl | Machine | 3 × 12 | 60s |
+| 5 | Lying Leg Curl | Machine | 3 × 12 | 60s |
 | 6 | Hanging Leg Raise | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 5 days · General → Push / Pull / Legs
@@ -2176,33 +2176,33 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 150s |
-| 2 | Overhead Press | Barbell | 3 × 5 | 150s |
-| 3 | Chest Fly | Dumbbell | 3 × 12 | 60s |
-| 4 | Tricep Pushdown | Cable | 3 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 3 × 12 | 60s |
-| 6 | Face Pull | Cable | 3 × 12 | 60s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 5 | 150s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 4 | Cable Bar Pushdown | Cable | 3 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 3 × 12 | 60s |
+| 6 | Cable Rope Face Pull | Cable | 3 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Barbell Row | Barbell | 3 × 5 | 150s |
+| 1 | Barbell Bent-Over Row | Barbell | 3 × 5 | 150s |
 | 2 | Lat Pulldown | Cable | 3 × 10 | 90s |
-| 3 | Face Pull | Cable | 3 × 12 | 60s |
+| 3 | Cable Rope Face Pull | Cable | 3 × 12 | 60s |
 | 4 | Barbell Curl | Barbell | 3 × 12 | 60s |
 | 5 | Barbell Shrug | Barbell | 3 × 12 | 60s |
-| 6 | Straight-Arm Pulldown | Cable | 3 × 12 | 60s |
+| 6 | Straight-Arm Lat Pulldown | Cable | 3 × 12 | 60s |
 
 **Legs**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 150s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 150s |
-| 3 | Leg Press | Machine | 3 × 8 | 90s |
-| 4 | Leg Curl | Machine | 3 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 150s |
+| 3 | Machine Leg Press | Machine | 3 × 8 | 90s |
+| 4 | Lying Leg Curl | Machine | 3 × 12 | 60s |
 | 5 | Standing Calf Raise | Machine | 3 × 12 | 60s |
-| 6 | Hip Thrust | Barbell | 3 × 12 | 60s |
+| 6 | Barbell Hip Thrust | Barbell | 3 × 12 | 60s |
 
 ### Training regularly · 6 days · Strength → Upper / Lower
 
@@ -2213,20 +2213,20 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 180s |
-| 2 | Barbell Row | Barbell | 3 × 5 | 180s |
-| 3 | Overhead Press | Barbell | 2 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 5 | 180s |
+| 3 | Barbell Overhead Press | Barbell | 2 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 2 × 12 | 90s |
-| 5 | Dip | Bodyweight | 2 × 9 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 2 × 12 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 2 × 9 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 2 × 12 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 180s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 180s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
-| 4 | Leg Press | Machine | 2 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 180s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
+| 4 | Machine Leg Press | Machine | 2 × 8 | 90s |
 | 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
 | 6 | Standing Calf Raise | Machine | 2 × 12 | 90s |
 
@@ -2239,33 +2239,33 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 90s |
-| 2 | Overhead Press | Barbell | 3 × 8 | 90s |
-| 3 | Chest Fly | Dumbbell | 2 × 12 | 60s |
-| 4 | Tricep Pushdown | Cable | 2 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 2 × 12 | 60s |
-| 6 | Face Pull | Cable | 2 × 12 | 60s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 2 × 12 | 60s |
+| 4 | Cable Bar Pushdown | Cable | 2 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 2 × 12 | 60s |
+| 6 | Cable Rope Face Pull | Cable | 2 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Barbell Row | Barbell | 3 × 8 | 90s |
+| 1 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
 | 2 | Lat Pulldown | Cable | 3 × 8 | 90s |
-| 3 | Face Pull | Cable | 2 × 12 | 60s |
+| 3 | Cable Rope Face Pull | Cable | 2 × 12 | 60s |
 | 4 | Barbell Curl | Barbell | 2 × 12 | 60s |
 | 5 | Barbell Shrug | Barbell | 2 × 12 | 60s |
-| 6 | Straight-Arm Pulldown | Cable | 2 × 12 | 60s |
+| 6 | Straight-Arm Lat Pulldown | Cable | 2 × 12 | 60s |
 
 **Legs**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 90s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
-| 3 | Leg Press | Machine | 2 × 10 | 75s |
-| 4 | Leg Curl | Machine | 2 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 3 | Machine Leg Press | Machine | 2 × 10 | 75s |
+| 4 | Lying Leg Curl | Machine | 2 × 12 | 60s |
 | 5 | Standing Calf Raise | Machine | 2 × 12 | 60s |
-| 6 | Hip Thrust | Barbell | 2 × 12 | 60s |
+| 6 | Barbell Hip Thrust | Barbell | 2 × 12 | 60s |
 
 ### Training regularly · 6 days · Athletic → Upper / Lower
 
@@ -2276,22 +2276,22 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 150s |
-| 2 | Barbell Row | Barbell | 3 × 5 | 150s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 2 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 2 × 12 | 90s |
-| 5 | Overhead Press | Barbell | 2 × 8 | 90s |
-| 6 | Dip | Bodyweight | 2 × 9 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 2 × 12 | 90s |
+| 5 | Barbell Overhead Press | Barbell | 2 × 8 | 90s |
+| 6 | Parallel Bar Dip | Bodyweight | 2 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 150s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 150s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 2 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 2 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 2 × 12 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 2 × 12 | 90s |
 
 ### Training regularly · 6 days · Resilience → Upper / Lower
 
@@ -2302,21 +2302,21 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 90s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 3 | Overhead Press | Barbell | 2 × 10 | 75s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Overhead Press | Barbell | 2 × 10 | 75s |
 | 4 | Lat Pulldown | Cable | 2 × 12 | 60s |
 | 5 | Barbell Curl | Barbell | 2 × 12 | 60s |
-| 6 | Tricep Pushdown | Cable | 2 × 12 | 60s |
+| 6 | Cable Bar Pushdown | Cable | 2 × 12 | 60s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Barbell Back Squat | Barbell | 3 × 8 | 90s |
-| 3 | Hip Thrust | Barbell | 2 × 12 | 60s |
+| 3 | Barbell Hip Thrust | Barbell | 2 × 12 | 60s |
 | 4 | Back Extension | Bodyweight | 2 × 10 | 60s |
-| 5 | Leg Curl | Machine | 2 × 12 | 60s |
+| 5 | Lying Leg Curl | Machine | 2 × 12 | 60s |
 | 6 | Hanging Leg Raise | Bodyweight | 2 × 12 | 60s |
 
 ### Training regularly · 6 days · General → Push / Pull / Legs
@@ -2328,33 +2328,33 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 150s |
-| 2 | Overhead Press | Barbell | 3 × 5 | 150s |
-| 3 | Chest Fly | Dumbbell | 2 × 12 | 60s |
-| 4 | Tricep Pushdown | Cable | 2 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 2 × 12 | 60s |
-| 6 | Face Pull | Cable | 2 × 12 | 60s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 5 | 150s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 2 × 12 | 60s |
+| 4 | Cable Bar Pushdown | Cable | 2 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 2 × 12 | 60s |
+| 6 | Cable Rope Face Pull | Cable | 2 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Barbell Row | Barbell | 3 × 5 | 150s |
+| 1 | Barbell Bent-Over Row | Barbell | 3 × 5 | 150s |
 | 2 | Lat Pulldown | Cable | 3 × 10 | 90s |
-| 3 | Face Pull | Cable | 2 × 12 | 60s |
+| 3 | Cable Rope Face Pull | Cable | 2 × 12 | 60s |
 | 4 | Barbell Curl | Barbell | 2 × 12 | 60s |
 | 5 | Barbell Shrug | Barbell | 2 × 12 | 60s |
-| 6 | Straight-Arm Pulldown | Cable | 2 × 12 | 60s |
+| 6 | Straight-Arm Lat Pulldown | Cable | 2 × 12 | 60s |
 
 **Legs**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 150s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 150s |
-| 3 | Leg Press | Machine | 2 × 8 | 90s |
-| 4 | Leg Curl | Machine | 2 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 150s |
+| 3 | Machine Leg Press | Machine | 2 × 8 | 90s |
+| 4 | Lying Leg Curl | Machine | 2 × 12 | 60s |
 | 5 | Standing Calf Raise | Machine | 2 × 12 | 60s |
-| 6 | Hip Thrust | Barbell | 2 × 12 | 60s |
+| 6 | Barbell Hip Thrust | Barbell | 2 × 12 | 60s |
 
 ### Training regularly · 7 days · Strength → Upper / Lower
 
@@ -2365,20 +2365,20 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 180s |
-| 2 | Barbell Row | Barbell | 3 × 5 | 180s |
-| 3 | Overhead Press | Barbell | 2 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 5 | 180s |
+| 3 | Barbell Overhead Press | Barbell | 2 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 2 × 12 | 90s |
-| 5 | Dip | Bodyweight | 2 × 9 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 2 × 12 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 2 × 9 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 2 × 12 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 180s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 180s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
-| 4 | Leg Press | Machine | 2 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 180s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
+| 4 | Machine Leg Press | Machine | 2 × 8 | 90s |
 | 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
 | 6 | Standing Calf Raise | Machine | 2 × 12 | 90s |
 
@@ -2391,33 +2391,33 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 90s |
-| 2 | Overhead Press | Barbell | 3 × 8 | 90s |
-| 3 | Chest Fly | Dumbbell | 2 × 12 | 60s |
-| 4 | Tricep Pushdown | Cable | 2 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 2 × 12 | 60s |
-| 6 | Face Pull | Cable | 2 × 12 | 60s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 2 × 12 | 60s |
+| 4 | Cable Bar Pushdown | Cable | 2 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 2 × 12 | 60s |
+| 6 | Cable Rope Face Pull | Cable | 2 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Barbell Row | Barbell | 3 × 8 | 90s |
+| 1 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
 | 2 | Lat Pulldown | Cable | 3 × 8 | 90s |
-| 3 | Face Pull | Cable | 2 × 12 | 60s |
+| 3 | Cable Rope Face Pull | Cable | 2 × 12 | 60s |
 | 4 | Barbell Curl | Barbell | 2 × 12 | 60s |
 | 5 | Barbell Shrug | Barbell | 2 × 12 | 60s |
-| 6 | Straight-Arm Pulldown | Cable | 2 × 12 | 60s |
+| 6 | Straight-Arm Lat Pulldown | Cable | 2 × 12 | 60s |
 
 **Legs**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 8 | 90s |
-| 2 | Romanian Deadlift | Barbell | 3 × 8 | 90s |
-| 3 | Leg Press | Machine | 2 × 10 | 75s |
-| 4 | Leg Curl | Machine | 2 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 8 | 90s |
+| 3 | Machine Leg Press | Machine | 2 × 10 | 75s |
+| 4 | Lying Leg Curl | Machine | 2 × 12 | 60s |
 | 5 | Standing Calf Raise | Machine | 2 × 12 | 60s |
-| 6 | Hip Thrust | Barbell | 2 × 12 | 60s |
+| 6 | Barbell Hip Thrust | Barbell | 2 × 12 | 60s |
 
 ### Training regularly · 7 days · Athletic → Upper / Lower
 
@@ -2428,22 +2428,22 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 150s |
-| 2 | Barbell Row | Barbell | 3 × 5 | 150s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 2 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 2 × 12 | 90s |
-| 5 | Overhead Press | Barbell | 2 × 8 | 90s |
-| 6 | Dip | Bodyweight | 2 × 9 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 2 × 12 | 90s |
+| 5 | Barbell Overhead Press | Barbell | 2 × 8 | 90s |
+| 6 | Parallel Bar Dip | Bodyweight | 2 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 150s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 150s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 2 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 2 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 2 × 12 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 2 × 12 | 90s |
 
 ### Training regularly · 7 days · Resilience → Upper / Lower
 
@@ -2454,21 +2454,21 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 8 | 90s |
-| 2 | Barbell Row | Barbell | 3 × 8 | 90s |
-| 3 | Overhead Press | Barbell | 2 × 10 | 75s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 8 | 90s |
+| 3 | Barbell Overhead Press | Barbell | 2 × 10 | 75s |
 | 4 | Lat Pulldown | Cable | 2 × 12 | 60s |
 | 5 | Barbell Curl | Barbell | 2 × 12 | 60s |
-| 6 | Tricep Pushdown | Cable | 2 × 12 | 60s |
+| 6 | Cable Bar Pushdown | Cable | 2 × 12 | 60s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Barbell Back Squat | Barbell | 3 × 8 | 90s |
-| 3 | Hip Thrust | Barbell | 2 × 12 | 60s |
+| 3 | Barbell Hip Thrust | Barbell | 2 × 12 | 60s |
 | 4 | Back Extension | Bodyweight | 2 × 10 | 60s |
-| 5 | Leg Curl | Machine | 2 × 12 | 60s |
+| 5 | Lying Leg Curl | Machine | 2 × 12 | 60s |
 | 6 | Hanging Leg Raise | Bodyweight | 2 × 12 | 60s |
 
 ### Training regularly · 7 days · General → Push / Pull / Legs
@@ -2480,33 +2480,33 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 150s |
-| 2 | Overhead Press | Barbell | 3 × 5 | 150s |
-| 3 | Chest Fly | Dumbbell | 2 × 12 | 60s |
-| 4 | Tricep Pushdown | Cable | 2 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 2 × 12 | 60s |
-| 6 | Face Pull | Cable | 2 × 12 | 60s |
+| 2 | Barbell Overhead Press | Barbell | 3 × 5 | 150s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 2 × 12 | 60s |
+| 4 | Cable Bar Pushdown | Cable | 2 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 2 × 12 | 60s |
+| 6 | Cable Rope Face Pull | Cable | 2 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Barbell Row | Barbell | 3 × 5 | 150s |
+| 1 | Barbell Bent-Over Row | Barbell | 3 × 5 | 150s |
 | 2 | Lat Pulldown | Cable | 3 × 10 | 90s |
-| 3 | Face Pull | Cable | 2 × 12 | 60s |
+| 3 | Cable Rope Face Pull | Cable | 2 × 12 | 60s |
 | 4 | Barbell Curl | Barbell | 2 × 12 | 60s |
 | 5 | Barbell Shrug | Barbell | 2 × 12 | 60s |
-| 6 | Straight-Arm Pulldown | Cable | 2 × 12 | 60s |
+| 6 | Straight-Arm Lat Pulldown | Cable | 2 × 12 | 60s |
 
 **Legs**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 150s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 150s |
-| 3 | Leg Press | Machine | 2 × 8 | 90s |
-| 4 | Leg Curl | Machine | 2 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 150s |
+| 3 | Machine Leg Press | Machine | 2 × 8 | 90s |
+| 4 | Lying Leg Curl | Machine | 2 × 12 | 60s |
 | 5 | Standing Calf Raise | Machine | 2 × 12 | 60s |
-| 6 | Hip Thrust | Barbell | 2 × 12 | 60s |
+| 6 | Barbell Hip Thrust | Barbell | 2 × 12 | 60s |
 
 ## A Hyper Pro
 
@@ -4890,9 +4890,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 1 day · Muscle → Full Body
@@ -4903,10 +4903,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 4 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 1 day · Athletic → Full Body
 
@@ -4916,7 +4916,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
@@ -4929,10 +4929,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 120s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 4 | Goblet Squat | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 1 day · General → Full Body
 
@@ -4942,10 +4942,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 4 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 2 days · Strength → Full Body
 
@@ -4955,9 +4955,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
 
 **Full Body B**
@@ -4965,9 +4965,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 120s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 2 days · Muscle → Full Body
 
@@ -4977,19 +4977,19 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 4 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 120s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 2 days · Athletic → Full Body
 
@@ -4999,7 +4999,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
@@ -5009,9 +5009,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 120s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 2 days · Resilience → Full Body
 
@@ -5021,19 +5021,19 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 120s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 4 | Goblet Squat | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 120s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 120s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 2 days · General → Full Body
 
@@ -5043,19 +5043,19 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 4 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 120s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 3 days · Strength → Full Body
 
@@ -5065,9 +5065,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
 
 **Full Body B**
@@ -5075,9 +5075,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 120s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 3 days · Muscle → Full Body
 
@@ -5087,19 +5087,19 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 4 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 120s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 3 days · Athletic → Full Body
 
@@ -5109,7 +5109,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
@@ -5119,9 +5119,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 120s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 3 days · Resilience → Full Body
 
@@ -5131,19 +5131,19 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 120s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 4 | Goblet Squat | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 120s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 120s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 3 days · General → Full Body
 
@@ -5153,19 +5153,19 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 4 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 120s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 4 days · Strength → Upper / Lower
 
@@ -5176,17 +5176,17 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 120s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 120s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 4 days · Muscle → Upper / Lower
@@ -5198,18 +5198,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 120s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 120s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 
 ### New to lifting · 4 days · Athletic → Upper / Lower
 
@@ -5220,17 +5220,17 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 120s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 4 days · Resilience → Upper / Lower
@@ -5242,16 +5242,16 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 120s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 120s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 2 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 3 | Back Extension | Bodyweight | 3 × 9 | 90s |
 | 4 | Hanging Leg Raise | Bodyweight | 3 × 12 | 60s |
 
@@ -5264,18 +5264,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 120s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 120s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 
 ### New to lifting · 5 days · Strength → Upper / Lower
 
@@ -5286,17 +5286,17 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 120s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 120s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 5 days · Muscle → Upper / Lower
@@ -5308,18 +5308,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 120s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 120s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 
 ### New to lifting · 5 days · Athletic → Upper / Lower
 
@@ -5330,17 +5330,17 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 120s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 5 days · Resilience → Upper / Lower
@@ -5352,16 +5352,16 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 120s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 120s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 2 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 3 | Back Extension | Bodyweight | 3 × 9 | 90s |
 | 4 | Hanging Leg Raise | Bodyweight | 3 × 12 | 60s |
 
@@ -5374,18 +5374,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 120s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 120s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 
 ### New to lifting · 6 days · Strength → Upper / Lower
 
@@ -5396,17 +5396,17 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 120s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 120s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 6 days · Muscle → Upper / Lower
@@ -5418,18 +5418,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 120s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 120s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 
 ### New to lifting · 6 days · Athletic → Upper / Lower
 
@@ -5440,17 +5440,17 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 120s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 6 days · Resilience → Upper / Lower
@@ -5462,16 +5462,16 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 120s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 120s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 2 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 3 | Back Extension | Bodyweight | 3 × 9 | 90s |
 | 4 | Hanging Leg Raise | Bodyweight | 3 × 12 | 60s |
 
@@ -5484,18 +5484,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 120s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 120s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 
 ### New to lifting · 7 days · Strength → Upper / Lower
 
@@ -5506,17 +5506,17 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 120s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 120s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 7 days · Muscle → Upper / Lower
@@ -5528,18 +5528,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 120s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 120s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 
 ### New to lifting · 7 days · Athletic → Upper / Lower
 
@@ -5550,17 +5550,17 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 120s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 
 ### New to lifting · 7 days · Resilience → Upper / Lower
@@ -5572,16 +5572,16 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 120s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 120s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 2 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 3 | Back Extension | Bodyweight | 3 × 9 | 90s |
 | 4 | Hanging Leg Raise | Bodyweight | 3 × 12 | 60s |
 
@@ -5594,18 +5594,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 120s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 120s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 120s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 120s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 120s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 120s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 
 ### On and off · 1 day · Strength → Full Body
 
@@ -5615,11 +5615,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 4 × 5 | 180s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 4 × 5 | 180s |
 | 2 | Dumbbell Bench Press | Dumbbell | 4 × 5 | 180s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
-| 5 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 5 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 
 ### On and off · 1 day · Muscle → Full Body
 
@@ -5629,10 +5629,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 4 × 8 | 90s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 4 × 8 | 90s |
 | 2 | Dumbbell Bench Press | Dumbbell | 4 × 8 | 90s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 10 | 75s |
-| 4 | Seated Dumbbell Press | Dumbbell | 3 × 10 | 75s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 10 | 75s |
+| 4 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 10 | 75s |
 | 5 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 10 | 75s |
 
 ### On and off · 1 day · Athletic → Full Body
@@ -5643,7 +5643,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 4 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 4 × 5 | 150s |
 | 2 | Dumbbell Bench Press | Dumbbell | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
@@ -5657,10 +5657,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 4 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 4 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 4 × 8 | 90s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 10 | 75s |
-| 4 | Goblet Squat | Dumbbell | 3 × 10 | 75s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 10 | 75s |
+| 4 | Dumbbell Goblet Squat | Dumbbell | 3 × 10 | 75s |
 | 5 | Back Extension | Bodyweight | 3 × 10 | 60s |
 
 ### On and off · 1 day · General → Full Body
@@ -5671,10 +5671,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 4 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 4 × 5 | 150s |
 | 2 | Dumbbell Bench Press | Dumbbell | 4 × 5 | 150s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 4 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 5 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
 
 ### On and off · 2 days · Strength → Full Body
@@ -5685,21 +5685,21 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 4 × 5 | 180s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 4 × 5 | 180s |
 | 2 | Dumbbell Bench Press | Dumbbell | 4 × 5 | 180s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
-| 5 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 5 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 4 × 5 | 180s |
-| 2 | Seated Dumbbell Press | Dumbbell | 4 × 5 | 180s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 4 × 5 | 180s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 5 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 ### On and off · 2 days · Muscle → Full Body
 
@@ -5709,10 +5709,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 4 × 8 | 90s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 4 × 8 | 90s |
 | 2 | Dumbbell Bench Press | Dumbbell | 4 × 8 | 90s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 10 | 75s |
-| 4 | Seated Dumbbell Press | Dumbbell | 3 × 10 | 75s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 10 | 75s |
+| 4 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 10 | 75s |
 | 5 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 10 | 75s |
 
 **Full Body B**
@@ -5720,10 +5720,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 4 × 8 | 90s |
-| 2 | Seated Dumbbell Press | Dumbbell | 4 × 8 | 90s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 4 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
-| 5 | Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
+| 5 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
 
 ### On and off · 2 days · Athletic → Full Body
 
@@ -5733,7 +5733,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 4 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 4 × 5 | 150s |
 | 2 | Dumbbell Bench Press | Dumbbell | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
@@ -5744,9 +5744,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 4 × 5 | 150s |
-| 2 | Seated Dumbbell Press | Dumbbell | 4 × 5 | 150s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
 
 ### On and off · 2 days · Resilience → Full Body
@@ -5757,10 +5757,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 4 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 4 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 4 × 8 | 90s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 10 | 75s |
-| 4 | Goblet Squat | Dumbbell | 3 × 10 | 75s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 10 | 75s |
+| 4 | Dumbbell Goblet Squat | Dumbbell | 3 × 10 | 75s |
 | 5 | Back Extension | Bodyweight | 3 × 10 | 60s |
 
 **Full Body B**
@@ -5768,9 +5768,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 4 × 8 | 90s |
-| 2 | Seated Dumbbell Press | Dumbbell | 4 × 8 | 90s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 10 | 75s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 4 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 10 | 75s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
 | 5 | Decline Sit-Up | Bodyweight | 3 × 10 | 60s |
 
 ### On and off · 2 days · General → Full Body
@@ -5781,10 +5781,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 4 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 4 × 5 | 150s |
 | 2 | Dumbbell Bench Press | Dumbbell | 4 × 5 | 150s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 4 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 5 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
 
 **Full Body B**
@@ -5792,10 +5792,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 4 × 5 | 150s |
-| 2 | Seated Dumbbell Press | Dumbbell | 4 × 5 | 150s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 60s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 5 | Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 5 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
 
 ### On and off · 3 days · Strength → Full Body
 
@@ -5805,21 +5805,21 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 180s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 180s |
 | 2 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 180s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
-| 5 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 5 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 180s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 5 | 180s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 5 | 180s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 5 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 ### On and off · 3 days · Muscle → Full Body
 
@@ -5829,10 +5829,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 90s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 90s |
 | 2 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 90s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 10 | 75s |
-| 4 | Seated Dumbbell Press | Dumbbell | 3 × 10 | 75s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 10 | 75s |
+| 4 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 10 | 75s |
 | 5 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 10 | 75s |
 
 **Full Body B**
@@ -5840,10 +5840,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
-| 5 | Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
+| 5 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
 
 ### On and off · 3 days · Athletic → Full Body
 
@@ -5853,7 +5853,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 150s |
 | 2 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
@@ -5864,9 +5864,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 150s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 5 | 150s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
 
 ### On and off · 3 days · Resilience → Full Body
@@ -5877,10 +5877,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 90s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 10 | 75s |
-| 4 | Goblet Squat | Dumbbell | 3 × 10 | 75s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 10 | 75s |
+| 4 | Dumbbell Goblet Squat | Dumbbell | 3 × 10 | 75s |
 | 5 | Back Extension | Bodyweight | 3 × 10 | 60s |
 
 **Full Body B**
@@ -5888,9 +5888,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 8 | 90s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 10 | 75s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 10 | 75s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
 | 5 | Decline Sit-Up | Bodyweight | 3 × 10 | 60s |
 
 ### On and off · 3 days · General → Full Body
@@ -5901,10 +5901,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 150s |
 | 2 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 150s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 4 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 5 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
 
 **Full Body B**
@@ -5912,10 +5912,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 150s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 5 | 150s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 60s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 5 | Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 5 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
 
 ### On and off · 4 days · Strength → Upper / Lower
 
@@ -5926,18 +5926,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 180s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 180s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 180s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 5 | Dip | Bodyweight | 3 × 9 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 180s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 180s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 180s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 | 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
@@ -5950,8 +5950,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 90s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 10 | 75s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 10 | 75s |
 | 4 | Pull-Up | Bodyweight | 3 × 10 | 60s |
 | 5 | Dumbbell Curl | Dumbbell | 3 × 12 | 60s |
 
@@ -5959,10 +5959,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 90s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 90s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 10 | 60s |
 
 ### On and off · 4 days · Athletic → Upper / Lower
@@ -5974,18 +5974,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 150s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 150s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
-| 5 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 5 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 150s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
 
@@ -5998,8 +5998,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 90s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 10 | 75s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 10 | 75s |
 | 4 | Pull-Up | Bodyweight | 3 × 10 | 60s |
 | 5 | Dumbbell Curl | Dumbbell | 3 × 12 | 60s |
 
@@ -6007,8 +6007,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 2 | Goblet Squat | Dumbbell | 3 × 8 | 90s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 90s |
 | 3 | Back Extension | Bodyweight | 3 × 10 | 60s |
 | 4 | Hanging Leg Raise | Bodyweight | 3 × 12 | 60s |
 | 5 | Decline Sit-Up | Bodyweight | 3 × 10 | 60s |
@@ -6022,8 +6022,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 150s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 150s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 150s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 60s |
 | 5 | Dumbbell Curl | Dumbbell | 3 × 12 | 60s |
 
@@ -6031,10 +6031,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 150s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 9 | 60s |
 
 ### On and off · 5 days · Strength → Upper / Lower
@@ -6046,18 +6046,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 180s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 180s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 180s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 5 | Dip | Bodyweight | 3 × 9 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 180s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 180s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 180s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 | 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
@@ -6070,16 +6070,16 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 90s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
-| 3 | Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
 | 4 | Overhead Dumbbell Triceps Extension | Dumbbell | 3 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 3 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 3 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
+| 1 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
 | 2 | Pull-Up | Bodyweight | 3 × 8 | 90s |
 | 3 | Dumbbell Rear-Delt Fly | Dumbbell | 3 × 12 | 60s |
 | 4 | Dumbbell Curl | Dumbbell | 3 × 12 | 60s |
@@ -6089,10 +6089,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 90s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 90s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 10 | 60s |
 
 ### On and off · 5 days · Athletic → Upper / Lower
@@ -6104,18 +6104,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 150s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 150s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
-| 5 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 5 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 150s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
 
@@ -6128,8 +6128,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 90s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 10 | 75s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 10 | 75s |
 | 4 | Pull-Up | Bodyweight | 3 × 10 | 60s |
 | 5 | Dumbbell Curl | Dumbbell | 3 × 12 | 60s |
 
@@ -6137,8 +6137,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 2 | Goblet Squat | Dumbbell | 3 × 8 | 90s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 90s |
 | 3 | Back Extension | Bodyweight | 3 × 10 | 60s |
 | 4 | Hanging Leg Raise | Bodyweight | 3 × 12 | 60s |
 | 5 | Decline Sit-Up | Bodyweight | 3 × 10 | 60s |
@@ -6152,16 +6152,16 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 150s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 5 | 150s |
-| 3 | Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 5 | 150s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
 | 4 | Overhead Dumbbell Triceps Extension | Dumbbell | 3 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 3 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 3 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 150s |
 | 2 | Pull-Up | Bodyweight | 3 × 6 | 120s |
 | 3 | Dumbbell Rear-Delt Fly | Dumbbell | 3 × 12 | 60s |
 | 4 | Dumbbell Curl | Dumbbell | 3 × 12 | 60s |
@@ -6171,10 +6171,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 150s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 9 | 60s |
 
 ### On and off · 6 days · Strength → Upper / Lower
@@ -6186,18 +6186,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 180s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 180s |
-| 3 | Seated Dumbbell Press | Dumbbell | 2 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 180s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 2 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 2 × 9 | 90s |
-| 5 | Dip | Bodyweight | 2 × 9 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 2 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 180s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 180s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 180s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 2 × 8 | 90s |
 | 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
 
@@ -6210,16 +6210,16 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 90s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
-| 3 | Chest Fly | Dumbbell | 2 × 12 | 60s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 2 × 12 | 60s |
 | 4 | Overhead Dumbbell Triceps Extension | Dumbbell | 2 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 2 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 2 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
+| 1 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
 | 2 | Pull-Up | Bodyweight | 3 × 8 | 90s |
 | 3 | Dumbbell Rear-Delt Fly | Dumbbell | 2 × 12 | 60s |
 | 4 | Dumbbell Curl | Dumbbell | 2 × 12 | 60s |
@@ -6229,10 +6229,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 90s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 90s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 10 | 75s |
-| 4 | Nordic Ham Curl | Bodyweight | 2 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 10 | 75s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 2 × 12 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 10 | 60s |
 
 ### On and off · 6 days · Athletic → Upper / Lower
@@ -6244,18 +6244,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 150s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 150s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 2 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 2 × 12 | 90s |
-| 5 | Seated Dumbbell Press | Dumbbell | 2 × 8 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 2 × 12 | 90s |
+| 5 | Dumbbell Seated Overhead Press | Dumbbell | 2 × 8 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 150s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 2 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 2 × 8 | 90s |
 
@@ -6268,8 +6268,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 90s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 3 | Seated Dumbbell Press | Dumbbell | 2 × 10 | 75s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 2 × 10 | 75s |
 | 4 | Pull-Up | Bodyweight | 2 × 10 | 60s |
 | 5 | Dumbbell Curl | Dumbbell | 2 × 12 | 60s |
 
@@ -6277,8 +6277,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 2 | Goblet Squat | Dumbbell | 3 × 8 | 90s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 90s |
 | 3 | Back Extension | Bodyweight | 2 × 10 | 60s |
 | 4 | Hanging Leg Raise | Bodyweight | 2 × 12 | 60s |
 | 5 | Decline Sit-Up | Bodyweight | 2 × 10 | 60s |
@@ -6292,16 +6292,16 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 150s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 5 | 150s |
-| 3 | Chest Fly | Dumbbell | 2 × 12 | 60s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 5 | 150s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 2 × 12 | 60s |
 | 4 | Overhead Dumbbell Triceps Extension | Dumbbell | 2 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 2 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 2 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 150s |
 | 2 | Pull-Up | Bodyweight | 3 × 6 | 120s |
 | 3 | Dumbbell Rear-Delt Fly | Dumbbell | 2 × 12 | 60s |
 | 4 | Dumbbell Curl | Dumbbell | 2 × 12 | 60s |
@@ -6311,10 +6311,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 150s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 2 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 2 × 12 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 9 | 60s |
 
 ### On and off · 7 days · Strength → Upper / Lower
@@ -6326,18 +6326,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 180s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 180s |
-| 3 | Seated Dumbbell Press | Dumbbell | 2 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 180s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 2 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 2 × 9 | 90s |
-| 5 | Dip | Bodyweight | 2 × 9 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 2 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 180s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 180s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 180s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 2 × 8 | 90s |
 | 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
 
@@ -6350,16 +6350,16 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 90s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
-| 3 | Chest Fly | Dumbbell | 2 × 12 | 60s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 2 × 12 | 60s |
 | 4 | Overhead Dumbbell Triceps Extension | Dumbbell | 2 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 2 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 2 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
+| 1 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
 | 2 | Pull-Up | Bodyweight | 3 × 8 | 90s |
 | 3 | Dumbbell Rear-Delt Fly | Dumbbell | 2 × 12 | 60s |
 | 4 | Dumbbell Curl | Dumbbell | 2 × 12 | 60s |
@@ -6369,10 +6369,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 90s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 90s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 10 | 75s |
-| 4 | Nordic Ham Curl | Bodyweight | 2 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 10 | 75s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 2 × 12 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 10 | 60s |
 
 ### On and off · 7 days · Athletic → Upper / Lower
@@ -6384,18 +6384,18 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 150s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 150s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 2 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 2 × 12 | 90s |
-| 5 | Seated Dumbbell Press | Dumbbell | 2 × 8 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 2 × 12 | 90s |
+| 5 | Dumbbell Seated Overhead Press | Dumbbell | 2 × 8 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 150s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 2 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 2 × 8 | 90s |
 
@@ -6408,8 +6408,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 90s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 3 | Seated Dumbbell Press | Dumbbell | 2 × 10 | 75s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 2 × 10 | 75s |
 | 4 | Pull-Up | Bodyweight | 2 × 10 | 60s |
 | 5 | Dumbbell Curl | Dumbbell | 2 × 12 | 60s |
 
@@ -6417,8 +6417,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 2 | Goblet Squat | Dumbbell | 3 × 8 | 90s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 90s |
 | 3 | Back Extension | Bodyweight | 2 × 10 | 60s |
 | 4 | Hanging Leg Raise | Bodyweight | 2 × 12 | 60s |
 | 5 | Decline Sit-Up | Bodyweight | 2 × 10 | 60s |
@@ -6432,16 +6432,16 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 150s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 5 | 150s |
-| 3 | Chest Fly | Dumbbell | 2 × 12 | 60s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 5 | 150s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 2 × 12 | 60s |
 | 4 | Overhead Dumbbell Triceps Extension | Dumbbell | 2 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 2 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 2 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 150s |
 | 2 | Pull-Up | Bodyweight | 3 × 6 | 120s |
 | 3 | Dumbbell Rear-Delt Fly | Dumbbell | 2 × 12 | 60s |
 | 4 | Dumbbell Curl | Dumbbell | 2 × 12 | 60s |
@@ -6451,10 +6451,10 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 150s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 2 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 2 × 12 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 9 | 60s |
 
 ### Training regularly · 1 day · Strength → Full Body
@@ -6465,12 +6465,12 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 4 × 5 | 180s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 4 × 5 | 180s |
 | 2 | Dumbbell Bench Press | Dumbbell | 4 × 5 | 180s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
-| 5 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 5 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 ### Training regularly · 1 day · Muscle → Full Body
 
@@ -6480,12 +6480,12 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 4 × 8 | 90s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 4 × 8 | 90s |
 | 2 | Dumbbell Bench Press | Dumbbell | 4 × 8 | 90s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 10 | 75s |
-| 4 | Seated Dumbbell Press | Dumbbell | 3 × 10 | 75s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 10 | 75s |
+| 4 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 10 | 75s |
 | 5 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 10 | 75s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 1 day · Athletic → Full Body
 
@@ -6495,12 +6495,12 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 4 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 4 × 5 | 150s |
 | 2 | Dumbbell Bench Press | Dumbbell | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
 | 5 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 ### Training regularly · 1 day · Resilience → Full Body
 
@@ -6510,12 +6510,12 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 4 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 4 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 4 × 8 | 90s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 10 | 75s |
-| 4 | Goblet Squat | Dumbbell | 3 × 10 | 75s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 10 | 75s |
+| 4 | Dumbbell Goblet Squat | Dumbbell | 3 × 10 | 75s |
 | 5 | Back Extension | Bodyweight | 3 × 10 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 1 day · General → Full Body
 
@@ -6525,12 +6525,12 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 4 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 4 × 5 | 150s |
 | 2 | Dumbbell Bench Press | Dumbbell | 4 × 5 | 150s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 4 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 5 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 2 days · Strength → Full Body
 
@@ -6540,23 +6540,23 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 4 × 5 | 180s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 4 × 5 | 180s |
 | 2 | Dumbbell Bench Press | Dumbbell | 4 × 5 | 180s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
-| 5 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 5 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 4 × 5 | 180s |
-| 2 | Seated Dumbbell Press | Dumbbell | 4 × 5 | 180s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 4 × 5 | 180s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 5 | Dip | Bodyweight | 3 × 9 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 ### Training regularly · 2 days · Muscle → Full Body
 
@@ -6566,23 +6566,23 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 4 × 8 | 90s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 4 × 8 | 90s |
 | 2 | Dumbbell Bench Press | Dumbbell | 4 × 8 | 90s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 10 | 75s |
-| 4 | Seated Dumbbell Press | Dumbbell | 3 × 10 | 75s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 10 | 75s |
+| 4 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 10 | 75s |
 | 5 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 10 | 75s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 4 × 8 | 90s |
-| 2 | Seated Dumbbell Press | Dumbbell | 4 × 8 | 90s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 4 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
-| 5 | Chest Fly | Dumbbell | 3 × 12 | 60s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 60s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
+| 5 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 60s |
 
 ### Training regularly · 2 days · Athletic → Full Body
 
@@ -6592,23 +6592,23 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 4 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 4 × 5 | 150s |
 | 2 | Dumbbell Bench Press | Dumbbell | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
 | 5 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 4 × 5 | 150s |
-| 2 | Seated Dumbbell Press | Dumbbell | 4 × 5 | 150s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 ### Training regularly · 2 days · Resilience → Full Body
 
@@ -6618,23 +6618,23 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 4 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 4 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 4 × 8 | 90s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 10 | 75s |
-| 4 | Goblet Squat | Dumbbell | 3 × 10 | 75s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 10 | 75s |
+| 4 | Dumbbell Goblet Squat | Dumbbell | 3 × 10 | 75s |
 | 5 | Back Extension | Bodyweight | 3 × 10 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 4 × 8 | 90s |
-| 2 | Seated Dumbbell Press | Dumbbell | 4 × 8 | 90s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 10 | 75s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 4 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 10 | 75s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
 | 5 | Decline Sit-Up | Bodyweight | 3 × 10 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 2 days · General → Full Body
 
@@ -6644,23 +6644,23 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 4 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 4 × 5 | 150s |
 | 2 | Dumbbell Bench Press | Dumbbell | 4 × 5 | 150s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 4 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 5 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 4 × 5 | 150s |
-| 2 | Seated Dumbbell Press | Dumbbell | 4 × 5 | 150s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 60s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 5 | Chest Fly | Dumbbell | 3 × 12 | 60s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 60s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 5 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 60s |
 
 ### Training regularly · 3 days · Strength → Full Body
 
@@ -6670,23 +6670,23 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 180s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 180s |
 | 2 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 180s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
-| 5 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 5 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 180s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 5 | 180s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 5 | 180s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 5 | Dip | Bodyweight | 3 × 9 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 ### Training regularly · 3 days · Muscle → Full Body
 
@@ -6696,23 +6696,23 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 90s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 90s |
 | 2 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 90s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 10 | 75s |
-| 4 | Seated Dumbbell Press | Dumbbell | 3 × 10 | 75s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 10 | 75s |
+| 4 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 10 | 75s |
 | 5 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 10 | 75s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
-| 5 | Chest Fly | Dumbbell | 3 × 12 | 60s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 60s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
+| 5 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 60s |
 
 ### Training regularly · 3 days · Athletic → Full Body
 
@@ -6722,23 +6722,23 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 150s |
 | 2 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
 | 5 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 150s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 5 | 150s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 ### Training regularly · 3 days · Resilience → Full Body
 
@@ -6748,23 +6748,23 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 90s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 10 | 75s |
-| 4 | Goblet Squat | Dumbbell | 3 × 10 | 75s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 10 | 75s |
+| 4 | Dumbbell Goblet Squat | Dumbbell | 3 × 10 | 75s |
 | 5 | Back Extension | Bodyweight | 3 × 10 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 8 | 90s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 10 | 75s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 10 | 75s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
 | 5 | Decline Sit-Up | Bodyweight | 3 × 10 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 3 days · General → Full Body
 
@@ -6774,23 +6774,23 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 150s |
 | 2 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 150s |
-| 3 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 4 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 4 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 5 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 150s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 5 | 150s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 60s |
-| 4 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 5 | Chest Fly | Dumbbell | 3 × 12 | 60s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 60s |
+| 4 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 5 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 60s |
 
 ### Training regularly · 4 days · Strength → Upper / Lower
 
@@ -6801,19 +6801,19 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 180s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 180s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 180s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 5 | Dip | Bodyweight | 3 × 9 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 180s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 180s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 180s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 | 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
 | 6 | Single-Leg Calf Raise | Bodyweight | 3 × 9 | 90s |
@@ -6827,8 +6827,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 90s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 10 | 75s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 10 | 75s |
 | 4 | Pull-Up | Bodyweight | 3 × 10 | 60s |
 | 5 | Dumbbell Curl | Dumbbell | 3 × 12 | 60s |
 | 6 | Overhead Dumbbell Triceps Extension | Dumbbell | 3 × 12 | 60s |
@@ -6837,12 +6837,12 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 90s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 90s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 10 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 4 days · Athletic → Upper / Lower
 
@@ -6853,22 +6853,22 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 150s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 150s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
-| 5 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
-| 6 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 5 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
+| 6 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 150s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 ### Training regularly · 4 days · Resilience → Upper / Lower
 
@@ -6879,8 +6879,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 90s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 10 | 75s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 10 | 75s |
 | 4 | Pull-Up | Bodyweight | 3 × 10 | 60s |
 | 5 | Dumbbell Curl | Dumbbell | 3 × 12 | 60s |
 | 6 | Overhead Dumbbell Triceps Extension | Dumbbell | 3 × 12 | 60s |
@@ -6889,8 +6889,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 2 | Goblet Squat | Dumbbell | 3 × 8 | 90s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 90s |
 | 3 | Back Extension | Bodyweight | 3 × 10 | 60s |
 | 4 | Hanging Leg Raise | Bodyweight | 3 × 12 | 60s |
 | 5 | Decline Sit-Up | Bodyweight | 3 × 10 | 60s |
@@ -6905,8 +6905,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 150s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 150s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 150s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 60s |
 | 5 | Dumbbell Curl | Dumbbell | 3 × 12 | 60s |
 | 6 | Overhead Dumbbell Triceps Extension | Dumbbell | 3 × 12 | 60s |
@@ -6915,12 +6915,12 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 150s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 9 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 5 days · Strength → Upper / Lower
 
@@ -6931,19 +6931,19 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 180s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 180s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 180s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 5 | Dip | Bodyweight | 3 × 9 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 180s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 180s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 180s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 | 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
 | 6 | Single-Leg Calf Raise | Bodyweight | 3 × 9 | 90s |
@@ -6957,31 +6957,31 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 90s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
-| 3 | Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
 | 4 | Overhead Dumbbell Triceps Extension | Dumbbell | 3 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 3 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 3 × 12 | 60s |
 | 6 | Dumbbell Rear-Delt Fly | Dumbbell | 3 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
+| 1 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
 | 2 | Pull-Up | Bodyweight | 3 × 8 | 90s |
 | 3 | Dumbbell Rear-Delt Fly | Dumbbell | 3 × 12 | 60s |
 | 4 | Dumbbell Curl | Dumbbell | 3 × 12 | 60s |
 | 5 | Dumbbell Shrug | Dumbbell | 3 × 12 | 60s |
-| 6 | Hammer Curl | Dumbbell | 3 × 12 | 60s |
+| 6 | Dumbbell Hammer Curl | Dumbbell | 3 × 12 | 60s |
 
 **Legs**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 90s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 90s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 10 | 75s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 10 | 60s |
 | 6 | Bodyweight Squat | Bodyweight | 3 × 11 | 60s |
 
@@ -6994,22 +6994,22 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 150s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 150s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
-| 5 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
-| 6 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 5 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
+| 6 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 150s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 3 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 3 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 3 × 12 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 3 × 12 | 90s |
 
 ### Training regularly · 5 days · Resilience → Upper / Lower
 
@@ -7020,8 +7020,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 90s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 3 | Seated Dumbbell Press | Dumbbell | 3 × 10 | 75s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 10 | 75s |
 | 4 | Pull-Up | Bodyweight | 3 × 10 | 60s |
 | 5 | Dumbbell Curl | Dumbbell | 3 × 12 | 60s |
 | 6 | Overhead Dumbbell Triceps Extension | Dumbbell | 3 × 12 | 60s |
@@ -7030,8 +7030,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 2 | Goblet Squat | Dumbbell | 3 × 8 | 90s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 90s |
 | 3 | Back Extension | Bodyweight | 3 × 10 | 60s |
 | 4 | Hanging Leg Raise | Bodyweight | 3 × 12 | 60s |
 | 5 | Decline Sit-Up | Bodyweight | 3 × 10 | 60s |
@@ -7046,31 +7046,31 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 150s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 5 | 150s |
-| 3 | Chest Fly | Dumbbell | 3 × 12 | 60s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 5 | 150s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 3 × 12 | 60s |
 | 4 | Overhead Dumbbell Triceps Extension | Dumbbell | 3 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 3 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 3 × 12 | 60s |
 | 6 | Dumbbell Rear-Delt Fly | Dumbbell | 3 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 150s |
 | 2 | Pull-Up | Bodyweight | 3 × 6 | 120s |
 | 3 | Dumbbell Rear-Delt Fly | Dumbbell | 3 × 12 | 60s |
 | 4 | Dumbbell Curl | Dumbbell | 3 × 12 | 60s |
 | 5 | Dumbbell Shrug | Dumbbell | 3 × 12 | 60s |
-| 6 | Hammer Curl | Dumbbell | 3 × 12 | 60s |
+| 6 | Dumbbell Hammer Curl | Dumbbell | 3 × 12 | 60s |
 
 **Legs**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 150s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 9 | 60s |
 | 6 | Bodyweight Squat | Bodyweight | 3 × 11 | 60s |
 
@@ -7083,19 +7083,19 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 180s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 180s |
-| 3 | Seated Dumbbell Press | Dumbbell | 2 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 180s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 2 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 2 × 9 | 90s |
-| 5 | Dip | Bodyweight | 2 × 9 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 2 × 12 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 2 × 9 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 2 × 12 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 180s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 180s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 180s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 2 × 8 | 90s |
 | 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
 | 6 | Single-Leg Calf Raise | Bodyweight | 2 × 9 | 90s |
@@ -7109,31 +7109,31 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 90s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
-| 3 | Chest Fly | Dumbbell | 2 × 12 | 60s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 2 × 12 | 60s |
 | 4 | Overhead Dumbbell Triceps Extension | Dumbbell | 2 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 2 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 2 × 12 | 60s |
 | 6 | Dumbbell Rear-Delt Fly | Dumbbell | 2 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
+| 1 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
 | 2 | Pull-Up | Bodyweight | 3 × 8 | 90s |
 | 3 | Dumbbell Rear-Delt Fly | Dumbbell | 2 × 12 | 60s |
 | 4 | Dumbbell Curl | Dumbbell | 2 × 12 | 60s |
 | 5 | Dumbbell Shrug | Dumbbell | 2 × 12 | 60s |
-| 6 | Hammer Curl | Dumbbell | 2 × 12 | 60s |
+| 6 | Dumbbell Hammer Curl | Dumbbell | 2 × 12 | 60s |
 
 **Legs**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 90s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 90s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 10 | 75s |
-| 4 | Nordic Ham Curl | Bodyweight | 2 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 10 | 75s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 2 × 12 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 10 | 60s |
 | 6 | Bodyweight Squat | Bodyweight | 2 × 11 | 60s |
 
@@ -7146,22 +7146,22 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 150s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 150s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 2 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 2 × 12 | 90s |
-| 5 | Seated Dumbbell Press | Dumbbell | 2 × 8 | 90s |
-| 6 | Dip | Bodyweight | 2 × 9 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 2 × 12 | 90s |
+| 5 | Dumbbell Seated Overhead Press | Dumbbell | 2 × 8 | 90s |
+| 6 | Parallel Bar Dip | Bodyweight | 2 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 150s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 2 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 2 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 2 × 12 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 2 × 12 | 90s |
 
 ### Training regularly · 6 days · Resilience → Upper / Lower
 
@@ -7172,8 +7172,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 90s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 3 | Seated Dumbbell Press | Dumbbell | 2 × 10 | 75s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 2 × 10 | 75s |
 | 4 | Pull-Up | Bodyweight | 2 × 10 | 60s |
 | 5 | Dumbbell Curl | Dumbbell | 2 × 12 | 60s |
 | 6 | Overhead Dumbbell Triceps Extension | Dumbbell | 2 × 12 | 60s |
@@ -7182,8 +7182,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 2 | Goblet Squat | Dumbbell | 3 × 8 | 90s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 90s |
 | 3 | Back Extension | Bodyweight | 2 × 10 | 60s |
 | 4 | Hanging Leg Raise | Bodyweight | 2 × 12 | 60s |
 | 5 | Decline Sit-Up | Bodyweight | 2 × 10 | 60s |
@@ -7198,31 +7198,31 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 150s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 5 | 150s |
-| 3 | Chest Fly | Dumbbell | 2 × 12 | 60s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 5 | 150s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 2 × 12 | 60s |
 | 4 | Overhead Dumbbell Triceps Extension | Dumbbell | 2 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 2 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 2 × 12 | 60s |
 | 6 | Dumbbell Rear-Delt Fly | Dumbbell | 2 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 150s |
 | 2 | Pull-Up | Bodyweight | 3 × 6 | 120s |
 | 3 | Dumbbell Rear-Delt Fly | Dumbbell | 2 × 12 | 60s |
 | 4 | Dumbbell Curl | Dumbbell | 2 × 12 | 60s |
 | 5 | Dumbbell Shrug | Dumbbell | 2 × 12 | 60s |
-| 6 | Hammer Curl | Dumbbell | 2 × 12 | 60s |
+| 6 | Dumbbell Hammer Curl | Dumbbell | 2 × 12 | 60s |
 
 **Legs**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 150s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 2 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 2 × 12 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 9 | 60s |
 | 6 | Bodyweight Squat | Bodyweight | 2 × 11 | 60s |
 
@@ -7235,19 +7235,19 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 180s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 180s |
-| 3 | Seated Dumbbell Press | Dumbbell | 2 × 8 | 90s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 180s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 2 × 8 | 90s |
 | 4 | Pull-Up | Bodyweight | 2 × 9 | 90s |
-| 5 | Dip | Bodyweight | 2 × 9 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 2 × 12 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 2 × 9 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 2 × 12 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 180s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 180s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 180s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 2 × 8 | 90s |
 | 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
 | 6 | Single-Leg Calf Raise | Bodyweight | 2 × 9 | 90s |
@@ -7261,31 +7261,31 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 90s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 8 | 90s |
-| 3 | Chest Fly | Dumbbell | 2 × 12 | 60s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 2 × 12 | 60s |
 | 4 | Overhead Dumbbell Triceps Extension | Dumbbell | 2 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 2 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 2 × 12 | 60s |
 | 6 | Dumbbell Rear-Delt Fly | Dumbbell | 2 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
+| 1 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
 | 2 | Pull-Up | Bodyweight | 3 × 8 | 90s |
 | 3 | Dumbbell Rear-Delt Fly | Dumbbell | 2 × 12 | 60s |
 | 4 | Dumbbell Curl | Dumbbell | 2 × 12 | 60s |
 | 5 | Dumbbell Shrug | Dumbbell | 2 × 12 | 60s |
-| 6 | Hammer Curl | Dumbbell | 2 × 12 | 60s |
+| 6 | Dumbbell Hammer Curl | Dumbbell | 2 × 12 | 60s |
 
 **Legs**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 8 | 90s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 90s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 8 | 90s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 10 | 75s |
-| 4 | Nordic Ham Curl | Bodyweight | 2 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 10 | 75s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 2 × 12 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 10 | 60s |
 | 6 | Bodyweight Squat | Bodyweight | 2 × 11 | 60s |
 
@@ -7298,22 +7298,22 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 150s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 150s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 2 × 9 | 90s |
-| 4 | Farmer's Carry | Dumbbell | 2 × 12 | 90s |
-| 5 | Seated Dumbbell Press | Dumbbell | 2 × 8 | 90s |
-| 6 | Dip | Bodyweight | 2 × 9 | 90s |
+| 4 | Dumbbell Farmer's Carry | Dumbbell | 2 × 12 | 90s |
+| 5 | Dumbbell Seated Overhead Press | Dumbbell | 2 × 8 | 90s |
+| 6 | Parallel Bar Dip | Bodyweight | 2 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 150s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
 | 4 | Dumbbell Step-Up | Dumbbell | 2 × 8 | 90s |
 | 5 | Kettlebell Swing | Kettlebell | 2 × 8 | 90s |
-| 6 | Farmer's Carry | Dumbbell | 2 × 12 | 90s |
+| 6 | Dumbbell Farmer's Carry | Dumbbell | 2 × 12 | 90s |
 
 ### Training regularly · 7 days · Resilience → Upper / Lower
 
@@ -7324,8 +7324,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 8 | 90s |
-| 2 | One-Arm Dumbbell Row | Dumbbell | 3 × 8 | 90s |
-| 3 | Seated Dumbbell Press | Dumbbell | 2 × 10 | 75s |
+| 2 | Dumbbell Single-Arm Row | Dumbbell | 3 × 8 | 90s |
+| 3 | Dumbbell Seated Overhead Press | Dumbbell | 2 × 10 | 75s |
 | 4 | Pull-Up | Bodyweight | 2 × 10 | 60s |
 | 5 | Dumbbell Curl | Dumbbell | 2 × 12 | 60s |
 | 6 | Overhead Dumbbell Triceps Extension | Dumbbell | 2 × 12 | 60s |
@@ -7334,8 +7334,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 2 | Goblet Squat | Dumbbell | 3 × 8 | 90s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Dumbbell Goblet Squat | Dumbbell | 3 × 8 | 90s |
 | 3 | Back Extension | Bodyweight | 2 × 10 | 60s |
 | 4 | Hanging Leg Raise | Bodyweight | 2 × 12 | 60s |
 | 5 | Decline Sit-Up | Bodyweight | 2 × 10 | 60s |
@@ -7350,31 +7350,31 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Dumbbell Bench Press | Dumbbell | 3 × 5 | 150s |
-| 2 | Seated Dumbbell Press | Dumbbell | 3 × 5 | 150s |
-| 3 | Chest Fly | Dumbbell | 2 × 12 | 60s |
+| 2 | Dumbbell Seated Overhead Press | Dumbbell | 3 × 5 | 150s |
+| 3 | Dumbbell Chest Fly | Dumbbell | 2 × 12 | 60s |
 | 4 | Overhead Dumbbell Triceps Extension | Dumbbell | 2 × 12 | 60s |
-| 5 | Lateral Raise | Dumbbell | 2 × 12 | 60s |
+| 5 | Dumbbell Lateral Raise | Dumbbell | 2 × 12 | 60s |
 | 6 | Dumbbell Rear-Delt Fly | Dumbbell | 2 × 12 | 60s |
 
 **Pull**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | One-Arm Dumbbell Row | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Single-Arm Row | Dumbbell | 3 × 5 | 150s |
 | 2 | Pull-Up | Bodyweight | 3 × 6 | 120s |
 | 3 | Dumbbell Rear-Delt Fly | Dumbbell | 2 × 12 | 60s |
 | 4 | Dumbbell Curl | Dumbbell | 2 × 12 | 60s |
 | 5 | Dumbbell Shrug | Dumbbell | 2 × 12 | 60s |
-| 6 | Hammer Curl | Dumbbell | 2 × 12 | 60s |
+| 6 | Dumbbell Hammer Curl | Dumbbell | 2 × 12 | 60s |
 
 **Legs**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Goblet Squat | Dumbbell | 3 × 5 | 150s |
+| 1 | Dumbbell Goblet Squat | Dumbbell | 3 × 5 | 150s |
 | 2 | Dumbbell Romanian Deadlift | Dumbbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 2 × 12 | 60s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 2 × 8 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 2 × 12 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 9 | 60s |
 | 6 | Bodyweight Squat | Bodyweight | 2 × 11 | 60s |
 
@@ -7391,7 +7391,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 3 | Inverted Row | Bodyweight | 3 × 10 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 
 ### New to lifting · 1 day · Muscle → Full Body
 
@@ -7404,7 +7404,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 3 | Inverted Row | Bodyweight | 3 × 10 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 
 ### New to lifting · 1 day · Athletic → Full Body
 
@@ -7427,7 +7427,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 3 | Inverted Row | Bodyweight | 3 × 10 | 90s |
 | 4 | Bodyweight Squat | Bodyweight | 3 × 10 | 90s |
@@ -7443,7 +7443,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 3 | Inverted Row | Bodyweight | 3 × 10 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 
 ### New to lifting · 2 days · Strength → Full Body
 
@@ -7456,14 +7456,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 3 | Inverted Row | Bodyweight | 3 × 10 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
-| 2 | Dip | Bodyweight | 3 × 8 | 120s |
+| 2 | Parallel Bar Dip | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
@@ -7478,14 +7478,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 3 | Inverted Row | Bodyweight | 3 × 10 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
-| 2 | Dip | Bodyweight | 3 × 8 | 120s |
+| 2 | Parallel Bar Dip | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
@@ -7507,7 +7507,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
-| 2 | Dip | Bodyweight | 3 × 8 | 120s |
+| 2 | Parallel Bar Dip | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
@@ -7519,7 +7519,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 3 | Inverted Row | Bodyweight | 3 × 10 | 90s |
 | 4 | Bodyweight Squat | Bodyweight | 3 × 10 | 90s |
@@ -7529,7 +7529,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
-| 2 | Dip | Bodyweight | 3 × 8 | 120s |
+| 2 | Parallel Bar Dip | Bodyweight | 3 × 8 | 120s |
 | 3 | Inverted Row | Bodyweight | 3 × 10 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
@@ -7544,14 +7544,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 3 | Inverted Row | Bodyweight | 3 × 10 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
-| 2 | Dip | Bodyweight | 3 × 8 | 120s |
+| 2 | Parallel Bar Dip | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
@@ -7566,14 +7566,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 3 | Inverted Row | Bodyweight | 3 × 10 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
-| 2 | Dip | Bodyweight | 3 × 8 | 120s |
+| 2 | Parallel Bar Dip | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
@@ -7588,14 +7588,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 3 | Inverted Row | Bodyweight | 3 × 10 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
-| 2 | Dip | Bodyweight | 3 × 8 | 120s |
+| 2 | Parallel Bar Dip | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
@@ -7617,7 +7617,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
-| 2 | Dip | Bodyweight | 3 × 8 | 120s |
+| 2 | Parallel Bar Dip | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
@@ -7629,7 +7629,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 3 | Inverted Row | Bodyweight | 3 × 10 | 90s |
 | 4 | Bodyweight Squat | Bodyweight | 3 × 10 | 90s |
@@ -7639,7 +7639,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
-| 2 | Dip | Bodyweight | 3 × 8 | 120s |
+| 2 | Parallel Bar Dip | Bodyweight | 3 × 8 | 120s |
 | 3 | Inverted Row | Bodyweight | 3 × 10 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
@@ -7654,14 +7654,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 3 | Inverted Row | Bodyweight | 3 × 10 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 8 | 120s |
-| 2 | Dip | Bodyweight | 3 × 8 | 120s |
+| 2 | Parallel Bar Dip | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 
@@ -7675,7 +7675,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 120s |
-| 3 | Dip | Bodyweight | 3 × 9 | 90s |
+| 3 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
@@ -7683,7 +7683,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 
@@ -7698,14 +7698,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
@@ -7720,14 +7720,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 
@@ -7742,13 +7742,13 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 3 | Back Extension | Bodyweight | 3 × 9 | 90s |
 | 4 | Hanging Leg Raise | Bodyweight | 3 × 12 | 60s |
@@ -7764,14 +7764,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
@@ -7785,7 +7785,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 120s |
-| 3 | Dip | Bodyweight | 3 × 9 | 90s |
+| 3 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
@@ -7793,7 +7793,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 
@@ -7808,14 +7808,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
@@ -7830,14 +7830,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 
@@ -7852,13 +7852,13 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 3 | Back Extension | Bodyweight | 3 × 9 | 90s |
 | 4 | Hanging Leg Raise | Bodyweight | 3 × 12 | 60s |
@@ -7874,14 +7874,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
@@ -7895,7 +7895,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 120s |
-| 3 | Dip | Bodyweight | 3 × 9 | 90s |
+| 3 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
@@ -7903,7 +7903,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 
@@ -7918,14 +7918,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
@@ -7940,14 +7940,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 
@@ -7962,13 +7962,13 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 3 | Back Extension | Bodyweight | 3 × 9 | 90s |
 | 4 | Hanging Leg Raise | Bodyweight | 3 × 12 | 60s |
@@ -7984,14 +7984,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
@@ -8005,7 +8005,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 |---|---|---|---|---|
 | 1 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 120s |
-| 3 | Dip | Bodyweight | 3 × 9 | 90s |
+| 3 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
@@ -8013,7 +8013,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 
@@ -8028,14 +8028,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
@@ -8050,14 +8050,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 
@@ -8072,13 +8072,13 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
 | 3 | Back Extension | Bodyweight | 3 × 9 | 90s |
 | 4 | Hanging Leg Raise | Bodyweight | 3 × 12 | 60s |
@@ -8094,14 +8094,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 4 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 120s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 120s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 90s |
 
@@ -8116,8 +8116,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 4 × 5 | 180s |
 | 2 | Push-Up | Bodyweight | 4 × 5 | 180s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 5 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 ### On and off · 1 day · Muscle → Full Body
 
@@ -8130,8 +8130,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 4 × 8 | 90s |
 | 2 | Push-Up | Bodyweight | 4 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 5 | Plank | Bodyweight | 3 × 12 | 60s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 5 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### On and off · 1 day · Athletic → Full Body
 
@@ -8145,7 +8145,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 2 | Push-Up | Bodyweight | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
-| 5 | Plank | Bodyweight | 3 × 12 | 90s |
+| 5 | Front Plank on Elbows | Bodyweight | 3 × 12 | 90s |
 
 ### On and off · 1 day · Resilience → Full Body
 
@@ -8155,7 +8155,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 4 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 4 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 4 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
 | 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 60s |
@@ -8172,8 +8172,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 4 × 8 | 90s |
 | 2 | Push-Up | Bodyweight | 4 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 5 | Plank | Bodyweight | 3 × 12 | 60s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 5 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### On and off · 2 days · Strength → Full Body
 
@@ -8186,15 +8186,15 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 4 × 5 | 180s |
 | 2 | Push-Up | Bodyweight | 4 × 5 | 180s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 5 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 4 × 5 | 180s |
-| 2 | Dip | Bodyweight | 4 × 5 | 180s |
+| 2 | Parallel Bar Dip | Bodyweight | 4 × 5 | 180s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 3 × 11 | 90s |
@@ -8210,15 +8210,15 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 4 × 8 | 90s |
 | 2 | Push-Up | Bodyweight | 4 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 5 | Plank | Bodyweight | 3 × 12 | 60s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 5 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 4 × 8 | 90s |
-| 2 | Dip | Bodyweight | 4 × 8 | 90s |
+| 2 | Parallel Bar Dip | Bodyweight | 4 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 5 | Doorway Chest Stretch | Bodyweight | 3 × 12 | 60s |
@@ -8235,14 +8235,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 2 | Push-Up | Bodyweight | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
-| 5 | Plank | Bodyweight | 3 × 12 | 90s |
+| 5 | Front Plank on Elbows | Bodyweight | 3 × 12 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 4 × 5 | 150s |
-| 2 | Dip | Bodyweight | 4 × 5 | 150s |
+| 2 | Parallel Bar Dip | Bodyweight | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 5 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
@@ -8255,7 +8255,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 4 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 4 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 4 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
 | 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 60s |
@@ -8266,7 +8266,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 4 × 8 | 90s |
-| 2 | Dip | Bodyweight | 4 × 8 | 90s |
+| 2 | Parallel Bar Dip | Bodyweight | 4 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 5 | Decline Sit-Up | Bodyweight | 3 × 10 | 60s |
@@ -8282,15 +8282,15 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 4 × 8 | 90s |
 | 2 | Push-Up | Bodyweight | 4 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 5 | Plank | Bodyweight | 3 × 12 | 60s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 5 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 4 × 6 | 120s |
-| 2 | Dip | Bodyweight | 4 × 6 | 120s |
+| 2 | Parallel Bar Dip | Bodyweight | 4 × 6 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 60s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 60s |
 | 5 | Doorway Chest Stretch | Bodyweight | 3 × 12 | 60s |
@@ -8306,15 +8306,15 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 180s |
 | 2 | Push-Up | Bodyweight | 3 × 5 | 180s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 5 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 5 | 180s |
-| 2 | Dip | Bodyweight | 3 × 5 | 180s |
+| 2 | Parallel Bar Dip | Bodyweight | 3 × 5 | 180s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 3 × 11 | 90s |
@@ -8330,15 +8330,15 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 5 | Plank | Bodyweight | 3 × 12 | 60s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 5 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 8 | 90s |
-| 2 | Dip | Bodyweight | 3 × 8 | 90s |
+| 2 | Parallel Bar Dip | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 5 | Doorway Chest Stretch | Bodyweight | 3 × 12 | 60s |
@@ -8355,14 +8355,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 2 | Push-Up | Bodyweight | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
-| 5 | Plank | Bodyweight | 3 × 12 | 90s |
+| 5 | Front Plank on Elbows | Bodyweight | 3 × 12 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 5 | 150s |
-| 2 | Dip | Bodyweight | 3 × 5 | 150s |
+| 2 | Parallel Bar Dip | Bodyweight | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 5 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
@@ -8375,7 +8375,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
 | 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 60s |
@@ -8386,7 +8386,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 8 | 90s |
-| 2 | Dip | Bodyweight | 3 × 8 | 90s |
+| 2 | Parallel Bar Dip | Bodyweight | 3 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 5 | Decline Sit-Up | Bodyweight | 3 × 10 | 60s |
@@ -8402,15 +8402,15 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 5 | Plank | Bodyweight | 3 × 12 | 60s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 5 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 6 | 120s |
-| 2 | Dip | Bodyweight | 3 × 6 | 120s |
+| 2 | Parallel Bar Dip | Bodyweight | 3 × 6 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 60s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 60s |
 | 5 | Doorway Chest Stretch | Bodyweight | 3 × 12 | 60s |
@@ -8425,7 +8425,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Push-Up | Bodyweight | 3 × 5 | 180s |
 | 2 | Inverted Row | Bodyweight | 3 × 5 | 180s |
-| 3 | Dip | Bodyweight | 3 × 9 | 90s |
+| 3 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 3 × 11 | 90s |
 
@@ -8434,7 +8434,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 180s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 | 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
@@ -8450,7 +8450,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
-| 4 | Dip | Bodyweight | 3 × 10 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 10 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 3 × 11 | 60s |
 
 **Lower Body**
@@ -8458,7 +8458,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 10 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 10 | 60s |
@@ -8474,7 +8474,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 5 | 150s |
 | 2 | Inverted Row | Bodyweight | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 3 × 11 | 90s |
 
 **Lower Body**
@@ -8482,7 +8482,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 150s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 | 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
@@ -8498,14 +8498,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
-| 4 | Dip | Bodyweight | 3 × 10 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 10 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 3 × 11 | 60s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 3 | Back Extension | Bodyweight | 3 × 10 | 60s |
 | 4 | Hanging Leg Raise | Bodyweight | 3 × 12 | 60s |
@@ -8522,7 +8522,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 60s |
-| 4 | Dip | Bodyweight | 3 × 9 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 3 × 11 | 60s |
 
 **Lower Body**
@@ -8530,7 +8530,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 9 | 60s |
@@ -8545,7 +8545,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Push-Up | Bodyweight | 3 × 5 | 180s |
 | 2 | Inverted Row | Bodyweight | 3 × 5 | 180s |
-| 3 | Dip | Bodyweight | 3 × 9 | 90s |
+| 3 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 3 × 11 | 90s |
 
@@ -8554,7 +8554,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 180s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 | 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
@@ -8570,7 +8570,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
-| 4 | Dip | Bodyweight | 3 × 10 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 10 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 3 × 11 | 60s |
 
 **Lower Body**
@@ -8578,7 +8578,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 10 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 10 | 60s |
@@ -8594,7 +8594,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 5 | 150s |
 | 2 | Inverted Row | Bodyweight | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 3 × 11 | 90s |
 
 **Lower Body**
@@ -8602,7 +8602,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 150s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 | 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
@@ -8618,14 +8618,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
-| 4 | Dip | Bodyweight | 3 × 10 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 10 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 3 × 11 | 60s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 3 | Back Extension | Bodyweight | 3 × 10 | 60s |
 | 4 | Hanging Leg Raise | Bodyweight | 3 × 12 | 60s |
@@ -8642,7 +8642,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 60s |
-| 4 | Dip | Bodyweight | 3 × 9 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 3 × 11 | 60s |
 
 **Lower Body**
@@ -8650,7 +8650,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 9 | 60s |
@@ -8665,7 +8665,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Push-Up | Bodyweight | 3 × 5 | 180s |
 | 2 | Inverted Row | Bodyweight | 3 × 5 | 180s |
-| 3 | Dip | Bodyweight | 2 × 9 | 90s |
+| 3 | Parallel Bar Dip | Bodyweight | 2 × 9 | 90s |
 | 4 | Pull-Up | Bodyweight | 2 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 2 × 11 | 90s |
 
@@ -8674,7 +8674,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 180s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 2 × 9 | 90s |
 | 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
@@ -8690,7 +8690,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 2 × 10 | 60s |
-| 4 | Dip | Bodyweight | 2 × 10 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 2 × 10 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 2 × 11 | 60s |
 
 **Lower Body**
@@ -8698,7 +8698,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 10 | 60s |
 | 4 | Back Extension | Bodyweight | 2 × 10 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 10 | 60s |
@@ -8714,7 +8714,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 5 | 150s |
 | 2 | Inverted Row | Bodyweight | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 2 × 9 | 90s |
-| 4 | Dip | Bodyweight | 2 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 2 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 2 × 11 | 90s |
 
 **Lower Body**
@@ -8722,7 +8722,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 150s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 2 × 9 | 90s |
 | 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
@@ -8738,14 +8738,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 2 × 10 | 60s |
-| 4 | Dip | Bodyweight | 2 × 10 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 2 × 10 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 2 × 11 | 60s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 3 | Back Extension | Bodyweight | 2 × 10 | 60s |
 | 4 | Hanging Leg Raise | Bodyweight | 2 × 12 | 60s |
@@ -8762,7 +8762,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 2 × 9 | 60s |
-| 4 | Dip | Bodyweight | 2 × 9 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 2 × 9 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 2 × 11 | 60s |
 
 **Lower Body**
@@ -8770,7 +8770,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 60s |
 | 4 | Back Extension | Bodyweight | 2 × 9 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 9 | 60s |
@@ -8785,7 +8785,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 |---|---|---|---|---|
 | 1 | Push-Up | Bodyweight | 3 × 5 | 180s |
 | 2 | Inverted Row | Bodyweight | 3 × 5 | 180s |
-| 3 | Dip | Bodyweight | 2 × 9 | 90s |
+| 3 | Parallel Bar Dip | Bodyweight | 2 × 9 | 90s |
 | 4 | Pull-Up | Bodyweight | 2 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 2 × 11 | 90s |
 
@@ -8794,7 +8794,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 180s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 2 × 9 | 90s |
 | 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
@@ -8810,7 +8810,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 2 × 10 | 60s |
-| 4 | Dip | Bodyweight | 2 × 10 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 2 × 10 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 2 × 11 | 60s |
 
 **Lower Body**
@@ -8818,7 +8818,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 10 | 60s |
 | 4 | Back Extension | Bodyweight | 2 × 10 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 10 | 60s |
@@ -8834,7 +8834,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 5 | 150s |
 | 2 | Inverted Row | Bodyweight | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 2 × 9 | 90s |
-| 4 | Dip | Bodyweight | 2 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 2 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 2 × 11 | 90s |
 
 **Lower Body**
@@ -8842,7 +8842,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 150s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 2 × 9 | 90s |
 | 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
@@ -8858,14 +8858,14 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 2 × 10 | 60s |
-| 4 | Dip | Bodyweight | 2 × 10 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 2 × 10 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 2 × 11 | 60s |
 
 **Lower Body**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 3 | Back Extension | Bodyweight | 2 × 10 | 60s |
 | 4 | Hanging Leg Raise | Bodyweight | 2 × 12 | 60s |
@@ -8882,7 +8882,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 2 × 9 | 60s |
-| 4 | Dip | Bodyweight | 2 × 9 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 2 × 9 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 2 × 11 | 60s |
 
 **Lower Body**
@@ -8890,7 +8890,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 5 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 60s |
 | 4 | Back Extension | Bodyweight | 2 × 9 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 9 | 60s |
@@ -8906,9 +8906,9 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 4 × 5 | 180s |
 | 2 | Push-Up | Bodyweight | 4 × 5 | 180s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 5 | Dip | Bodyweight | 3 × 9 | 90s |
-| 6 | Plank | Bodyweight | 3 × 12 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 90s |
 
 ### Training regularly · 1 day · Muscle → Full Body
 
@@ -8921,8 +8921,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 4 × 8 | 90s |
 | 2 | Push-Up | Bodyweight | 4 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 5 | Plank | Bodyweight | 3 × 12 | 60s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 5 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 | 6 | Wall Sit | Bodyweight | 3 × 11 | 60s |
 
 ### Training regularly · 1 day · Athletic → Full Body
@@ -8937,7 +8937,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 2 | Push-Up | Bodyweight | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
-| 5 | Plank | Bodyweight | 3 × 12 | 90s |
+| 5 | Front Plank on Elbows | Bodyweight | 3 × 12 | 90s |
 | 6 | Wall Sit | Bodyweight | 3 × 11 | 90s |
 
 ### Training regularly · 1 day · Resilience → Full Body
@@ -8948,12 +8948,12 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 4 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 4 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 4 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
 | 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 60s |
 | 5 | Back Extension | Bodyweight | 3 × 10 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 1 day · General → Full Body
 
@@ -8966,8 +8966,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 4 × 8 | 90s |
 | 2 | Push-Up | Bodyweight | 4 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 5 | Plank | Bodyweight | 3 × 12 | 60s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 5 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 | 6 | Wall Sit | Bodyweight | 3 × 11 | 60s |
 
 ### Training regularly · 2 days · Strength → Full Body
@@ -8981,20 +8981,20 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 4 × 5 | 180s |
 | 2 | Push-Up | Bodyweight | 4 × 5 | 180s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 5 | Dip | Bodyweight | 3 × 9 | 90s |
-| 6 | Plank | Bodyweight | 3 × 12 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 4 × 5 | 180s |
-| 2 | Dip | Bodyweight | 4 × 5 | 180s |
+| 2 | Parallel Bar Dip | Bodyweight | 4 × 5 | 180s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 3 × 11 | 90s |
-| 6 | Plank | Bodyweight | 3 × 12 | 90s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 90s |
 
 ### Training regularly · 2 days · Muscle → Full Body
 
@@ -9007,8 +9007,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 4 × 8 | 90s |
 | 2 | Push-Up | Bodyweight | 4 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 5 | Plank | Bodyweight | 3 × 12 | 60s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 5 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 | 6 | Wall Sit | Bodyweight | 3 × 11 | 60s |
 
 **Full Body B**
@@ -9016,11 +9016,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 4 × 8 | 90s |
-| 2 | Dip | Bodyweight | 4 × 8 | 90s |
+| 2 | Parallel Bar Dip | Bodyweight | 4 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 5 | Doorway Chest Stretch | Bodyweight | 3 × 12 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 2 days · Athletic → Full Body
 
@@ -9034,7 +9034,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 2 | Push-Up | Bodyweight | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
-| 5 | Plank | Bodyweight | 3 × 12 | 90s |
+| 5 | Front Plank on Elbows | Bodyweight | 3 × 12 | 90s |
 | 6 | Wall Sit | Bodyweight | 3 × 11 | 90s |
 
 **Full Body B**
@@ -9042,11 +9042,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 4 × 5 | 150s |
-| 2 | Dip | Bodyweight | 4 × 5 | 150s |
+| 2 | Parallel Bar Dip | Bodyweight | 4 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 5 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
-| 6 | Plank | Bodyweight | 3 × 12 | 90s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 90s |
 
 ### Training regularly · 2 days · Resilience → Full Body
 
@@ -9056,23 +9056,23 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 4 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 4 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 4 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
 | 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 60s |
 | 5 | Back Extension | Bodyweight | 3 × 10 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 4 × 8 | 90s |
-| 2 | Dip | Bodyweight | 4 × 8 | 90s |
+| 2 | Parallel Bar Dip | Bodyweight | 4 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 5 | Decline Sit-Up | Bodyweight | 3 × 10 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 2 days · General → Full Body
 
@@ -9085,8 +9085,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 4 × 8 | 90s |
 | 2 | Push-Up | Bodyweight | 4 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 5 | Plank | Bodyweight | 3 × 12 | 60s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 5 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 | 6 | Wall Sit | Bodyweight | 3 × 11 | 60s |
 
 **Full Body B**
@@ -9094,11 +9094,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 4 × 6 | 120s |
-| 2 | Dip | Bodyweight | 4 × 6 | 120s |
+| 2 | Parallel Bar Dip | Bodyweight | 4 × 6 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 60s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 60s |
 | 5 | Doorway Chest Stretch | Bodyweight | 3 × 12 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 3 days · Strength → Full Body
 
@@ -9111,20 +9111,20 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 180s |
 | 2 | Push-Up | Bodyweight | 3 × 5 | 180s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 90s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
-| 5 | Dip | Bodyweight | 3 × 9 | 90s |
-| 6 | Plank | Bodyweight | 3 × 12 | 90s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
+| 5 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 90s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 5 | 180s |
-| 2 | Dip | Bodyweight | 3 × 5 | 180s |
+| 2 | Parallel Bar Dip | Bodyweight | 3 × 5 | 180s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 3 × 11 | 90s |
-| 6 | Plank | Bodyweight | 3 × 12 | 90s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 90s |
 
 ### Training regularly · 3 days · Muscle → Full Body
 
@@ -9137,8 +9137,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 5 | Plank | Bodyweight | 3 × 12 | 60s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 5 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 | 6 | Wall Sit | Bodyweight | 3 × 11 | 60s |
 
 **Full Body B**
@@ -9146,11 +9146,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 8 | 90s |
-| 2 | Dip | Bodyweight | 3 × 8 | 90s |
+| 2 | Parallel Bar Dip | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 5 | Doorway Chest Stretch | Bodyweight | 3 × 12 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 3 days · Athletic → Full Body
 
@@ -9164,7 +9164,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 2 | Push-Up | Bodyweight | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
-| 5 | Plank | Bodyweight | 3 × 12 | 90s |
+| 5 | Front Plank on Elbows | Bodyweight | 3 × 12 | 90s |
 | 6 | Wall Sit | Bodyweight | 3 × 11 | 90s |
 
 **Full Body B**
@@ -9172,11 +9172,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 5 | 150s |
-| 2 | Dip | Bodyweight | 3 × 5 | 150s |
+| 2 | Parallel Bar Dip | Bodyweight | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 5 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
-| 6 | Plank | Bodyweight | 3 × 12 | 90s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 90s |
 
 ### Training regularly · 3 days · Resilience → Full Body
 
@@ -9186,23 +9186,23 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
 | 4 | Bodyweight Squat | Bodyweight | 3 × 11 | 60s |
 | 5 | Back Extension | Bodyweight | 3 × 10 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 **Full Body B**
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 8 | 90s |
-| 2 | Dip | Bodyweight | 3 × 8 | 90s |
+| 2 | Parallel Bar Dip | Bodyweight | 3 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 5 | Decline Sit-Up | Bodyweight | 3 × 10 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 3 days · General → Full Body
 
@@ -9215,8 +9215,8 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 2 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 3 | Inverted Row | Bodyweight | 3 × 11 | 60s |
-| 4 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
-| 5 | Plank | Bodyweight | 3 × 12 | 60s |
+| 4 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
+| 5 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 | 6 | Wall Sit | Bodyweight | 3 × 11 | 60s |
 
 **Full Body B**
@@ -9224,11 +9224,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Back Extension | Bodyweight | 3 × 6 | 120s |
-| 2 | Dip | Bodyweight | 3 × 6 | 120s |
+| 2 | Parallel Bar Dip | Bodyweight | 3 × 6 | 120s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 60s |
 | 4 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 60s |
 | 5 | Doorway Chest Stretch | Bodyweight | 3 × 12 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 4 days · Strength → Upper / Lower
 
@@ -9240,7 +9240,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Push-Up | Bodyweight | 3 × 5 | 180s |
 | 2 | Inverted Row | Bodyweight | 3 × 5 | 180s |
-| 3 | Dip | Bodyweight | 3 × 9 | 90s |
+| 3 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 3 × 11 | 90s |
 | 6 | Diamond Push-Up | Bodyweight | 3 × 11 | 90s |
@@ -9250,7 +9250,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 180s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 | 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
@@ -9267,7 +9267,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
-| 4 | Dip | Bodyweight | 3 × 10 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 10 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 3 × 11 | 60s |
 | 6 | Chin-Up | Bodyweight | 3 × 10 | 60s |
 
@@ -9276,11 +9276,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 10 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 10 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 4 days · Athletic → Upper / Lower
 
@@ -9293,7 +9293,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 5 | 150s |
 | 2 | Inverted Row | Bodyweight | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 3 × 11 | 90s |
 | 6 | Diamond Push-Up | Bodyweight | 3 × 11 | 90s |
 
@@ -9302,11 +9302,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 150s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 | 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
-| 6 | Plank | Bodyweight | 3 × 12 | 90s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 90s |
 
 ### Training regularly · 4 days · Resilience → Upper / Lower
 
@@ -9319,7 +9319,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
-| 4 | Dip | Bodyweight | 3 × 10 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 10 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 3 × 11 | 60s |
 | 6 | Chin-Up | Bodyweight | 3 × 10 | 60s |
 
@@ -9327,7 +9327,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 3 | Back Extension | Bodyweight | 3 × 10 | 60s |
 | 4 | Hanging Leg Raise | Bodyweight | 3 × 12 | 60s |
@@ -9345,7 +9345,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 60s |
-| 4 | Dip | Bodyweight | 3 × 9 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 3 × 11 | 60s |
 | 6 | Chin-Up | Bodyweight | 3 × 9 | 60s |
 
@@ -9354,11 +9354,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 9 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 5 days · Strength → Upper / Lower
 
@@ -9370,7 +9370,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Push-Up | Bodyweight | 3 × 5 | 180s |
 | 2 | Inverted Row | Bodyweight | 3 × 5 | 180s |
-| 3 | Dip | Bodyweight | 3 × 9 | 90s |
+| 3 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 | 4 | Pull-Up | Bodyweight | 3 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 3 × 11 | 90s |
 | 6 | Diamond Push-Up | Bodyweight | 3 × 11 | 90s |
@@ -9380,7 +9380,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 180s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 | 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
@@ -9397,7 +9397,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
-| 4 | Dip | Bodyweight | 3 × 10 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 10 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 3 × 11 | 60s |
 | 6 | Chin-Up | Bodyweight | 3 × 10 | 60s |
 
@@ -9406,11 +9406,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 10 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 10 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 10 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 5 days · Athletic → Upper / Lower
 
@@ -9423,7 +9423,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 5 | 150s |
 | 2 | Inverted Row | Bodyweight | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 90s |
-| 4 | Dip | Bodyweight | 3 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 3 × 11 | 90s |
 | 6 | Diamond Push-Up | Bodyweight | 3 × 11 | 90s |
 
@@ -9432,11 +9432,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 150s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 3 × 9 | 90s |
 | 5 | Back Extension | Bodyweight | 3 × 9 | 90s |
-| 6 | Plank | Bodyweight | 3 × 12 | 90s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 90s |
 
 ### Training regularly · 5 days · Resilience → Upper / Lower
 
@@ -9449,7 +9449,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 10 | 60s |
-| 4 | Dip | Bodyweight | 3 × 10 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 10 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 3 × 11 | 60s |
 | 6 | Chin-Up | Bodyweight | 3 × 10 | 60s |
 
@@ -9457,7 +9457,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 3 | Back Extension | Bodyweight | 3 × 10 | 60s |
 | 4 | Hanging Leg Raise | Bodyweight | 3 × 12 | 60s |
@@ -9475,7 +9475,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 3 × 9 | 60s |
-| 4 | Dip | Bodyweight | 3 × 9 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 3 × 9 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 3 × 11 | 60s |
 | 6 | Chin-Up | Bodyweight | 3 × 9 | 60s |
 
@@ -9484,11 +9484,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 3 × 9 | 60s |
 | 4 | Back Extension | Bodyweight | 3 × 9 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 3 × 9 | 60s |
-| 6 | Plank | Bodyweight | 3 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 3 × 12 | 60s |
 
 ### Training regularly · 6 days · Strength → Upper / Lower
 
@@ -9500,7 +9500,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Push-Up | Bodyweight | 3 × 5 | 180s |
 | 2 | Inverted Row | Bodyweight | 3 × 5 | 180s |
-| 3 | Dip | Bodyweight | 2 × 9 | 90s |
+| 3 | Parallel Bar Dip | Bodyweight | 2 × 9 | 90s |
 | 4 | Pull-Up | Bodyweight | 2 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 2 × 11 | 90s |
 | 6 | Diamond Push-Up | Bodyweight | 2 × 11 | 90s |
@@ -9510,7 +9510,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 180s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 2 × 9 | 90s |
 | 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
@@ -9527,7 +9527,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 2 × 10 | 60s |
-| 4 | Dip | Bodyweight | 2 × 10 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 2 × 10 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 2 × 11 | 60s |
 | 6 | Chin-Up | Bodyweight | 2 × 10 | 60s |
 
@@ -9536,11 +9536,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 10 | 60s |
 | 4 | Back Extension | Bodyweight | 2 × 10 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 10 | 60s |
-| 6 | Plank | Bodyweight | 2 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 2 × 12 | 60s |
 
 ### Training regularly · 6 days · Athletic → Upper / Lower
 
@@ -9553,7 +9553,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 5 | 150s |
 | 2 | Inverted Row | Bodyweight | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 2 × 9 | 90s |
-| 4 | Dip | Bodyweight | 2 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 2 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 2 × 11 | 90s |
 | 6 | Diamond Push-Up | Bodyweight | 2 × 11 | 90s |
 
@@ -9562,11 +9562,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 150s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 2 × 9 | 90s |
 | 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
-| 6 | Plank | Bodyweight | 2 × 12 | 90s |
+| 6 | Front Plank on Elbows | Bodyweight | 2 × 12 | 90s |
 
 ### Training regularly · 6 days · Resilience → Upper / Lower
 
@@ -9579,7 +9579,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 2 × 10 | 60s |
-| 4 | Dip | Bodyweight | 2 × 10 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 2 × 10 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 2 × 11 | 60s |
 | 6 | Chin-Up | Bodyweight | 2 × 10 | 60s |
 
@@ -9587,7 +9587,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 3 | Back Extension | Bodyweight | 2 × 10 | 60s |
 | 4 | Hanging Leg Raise | Bodyweight | 2 × 12 | 60s |
@@ -9605,7 +9605,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 2 × 9 | 60s |
-| 4 | Dip | Bodyweight | 2 × 9 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 2 × 9 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 2 × 11 | 60s |
 | 6 | Chin-Up | Bodyweight | 2 × 9 | 60s |
 
@@ -9614,11 +9614,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 60s |
 | 4 | Back Extension | Bodyweight | 2 × 9 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 9 | 60s |
-| 6 | Plank | Bodyweight | 2 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 2 × 12 | 60s |
 
 ### Training regularly · 7 days · Strength → Upper / Lower
 
@@ -9630,7 +9630,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 |---|---|---|---|---|
 | 1 | Push-Up | Bodyweight | 3 × 5 | 180s |
 | 2 | Inverted Row | Bodyweight | 3 × 5 | 180s |
-| 3 | Dip | Bodyweight | 2 × 9 | 90s |
+| 3 | Parallel Bar Dip | Bodyweight | 2 × 9 | 90s |
 | 4 | Pull-Up | Bodyweight | 2 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 2 × 11 | 90s |
 | 6 | Diamond Push-Up | Bodyweight | 2 × 11 | 90s |
@@ -9640,7 +9640,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 180s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 2 × 9 | 90s |
 | 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
@@ -9657,7 +9657,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 2 × 10 | 60s |
-| 4 | Dip | Bodyweight | 2 × 10 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 2 × 10 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 2 × 11 | 60s |
 | 6 | Chin-Up | Bodyweight | 2 × 10 | 60s |
 
@@ -9666,11 +9666,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 10 | 60s |
 | 4 | Back Extension | Bodyweight | 2 × 10 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 10 | 60s |
-| 6 | Plank | Bodyweight | 2 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 2 × 12 | 60s |
 
 ### Training regularly · 7 days · Athletic → Upper / Lower
 
@@ -9683,7 +9683,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 5 | 150s |
 | 2 | Inverted Row | Bodyweight | 3 × 5 | 150s |
 | 3 | Pull-Up | Bodyweight | 2 × 9 | 90s |
-| 4 | Dip | Bodyweight | 2 × 9 | 90s |
+| 4 | Parallel Bar Dip | Bodyweight | 2 × 9 | 90s |
 | 5 | Bench Dip | Bodyweight | 2 × 11 | 90s |
 | 6 | Diamond Push-Up | Bodyweight | 2 × 11 | 90s |
 
@@ -9692,11 +9692,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 5 | 150s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 90s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 90s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 90s |
 | 4 | Slant-Board Patrick Step-Up | Bodyweight | 2 × 9 | 90s |
 | 5 | Back Extension | Bodyweight | 2 × 9 | 90s |
-| 6 | Plank | Bodyweight | 2 × 12 | 90s |
+| 6 | Front Plank on Elbows | Bodyweight | 2 × 12 | 90s |
 
 ### Training regularly · 7 days · Resilience → Upper / Lower
 
@@ -9709,7 +9709,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 2 × 10 | 60s |
-| 4 | Dip | Bodyweight | 2 × 10 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 2 × 10 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 2 × 11 | 60s |
 | 6 | Chin-Up | Bodyweight | 2 × 10 | 60s |
 
@@ -9717,7 +9717,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
-| 1 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 1 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 2 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
 | 3 | Back Extension | Bodyweight | 2 × 10 | 60s |
 | 4 | Hanging Leg Raise | Bodyweight | 2 × 12 | 60s |
@@ -9735,7 +9735,7 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | 1 | Push-Up | Bodyweight | 3 × 8 | 90s |
 | 2 | Inverted Row | Bodyweight | 3 × 8 | 90s |
 | 3 | Pull-Up | Bodyweight | 2 × 9 | 60s |
-| 4 | Dip | Bodyweight | 2 × 9 | 60s |
+| 4 | Parallel Bar Dip | Bodyweight | 2 × 9 | 60s |
 | 5 | Diamond Push-Up | Bodyweight | 2 × 11 | 60s |
 | 6 | Chin-Up | Bodyweight | 2 × 9 | 60s |
 
@@ -9744,11 +9744,11 @@ _Mon_ _Tue_ _Wed_ **Thu** _Fri_ _Sat_ _Sun_ — 1 training day, 6 lifts across 1
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Bodyweight Squat | Bodyweight | 3 × 8 | 90s |
-| 2 | Nordic Ham Curl | Bodyweight | 3 × 12 | 60s |
+| 2 | Nordic Hamstring Curl | Bodyweight | 3 × 12 | 60s |
 | 3 | Slant-Board ATG Split Squat | Bodyweight | 2 × 9 | 60s |
 | 4 | Back Extension | Bodyweight | 2 × 9 | 60s |
 | 5 | Single-Leg Calf Raise | Bodyweight | 2 × 9 | 60s |
-| 6 | Plank | Bodyweight | 2 × 12 | 60s |
+| 6 | Front Plank on Elbows | Bodyweight | 2 × 12 | 60s |
 
 ## Emphasis
 
@@ -9763,8 +9763,8 @@ Same answers (on and off, 4 days, a full gym, general), then Upper vs Lower. Bal
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 150s |
-| 2 | Barbell Row | Barbell | 3 × 5 | 150s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 5 | 150s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 12 | 60s |
 | 5 | Barbell Curl | Barbell | 3 × 12 | 60s |
 
@@ -9773,9 +9773,9 @@ Same answers (on and off, 4 days, a full gym, general), then Upper vs Lower. Bal
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 150s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Leg Curl | Machine | 3 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 150s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Lying Leg Curl | Machine | 3 × 12 | 60s |
 | 5 | Standing Calf Raise | Machine | 3 × 12 | 60s |
 
 ### On and off · 4 days · General · Lower body → Upper / Lower
@@ -9787,8 +9787,8 @@ Same answers (on and off, 4 days, a full gym, general), then Upper vs Lower. Bal
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Bench Press | Barbell | 3 × 5 | 150s |
-| 2 | Barbell Row | Barbell | 3 × 5 | 150s |
-| 3 | Overhead Press | Barbell | 3 × 8 | 90s |
+| 2 | Barbell Bent-Over Row | Barbell | 3 × 5 | 150s |
+| 3 | Barbell Overhead Press | Barbell | 3 × 8 | 90s |
 | 4 | Lat Pulldown | Cable | 3 × 12 | 60s |
 | 5 | Barbell Curl | Barbell | 3 × 12 | 60s |
 
@@ -9797,8 +9797,8 @@ Same answers (on and off, 4 days, a full gym, general), then Upper vs Lower. Bal
 | # | Lift | Equipment | Sets × Reps | Rest |
 |---|---|---|---|---|
 | 1 | Barbell Back Squat | Barbell | 3 × 5 | 150s |
-| 2 | Romanian Deadlift | Barbell | 3 × 5 | 150s |
-| 3 | Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
-| 4 | Leg Curl | Machine | 3 × 12 | 60s |
+| 2 | Barbell Romanian Deadlift | Barbell | 3 × 5 | 150s |
+| 3 | Dumbbell Bulgarian Split Squat | Dumbbell | 3 × 8 | 90s |
+| 4 | Lying Leg Curl | Machine | 3 × 12 | 60s |
 | 5 | Standing Calf Raise | Machine | 3 × 12 | 60s |
 

@@ -763,7 +763,7 @@ class HomeStartAdmissionRenderTest {
         reachable(compose.onNodeWithTag(WorkoutPreviewTags.BEGIN)).assertIsEnabled().performClick()
         assertOneSavedStart()
         val saved = runBlocking { checkNotNull(base.workoutRepository.getSession(openedSessions.single())) }
-        assertEquals(listOf("Incline Dumbbell Bench Press", "Seated Cable Row"), saved.exercises.map { it.exercise.name })
+        assertEquals(listOf("Dumbbell Incline Bench Press", "Seated Cable Row"), saved.exercises.map { it.exercise.name })
         assertTrue("the persisted lifts retain their matching illustration keys", saved.exercises.all { !it.exercise.imageKey.isNullOrBlank() })
     }
 
@@ -805,8 +805,8 @@ class HomeStartAdmissionRenderTest {
             base.preferencesRepository.setOnboardingComplete(true)
             base.preferencesRepository.setWeightUnit(WeightUnit.KG)
             val target = base.routineRepository.create(ROUTINE_NAME)
-            val lift = if (visual) visualLift("Incline Dumbbell Bench Press") else
-                insertTestExercise(base, "home-admission-bench", "Incline Dumbbell Bench Press")
+            val lift = if (visual) visualLift("Dumbbell Incline Bench Press") else
+                insertTestExercise(base, "home-admission-bench", "Dumbbell Incline Bench Press")
             base.routineRepository.addExercise(target.id, lift, 3, 8, 27.5, 120)
             if (visual) base.routineRepository.addExercise(target.id, visualLift("Seated Cable Row"), 3, 10, 45.0, 90)
             routineId = target.id

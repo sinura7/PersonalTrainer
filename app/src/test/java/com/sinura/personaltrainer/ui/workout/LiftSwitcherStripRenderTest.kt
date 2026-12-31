@@ -43,8 +43,8 @@ class LiftSwitcherStripRenderTest {
             }
         }
         compose.onNodeWithTag(LiftSwitcherStripTags.STRIP).assertIsDisplayed()
-        compose.onNodeWithText("1 Incline Bench 1/3").assertIsDisplayed()
-        compose.onNodeWithText("2 Overhead Press 0/3").assertIsDisplayed()
+        compose.onNodeWithText("1 Barbell Incline 1/3").assertIsDisplayed()
+        compose.onNodeWithText("2 Barbell Overhead 0/3").assertIsDisplayed()
         compose.onNodeWithText("1 of 6 sets logged").assertIsDisplayed()
         compose.onNodeWithTag(LiftSwitcherStripTags.chip(press.id)).performClick()
         assertEquals(press.id, picked)

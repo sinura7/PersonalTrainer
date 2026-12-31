@@ -143,6 +143,7 @@ fun WorkoutGuideDrawer(
                         size = ThumbSize.header,
                         exerciseId = exercise.id,
                         forceCatalog = showFormGuide,
+                        playPreview = showFormGuide,
                     )
                     Column(verticalArrangement = Arrangement.spacedBy(Metrics.space1)) {
                         Text("Workout guide", style = InstrumentType.caption, color = TextSecondary)

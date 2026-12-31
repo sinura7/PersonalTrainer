@@ -90,10 +90,10 @@ class FloorImageLedHeroTest {
     @Test
     fun longLimbAndEquipmentStillsStayFitAndZeroWeightIsNoWeight() {
         val names = DefaultExercises.catalog().map { it.name }.toSet()
-        assertTrue("Walking Lunge", "Walking Lunge" in names)
-        assertTrue("Leg Curl", "Leg Curl" in names)
-        val lunge = DefaultExercises.catalog().first { it.name == "Walking Lunge" }
-        val curl = DefaultExercises.catalog().first { it.name == "Leg Curl" }
+        assertTrue("Dumbbell Walking Lunges", "Dumbbell Walking Lunges" in names)
+        assertTrue("Lying Leg Curl", "Lying Leg Curl" in names)
+        val lunge = DefaultExercises.catalog().first { it.name == "Dumbbell Walking Lunges" }
+        val curl = DefaultExercises.catalog().first { it.name == "Lying Leg Curl" }
         assertTrue(lunge.imageKey.isNotBlank())
         assertTrue(curl.imageKey.isNotBlank())
         val thumb = ownedSource("ui/components/ExerciseThumb.kt")
