@@ -173,7 +173,7 @@ class LibraryWorkflowInstrumentedTest {
             capture("combined-filters")
             tap(LibraryTags.lift(lift))
             awaitTag(ExerciseDetailTags.BACK)
-            compose.onNodeWithText("Incline Dumbbell Bench Press").assertIsDisplayed()
+            compose.onNodeWithText("Dumbbell Incline Bench Press").assertIsDisplayed()
             capture("canonical-detail")
             tap(ExerciseDetailTags.BACK)
             awaitTag(LibraryTags.SEARCH)
@@ -387,7 +387,7 @@ class LibraryWorkflowInstrumentedTest {
         scrollTo(ComposerTags.CHOOSE_LIFT); tap(ComposerTags.CHOOSE_LIFT); awaitPicker()
         pickerSearch().performTextReplacement("incline dumbbell bench")
         pickerSearch().performImeAction()
-        clickPickerResult("Incline Dumbbell Bench Press")
+        clickPickerResult("Dumbbell Incline Bench Press")
         compose.waitUntil(30_000) { compose.onAllNodesWithTag("picker-search").fetchSemanticsNodes().isEmpty() }
         assertEquals("ex-incline-dumbbell-bench-press", activityFields().pickedId)
         scrollTo(ComposerTags.CHOOSE_LIFT); tap(ComposerTags.CHOOSE_LIFT); awaitPicker()
@@ -420,7 +420,7 @@ class LibraryWorkflowInstrumentedTest {
         clickLabel("I'll build my own")
         awaitTag(CustomWeekTags.ADD_LIFTS); tap(CustomWeekTags.ADD_LIFTS); awaitPicker()
         pickerSearch().performTextReplacement("incline dumbbell bench"); pickerSearch().performImeAction()
-        clickPickerResult("Incline Dumbbell Bench Press")
+        clickPickerResult("Dumbbell Incline Bench Press")
         tap("picker-action")
         compose.waitUntil(30_000) { compose.onAllNodesWithTag("picker-search").fetchSemanticsNodes().isEmpty() }
         val saved = read {

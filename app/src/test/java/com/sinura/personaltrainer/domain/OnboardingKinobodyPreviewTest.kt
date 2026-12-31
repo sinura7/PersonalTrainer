@@ -23,7 +23,7 @@ class OnboardingKinobodyPreviewTest {
         val workouts = OnboardingKinobodyPreview.workouts(catalog)
         assertEquals(OnboardingKinobodyPreview.WORKOUT_A, workouts[0].title)
         assertEquals(OnboardingKinobodyPreview.WORKOUT_B, workouts[1].title)
-        assertEquals("Incline Bench Press", workouts[0].lifts.first().name)
+        assertEquals("Barbell Incline Bench Press", workouts[0].lifts.first().name)
         assertEquals("Chin-Up", workouts[1].lifts.first().name)
         assertTrue(workouts[0].lifts.any { it.name == "Dead Hang" })
         assertTrue(OnboardingKinobodyPreview.TITLE.contains("12-week"))

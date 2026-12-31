@@ -739,6 +739,7 @@ object SettingsTags {
     const val ACCOUNT_DELETE_CONFIRM = "settings-account-delete-confirm"
     const val ACCOUNT_PRIVACY = "settings-account-privacy"
     const val ABOUT_PRIVACY = "settings-about-privacy"
+    const val ABOUT_MOVEKIT = "settings-about-movekit"
     const val ACCOUNT_ERROR = "settings-account-error"
     const val ACCOUNT_SYNC = "settings-account-sync"
     const val ACCOUNT_SYNC_PAUSED = "settings-account-sync-paused"

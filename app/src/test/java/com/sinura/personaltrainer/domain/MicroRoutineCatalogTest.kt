@@ -79,7 +79,7 @@ class MicroRoutineCatalogTest {
         val expected = mapOf(
             "ex-joint-circles" to "Joint circles",
             "ex-ankle-rocks" to "Ankle rocks",
-            "ex-90-90-hips" to "90/90 hips",
+            "ex-90-90-hips" to "90/90",
             "ex-couch-stretch" to "Couch stretch",
             "ex-dead-bug" to "Dead bug",
             "ex-dead-hang" to "Dead hang",

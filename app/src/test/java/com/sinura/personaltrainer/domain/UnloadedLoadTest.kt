@@ -11,20 +11,20 @@ class UnloadedLoadTest {
     fun catalogNamesThatAllowZeroAreExactlyTheSeedRows() {
         assertEquals(ZERO_WEIGHT_CATALOG, UnloadedLoad.names())
         assertEquals(76, UnloadedLoad.catalog().size)
-        assertTrue("Walking Lunge" in ZERO_WEIGHT_CATALOG)
-        assertTrue("Reverse Lunge" in ZERO_WEIGHT_CATALOG)
-        assertTrue("Bulgarian Split Squat" in ZERO_WEIGHT_CATALOG)
+        assertTrue("Dumbbell Walking Lunges" in ZERO_WEIGHT_CATALOG)
+        assertTrue("Dumbbell Reverse Lunge" in ZERO_WEIGHT_CATALOG)
+        assertTrue("Dumbbell Bulgarian Split Squat" in ZERO_WEIGHT_CATALOG)
         assertTrue("Dumbbell Step-Up" in ZERO_WEIGHT_CATALOG)
         assertTrue("Push-Up" in ZERO_WEIGHT_CATALOG)
         assertTrue("Pull-Up" in ZERO_WEIGHT_CATALOG)
-        assertTrue("Dip" in ZERO_WEIGHT_CATALOG)
-        assertTrue("Plank" in ZERO_WEIGHT_CATALOG)
+        assertTrue("Parallel Bar Dip" in ZERO_WEIGHT_CATALOG)
+        assertTrue("Front Plank on Elbows" in ZERO_WEIGHT_CATALOG)
         assertTrue("Inverted Row" in ZERO_WEIGHT_CATALOG)
         assertFalse("Barbell Back Squat" in ZERO_WEIGHT_CATALOG)
         assertFalse("Barbell Bench Press" in ZERO_WEIGHT_CATALOG)
         assertFalse("Dumbbell Bench Press" in ZERO_WEIGHT_CATALOG)
-        assertFalse("Goblet Squat" in ZERO_WEIGHT_CATALOG)
-        assertFalse("Leg Press" in ZERO_WEIGHT_CATALOG)
+        assertFalse("Dumbbell Goblet Squat" in ZERO_WEIGHT_CATALOG)
+        assertFalse("Machine Leg Press" in ZERO_WEIGHT_CATALOG)
     }
 
     @Test
@@ -143,31 +143,31 @@ class UnloadedLoadTest {
 
     companion object {
         val ZERO_WEIGHT_CATALOG = listOf(
-            "Bulgarian Split Squat",
-            "Walking Lunge",
+            "Dumbbell Bulgarian Split Squat",
+            "Dumbbell Walking Lunges",
             "Push-Up",
             "Pull-Up",
             "Chin-Up",
-            "Plank",
+            "Front Plank on Elbows",
             "Hanging Leg Raise",
-            "Dip",
+            "Parallel Bar Dip",
             "Inverted Row",
             "Diamond Push-Up",
             "Bench Dip",
-            "Reverse Lunge",
+            "Dumbbell Reverse Lunge",
             "Dumbbell Step-Up",
             "Bodyweight Squat",
             "Back Extension",
-            "Nordic Ham Curl",
+            "Nordic Hamstring Curl",
             "Single-Leg Calf Raise",
             "Decline Sit-Up",
             "Side Plank",
             "Ab Wheel Rollout",
             "Dead Bug",
-            "Russian Twist",
+            "Dumbbell Russian Twist",
             "Assisted Pull-Up",
             "Assisted Chin-Up",
-            "Assisted Dip",
+            "Assisted Dip Machine",
             "Hyper Pro 45-Degree Back Extension",
             "Hyper Pro 90-Degree Back Extension",
             "Hyper Pro Bicep Curl",
@@ -203,7 +203,7 @@ class UnloadedLoadTest {
             "Couch Stretch",
             "Pigeon Stretch",
             "Calf Stretch",
-            "90/90 Hips",
+            "90/90 Hip Switches",
             "Ankle Rocks",
             "Joint Circles",
             "Hamstring Stretch",

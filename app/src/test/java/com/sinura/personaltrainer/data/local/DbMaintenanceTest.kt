@@ -96,6 +96,33 @@ class DbMaintenanceTest {
     }
 
     @Test
+    fun catalogBumpRewritesBuiltInDisplayNameWithoutChangingId() = runBlocking {
+        database.exerciseDao().insert(
+            ExerciseEntity(
+                id = "ex-incline-bench-press",
+                name = "Incline Bench Press",
+                muscleGroup = "Chest",
+                notes = "pause on the chest",
+                isCustom = false,
+                nameKey = "incline bench press",
+            ),
+        )
+        database.catalogDao().upsertSeedMeta(SeedMetaEntity(id = 1, catalogVersion = 11))
+
+        maintenance.seedCatalog()
+
+        val row = database.exerciseDao().getById("ex-incline-bench-press")!!
+        assertEquals("ex-incline-bench-press", row.id)
+        assertEquals("Barbell Incline Bench Press", row.name)
+        assertEquals("pause on the chest", row.notes)
+        assertEquals(1, database.exerciseDao().getAll().count { it.id == "ex-incline-bench-press" })
+        assertEquals(
+            DefaultExercises.CATALOG_VERSION,
+            database.catalogDao().getSeedMeta()?.catalogVersion,
+        )
+    }
+
+    @Test
     fun customCollisionIsInsertedAndFlagged() = runBlocking {
         database.exerciseDao().insert(
             ExerciseEntity(

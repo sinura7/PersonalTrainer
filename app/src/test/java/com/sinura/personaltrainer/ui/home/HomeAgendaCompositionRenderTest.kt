@@ -88,7 +88,7 @@ class HomeAgendaCompositionRenderTest {
     fun rtlReducedMotion() = journey("360x640-rtl-font20-reduced", rtl = true)
 
     private fun journey(profile: String, rtl: Boolean = false) {
-        val bench = lift("Incline Dumbbell Bench Press")
+        val bench = lift("Dumbbell Incline Bench Press")
         val row = lift("Seated Cable Row")
         val longName = bench.copy(name = LONG_NAME)
         val labels = DayBlockCopy.preview(listOf(bench.name, row.name), 15)

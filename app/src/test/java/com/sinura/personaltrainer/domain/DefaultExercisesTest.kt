@@ -16,12 +16,13 @@ import org.junit.Test
 class DefaultExercisesTest {
 
     @Test
-    fun catalogHasExactly157EntriesAtVersion11() {
+    fun catalogHasExactly157EntriesAtVersion12() {
         // Batch 1 (37) + batch 2 (33) + batch 3 (28) + batch 4 (3) + batch 5 (28 Hyper Pro)
         // + batch 6 (6 paste-corpus holds) + batch 7 (8 floor Extra stretches)
         // + batch 8 (14 Kinobody longevity / slant-board / Hyper Pro extras).
+        // v12 renames approved MoveKit rows. Count and ids stay 157.
         assertEquals(157, DefaultExercises.catalog().size)
-        assertEquals(11, DefaultExercises.CATALOG_VERSION)
+        assertEquals(12, DefaultExercises.CATALOG_VERSION)
     }
 
     @Test
@@ -96,12 +97,11 @@ class DefaultExercisesTest {
         // an appended row must never be able to displace or re-order a frozen id. Checking the
         // prefix catches exactly that, and keeps working as the catalog grows.
         assertEquals(FROZEN_IDS, DefaultExercises.catalog().take(FROZEN_IDS.size).map { it.id })
+        // v12 display names no longer have to slug back to the frozen id. History
+        // still points at the id; renaming "Incline Bench Press" must not mint
+        // "ex-barbell-incline-bench-press".
         DefaultExercises.catalog().forEach { seed ->
-            assertEquals(
-                "${seed.name} no longer slugs to its frozen id",
-                seed.id,
-                DefaultExercises.slugOf(seed.name),
-            )
+            assertTrue("${seed.id} drifted off the frozen ex- prefix", seed.id.startsWith("ex-"))
         }
     }
 

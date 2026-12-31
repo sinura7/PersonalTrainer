@@ -296,6 +296,7 @@ private fun FocusedStepCard(
             imageKey = item.imageKey,
             size = ThumbSize.guide,
             exerciseId = item.id,
+            playPreview = true,
         )
         Column(
             modifier = Modifier.fillMaxWidth(),

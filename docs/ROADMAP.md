@@ -15,6 +15,11 @@
 > Executors verify current decisions in `docs/architecture/`, not by grepping
 > `Signed:` in this file.
 >
+> 31 Dec 2026 — Approved MoveKit rows keep frozen ids, take the recommended
+> display name, and show the evaluation preview on guide surfaces. Keep
+> Temper rows keep their stills. Room stays v9. `debugLiveCode` stays 141.
+> This packet does not publish a phone build.
+>
 > 25 Dec 2026 — Morning and Evening check-in shows each move's still,
 > guide, and computed minutes, with per-side timing named in full. Today
 > card labels stay whole words. Room stays v9. `debugLiveCode` stays 140.

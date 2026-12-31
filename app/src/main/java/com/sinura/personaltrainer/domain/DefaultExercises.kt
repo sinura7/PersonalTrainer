@@ -61,9 +61,13 @@ data class SeedExercise(
  * v11 adds the longevity, Freak Athlete Hyper Pro, and slant-board
  * rows the 12-week Kinobody A/B seed names that were missing. Additive
  * upsert. No Room bump. Each new row has its own dedicated still.
+ *
+ * v12 swaps approved MoveKit display names onto the same frozen ids.
+ * No new lifts. No Room bump. Built-in stills for those rows become
+ * the bundled MoveKit poster. Keep Temper rows keep their stills.
  */
 object DefaultExercises {
-    const val CATALOG_VERSION = 11
+    const val CATALOG_VERSION = 12
 
     /**
      * The family vocabulary. Batch 1 shipped 23 families and batch 2 adds three; a later batch
@@ -103,27 +107,27 @@ object DefaultExercises {
             primary = "quadriceps", secondaries = listOf("glutes" to 0.50, "core" to 0.25),
         ),
         seed(
-            id = "ex-goblet-squat", name = "Goblet Squat", muscleGroup = "Quads",
+            id = "ex-goblet-squat", name = "Dumbbell Goblet Squat", muscleGroup = "Quads",
             equipment = EquipmentType.DUMBBELL, loadType = LoadType.EXTERNAL, movementKey = "squat",
             primary = "quadriceps", secondaries = listOf("glutes" to 0.50, "core" to 0.25),
         ),
         seed(
-            id = "ex-bulgarian-split-squat", name = "Bulgarian Split Squat", muscleGroup = "Quads",
+            id = "ex-bulgarian-split-squat", name = "Dumbbell Bulgarian Split Squat", muscleGroup = "Quads",
             equipment = EquipmentType.DUMBBELL, loadType = LoadType.BODYWEIGHT_PLUS, movementKey = "lunge",
             primary = "quadriceps", secondaries = listOf("glutes" to 0.50, "hamstrings" to 0.25),
         ),
         seed(
-            id = "ex-walking-lunge", name = "Walking Lunge", muscleGroup = "Quads",
+            id = "ex-walking-lunge", name = "Dumbbell Walking Lunges", muscleGroup = "Quads",
             equipment = EquipmentType.DUMBBELL, loadType = LoadType.BODYWEIGHT_PLUS, movementKey = "lunge",
             primary = "quadriceps", secondaries = listOf("glutes" to 0.50, "hamstrings" to 0.25),
         ),
         seed(
-            id = "ex-leg-press", name = "Leg Press", muscleGroup = "Quads",
+            id = "ex-leg-press", name = "Machine Leg Press", muscleGroup = "Quads",
             equipment = EquipmentType.MACHINE, loadType = LoadType.EXTERNAL, movementKey = "leg-press",
             primary = "quadriceps", secondaries = listOf("glutes" to 0.50),
         ),
         seed(
-            id = "ex-leg-extension", name = "Leg Extension", muscleGroup = "Quads",
+            id = "ex-leg-extension", name = "Machine Leg Extension", muscleGroup = "Quads",
             equipment = EquipmentType.MACHINE, loadType = LoadType.STACK, movementKey = "leg-extension",
             primary = "quadriceps", secondaries = emptyList(),
         ),
@@ -133,7 +137,7 @@ object DefaultExercises {
             primary = "glutes", secondaries = listOf("hamstrings" to 0.50, "back" to 0.50),
         ),
         seed(
-            id = "ex-romanian-deadlift", name = "Romanian Deadlift", muscleGroup = "Hamstrings",
+            id = "ex-romanian-deadlift", name = "Barbell Romanian Deadlift", muscleGroup = "Hamstrings",
             equipment = EquipmentType.BARBELL, loadType = LoadType.EXTERNAL, movementKey = "romanian-deadlift",
             primary = "hamstrings", secondaries = listOf("glutes" to 0.50, "back" to 0.25),
         ),
@@ -144,12 +148,12 @@ object DefaultExercises {
             secondaries = listOf("hamstrings" to 0.50, "quadriceps" to 0.25, "back" to 0.25),
         ),
         seed(
-            id = "ex-hip-thrust", name = "Hip Thrust", muscleGroup = "Glutes",
+            id = "ex-hip-thrust", name = "Barbell Hip Thrust", muscleGroup = "Glutes",
             equipment = EquipmentType.BARBELL, loadType = LoadType.EXTERNAL, movementKey = "hip-thrust",
             primary = "glutes", secondaries = listOf("hamstrings" to 0.25),
         ),
         seed(
-            id = "ex-leg-curl", name = "Leg Curl", muscleGroup = "Hamstrings",
+            id = "ex-leg-curl", name = "Lying Leg Curl", muscleGroup = "Hamstrings",
             equipment = EquipmentType.MACHINE, loadType = LoadType.STACK, movementKey = "leg-curl",
             primary = "hamstrings", secondaries = emptyList(),
         ),
@@ -164,7 +168,7 @@ object DefaultExercises {
             primary = "chest", secondaries = listOf("triceps" to 0.50, "shoulders" to 0.25),
         ),
         seed(
-            id = "ex-incline-bench-press", name = "Incline Bench Press", muscleGroup = "Chest",
+            id = "ex-incline-bench-press", name = "Barbell Incline Bench Press", muscleGroup = "Chest",
             equipment = EquipmentType.BARBELL, loadType = LoadType.EXTERNAL, movementKey = "bench-press",
             primary = "chest", secondaries = listOf("shoulders" to 0.50, "triceps" to 0.25),
         ),
@@ -180,32 +184,32 @@ object DefaultExercises {
             secondaries = listOf("triceps" to 0.50, "shoulders" to 0.25, "core" to 0.25),
         ),
         seed(
-            id = "ex-chest-fly", name = "Chest Fly", muscleGroup = "Chest",
+            id = "ex-chest-fly", name = "Dumbbell Chest Fly", muscleGroup = "Chest",
             equipment = EquipmentType.DUMBBELL, loadType = LoadType.EXTERNAL, movementKey = "chest-fly",
             primary = "chest", secondaries = listOf("shoulders" to 0.25),
         ),
         seed(
-            id = "ex-overhead-press", name = "Overhead Press", muscleGroup = "Shoulders",
+            id = "ex-overhead-press", name = "Barbell Overhead Press", muscleGroup = "Shoulders",
             equipment = EquipmentType.BARBELL, loadType = LoadType.EXTERNAL, movementKey = "overhead-press",
             primary = "shoulders", secondaries = listOf("triceps" to 0.50, "core" to 0.25),
         ),
         seed(
-            id = "ex-seated-dumbbell-press", name = "Seated Dumbbell Press", muscleGroup = "Shoulders",
+            id = "ex-seated-dumbbell-press", name = "Dumbbell Seated Overhead Press", muscleGroup = "Shoulders",
             equipment = EquipmentType.DUMBBELL, loadType = LoadType.EXTERNAL, movementKey = "overhead-press",
             primary = "shoulders", secondaries = listOf("triceps" to 0.50),
         ),
         seed(
-            id = "ex-lateral-raise", name = "Lateral Raise", muscleGroup = "Shoulders",
+            id = "ex-lateral-raise", name = "Dumbbell Lateral Raise", muscleGroup = "Shoulders",
             equipment = EquipmentType.DUMBBELL, loadType = LoadType.EXTERNAL, movementKey = "lateral-raise",
             primary = "shoulders", secondaries = emptyList(),
         ),
         seed(
-            id = "ex-face-pull", name = "Face Pull", muscleGroup = "Rear delts",
+            id = "ex-face-pull", name = "Cable Rope Face Pull", muscleGroup = "Rear delts",
             equipment = EquipmentType.CABLE, loadType = LoadType.STACK, movementKey = "rear-delt",
             primary = "shoulders", secondaries = listOf("back" to 0.50),
         ),
         seed(
-            id = "ex-barbell-row", name = "Barbell Row", muscleGroup = "Back",
+            id = "ex-barbell-row", name = "Barbell Bent-Over Row", muscleGroup = "Back",
             equipment = EquipmentType.BARBELL, loadType = LoadType.EXTERNAL, movementKey = "row",
             primary = "back", secondaries = listOf("biceps" to 0.50, "shoulders" to 0.25),
         ),
@@ -215,7 +219,7 @@ object DefaultExercises {
             primary = "back", secondaries = listOf("biceps" to 0.50),
         ),
         seed(
-            id = "ex-one-arm-dumbbell-row", name = "One-Arm Dumbbell Row", muscleGroup = "Back",
+            id = "ex-one-arm-dumbbell-row", name = "Dumbbell Single-Arm Row", muscleGroup = "Back",
             equipment = EquipmentType.DUMBBELL, loadType = LoadType.EXTERNAL, movementKey = "row",
             primary = "back", secondaries = listOf("biceps" to 0.50),
         ),
@@ -250,22 +254,22 @@ object DefaultExercises {
             primary = "biceps", secondaries = emptyList(),
         ),
         seed(
-            id = "ex-tricep-pushdown", name = "Tricep Pushdown", muscleGroup = "Triceps",
+            id = "ex-tricep-pushdown", name = "Cable Bar Pushdown", muscleGroup = "Triceps",
             equipment = EquipmentType.CABLE, loadType = LoadType.STACK, movementKey = "triceps-extension",
             primary = "triceps", secondaries = emptyList(),
         ),
         seed(
-            id = "ex-skull-crusher", name = "Skull Crusher", muscleGroup = "Triceps",
+            id = "ex-skull-crusher", name = "Barbell Skull Crusher", muscleGroup = "Triceps",
             equipment = EquipmentType.BARBELL, loadType = LoadType.EXTERNAL, movementKey = "triceps-extension",
             primary = "triceps", secondaries = emptyList(),
         ),
         seed(
-            id = "ex-close-grip-bench-press", name = "Close-Grip Bench Press", muscleGroup = "Triceps",
+            id = "ex-close-grip-bench-press", name = "Barbell Close-Grip Bench Press", muscleGroup = "Triceps",
             equipment = EquipmentType.BARBELL, loadType = LoadType.EXTERNAL, movementKey = "bench-press",
             primary = "triceps", secondaries = listOf("chest" to 0.50, "shoulders" to 0.25),
         ),
         seed(
-            id = "ex-plank", name = "Plank", muscleGroup = "Core",
+            id = "ex-plank", name = "Front Plank on Elbows", muscleGroup = "Core",
             equipment = EquipmentType.BODYWEIGHT, loadType = LoadType.BODYWEIGHT, movementKey = "plank",
             primary = "core", secondaries = emptyList(),
         ),
@@ -275,7 +279,7 @@ object DefaultExercises {
             primary = "core", secondaries = emptyList(),
         ),
         seed(
-            id = "ex-cable-crunch", name = "Cable Crunch", muscleGroup = "Core",
+            id = "ex-cable-crunch", name = "Kneeling Cable Crunch", muscleGroup = "Core",
             equipment = EquipmentType.CABLE, loadType = LoadType.STACK, movementKey = "crunch",
             primary = "core", secondaries = emptyList(),
         ),
@@ -284,7 +288,7 @@ object DefaultExercises {
         // not the display order (that is CatalogMeta.sortRank), so appending keeps every diff
         // against the previous version readable.
         seed(
-            id = "ex-incline-dumbbell-bench-press", name = "Incline Dumbbell Bench Press", muscleGroup = "Chest",
+            id = "ex-incline-dumbbell-bench-press", name = "Dumbbell Incline Bench Press", muscleGroup = "Chest",
             equipment = EquipmentType.DUMBBELL, loadType = LoadType.EXTERNAL, movementKey = "bench-press",
             primary = "chest", secondaries = listOf("shoulders" to 0.50, "triceps" to 0.50),
         ),
@@ -294,22 +298,22 @@ object DefaultExercises {
             primary = "chest", secondaries = listOf("triceps" to 0.50, "shoulders" to 0.25),
         ),
         seed(
-            id = "ex-dip", name = "Dip", muscleGroup = "Chest",
+            id = "ex-dip", name = "Parallel Bar Dip", muscleGroup = "Chest",
             equipment = EquipmentType.BODYWEIGHT, loadType = LoadType.BODYWEIGHT_PLUS, movementKey = "dip",
             primary = "chest", secondaries = listOf("triceps" to 0.50, "shoulders" to 0.25),
         ),
         seed(
-            id = "ex-cable-fly", name = "Cable Fly", muscleGroup = "Chest",
+            id = "ex-cable-fly", name = "Cable Pec Fly", muscleGroup = "Chest",
             equipment = EquipmentType.CABLE, loadType = LoadType.STACK, movementKey = "chest-fly",
             primary = "chest", secondaries = listOf("shoulders" to 0.25),
         ),
         seed(
-            id = "ex-pec-deck", name = "Pec Deck", muscleGroup = "Chest",
+            id = "ex-pec-deck", name = "Machine Pec Fly", muscleGroup = "Chest",
             equipment = EquipmentType.MACHINE, loadType = LoadType.STACK, movementKey = "chest-fly",
             primary = "chest", secondaries = emptyList(),
         ),
         seed(
-            id = "ex-decline-bench-press", name = "Decline Bench Press", muscleGroup = "Chest",
+            id = "ex-decline-bench-press", name = "Decline Barbell Bench Press", muscleGroup = "Chest",
             equipment = EquipmentType.BARBELL, loadType = LoadType.EXTERNAL, movementKey = "bench-press",
             primary = "chest", secondaries = listOf("triceps" to 0.50),
         ),
@@ -319,12 +323,12 @@ object DefaultExercises {
             primary = "chest", secondaries = listOf("triceps" to 0.50, "shoulders" to 0.25),
         ),
         seed(
-            id = "ex-t-bar-row", name = "T-Bar Row", muscleGroup = "Back",
+            id = "ex-t-bar-row", name = "Landmine T-Bar Row", muscleGroup = "Back",
             equipment = EquipmentType.BARBELL, loadType = LoadType.EXTERNAL, movementKey = "row",
             primary = "back", secondaries = listOf("biceps" to 0.50),
         ),
         seed(
-            id = "ex-machine-seated-row", name = "Machine Seated Row", muscleGroup = "Back",
+            id = "ex-machine-seated-row", name = "Machine Neutral Row", muscleGroup = "Back",
             equipment = EquipmentType.MACHINE, loadType = LoadType.STACK, movementKey = "row",
             primary = "back", secondaries = listOf("biceps" to 0.50),
         ),
@@ -339,12 +343,12 @@ object DefaultExercises {
             primary = "back", secondaries = listOf("biceps" to 0.50, "core" to 0.25),
         ),
         seed(
-            id = "ex-close-grip-lat-pulldown", name = "Close-Grip Lat Pulldown", muscleGroup = "Back",
+            id = "ex-close-grip-lat-pulldown", name = "Narrow-Grip Lat Pulldown", muscleGroup = "Back",
             equipment = EquipmentType.CABLE, loadType = LoadType.STACK, movementKey = "pulldown",
             primary = "back", secondaries = listOf("biceps" to 0.50),
         ),
         seed(
-            id = "ex-straight-arm-pulldown", name = "Straight-Arm Pulldown", muscleGroup = "Back",
+            id = "ex-straight-arm-pulldown", name = "Straight-Arm Lat Pulldown", muscleGroup = "Back",
             equipment = EquipmentType.CABLE, loadType = LoadType.STACK, movementKey = "pullover",
             primary = "back", secondaries = listOf("triceps" to 0.25),
         ),
@@ -374,7 +378,7 @@ object DefaultExercises {
             primary = "shoulders", secondaries = listOf("triceps" to 0.50),
         ),
         seed(
-            id = "ex-cable-lateral-raise", name = "Cable Lateral Raise", muscleGroup = "Shoulders",
+            id = "ex-cable-lateral-raise", name = "Single-Arm Cable Lateral Raise", muscleGroup = "Shoulders",
             equipment = EquipmentType.CABLE, loadType = LoadType.STACK, movementKey = "lateral-raise",
             primary = "shoulders", secondaries = emptyList(),
         ),
@@ -399,32 +403,32 @@ object DefaultExercises {
             primary = "biceps", secondaries = emptyList(),
         ),
         seed(
-            id = "ex-hammer-curl", name = "Hammer Curl", muscleGroup = "Biceps",
+            id = "ex-hammer-curl", name = "Dumbbell Hammer Curl", muscleGroup = "Biceps",
             equipment = EquipmentType.DUMBBELL, loadType = LoadType.EXTERNAL, movementKey = "curl",
             primary = "biceps", secondaries = emptyList(),
         ),
         seed(
-            id = "ex-preacher-curl", name = "Preacher Curl", muscleGroup = "Biceps",
+            id = "ex-preacher-curl", name = "EZ-Bar Preacher Curl", muscleGroup = "Biceps",
             equipment = EquipmentType.BARBELL, loadType = LoadType.EXTERNAL, movementKey = "curl",
             primary = "biceps", secondaries = emptyList(),
         ),
         seed(
-            id = "ex-incline-dumbbell-curl", name = "Incline Dumbbell Curl", muscleGroup = "Biceps",
+            id = "ex-incline-dumbbell-curl", name = "Dumbbell Incline Curl", muscleGroup = "Biceps",
             equipment = EquipmentType.DUMBBELL, loadType = LoadType.EXTERNAL, movementKey = "curl",
             primary = "biceps", secondaries = emptyList(),
         ),
         seed(
-            id = "ex-cable-curl", name = "Cable Curl", muscleGroup = "Biceps",
+            id = "ex-cable-curl", name = "Cable Bar Curl", muscleGroup = "Biceps",
             equipment = EquipmentType.CABLE, loadType = LoadType.STACK, movementKey = "curl",
             primary = "biceps", secondaries = emptyList(),
         ),
         seed(
-            id = "ex-machine-bicep-curl", name = "Machine Bicep Curl", muscleGroup = "Biceps",
+            id = "ex-machine-bicep-curl", name = "Machine Preacher Curl", muscleGroup = "Biceps",
             equipment = EquipmentType.MACHINE, loadType = LoadType.STACK, movementKey = "curl",
             primary = "biceps", secondaries = emptyList(),
         ),
         seed(
-            id = "ex-overhead-cable-triceps-extension", name = "Overhead Cable Triceps Extension", muscleGroup = "Triceps",
+            id = "ex-overhead-cable-triceps-extension", name = "Cable Rope Overhead Tricep Extension", muscleGroup = "Triceps",
             equipment = EquipmentType.CABLE, loadType = LoadType.STACK, movementKey = "triceps-extension",
             primary = "triceps", secondaries = emptyList(),
         ),
@@ -451,7 +455,7 @@ object DefaultExercises {
 
         // --- Batch 3 (v4): lower body and core. 28 rows, completing the curated 98.
         seed(
-            id = "ex-hack-squat", name = "Hack Squat", muscleGroup = "Quads",
+            id = "ex-hack-squat", name = "Machine Hack Squat", muscleGroup = "Quads",
             equipment = EquipmentType.MACHINE, loadType = LoadType.EXTERNAL, movementKey = "squat",
             primary = "quadriceps", secondaries = listOf("glutes" to 0.50),
         ),
@@ -461,7 +465,7 @@ object DefaultExercises {
             primary = "quadriceps", secondaries = listOf("glutes" to 0.50),
         ),
         seed(
-            id = "ex-reverse-lunge", name = "Reverse Lunge", muscleGroup = "Quads",
+            id = "ex-reverse-lunge", name = "Dumbbell Reverse Lunge", muscleGroup = "Quads",
             equipment = EquipmentType.DUMBBELL, loadType = LoadType.BODYWEIGHT_PLUS, movementKey = "lunge",
             primary = "quadriceps", secondaries = listOf("glutes" to 0.50, "hamstrings" to 0.25),
         ),
@@ -501,17 +505,17 @@ object DefaultExercises {
             primary = "hamstrings", secondaries = listOf("glutes" to 0.50, "back" to 0.25),
         ),
         seed(
-            id = "ex-single-leg-romanian-deadlift", name = "Single-Leg Romanian Deadlift", muscleGroup = "Hamstrings",
+            id = "ex-single-leg-romanian-deadlift", name = "Single-Leg Dumbbell Romanian Deadlift", muscleGroup = "Hamstrings",
             equipment = EquipmentType.DUMBBELL, loadType = LoadType.EXTERNAL, movementKey = "romanian-deadlift",
             primary = "hamstrings", secondaries = listOf("glutes" to 0.50, "core" to 0.25),
         ),
         seed(
-            id = "ex-good-morning", name = "Good Morning", muscleGroup = "Hamstrings",
+            id = "ex-good-morning", name = "Barbell Good Morning", muscleGroup = "Hamstrings",
             equipment = EquipmentType.BARBELL, loadType = LoadType.EXTERNAL, movementKey = "good-morning",
             primary = "hamstrings", secondaries = listOf("glutes" to 0.50, "back" to 0.50),
         ),
         seed(
-            id = "ex-nordic-ham-curl", name = "Nordic Ham Curl", muscleGroup = "Hamstrings",
+            id = "ex-nordic-ham-curl", name = "Nordic Hamstring Curl", muscleGroup = "Hamstrings",
             equipment = EquipmentType.BODYWEIGHT, loadType = LoadType.BODYWEIGHT, movementKey = "nordic-curl",
             primary = "hamstrings", secondaries = emptyList(),
         ),
@@ -526,12 +530,12 @@ object DefaultExercises {
             primary = "glutes", secondaries = listOf("hamstrings" to 0.25),
         ),
         seed(
-            id = "ex-hip-abduction-machine", name = "Hip Abduction Machine", muscleGroup = "Glutes",
+            id = "ex-hip-abduction-machine", name = "Machine Hip Abduction", muscleGroup = "Glutes",
             equipment = EquipmentType.MACHINE, loadType = LoadType.STACK, movementKey = "hip-abduction",
             primary = "glutes", secondaries = emptyList(),
         ),
         seed(
-            id = "ex-cable-kickback", name = "Cable Kickback", muscleGroup = "Glutes",
+            id = "ex-cable-kickback", name = "Cable Glute Kickback", muscleGroup = "Glutes",
             equipment = EquipmentType.CABLE, loadType = LoadType.STACK, movementKey = "glute-kickback",
             primary = "glutes", secondaries = listOf("hamstrings" to 0.25),
         ),
@@ -541,7 +545,7 @@ object DefaultExercises {
             primary = "glutes", secondaries = listOf("hamstrings" to 0.50),
         ),
         seed(
-            id = "ex-seated-calf-raise", name = "Seated Calf Raise", muscleGroup = "Calves",
+            id = "ex-seated-calf-raise", name = "Machine Seated Calf Raise", muscleGroup = "Calves",
             equipment = EquipmentType.MACHINE, loadType = LoadType.STACK, movementKey = "calf-raise",
             primary = "calves", secondaries = emptyList(),
         ),
@@ -581,12 +585,12 @@ object DefaultExercises {
             primary = "core", secondaries = emptyList(),
         ),
         seed(
-            id = "ex-russian-twist", name = "Russian Twist", muscleGroup = "Core",
+            id = "ex-russian-twist", name = "Dumbbell Russian Twist", muscleGroup = "Core",
             equipment = EquipmentType.DUMBBELL, loadType = LoadType.BODYWEIGHT_PLUS, movementKey = "twist",
             primary = "core", secondaries = emptyList(),
         ),
         seed(
-            id = "ex-farmer-s-carry", name = "Farmer's Carry", muscleGroup = "Core",
+            id = "ex-farmer-s-carry", name = "Dumbbell Farmer's Carry", muscleGroup = "Core",
             equipment = EquipmentType.DUMBBELL, loadType = LoadType.EXTERNAL, movementKey = "carry",
             primary = "core", secondaries = listOf("back" to 0.25),
         ),
@@ -617,7 +621,7 @@ object DefaultExercises {
             primary = "back", secondaries = listOf("biceps" to 0.50, "core" to 0.25),
         ),
         seed(
-            id = "ex-assisted-dip", name = "Assisted Dip", muscleGroup = "Chest",
+            id = "ex-assisted-dip", name = "Assisted Dip Machine", muscleGroup = "Chest",
             equipment = EquipmentType.MACHINE, loadType = LoadType.ASSISTED, movementKey = "dip",
             primary = "chest", secondaries = listOf("triceps" to 0.50, "shoulders" to 0.25),
         ),
@@ -1017,7 +1021,7 @@ object DefaultExercises {
         ),
         seed(
             id = "ex-90-90-hips",
-            name = "90/90 Hips",
+            name = "90/90 Hip Switches",
             muscleGroup = "Glutes",
             equipment = EquipmentType.BODYWEIGHT,
             loadType = LoadType.BODYWEIGHT,
@@ -1172,7 +1176,7 @@ object DefaultExercises {
         ),
         seed(
             id = "ex-suitcase-carry",
-            name = "Suitcase Carry",
+            name = "Dumbbell Suitcase Carry",
             muscleGroup = "Core",
             equipment = EquipmentType.DUMBBELL,
             loadType = LoadType.EXTERNAL,

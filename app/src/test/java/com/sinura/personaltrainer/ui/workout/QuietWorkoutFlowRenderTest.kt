@@ -578,7 +578,7 @@ class QuietWorkoutFlowRenderTest {
 
     private companion object {
         const val WAIT_MS = 20_000L
-        const val BUILT_IN_NAME = "Incline Dumbbell Bench Press"
+        const val BUILT_IN_NAME = "Dumbbell Incline Bench Press"
         const val EFFORT_MISSING = "Choose effort to log this set."
         const val READY = "Ready to log your entry."
         const val EPSILON = 0.000001

@@ -95,7 +95,7 @@ class ExerciseThumbRenderTest {
         }
         val square = compose.onNodeWithTag(SQUARE).windowBounds()
         val figure = pictureIn(square)
-        assertTrue("the lunge is drawn tall in its square, was $figure", figure.height >= square.height / 2)
+        assertTrue("the lunge poster is drawn wide in its square, was $figure", figure.width >= square.width / 2)
         listOf(WIDE, TALL).forEach { tag ->
             val thumb = compose.onNodeWithTag(tag).windowBounds()
             val drawn = pictureIn(thumb)
@@ -149,8 +149,8 @@ class ExerciseThumbRenderTest {
         const val WIDE = "wide-box"
         const val TALL = "tall-box"
 
-        /** A long-limbed still: a crop or a stretch would cut or squeeze its stride. */
-        const val LUNGE = "Walking Lunge"
+        /** A long-limbed poster: a crop or a stretch would cut or squeeze its stride. */
+        const val LUNGE = "Dumbbell Walking Lunges"
 
         /** The hero's 88 dp, and half of it. */
         val LONG_SIDE = 88.dp

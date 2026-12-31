@@ -171,7 +171,7 @@ object KinobodyLongTermPlanSeed {
         items = listOf(
             MicroItem(id = "morning-joint-circles", exerciseId = "ex-joint-circles", seconds = 60, label = "Joint circles"),
             MicroItem(id = "morning-ankle-rocks", exerciseId = "ex-ankle-rocks", seconds = 30, label = "Ankle rocks", perSide = true),
-            MicroItem(id = "morning-90-90", exerciseId = "ex-90-90-hips", seconds = 30, label = "90/90 hips", perSide = true),
+            MicroItem(id = "morning-90-90", exerciseId = "ex-90-90-hips", seconds = 30, label = "90/90 hip switches", perSide = true),
             MicroItem(id = "morning-couch", exerciseId = "ex-couch-stretch", seconds = 30, label = "Couch stretch", perSide = true),
             MicroItem(id = "morning-dead-bug", exerciseId = "ex-dead-bug", seconds = 60, label = "Dead bug"),
         ),
