@@ -12,6 +12,76 @@ package com.sinura.personaltrainer.domain
  */
 object ExistingLayoutMatcher {
 
+    /**
+     * Pins routines already on the phone onto remaining days of this week.
+     * Kinobody A and B take Monday, Wednesday, and Friday when both exist.
+     */
+    fun matchExisting(
+        existing: List<Routine>,
+        weekStartEpochDay: Long,
+        todayEpochDay: Long = Long.MIN_VALUE,
+    ): List<SuggestedTrainingDay> {
+        if (existing.isEmpty()) return emptyList()
+        val weekStart = CivilDate.fromEpochDay(weekStartEpochDay)
+        val kinobodyA = existing.firstOrNull {
+            it.id == KinobodyProgram.ROUTINE_A_ID || it.name.equals("Kinobody A", ignoreCase = true)
+        }
+        val kinobodyB = existing.firstOrNull {
+            it.id == KinobodyProgram.ROUTINE_B_ID || it.name.equals("Kinobody B", ignoreCase = true)
+        }
+        val proposals = ArrayList<SuggestedTrainingDay>()
+        if (kinobodyA != null && kinobodyB != null) {
+            val slots = listOf(
+                Weekday.MONDAY to kinobodyA,
+                Weekday.WEDNESDAY to kinobodyB,
+                Weekday.FRIDAY to kinobodyA,
+            )
+            for ((day, routine) in slots) {
+                val date = dateOn(weekStart, day)
+                if (date.epochDay < todayEpochDay) continue
+                proposals += proposal(date, day, routine)
+            }
+            return proposals
+        }
+        val named = Weekday.entries.mapNotNull { day ->
+            existing.firstOrNull {
+                WeekdayRoutineCopy.routineName(day).equals(it.name, ignoreCase = true)
+            }?.let { day to it }
+        }
+        if (named.isNotEmpty()) {
+            for ((day, routine) in named) {
+                val date = dateOn(weekStart, day)
+                if (date.epochDay < todayEpochDay) continue
+                proposals += proposal(date, day, routine)
+            }
+            return proposals
+        }
+        val remaining = (0 until 7).map { weekStart.plusDays(it.toLong()) }
+            .filter { it.epochDay >= todayEpochDay }
+        remaining.forEachIndexed { index, date ->
+            val routine = existing[index % existing.size]
+            proposals += proposal(date, date.dayOfWeek, routine)
+        }
+        return proposals
+    }
+
+    private fun proposal(
+        date: CivilDate,
+        day: Weekday,
+        routine: Routine,
+    ): SuggestedTrainingDay = SuggestedTrainingDay(
+        epochDay = date.epochDay,
+        dayOfWeek = day,
+        isRest = false,
+        focusKind = WeeklySchedulePlanner.classifyRoutine(routine),
+        focusTitle = routine.name,
+        routineId = routine.id,
+        routineName = routine.name,
+        reason = WeekTwoCopy.PROPOSAL_REASON,
+        emphasisMuscles = emptyList(),
+        confidence = ScheduleConfidence.HIGH,
+    )
+
     fun match(
         blueprint: PlanBlueprint,
         existing: List<Routine>,

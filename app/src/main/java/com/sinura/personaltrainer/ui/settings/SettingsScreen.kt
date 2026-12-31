@@ -1,6 +1,5 @@
 package com.sinura.personaltrainer.ui.settings
 
-
 import android.app.Activity
 import android.content.Intent
 import androidx.activity.compose.BackHandler
@@ -28,9 +27,6 @@ import com.sinura.personaltrainer.R
 import com.sinura.personaltrainer.diagnostics.DiagnosticMetadata
 import com.sinura.personaltrainer.data.backup.BackupJson
 import com.sinura.personaltrainer.domain.ClockFormat
-import com.sinura.personaltrainer.domain.CoachPreferences
-import com.sinura.personaltrainer.domain.PlanSetupCopy
-import com.sinura.personaltrainer.domain.SchedulePreferences
 import com.sinura.personaltrainer.domain.AccountAuthCopy
 import com.sinura.personaltrainer.domain.LegalCopy
 import com.sinura.personaltrainer.domain.SavePosture
@@ -39,15 +35,11 @@ import com.sinura.personaltrainer.domain.CapabilityState
 import com.sinura.personaltrainer.domain.PhoneCapabilities
 import com.sinura.personaltrainer.domain.PhoneCapability
 import com.sinura.personaltrainer.domain.SettingsHomeCopy
-import com.sinura.personaltrainer.domain.TrainingAge
-import com.sinura.personaltrainer.domain.TrainingPlace
-import com.sinura.personaltrainer.domain.Weekday
 import com.sinura.personaltrainer.ui.units.DateCopy
 import com.sinura.personaltrainer.ui.findActivity
 import com.sinura.personaltrainer.ui.components.ConfirmActionDialog
 import com.sinura.personaltrainer.ui.components.GymErrorBanner
-import com.sinura.personaltrainer.ui.components.GymNoticeBanner
-import com.sinura.personaltrainer.ui.components.SecondaryGymButton
+import com.sinura.personaltrainer.ui.components.TemperIcons
 import com.sinura.personaltrainer.ui.reminders.ReminderPrefsSection
 import com.sinura.personaltrainer.ui.reminders.openAppNotificationSettings
 import com.sinura.personaltrainer.ui.reminders.rememberNotificationsEnabled
@@ -78,14 +70,9 @@ fun SettingsScreen(
     val permissionsSummary = SettingsHomeCopy.permissionsSummary(
         PhoneCapabilities.missingCount(phoneSnapshot.states),
     )
-    val coachPrefs = prefs.coach
     val bodyweightKg = prefs.bodyweightKg
     val preferredDays = prefs.preferredDays
     val checkInWeekday = prefs.bodyweightCheckInWeekday
-    val trainingAge = prefs.trainingAge
-    val trainingPlace = prefs.trainingPlace
-    val generateNotice by viewModel.generateNotice.collectAsStateWithLifecycle()
-    val generateConfirm by viewModel.generateConfirm.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val activity = context.findActivity()
     val debugUpdate = rememberDebugUpdatePort()
@@ -97,7 +84,13 @@ fun SettingsScreen(
     var pendingSignOut by rememberSaveable { mutableStateOf(false) }
 
     BackHandler(enabled = page != SettingsPage.HOME) {
-        page = if (page == SettingsPage.GYM_DETAIL) SettingsPage.GYMS else SettingsPage.HOME
+        page = when (page) {
+            SettingsPage.GYM_DETAIL -> SettingsPage.GYMS
+            SettingsPage.LOG, SettingsPage.FOUNDATION, SettingsPage.DIAGNOSTICS, SettingsPage.PLAN ->
+                SettingsPage.ABOUT
+            SettingsPage.SAVE_POSTURE -> SettingsPage.BACKUP
+            else -> SettingsPage.HOME
+        }
     }
 
     LaunchedEffect(Unit) {
@@ -232,12 +225,6 @@ fun SettingsScreen(
                             reminderPrefs,
                             clockFormat,
                         ),
-                        generatorSummary = SettingsHomeCopy.generatorSummary(
-                            daysPerWeek = schedulePrefs.trainingDaysPerWeek,
-                            preferredDays = preferredDays,
-                            split = schedulePrefs.splitStyle,
-                            goal = coachPrefs.goal,
-                        ),
                         restSummary = SettingsHomeCopy.restSummary(restPrefs),
                         permissionsSummary = permissionsSummary,
                         bodyweightSummary = SettingsHomeCopy.bodyweightSummary(
@@ -245,7 +232,6 @@ fun SettingsScreen(
                             unit = selectedUnit,
                             checkIn = checkInWeekday,
                         ),
-                        savePostureSummary = SavePostureCopy.settingsSummary(savePosture.posture),
                         accountSummary = SettingsHomeCopy.accountSummary(
                             signedIn = account.signedIn,
                             syncPaused = account.sync.paused,
@@ -331,21 +317,6 @@ fun SettingsScreen(
                     modifier = Modifier.weight(1f),
                 )
             }
-            SettingsPage.GENERATOR -> SettingsSubpage(
-                title = SettingsHomeCopy.GENERATOR,
-                onBack = goHome,
-            ) {
-                SettingsGeneratorPane(
-                    schedulePrefs = schedulePrefs,
-                    preferredDays = preferredDays,
-                    trainingAge = trainingAge,
-                    trainingPlace = trainingPlace,
-                    coachPrefs = coachPrefs,
-                    generateNotice = generateNotice,
-                    generateConfirm = generateConfirm,
-                    viewModel = viewModel,
-                )
-            }
             SettingsPage.REST -> SettingsSubpage(
                 title = SettingsHomeCopy.REST,
                 onBack = goHome,
@@ -392,7 +363,7 @@ fun SettingsScreen(
             }
             SettingsPage.SAVE_POSTURE -> SettingsSubpage(
                 title = SavePostureCopy.SETTINGS_TITLE,
-                onBack = goHome,
+                onBack = { page = SettingsPage.BACKUP },
             ) {
                 SavePostureSection(
                     posture = savePosture.posture,
@@ -438,6 +409,8 @@ fun SettingsScreen(
                     clockFormat = clockFormat,
                     viewModel = viewModel,
                     activity = activity,
+                    savePostureSummary = SavePostureCopy.settingsSummary(savePosture.posture),
+                    onOpenSavePosture = { page = SettingsPage.SAVE_POSTURE },
                     onImportFile = {
                         importLauncher.launch(arrayOf(BackupJson.MIME_TYPE, "text/plain", "*/*"))
                     },
@@ -450,25 +423,25 @@ fun SettingsScreen(
             }
             SettingsPage.PLAN -> SettingsSubpage(
                 title = SettingsHomeCopy.PLAN,
-                onBack = goHome,
+                onBack = { page = SettingsPage.ABOUT },
             ) {
                 PlanSetupSection(onRerun = onOpenGuidedSetup)
             }
             SettingsPage.LOG -> SettingsSubpage(
                 title = SettingsHomeCopy.LOG,
-                onBack = goHome,
+                onBack = { page = SettingsPage.ABOUT },
             ) {
                 if (BuildConfig.DEBUG) LogRedactSection()
             }
             SettingsPage.FOUNDATION -> SettingsSubpage(
                 title = SettingsHomeCopy.FOUNDATION,
-                onBack = goHome,
+                onBack = { page = SettingsPage.ABOUT },
             ) {
                 if (BuildConfig.DEBUG) FoundationGenerationSection()
             }
             SettingsPage.DIAGNOSTICS -> SettingsSubpage(
                 title = SettingsHomeCopy.DIAGNOSTICS,
-                onBack = goHome,
+                onBack = { page = SettingsPage.ABOUT },
             ) {
                 DiagnosticsSection(
                     onShare = {
@@ -491,6 +464,8 @@ fun SettingsScreen(
                 AboutSection(
                     onOpenLog = { page = SettingsPage.LOG },
                     onOpenFoundation = { page = SettingsPage.FOUNDATION },
+                    onOpenDiagnostics = { page = SettingsPage.DIAGNOSTICS },
+                    onOpenPlan = { page = SettingsPage.PLAN },
                     onOpenPrivacy = { openLegalUrl(context, LegalCopy.PRIVACY_POLICY_URL) },
                 )
             }
@@ -596,70 +571,25 @@ fun SettingsScreen(
 }
 
 @Composable
-internal fun SettingsGeneratorPane(
-    schedulePrefs: SchedulePreferences,
-    preferredDays: Set<Weekday>,
-    trainingAge: TrainingAge,
-    trainingPlace: TrainingPlace?,
-    coachPrefs: CoachPreferences,
-    generateNotice: String?,
-    generateConfirm: Boolean,
-    viewModel: SettingsViewModel,
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(Metrics.sectionGap)) {
-        SchedulePrefsSection(
-            preferences = schedulePrefs,
-            preferredDays = preferredDays,
-            trainingAge = trainingAge,
-            trainingPlace = trainingPlace,
-            onDays = viewModel::setTrainingDays,
-            onSplit = viewModel::setSplitStyle,
-            onWeekStart = viewModel::setWeekStart,
-            onTogglePreferredDay = viewModel::togglePreferredDay,
-            onTrainingAge = viewModel::setTrainingAge,
-            onTrainingPlace = viewModel::setTrainingPlace,
-        )
-        CoachingSection(
-            preferences = coachPrefs,
-            onGoal = viewModel::setTrainingGoal,
-            onEmphasis = viewModel::setTrainingEmphasis,
-            onToggleEquipment = viewModel::toggleEquipment,
-        )
-        generateNotice?.let { notice ->
-            GymNoticeBanner(
-                title = notice,
-                body = "Home and Plan show the new week.",
-                actionLabel = "OK",
-                onAction = viewModel::dismissGenerateNotice,
-            )
-        }
-        SecondaryGymButton(
-            text = "Generate a week",
-            onClick = viewModel::requestGenerateWeek,
-            height = Metrics.touchMin,
-        )
-    }
-    if (generateConfirm) {
-        ConfirmActionDialog(
-            title = PlanSetupCopy.GENERATE_TITLE,
-            body = PlanSetupCopy.GENERATE_BODY,
-            confirmLabel = PlanSetupCopy.GENERATE_CONFIRM,
-            onConfirm = viewModel::generateWeek,
-            onDismiss = viewModel::cancelGenerateWeek,
-        )
-    }
-}
-
-@Composable
 private fun SettingsBackupPane(
     backup: BackupUiState,
     clockFormat: ClockFormat,
     viewModel: SettingsViewModel,
     activity: Activity,
+    savePostureSummary: String,
+    onOpenSavePosture: () -> Unit,
     onImportFile: () -> Unit,
     onExportSafety: (String) -> Unit,
     onDeleteSafety: (String) -> Unit,
 ) {
+    Column(verticalArrangement = Arrangement.spacedBy(Metrics.sectionGap)) {
+        SettingsIndexRow(
+            title = SettingsHomeCopy.SAVE_POSTURE,
+            subtitle = savePostureSummary,
+            icon = TemperIcons.Backup,
+            tag = SettingsTags.ROW_SAVE_POSTURE,
+            onClick = onOpenSavePosture,
+        )
     BackupRestoreSection(
         state = backup,
         clock = clockFormat,
@@ -680,6 +610,7 @@ private fun SettingsBackupPane(
         onFinishRestore = viewModel.backup::finishRestore,
         onDismissRestoreNote = viewModel.backup::dismissRestoreNote,
     )
+    }
 }
 
 object SettingsTags {
@@ -698,7 +629,6 @@ object SettingsTags {
     const val ROW_GYMS = "settings-row-gyms"
     const val ROW_DISPLAY = "settings-row-display"
     const val ROW_REMINDERS = "settings-row-reminders"
-    const val ROW_GENERATOR = "settings-row-generator"
     const val ROW_REST = "settings-row-rest"
     const val ROW_PERMISSIONS = "settings-row-permissions"
     const val ROW_BODYWEIGHT = "settings-row-bodyweight"

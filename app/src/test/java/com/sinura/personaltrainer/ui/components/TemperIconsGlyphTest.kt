@@ -49,8 +49,13 @@ class TemperIconsGlyphTest {
         assertTrue(tabDraw.contains("tint = content"))
 
         val home = readOwned("ui/settings/SettingsHome.kt")
-        assertTrue(home.contains("TemperIcons.YourPlan"))
+        assertFalse(home.contains("TemperIcons.YourPlan"))
         assertFalse(home.contains("TemperIcons.Plan"))
+        assertFalse(home.contains("TemperIcons.Generator"))
+        assertFalse(home.contains("TemperIcons.Diagnostics"))
+        val about = readOwned("ui/settings/AboutSections.kt")
+        assertTrue(about.contains("TemperIcons.YourPlan"))
+        assertTrue(about.contains("TemperIcons.Diagnostics"))
         val rowMark = home.substringAfter("private fun settingsRowMark")
         assertTrue(rowMark.contains("tint = TextSecondary"))
     }

@@ -80,7 +80,6 @@ import com.sinura.personaltrainer.appContainer
 import com.sinura.personaltrainer.domain.LiveBarKind
 import com.sinura.personaltrainer.domain.RestTimerMarkers
 import com.sinura.personaltrainer.domain.CanonicalMuscle
-import com.sinura.personaltrainer.domain.CustomWeekLaunch
 import com.sinura.personaltrainer.domain.DataHealthCopy
 import com.sinura.personaltrainer.domain.DistanceUnit
 import com.sinura.personaltrainer.domain.EmptyScene
@@ -98,7 +97,6 @@ import com.sinura.personaltrainer.ui.home.HomeScreen
 import com.sinura.personaltrainer.ui.library.ExerciseLibraryScreen
 import com.sinura.personaltrainer.ui.progress.CapabilityCheckScreen
 import com.sinura.personaltrainer.ui.progress.ProgressScreen
-import com.sinura.personaltrainer.ui.routines.CustomWeekScreen
 import com.sinura.personaltrainer.ui.routines.RoutineEditorScreen
 import com.sinura.personaltrainer.ui.routines.RoutinesScreen
 import com.sinura.personaltrainer.ui.routines.RoutinesViewModel
@@ -193,7 +191,6 @@ sealed class Route(val path: String) {
     }
     data object Settings : Route("settings")
     data object Onboarding : Route("onboarding")
-    data object CustomWeek : Route("custom-week")
     data object PlanDay : Route("plan-day/{epochDay}?add={add}") {
         fun create(epochDay: Long, add: Boolean = false): String =
             "plan-day/$epochDay?add=$add"
@@ -737,22 +734,6 @@ fun PersonalTrainerNav(
                         onFinished = {
                             navController.popBackStack(Route.Home.path, inclusive = false)
                         },
-                        onBuildMyOwn = { answers, unit ->
-                            container.pendingCustomWeek.value = CustomWeekLaunch(answers, unit)
-                            navController.navigate(Route.CustomWeek.path)
-                        },
-                    )
-                }
-                composable(Route.CustomWeek.path) {
-                    val launch by container.pendingCustomWeek.collectAsStateWithLifecycle()
-                    CustomWeekScreen(
-                        onFinished = {
-                            navController.popBackStack(Route.Home.path, inclusive = false)
-                        },
-                        onBack = { navController.popBackStack() },
-                        preferredDays = launch?.answers?.preferredDays.orEmpty(),
-                        answers = launch?.answers,
-                        pendingWeightUnit = launch?.unit,
                     )
                 }
                 composable(
@@ -783,10 +764,6 @@ fun PersonalTrainerNav(
                         onOpenRoutines = { navController.navigate(Route.RoutineLibrary.create()) },
                         onOpenDay = { epochDay, add ->
                             navController.navigate(Route.PlanDay.create(epochDay, add))
-                        },
-                        onBuildWeek = {
-                            container.pendingCustomWeek.value = null
-                            navController.navigate(Route.CustomWeek.path)
                         },
                         onOpenLive = openLive,
                     )

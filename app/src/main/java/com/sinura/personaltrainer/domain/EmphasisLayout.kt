@@ -7,7 +7,7 @@ package com.sinura.personaltrainer.domain
  * The split stays derived. This only rearranges the session kinds inside it: one extra
  * press/pull day instead of a second hard leg day (or the inverse). Rest days are not
  * here — they are already decided by the answers — and a full-body week is left alone
- * so [RoutineGenerator] can swap a slot instead of stealing a whole day.
+ * so a later week can swap a slot instead of stealing a whole day.
  */
 object EmphasisLayout {
     fun apply(

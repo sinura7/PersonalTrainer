@@ -74,7 +74,7 @@ Walk this once, in order:
 3. Body — Day / Week / Month chips. The silhouette is the readout, even
    with no sessions. A muscle last trained more than a month ago should
    still show recency, not "Not trained yet." Start is not on this tab.
-4. Plan — pin, replay, or suggest a week. Two timed items can share a day.
+4. Plan — pin or replay a week. Two timed items can share a day.
 5. History — Day / Week / Month / Year / All chips, readout, then a session row. No Start on this tab.
 6. Settings — the fifth tab. Export a file. Do not restore over a phone that holds real history.
    Share diagnostics is optional and redacted.

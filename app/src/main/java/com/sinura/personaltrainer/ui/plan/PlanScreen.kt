@@ -265,7 +265,6 @@ fun PlanScreen(
     onOpenRoutine: (String) -> Unit,
     onOpenRoutines: () -> Unit,
     onOpenDay: (Long, Boolean) -> Unit,
-    onBuildWeek: () -> Unit = {},
     onOpenLive: (String, Boolean) -> Unit = { _, _ -> },
     /** One-shot day to scroll into view (Summary "Up next"); cleared through [onFocusDayHandled]. */
     focusDay: Long? = null,
@@ -355,7 +354,7 @@ fun PlanScreen(
                 }
             }
             if (PlanWeekState.isEmpty(state) && !state.programReviewNeeded) {
-                item(key = "week-empty") { PlanWeekEmpty(onBuildWeek = onBuildWeek) }
+                item(key = "week-empty") { PlanWeekEmpty(onBuildWeek = viewModel::proposeKinobodyProgram) }
             }
             if (state.proposals.isNotEmpty()) {
                 item(key = "suggested") { PlanSuggestedCaption() }

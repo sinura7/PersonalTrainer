@@ -213,7 +213,7 @@ rediscover.
 - **`PlanDayViewModel` has no tests**, and `ui/components` sits at roughly
   0.15 test lines per production line against `domain`'s 1.16.
 - **Test scaffolding ships in `main`**: `InformationArchitecture`,
-  `AccessibilityMatrix`, `CatalogReviewRenderer`, `PlanReviewRenderer`,
+  `AccessibilityMatrix`, `CatalogReviewRenderer`,
   `DiagnosticRedaction.DiagnosticCanaries`. Each has one reference in `main` —
   its own declaration — and the rest in tests.
 

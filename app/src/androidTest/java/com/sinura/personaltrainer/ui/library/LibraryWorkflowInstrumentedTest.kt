@@ -47,14 +47,7 @@ import com.sinura.personaltrainer.data.draft.ActivityFormFields
 import com.sinura.personaltrainer.data.draft.WeekFormCodec
 import com.sinura.personaltrainer.data.draft.WeekFormFields
 import com.sinura.personaltrainer.domain.SavePosture
-import com.sinura.personaltrainer.domain.SettingsHomeCopy
-import com.sinura.personaltrainer.domain.PlanSetupCopy
-import com.sinura.personaltrainer.domain.TrainingFocus
-import com.sinura.personaltrainer.domain.TrainingAge
-import com.sinura.personaltrainer.domain.TrainingGoal
-import com.sinura.personaltrainer.domain.TrainingEmphasis
 import com.sinura.personaltrainer.ui.activity.ComposerTags
-import com.sinura.personaltrainer.ui.routines.CustomWeekTags
 import com.sinura.personaltrainer.testutil.NativeArtifacts
 import com.sinura.personaltrainer.ui.exercise.ExerciseDetailTags
 import com.sinura.personaltrainer.ui.plan.PlanTags
@@ -153,7 +146,7 @@ class LibraryWorkflowInstrumentedTest {
         assertInventory()
         tap("navigation-routines")
         if (phase == "picker-activity") { activityPickerJourney(); return }
-        if (phase == "picker-week") { weekPickerJourney(); return }
+        if (phase == "picker-week") { pickerJourney(); return }
         if (phase == "picker") { pickerJourney(); return }
         if (phase.startsWith("picker-create")) { pickerCreateJourney(); return }
         awaitTag(PlanTags.ROUTINES_ENTRY)
@@ -404,38 +397,6 @@ class LibraryWorkflowInstrumentedTest {
         scrollTo(ComposerTags.CHOOSE_LIFT); tap(ComposerTags.CHOOSE_LIFT); awaitPicker()
         pickerSearch().assertTextContains("  lateral  ")
         capture("activity-picker-reopened")
-        assertInventory()
-    }
-    private fun weekPickerJourney() {
-        tap("navigation-settings")
-        clickLabel(SettingsHomeCopy.PLAN); clickLabel(PlanSetupCopy.ROW_TITLE)
-        clickLabel(TrainingFocus.STRENGTH.displayName)
-        clickLabel(TrainingAge.NEW.displayName)
-        clickLabel("Continue")
-        clickLabel("Space them out for me")
-        clickLabel("Continue")
-        clickLabel(TrainingGoal.GENERAL.displayName)
-        clickLabel(TrainingEmphasis.BALANCED.displayName)
-        clickLabel("Skip this")
-        clickLabel("I'll build my own")
-        awaitTag(CustomWeekTags.ADD_LIFTS); tap(CustomWeekTags.ADD_LIFTS); awaitPicker()
-        pickerSearch().performTextReplacement("incline dumbbell bench"); pickerSearch().performImeAction()
-        clickPickerResult("Dumbbell Incline Bench Press")
-        tap("picker-action")
-        compose.waitUntil(30_000) { compose.onAllNodesWithTag("picker-search").fetchSemanticsNodes().isEmpty() }
-        val saved = read {
-            val result = container.durableDrafts.bind(weekOwner(), WeekFormCodec).read()
-            check(result is com.sinura.personaltrainer.data.draft.DraftRead.PresentCheckpoint)
-            checkNotNull(result.checkpoint.draft)
-        }
-        val intended = saved.days.getValue(saved.selectedDay).single()
-        assertEquals("ex-incline-dumbbell-bench-press", intended.exercise.id)
-        tap(CustomWeekTags.BACK); clickLabel("I'll build my own")
-        awaitTag(CustomWeekTags.ADD_LIFTS)
-        compose.onNodeWithText("Resumed week draft").assertIsDisplayed()
-        tap(CustomWeekTags.ADD_LIFTS); awaitPicker()
-        pickerSearch().assertTextContains("incline dumbbell bench")
-        capture("week-picker-reopened")
         assertInventory()
     }
     private fun clickPickerResult(label: String) {

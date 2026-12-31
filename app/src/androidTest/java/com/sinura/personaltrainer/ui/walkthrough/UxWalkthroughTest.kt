@@ -64,12 +64,6 @@ import com.sinura.personaltrainer.domain.PlanSetupCopy
 import com.sinura.personaltrainer.domain.RestNudgeCopy
 import com.sinura.personaltrainer.domain.SavePosture
 import com.sinura.personaltrainer.domain.SettingsHomeCopy
-import com.sinura.personaltrainer.domain.TrainingAge
-import com.sinura.personaltrainer.domain.TrainingEmphasis
-import com.sinura.personaltrainer.domain.SchedulePreferences
-import com.sinura.personaltrainer.domain.TrainingFocus
-import com.sinura.personaltrainer.domain.TrainingGoal
-import com.sinura.personaltrainer.domain.TrainingPlace
 import com.sinura.personaltrainer.domain.WeightUnit
 import com.sinura.personaltrainer.testonly.WalkthroughCaptureChecks
 import com.sinura.personaltrainer.testonly.WalkthroughRestCaptureHook
@@ -326,35 +320,6 @@ class UxWalkthroughTest {
     /** Real taps through setup so [com.sinura.personaltrainer.ui.onboarding.OnboardingViewModel.next] runs. */
     private fun walkOnboardingSetupAsUser() {
         harnessWaitUntil(120_000) {
-            compose.onAllNodesWithText("What do you want to record?").fetchSemanticsNodes().isNotEmpty()
-        }
-        clickOnboardingLabel(TrainingFocus.STRENGTH.displayName)
-        harnessWaitUntil(60_000) {
-            compose.onAllNodesWithText("How much lifting have you done?").fetchSemanticsNodes().isNotEmpty()
-        }
-        clickOnboardingLabel(TrainingAge.NEW.displayName)
-        harnessWaitUntil(60_000) {
-            compose.onAllNodesWithText("How many days a week can you train?").fetchSemanticsNodes().isNotEmpty()
-        }
-        clickOnboardingPrimaryAction("Continue")
-        harnessWaitUntil(60_000) {
-            compose.onAllNodesWithText("Which days suit you?").fetchSemanticsNodes().isNotEmpty()
-        }
-        clickOnboardingPrimaryAction("Space them out for me")
-        harnessWaitUntil(60_000) {
-            compose.onAllNodesWithText("Where will you train?").fetchSemanticsNodes().isNotEmpty()
-        }
-        clickOnboardingLabel(TrainingPlace.FULL_GYM.displayName)
-        clickOnboardingPrimaryAction("Continue")
-        harnessWaitUntil(60_000) {
-            compose.onAllNodesWithText("What are you training for?").fetchSemanticsNodes().isNotEmpty()
-        }
-        clickOnboardingLabel(TrainingGoal.GENERAL.displayName)
-        harnessWaitUntil(60_000) {
-            compose.onAllNodesWithText("Where do you want the work?").fetchSemanticsNodes().isNotEmpty()
-        }
-        clickOnboardingLabel(TrainingEmphasis.BALANCED.displayName)
-        harnessWaitUntil(60_000) {
             compose.onAllNodesWithText("Roughly what do you weigh?").fetchSemanticsNodes().isNotEmpty()
         }
         clickOnboardingPrimaryAction("Skip this")
@@ -1306,10 +1271,11 @@ class UxWalkthroughTest {
 
     private fun openGuidedSetup() {
         goToTab("settings")
+        clickLabel(SettingsHomeCopy.ABOUT)
         clickLabel(SettingsHomeCopy.PLAN)
         clickLabel(PlanSetupCopy.ROW_TITLE)
         harnessWaitUntil(120_000) {
-            compose.onAllNodesWithText("What do you want to record?").fetchSemanticsNodes().isNotEmpty() ||
+            compose.onAllNodesWithText("Roughly what do you weigh?").fetchSemanticsNodes().isNotEmpty() ||
                 compose.onAllNodes(hasTestTag(OnboardingTags.USE_PLAN)).fetchSemanticsNodes().isNotEmpty()
         }
     }
@@ -1390,7 +1356,7 @@ class UxWalkthroughTest {
             compose.onAllNodesWithTag("navigation-home").fetchSemanticsNodes().isNotEmpty() ||
                 compose.onAllNodesWithTag(HomeTags.START).fetchSemanticsNodes().isNotEmpty() ||
                 compose.onAllNodes(hasTestTag(OnboardingTags.USE_PLAN)).fetchSemanticsNodes().isNotEmpty() ||
-                compose.onAllNodesWithText("What do you want to record?").fetchSemanticsNodes().isNotEmpty()
+                compose.onAllNodesWithText("Roughly what do you weigh?").fetchSemanticsNodes().isNotEmpty()
         }
         dismissTransientOverlays()
     }

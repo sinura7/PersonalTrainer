@@ -3,15 +3,12 @@ package com.sinura.personaltrainer.data.repository
 import androidx.room.withTransaction
 import com.sinura.personaltrainer.data.local.AppRoomDatabase
 import com.sinura.personaltrainer.domain.BlueprintRoutine
-import com.sinura.personaltrainer.domain.CustomWeekLift
-import com.sinura.personaltrainer.domain.CustomWeekPolicy
 import com.sinura.personaltrainer.domain.Exercise
 import com.sinura.personaltrainer.domain.FrozenLift
 import com.sinura.personaltrainer.domain.FrozenRoutine
 import com.sinura.personaltrainer.domain.OnboardingAnswers
 import com.sinura.personaltrainer.domain.PlanAcceptReceipt
 import com.sinura.personaltrainer.domain.PlanBlueprint
-import com.sinura.personaltrainer.domain.SplitStyle
 import com.sinura.personaltrainer.logging.AppLog
 import com.sinura.personaltrainer.util.runCatchingCancellable
 import com.sinura.personaltrainer.domain.TrainingBlock
@@ -348,96 +345,9 @@ class OnboardingApplier(
         pinned
     }
 
-    private suspend fun writeCustomProgram(
-        days: Map<Weekday, List<CustomWeekLift>>,
-        createdIds: MutableList<String>,
-    ): Int = database.withTransaction {
-        createdIds.clear()
-        var pinned = 0
-        days.entries
-            .filter { it.value.isNotEmpty() }
-            .forEach { (day, lifts) ->
-                val created = routineRepository.create(
-                    name = CustomWeekPolicy.routineName(day),
-                )
-                createdIds += created.id
-                if (failAfterRoutines) error("test: fail after routine creates")
-                lifts.forEach { lift ->
-                    routineRepository.addExercise(
-                        routineId = created.id,
-                        exercise = lift.exercise,
-                        targetSets = lift.targetSets,
-                        targetReps = lift.targetReps,
-                        targetWeightKg = lift.targetWeightKg,
-                        restSeconds = lift.restSeconds,
-                        targetSeconds = lift.targetSeconds,
-                        targetSecondsMax = lift.targetSecondsMax,
-                    )
-                }
-                scheduleRepository.pin(
-                    routineId = created.id,
-                    focusKind = null,
-                    anchorDay = day,
-                )
-                pinned += 1
-            }
-        pinned
-    }
-
     private suspend fun dropAttempt(routineIds: Collection<String>) {
         routineIds.forEach { id ->
             runCatchingCancellable { routineRepository.delete(id) }
-        }
-    }
-
-    /**
-     * Writes a week the lifter built by hand.
-     *
-     * Same stores as [apply]. Questionnaire fields are written only when [answers] is
-     * non-null — the preview path that already asked them. Fork-only custom week does
-     * not invent a goal.
-     */
-    suspend fun applyCustom(
-        days: Map<Weekday, List<CustomWeekLift>>,
-        weekStart: Weekday,
-        today: LocalDate,
-        answers: OnboardingAnswers? = null,
-    ): ApplyPlanResult {
-        if (!CustomWeekPolicy.canConfirm(days)) {
-            return ApplyPlanResult.Failed("Add at least one lift to a day.")
-        }
-        val createdIds = mutableListOf<String>()
-        return runCatchingCancellable {
-            val trainingDays = CustomWeekPolicy.trainingDayCount(days)
-            preferencesRepository.setTrainingDaysPerWeek(trainingDays)
-            preferencesRepository.setSplitStyle(SplitStyle.CUSTOM)
-            preferencesRepository.setPreferredDays(days.filter { it.value.isNotEmpty() }.keys)
-            answers?.sanitized()?.let { clean ->
-                val coach = clean.coachPreferences()
-                preferencesRepository.setTrainingGoal(coach.goal)
-                preferencesRepository.setTrainingEmphasis(coach.emphasis)
-                preferencesRepository.setAvailableEquipment(coach.availableEquipment)
-                preferencesRepository.setTrainingAge(clean.trainingAge)
-                preferencesRepository.setTrainingPlaces(clean.resolvedPlaces())
-                preferencesRepository.setTrainingFocus(clean.focus)
-                clean.bodyweightKg?.let { kg ->
-                    preferencesRepository.recordBodyweight(kg, today.toEpochDay())
-                }
-            }
-            preferencesRepository.beginBlock(
-                next = TrainingBlock.startingIn(
-                    today = com.sinura.personaltrainer.domain.CivilDate.fromEpochDay(today.toEpochDay()),
-                    weekStart = weekStart,
-                ),
-                todayEpochDay = today.toEpochDay(),
-            )
-            val pinned = writeCustomProgram(days, createdIds)
-            preferencesRepository.setOnboardingComplete(true)
-            ApplyPlanResult.Applied(routineCount = pinned, pinnedDays = pinned)
-        }.getOrElse { thrown ->
-            AppLog.e(TAG, "Applying a custom week failed", thrown)
-            dropAttempt(createdIds)
-            ApplyPlanResult.Failed("Couldn’t save that week. Try again.")
         }
     }
 

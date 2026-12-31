@@ -42,7 +42,7 @@ class AccessibilityMatrixTest {
             AccessibilityMatrix.page("body").voltAction,
         )
         assertEquals(
-            "Settings is a tab. The root is a short index of rows. Display, Reminders, Week generator, Rest timer, Backup, and About open focused screens. Back is gone on the index. Reminders are per-day workout alarms with a scroll time and AM/PM. The week generator lives on its own Settings screen. Export is Backup's Volt. Restore is never the gym act. Share diagnostics is quiet.",
+            "Settings is a tab. The root is a short index of rows. Display, Reminders, Rest timer, Backup, Account, and About open focused screens. Back is gone on the index. Reminders are per-day workout alarms with a scroll time and AM/PM. How you save lives on Backup. Diagnostics live under About. Export is Backup's Volt. Restore is never the gym act. Share diagnostics is quiet.",
             AccessibilityMatrix.page("settings").talkBackNotes,
         )
         assertEquals(
@@ -51,7 +51,7 @@ class AccessibilityMatrixTest {
         )
         assertEquals("Add session", AccessibilityMatrix.page("plan-day").voltAction)
         assertEquals(
-            "Library and Add session are named. Start lives on Home, not on Plan. Routines are visible directly, with complete names, ordered exercise previews, and separate options; tapping a routine edits it. Generator lives on Settings. Settings is a tab, not a header gear. Reminders live on Settings.",
+            "Library and Add session are named. Start lives on Home, not on Plan. Routines are visible directly, with complete names, ordered exercise previews, and separate options; tapping a routine edits it. Settings is a tab, not a header gear. Reminders live on Settings.",
             AccessibilityMatrix.page("plan").talkBackNotes,
         )
         assertEquals(

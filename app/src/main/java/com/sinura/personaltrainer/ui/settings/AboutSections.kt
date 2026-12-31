@@ -1,6 +1,5 @@
 package com.sinura.personaltrainer.ui.settings
 
-
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
@@ -131,6 +130,8 @@ internal fun DiagnosticsSection(onShare: () -> Unit, onClear: () -> Unit) {
 internal fun AboutSection(
     onOpenLog: () -> Unit = {},
     onOpenFoundation: () -> Unit = {},
+    onOpenDiagnostics: () -> Unit = {},
+    onOpenPlan: () -> Unit = {},
     onOpenPrivacy: () -> Unit = {},
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(Metrics.sectionGap)) {
@@ -164,6 +165,22 @@ internal fun AboutSection(
                     title = LegalCopy.MOVEKIT_ATTRIBUTION_ROW,
                     subtitle = LegalCopy.MOVEKIT_ATTRIBUTION,
                     modifier = Modifier.testTag(SettingsTags.ABOUT_MOVEKIT),
+                )
+                HairlineDivider(startIndent = Metrics.rowIconHairline)
+                SettingsIndexRow(
+                    title = SettingsHomeCopy.PLAN,
+                    subtitle = PlanSetupCopy.ROW_TITLE,
+                    icon = TemperIcons.YourPlan,
+                    tag = SettingsTags.ROW_PLAN,
+                    onClick = onOpenPlan,
+                )
+                HairlineDivider(startIndent = Metrics.rowIconHairline)
+                SettingsIndexRow(
+                    title = SettingsHomeCopy.DIAGNOSTICS,
+                    subtitle = SettingsHomeCopy.DIAGNOSTICS_SUMMARY,
+                    icon = TemperIcons.Diagnostics,
+                    tag = SettingsTags.ROW_DIAGNOSTICS,
+                    onClick = onOpenDiagnostics,
                 )
             }
         }
