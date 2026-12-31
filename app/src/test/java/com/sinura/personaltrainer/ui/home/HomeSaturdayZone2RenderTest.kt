@@ -110,7 +110,9 @@ class HomeSaturdayZone2RenderTest {
         }
         compose.onNodeWithTag(HomeTags.BOARD)
             .performScrollToNode(hasText(ProgramCopy.ZONE2))
-        compose.onNodeWithText(ProgramCopy.ZONE2).assertIsDisplayed()
+        compose.onAllNodesWithText(ProgramCopy.ZONE2).fetchSemanticsNodes().let { nodes ->
+            assertTrue("Saturday names Zone 2 on the strip and the planned row", nodes.size >= 2)
+        }
         compose.onNodeWithText(ProgramCopy.ZONE2_CAPTION).assertIsDisplayed()
         compose.onNodeWithText(SessionOrderCopy.START_ROW).assertIsDisplayed()
         compose.onNodeWithTag(HomeTags.START).assertIsDisplayed()

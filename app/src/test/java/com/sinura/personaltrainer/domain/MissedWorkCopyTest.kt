@@ -19,6 +19,7 @@ class MissedWorkCopyTest {
         assertEquals("Keep the dates", MissedWorkCopy.KEEP)
         assertEquals("Other choices", MissedWorkCopy.OTHER)
         assertEquals("Choose once. This week will not ask again.", MissedWorkCopy.CAPTION)
+        assertEquals("Missed this week", MissedWorkCopy.BANNER)
     }
 
     @Test

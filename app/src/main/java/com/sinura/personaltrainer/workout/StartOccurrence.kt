@@ -3,8 +3,12 @@ package com.sinura.personaltrainer.workout
 import com.sinura.personaltrainer.data.repository.PlannerRepository
 import com.sinura.personaltrainer.data.repository.RoutineRepository
 import com.sinura.personaltrainer.domain.AgendaItem
+import com.sinura.personaltrainer.domain.CardioCopy
+import com.sinura.personaltrainer.domain.CardioType
 import com.sinura.personaltrainer.domain.ScheduleConfidence
 import com.sinura.personaltrainer.domain.GymAdmission
+import com.sinura.personaltrainer.domain.KinobodyProgram
+import com.sinura.personaltrainer.domain.ProgramCopy
 import com.sinura.personaltrainer.domain.ScheduleKind
 import com.sinura.personaltrainer.domain.ScheduleModality
 import com.sinura.personaltrainer.domain.ScheduleOccurrence
@@ -66,6 +70,7 @@ class StartOccurrence(
                             type = type,
                             now = JvmTime.captureNow(),
                             occurrenceId = occurrence.id,
+                            title = plannedCardioTitle(rule, type),
                         )
                     ) {
                         is StartCardioOutcome.Open ->
@@ -114,6 +119,15 @@ class StartOccurrence(
      * binding ([com.sinura.personaltrainer.PendingOccurrence.bindForSession]). Best effort: the
      * start stands whatever happens here.
      */
+    private fun plannedCardioTitle(rule: ScheduleRule?, type: CardioType): String {
+        val slot = rule?.id?.let(KinobodyProgram::slotOf)
+        return when (slot) {
+            "zone2" -> ProgramCopy.ZONE2
+            "intensive" -> ProgramCopy.INTENSIVE
+            else -> CardioCopy.name(type)
+        }
+    }
+
     private fun dismissShownReminder(occurrenceId: String) {
         runCatchingCancellable { plannerRepository.dismissShownReminder(occurrenceId) }
             .onFailure { thrown -> AppLog.w(TAG, "Dismissing the planned day's reminder failed", thrown) }

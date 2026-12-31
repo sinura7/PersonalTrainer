@@ -149,6 +149,13 @@ data class AgendaItem(
     val kindCaption: String
         get() {
             val rule = rule ?: return "Workout"
+            if (KinobodyProgram.isProgramRule(rule.id)) {
+                when (KinobodyProgram.slotOf(rule.id)) {
+                    "zone2" -> return ProgramCopy.ZONE2
+                    "intensive" -> return ProgramCopy.INTENSIVE
+                    "strength" -> return ProgramCopy.WORKOUT
+                }
+            }
             ScheduleKind.cardioType(rule.templateId)?.let { return CardioCopy.name(it) }
             ScheduleKind.auxPackId(rule.templateId)?.let { packId ->
                 AuxiliaryPacks.byId(packId)?.let { return it.title }

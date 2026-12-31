@@ -56,6 +56,15 @@ class WeekBoardTest {
             templateId = ScheduleKind.cardio(CardioType.WALK),
         )
         assertEquals("Walk", WeekBoard.caption(listOf(walk)))
+        val zone2 = item(
+            id = "z",
+            status = OccurrenceStatus.PLANNED,
+            modality = ScheduleModality.CARDIO,
+            templateId = ScheduleKind.cardio(CardioType.WALK),
+            ruleId = "program-cycle:20687:zone2",
+        )
+        assertEquals("Zone 2", WeekBoard.caption(listOf(zone2)))
+        assertEquals("Zone 2", zone2.title)
         val stretch = item(
             id = "a",
             status = OccurrenceStatus.PLANNED,
@@ -311,10 +320,11 @@ class WeekBoardTest {
         modality: ScheduleModality = ScheduleModality.STRENGTH,
         routineName: String? = null,
         templateId: String? = null,
+        ruleId: String = "r-$id",
     ) = AgendaItem(
         occurrence = ScheduleOccurrence(
             id = id,
-            ruleId = "r-$id",
+            ruleId = ruleId,
             status = status,
             captured = CapturedCivilTime(1L, "UTC", 0, 20_000L),
             hour = 18,
@@ -323,7 +333,7 @@ class WeekBoardTest {
             updatedAtMs = 1L,
         ),
         rule = ScheduleRule(
-            id = "r-$id",
+            id = ruleId,
             weekday = Weekday.MONDAY,
             hour = 18,
             minute = 0,

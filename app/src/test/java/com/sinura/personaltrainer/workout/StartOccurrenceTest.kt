@@ -5,6 +5,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.sinura.personaltrainer.FakeAppDependencies
 import com.sinura.personaltrainer.domain.CardioType
 import com.sinura.personaltrainer.domain.CivilDate
+import com.sinura.personaltrainer.domain.GymDisplay
 import com.sinura.personaltrainer.domain.ReminderDelivery
 import com.sinura.personaltrainer.domain.ReminderScheduler
 import com.sinura.personaltrainer.domain.ScheduleOccurrence
@@ -87,6 +88,26 @@ class StartOccurrenceTest {
         assertEquals(CardioType.RIDE, session.cardioBlocks.single().type)
         assertEquals("Ride", session.title)
         assertEquals(open.sessionId, deps.cardioTimerPersistence.load()?.sessionId)
+    }
+
+    @Test
+    fun plannedZone2StartsWithThePlanName() = runBlocking {
+        deps.dbMaintenance.seedCatalog()
+        val today = todayEpochDay()
+        val proposed = deps.programRepository.proposeKinobody(
+            startEpochDay = today,
+            gymId = GymDisplay.COTRELLE_ID,
+        )
+        deps.programRepository.accept(proposed.id, sessionLive = false)
+        val saturday = CivilDate.fromEpochDay(today)
+            .previousOrSame(Weekday.MONDAY).epochDay + 5
+        val occurrence = deps.plannerRepository.occurrencesBetween(saturday, saturday)
+            .first { it.ruleId.endsWith(":zone2") }
+
+        val open = deps.startOccurrence(occurrence.id) as StartOccurrenceOutcome.OpenCardio
+        val session = checkNotNull(deps.activityRepository.get(open.sessionId))
+        assertEquals(CardioType.WALK, session.cardioBlocks.single().type)
+        assertEquals("Zone 2", session.title)
     }
 
     /**

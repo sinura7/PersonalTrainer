@@ -37,6 +37,22 @@ class DailyAgendaTest {
             ),
         )
         assertEquals("Walk", items.single().title)
+        assertEquals("Walk", items.single().kindCaption)
+    }
+
+    @Test
+    fun kinobodyZone2UsesThePlanNameNotWalk() {
+        val day = 20_000L
+        val items = DailyAgenda.forDay(
+            day,
+            listOf(occ("c", "program-cycle:$day:zone2", day, 7)),
+            listOf(
+                rule("program-cycle:$day:zone2", ScheduleModality.CARDIO)
+                    .copy(templateId = ScheduleKind.cardio(CardioType.WALK)),
+            ),
+        )
+        assertEquals("Zone 2", items.single().title)
+        assertEquals("Zone 2", items.single().kindCaption)
     }
 
     @Test

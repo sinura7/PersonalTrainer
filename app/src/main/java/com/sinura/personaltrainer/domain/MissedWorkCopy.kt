@@ -10,6 +10,7 @@ object MissedWorkCopy {
     const val ADAPT = "Rebuild the rest of the week"
     const val SKIP = "Skip them"
     const val OTHER = "Other choices"
+    const val BANNER = "Missed this week"
     const val CAPTION = "Choose once. This week will not ask again."
 
     fun body(overdueCount: Int): String =
