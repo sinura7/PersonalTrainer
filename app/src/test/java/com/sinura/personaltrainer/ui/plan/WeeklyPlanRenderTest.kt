@@ -159,9 +159,10 @@ class WeeklyPlanRenderTest {
             compose.onAllNodesWithText("Couch Stretch with pelvic tuck").fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithText("7 min · 0 of 7 done").assertIsDisplayed()
-        compose.onNodeWithTag(MicroRoutineTags.STRIP)
-            .performScrollToNode(hasTestTag(MicroRoutineTags.chipTag(MicroRoutineSlot.EVENING, "ex-side-plank")))
-        compose.onNodeWithTag(MicroRoutineTags.chipTag(MicroRoutineSlot.EVENING, "ex-side-plank")).assertIsDisplayed()
+        compose.onNodeWithText("Step 1 of 7").assertIsDisplayed()
+        compose.onNodeWithTag(MicroRoutineTags.chipTag(MicroRoutineSlot.EVENING, "ex-couch-stretch"))
+            .assertIsDisplayed()
+        compose.onNodeWithTag(MicroRoutineTags.FOCUSED).assertIsDisplayed()
         capture("evening-sheet")
     }
 

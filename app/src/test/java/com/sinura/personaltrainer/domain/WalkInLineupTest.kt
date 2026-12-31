@@ -25,7 +25,7 @@ class WalkInLineupTest {
     fun microRoutineShortNamesDoNotBreakMidWord() {
         assertEquals("Hamstring", WalkInLineup.shortName("Hamstring stretch"))
         assertEquals("Tibialis", WalkInLineup.shortName("Slant-board tibialis raise"))
-        assertEquals("Copenh", WalkInLineup.shortName("Copenhagen plank short-lever"))
+        assertEquals("Copenhagen", WalkInLineup.shortName("Copenhagen plank short-lever"))
         assertEquals("Calf", WalkInLineup.shortName("Calf stretch"))
         assertEquals("Dead hang", WalkInLineup.shortName("Dead hang"))
         assertEquals("Joint circles", WalkInLineup.shortName("Joint circles"))

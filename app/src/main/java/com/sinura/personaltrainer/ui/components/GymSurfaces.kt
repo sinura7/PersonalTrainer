@@ -218,6 +218,7 @@ fun GymCard(
     onClick: (() -> Unit)? = null,
     colors: CardColors = CardDefaults.cardColors(containerColor = Surface2),
     enabled: Boolean = true,
+    contentPadding: Dp = Metrics.cardPadding,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     WarnBorderedSurfaceNesting("GymCard")
@@ -234,7 +235,7 @@ fun GymCard(
                 border = border,
             ) {
                 Column(
-                    modifier = Modifier.padding(Metrics.cardPadding),
+                    modifier = Modifier.padding(contentPadding),
                     verticalArrangement = Arrangement.spacedBy(Metrics.space2),
                     content = content,
                 )
@@ -247,7 +248,7 @@ fun GymCard(
                 border = border,
             ) {
                 Column(
-                    modifier = Modifier.padding(Metrics.cardPadding),
+                    modifier = Modifier.padding(contentPadding),
                     verticalArrangement = Arrangement.spacedBy(Metrics.space2),
                     content = content,
                 )

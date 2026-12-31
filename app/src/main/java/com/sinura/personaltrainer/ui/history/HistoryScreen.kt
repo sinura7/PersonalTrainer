@@ -34,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.layout as expandInPlace
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.testTag
@@ -254,6 +255,7 @@ fun HistoryScreen(
                                     onSelectDay = viewModel::selectDay, unit = unit,
                                     stripState = calendarState,
                                     completedEpochDays = state.completedEpochDays,
+                                    modifier = Modifier.drawIntoHistoryGutter(),
                                 )
                             }
                         AnalyticsHorizon.YEAR -> item(key = "year-months") {
@@ -515,6 +517,27 @@ internal fun HorizonPicker(
         }
     }
 }
+
+/** Lets the month calendar use 8 dp of each 16 dp History gutter so seven 48 dp days fit. */
+private fun Modifier.drawIntoHistoryGutter(): Modifier =
+    expandInPlace { measurable, constraints ->
+        val extra = Metrics.space2.roundToPx()
+        val expandedMax = if (constraints.hasBoundedWidth) {
+            constraints.maxWidth + extra * 2
+        } else {
+            constraints.maxWidth
+        }
+        val placeable = measurable.measure(
+            constraints.copy(
+                minWidth = (constraints.minWidth + extra * 2).coerceAtMost(expandedMax),
+                maxWidth = expandedMax,
+            ),
+        )
+        val width = if (constraints.hasBoundedWidth) constraints.maxWidth else placeable.width
+        layout(width, placeable.height) {
+            placeable.placeRelative(if (constraints.hasBoundedWidth) -extra else 0, 0)
+        }
+    }
 
 @Composable
 private fun HistoryPeriodChoice(entry: AnalyticsHorizon, selected: Boolean, onSelect: () -> Unit) {

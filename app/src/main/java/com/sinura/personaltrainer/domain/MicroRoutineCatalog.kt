@@ -121,7 +121,7 @@ object MicroRoutineCatalog {
         item(
             "ex-copenhagen-plank-short-lever",
             "Copenhagen Plank Short-Lever",
-            "Copenh",
+            "Copenhagen",
             MicroRoutineItemKind.HOLD,
             20,
             perSide = true,

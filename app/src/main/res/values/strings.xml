@@ -167,7 +167,7 @@
     <!-- R5 plan day (blueprint 4.3) -->
     <string name="routine_add_exercise">Add exercise</string>
     <string name="routine_add_first">Add your first lift</string>
-    <string name="routine_save">Save day</string>
+    <string name="routine_save">Save routine</string>
     <string name="routine_resumed">Resumed unfinished edits</string>
     <string name="routine_unsaved_title">Unfinished edits</string>
     <string name="routine_unsaved_keep">Keep editing</string>

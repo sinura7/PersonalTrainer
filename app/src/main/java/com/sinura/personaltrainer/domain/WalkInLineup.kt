@@ -150,8 +150,8 @@ data class WalkInLineup(
             "Hamstring Stretch" to "Hamstring",
             "Slant-board tibialis raise" to "Tibialis",
             "Slant-Board Tibialis Raise" to "Tibialis",
-            "Copenhagen plank short-lever" to "Copenh",
-            "Copenhagen Plank Short-Lever" to "Copenh",
+            "Copenhagen plank short-lever" to "Copenhagen",
+            "Copenhagen Plank Short-Lever" to "Copenhagen",
             "Side Plank" to "Side plank",
             "Banded Standing Hip Flexion" to "Hip flexion",
         )

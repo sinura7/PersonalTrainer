@@ -574,8 +574,7 @@ internal fun libraryResultKeys(state: ExerciseLibraryUiState): List<String> = bu
 @Composable
 @OptIn(ExperimentalLayoutApi::class)
 private fun LibraryBrowseNotice(state: ExerciseLibraryUiState, onRetry: () -> Unit, onReset: () -> Unit) {
-    val text = state.browseError ?: if (state.browseKeeping) "Keeping search…"
-        else if (state.browseResumed) "Last search resumed" else return
+    val text = state.browseError ?: if (state.browseKeeping) "Keeping search…" else return
     Column(Modifier.fillMaxWidth().padding(horizontal = Metrics.gutter, vertical = Metrics.space2)) {
         Text(text, style = InstrumentType.caption, color = TextSecondary,
             modifier = Modifier.testTag(LibraryTags.BROWSE_STATUS))

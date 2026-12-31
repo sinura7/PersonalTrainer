@@ -12,13 +12,13 @@ object ProgramCopy {
     const val ACTIVE_STAYS =
         "The current program stays until you accept the new one."
     const val DELOAD_WEEK = "Deload week"
-    const val LOADING_WEEK = "Loading week"
+    const val HARD_WEEK = "Hard week"
     const val SLIDE = "Slide remaining sessions"
     const val SWAP = "Swap with another day"
     const val SKIP = "Skip the missed day"
     const val CONFIRM = "Confirm"
     const val DELOAD_SLIDE_WARNING =
-        "This slide would push a loading session into a deload week."
+        "This slide would push a hard session into a deload week."
     const val MICRO_NOT_MISSED =
         "A missed stretch check-in is not a missed workout."
     const val SUBSTITUTE = "Swap for this gym"
@@ -35,7 +35,7 @@ object ProgramCopy {
     const val RUN = "Run"
 
     fun weekLine(week: Int, deload: Boolean): String {
-        val kind = if (deload) DELOAD_WEEK else LOADING_WEEK
+        val kind = if (deload) DELOAD_WEEK else HARD_WEEK
         return "Week $week of 12. $kind."
     }
 

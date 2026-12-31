@@ -7,8 +7,10 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -53,7 +55,12 @@ class MicroRoutineCardsRenderTest {
             }
         }
         compose.onNodeWithTag(MicroRoutineTags.EVENING).assertIsDisplayed()
-        compose.onNodeWithText("Copenh").assertIsDisplayed()
+        val copenhagen = compose.onNodeWithText("Copenhagen")
+        copenhagen.assertIsDisplayed()
+        val layouts = mutableListOf<TextLayoutResult>()
+        copenhagen.fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
+        assertTrue("Copenhagen stays one whole word, not a mid-word wrap", layouts.single().lineCount == 1)
+        assertTrue("Copenhagen is fully laid out", !layouts.single().hasVisualOverflow)
         compose.onNodeWithText("Hamstring").assertIsDisplayed()
         compose.onNodeWithText("Tibialis").assertIsDisplayed()
         compose.onNodeWithText("Calf").assertIsDisplayed()

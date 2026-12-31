@@ -100,11 +100,11 @@ class RoutineEditorStatesRenderTest {
     }
 
     @Test
-    fun cleanDockSaysSaveDay() {
+    fun cleanDockSaysSaveRoutine() {
         compose.setContent {
             PersonalTrainerTheme { RoutineSaveDock(enabled = true, saving = false, error = null, onSave = {}) }
         }
-        compose.onNodeWithText("Save day").assertIsDisplayed()
+        compose.onNodeWithText("Save routine").assertIsDisplayed()
     }
 
     @Test

@@ -139,7 +139,7 @@ class LibraryBrowseRenderTest {
             vm.uiState.value.browseResumed && !vm.uiState.value.isLoading &&
                 vm.uiState.value.visibleExercises.map { it.id } == listOf(lift.id)
         }
-        words("Last search resumed")
+        compose.onNodeWithText("Last search resumed").assertDoesNotExist()
         compose.onNodeWithTag(LibraryTags.SEARCH).assertIsDisplayed()
         button(LibraryTags.BACK)
         capture("resumed")

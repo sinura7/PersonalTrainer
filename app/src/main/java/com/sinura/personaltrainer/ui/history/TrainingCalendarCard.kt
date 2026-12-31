@@ -107,8 +107,12 @@ fun TrainingCalendarCard(
             maxOf(dateWidth, weekdayWidth) + with(density) { (Metrics.space2 * 2).roundToPx() },
         )
     }
-    val gapPx = with(density) { Metrics.space1.roundToPx() }
-    GymCard(modifier = modifier.fillMaxWidth().testTag(HistoryTags.CALENDAR)) {
+    val preferredGapPx = with(density) { Metrics.space1.roundToPx() }
+    val minTouchPx = with(density) { Metrics.touchMin.roundToPx() }
+    GymCard(
+        modifier = modifier.fillMaxWidth().testTag(HistoryTags.CALENDAR),
+        contentPadding = Metrics.space1,
+    ) {
         BoxWithConstraints(Modifier.fillMaxWidth().clipToBounds()) {
             val viewportPx = constraints.maxWidth
             val geometry = WeekStripGeometry(
@@ -116,9 +120,22 @@ fun TrainingCalendarCard(
                 direction == LayoutDirection.Rtl,
                 weeks.firstOrNull()?.firstOrNull()?.date?.epochDay ?: selectedEpochDay,
             )
-            val cellWidthPx = maxOf(baseWidthPx,
-                (viewportPx - gapPx * (Weekday.DAYS_IN_WEEK - 1)) / Weekday.DAYS_IN_WEEK)
-            val canvasWidth = cellWidthPx * Weekday.DAYS_IN_WEEK + gapPx * (Weekday.DAYS_IN_WEEK - 1)
+            val dayCount = Weekday.DAYS_IN_WEEK
+            val minRowPx = minTouchPx * dayCount
+            // Keep 48 dp day targets. If seven of those fit, shrink the gaps first so
+            // Sunday stays on screen. Narrower viewports keep 48 dp and may scroll.
+            val gapPx = if (viewportPx >= minRowPx) {
+                minOf(preferredGapPx, ((viewportPx - minRowPx) / (dayCount - 1)).coerceAtLeast(0))
+            } else {
+                preferredGapPx
+            }
+            val fittedWidthPx = ((viewportPx - gapPx * (dayCount - 1)) / dayCount).coerceAtLeast(1)
+            val cellWidthPx = if (viewportPx >= minRowPx) {
+                maxOf(minTouchPx, fittedWidthPx)
+            } else {
+                maxOf(baseWidthPx, fittedWidthPx)
+            }
+            val canvasWidth = cellWidthPx * dayCount + gapPx * (dayCount - 1)
             val positions = remember(geometry) { mutableStateMapOf<Long, CalendarPlacementRect>() }
             var contentWidthPx by remember(geometry) { mutableIntStateOf(0) }
 
@@ -152,7 +169,10 @@ fun TrainingCalendarCard(
                     .onSizeChanged { contentWidthPx = it.width },
                 verticalArrangement = Arrangement.spacedBy(Metrics.space1),
             ) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Metrics.space1)) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(with(density) { gapPx.toDp() }),
+                ) {
                     TrainingCalendarBuilder.weekdayOrder(weekStart).forEachIndexed { index, weekday ->
                         Box(Modifier.width(with(density) { cellWidthPx.toDp() }),
                             contentAlignment = Alignment.Center) {
@@ -166,8 +186,10 @@ fun TrainingCalendarCard(
                     }
                 }
                 weeks.forEach { week ->
-                    Row(Modifier.fillMaxWidth().selectableGroup(),
-                        horizontalArrangement = Arrangement.spacedBy(Metrics.space1)) {
+                    Row(
+                        Modifier.fillMaxWidth().selectableGroup(),
+                        horizontalArrangement = Arrangement.spacedBy(with(density) { gapPx.toDp() }),
+                    ) {
                         week.forEach { day ->
                             DayCell(
                                 day, day.date == today.toCivilDate(), day.date.epochDay == selectedEpochDay,
@@ -219,7 +241,7 @@ private fun DayCell(
             .background(if (selected) SurfacePressed else if (day.trained) Surface2 else Color.Transparent)
             .then(if (selected) Modifier.border(Metrics.emphasisBorder, HairlineStrong, shape) else Modifier)
             .selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick)
-            .padding(horizontal = Metrics.space2, vertical = Metrics.space1)
+            .padding(horizontal = Metrics.space1, vertical = Metrics.space1)
             .testTag(HistoryTags.day(day.date.epochDay))
             .semantics { contentDescription = label },
         horizontalAlignment = Alignment.CenterHorizontally,

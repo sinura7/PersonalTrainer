@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.CompositionLocalProvider
@@ -24,10 +25,14 @@ import androidx.compose.ui.unit.dp
 import com.sinura.personaltrainer.domain.BodyHeatCopy
 import com.sinura.personaltrainer.domain.BodyHeatSnapshot
 import com.sinura.personaltrainer.domain.CanonicalMuscle
+import com.sinura.personaltrainer.domain.Gym
+import com.sinura.personaltrainer.domain.GymFilter
 import com.sinura.personaltrainer.domain.HeatWindow
 import com.sinura.personaltrainer.domain.MuscleLoadSummary
 import com.sinura.personaltrainer.ui.components.BodyView
+import com.sinura.personaltrainer.ui.components.GymFilterRow
 import com.sinura.personaltrainer.ui.components.GymSectionHeader
+import com.sinura.personaltrainer.ui.components.GymTags
 import com.sinura.personaltrainer.ui.theme.Metrics
 import com.sinura.personaltrainer.ui.theme.PersonalTrainerTheme
 import com.sinura.personaltrainer.ui.theme.Pit
@@ -59,6 +64,46 @@ class BodyGeometryRenderTest {
             compose.onNodeWithTag(BodyTags.VIEW_FRONT).assertIsDisplayed()
             compose.onNodeWithTag(BodyTags.muscle(CanonicalMuscle.CHEST)).assertIsDisplayed()
         }
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-xhdpi")
+    fun gymChipsShowWholeWestonAtPhoneWidth() {
+        compose.activity.setContent {
+            PersonalTrainerTheme {
+                Column(
+                    Modifier.width(360.dp).background(Pit).padding(horizontal = Metrics.gutter),
+                ) {
+                    GymFilterRow(
+                        gyms = OWNER_GYMS,
+                        selected = GymFilter.All,
+                        onSelect = {},
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithText("Weston").assertIsDisplayed()
+        compose.onNodeWithTag(GymTags.filter("gym-af-weston")).assertIsDisplayed()
+        val weston = compose.onNodeWithText("Weston").fetchSemanticsNode()
+        val density = weston.layoutInfo.density.density
+        assertTrue("Weston stays a whole word", weston.size.width / density >= 40f)
+        val bitmap = compose.runOnIdle {
+            val decor = compose.activity.window.decorView
+            val full = Bitmap.createBitmap(
+                decor.width.coerceAtLeast(1),
+                decor.height.coerceAtLeast(1),
+                Bitmap.Config.ARGB_8888,
+            )
+            decor.draw(Canvas(full))
+            full
+        }
+        val out = File("build/screen-renders/p11").apply { mkdirs() }
+        FileOutputStream(File(out, "body-gym-chips.png")).use {
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
+        }
+        assertTrue(bitmap.width > 0)
     }
 
     @Test
@@ -185,6 +230,13 @@ class BodyGeometryRenderTest {
             weeklySets = 4.0,
             heat = 0.4,
             exercises = emptyList(),
+        )
+        val OWNER_GYMS = listOf(
+            Gym("gym-home", "Home workout", "Home", "HM", 0, false),
+            Gym("gym-af-contrelle", "Anytime Fitness Cotrelle", "Cotrelle", "CT", 1, false),
+            Gym("gym-af-major-mackenzie", "Anytime Fitness Major Mackenzie", "Major Mac", "MM", 2, false),
+            Gym("gym-af-weston", "Anytime Fitness Weston", "Weston", "WS", 3, false),
+            Gym("gym-work", "Work gym", "Work", "WK", 4, false),
         )
         val SNAPSHOT = BodyHeatSnapshot(
             window = HeatWindow.CURRENT_WEEK,
