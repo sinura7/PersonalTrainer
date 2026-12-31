@@ -1,6 +1,5 @@
 package com.sinura.personaltrainer.ui.workout
 
-import com.sinura.personaltrainer.ui.start.StartSheetOpener
 import android.app.Application
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -83,7 +82,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Shared StartSheetOpener dependency evidence on actual Body and History screens,
+ * Body and History chrome evidence on the actual screens,
  * with their real ViewModels over isolated synthetic Room/preferences. Neither main
  * screen uses ScreenHeader Back. Body's Front/Back controls rotate its illustration.
  * No navigation, selection, logging or stored preference change is induced by reach.
@@ -171,14 +170,9 @@ class EntryChromeRenderTest {
             }
             checkStage("opener", failures) {
                 val tag = if (target == Screen.BODY) BodyTags.START_SHEET else HistoryTags.START_SHEET
-                val opener = reachTag(tag).assertIsEnabled()
-                assertTarget(opener, Role.Button)
-                assertEquals(StartOptionsCopy.OPEN_SPOKEN,
-                    opener.fetchSemanticsNode().config[SemanticsProperties.ContentDescription].single())
-                assertWords(wordsInside(tag, StartOptionsCopy.OPEN), StartOptionsCopy.OPEN)
-                val heading = fullBounds(compose.onNodeWithText(target.title, useUnmergedTree = true).fetchSemanticsNode())
-                assertFalse("main title and real opener do not overlap", heading.overlaps(fullBounds(opener.fetchSemanticsNode())))
-                capture("full-opener")
+                compose.onNodeWithTag(tag).assertDoesNotExist()
+                compose.onNodeWithText(StartOptionsCopy.OPEN).assertDoesNotExist()
+                capture("no-start-opener")
             }
             checkStage("window-controls", failures) {
                 if (target == Screen.BODY) assertBodyWindow() else assertHistoryHorizon()
@@ -241,7 +235,7 @@ class EntryChromeRenderTest {
                             Screen.HISTORY -> HistoryScreen(
                                 onOpenSession = { navigation++ }, 
                                 onOpenActiveSession = { navigation++ }, onOpenActivity = { navigation++ },
-                                onOpenStartSheet = { navigation++ }, viewModel = history,
+                                viewModel = history,
                             )
                         }
                     }

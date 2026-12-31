@@ -15,6 +15,11 @@
 > Executors verify current decisions in `docs/architecture/`, not by grepping
 > `Signed:` in this file.
 >
+> 31 Dec 2026 — One Start on Today: planned rows keep Start, Start a workout
+> is quiet when a planned row can start, Body and History lose Log or start
+> cardio. Saturday Zone 2 is the next action. Room stays v9. `debugLiveCode`
+> stays 142. This packet does not publish a phone build.
+>
 > 31 Dec 2026 — Copy and clip pass: Plan hard-week label, Save routine,
 > whole-word Copenhagen, Body gym chips wrap, History month shows Sunday.
 > Room stays v9. `debugLiveCode` stays 142. This packet does not publish a phone build.

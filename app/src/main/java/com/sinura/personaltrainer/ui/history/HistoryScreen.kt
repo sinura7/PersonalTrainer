@@ -90,7 +90,6 @@ import com.sinura.personaltrainer.ui.theme.Volt
 import com.sinura.personaltrainer.ui.theme.instrumentAnimateItem
 import com.sinura.personaltrainer.ui.units.DateCopy
 import com.sinura.personaltrainer.ui.units.LocalTodayEpochDay
-import com.sinura.personaltrainer.ui.start.StartSheetOpener
 import com.sinura.personaltrainer.util.toYearMonth
 import java.time.LocalDate
 
@@ -100,7 +99,6 @@ fun HistoryScreen(
     onOpenSession: (String) -> Unit,
     onOpenActiveSession: (String) -> Unit,
     onOpenActivity: (String) -> Unit = {},
-    onOpenStartSheet: () -> Unit = {},
     /** D10: records live on Body; History only counts them and links there. */
     onOpenBodyRecords: () -> Unit = {},
     viewModel: HistoryViewModel = viewModel(),
@@ -161,8 +159,6 @@ fun HistoryScreen(
                 ) {
                     Text("History", style = InstrumentType.display, color = TextPrimary,
                         modifier = Modifier.semantics { heading() })
-                    StartSheetOpener(onOpen = onOpenStartSheet,
-                        modifier = Modifier.testTag(HistoryTags.START_SHEET))
                 }
             }
             if (memory.saving || memory.error != null || resumedPeriod == state.selection) {

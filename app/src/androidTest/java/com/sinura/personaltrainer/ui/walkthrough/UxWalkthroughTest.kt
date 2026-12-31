@@ -757,11 +757,11 @@ class UxWalkthroughTest {
 
     private fun flowPastMixedSave() {
         preparePopulatedApp()
-        goToTab("history")
+        goToTab("home")
         harnessWaitUntil(30_000) {
-            compose.onAllNodesWithTag(HistoryTags.LIST).fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithTag(HomeTags.START).fetchSemanticsNodes().isNotEmpty()
         }
-        compose.onNodeWithTag(HistoryTags.START_SHEET).performScrollTo().performClick()
+        compose.onNodeWithTag(HomeTags.START).performClick()
         compose.onNodeWithTag(StartTags.START_TITLE).assertIsDisplayed()
         compose.onNodeWithTag(com.sinura.personaltrainer.ui.components.GymTags.row("gym-af-weston"))
             .performScrollTo().performClick()

@@ -680,7 +680,6 @@ open class HistoryPeriodTestHost {
                         onOpenSession = { routes += HistoryKind.WORKOUT to it },
                         onOpenActivity = { routes += HistoryKind.ACTIVITY to it },
                         onOpenActiveSession = { throw AssertionError("read-only History must not start/resume") },
-                        onOpenStartSheet = { throw AssertionError("read-only History must not start") },
                         viewModel = history,
                     )
                 }

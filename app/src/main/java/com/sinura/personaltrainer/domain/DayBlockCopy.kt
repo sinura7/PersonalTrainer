@@ -70,6 +70,7 @@ object DayBlockCopy {
         }
         val empty = when {
             status != OccurrenceStatus.PLANNED -> null
+            !caption.isNullOrBlank() -> caption
             modality == ScheduleModality.STRENGTH -> SessionOrderCopy.EMPTY_PREVIEW
             else -> SessionOrderCopy.READY
         }

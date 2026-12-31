@@ -29,6 +29,7 @@ import com.sinura.personaltrainer.domain.HomeStartCopy
 import com.sinura.personaltrainer.domain.HomeToday
 import com.sinura.personaltrainer.domain.MoveToToday
 import com.sinura.personaltrainer.domain.PlanDayCopy
+import com.sinura.personaltrainer.domain.ProgramPlanLabels
 import com.sinura.personaltrainer.domain.Routine
 import com.sinura.personaltrainer.domain.ScheduleKind
 import com.sinura.personaltrainer.domain.ScheduleModality
@@ -36,6 +37,7 @@ import com.sinura.personaltrainer.domain.SessionOrderCopy
 import com.sinura.personaltrainer.domain.Weekday
 import com.sinura.personaltrainer.domain.DayBlockCopy
 import com.sinura.personaltrainer.domain.HomeLogged
+import com.sinura.personaltrainer.domain.KinobodyProgram
 import com.sinura.personaltrainer.domain.OccurrenceStatus
 import com.sinura.personaltrainer.domain.SessionSummary
 import com.sinura.personaltrainer.domain.sessionLifts
@@ -276,7 +278,9 @@ private fun AgendaRow(
         status = item.occurrence.status,
         modality = item.rule?.modality ?: ScheduleModality.STRENGTH,
         minutes = sessionMinutes(routineId, routines),
-        caption = pack?.caption,
+        caption = pack?.caption ?: item.rule?.takeIf { KinobodyProgram.isProgramRule(it.id) }?.let {
+            ProgramPlanLabels.rowCopy(item, deload = false).caption
+        },
         startable = openable,
     )
     val canStart = openable && !sessionLive

@@ -779,6 +779,7 @@ fun HomeScreen(
             quietStart = state.missedWorkPrompt, trainingToday = trainingToday,
             hasPlan = trainingToday || nextDay != null, loggedToday = loggedSelected,
             setupComplete = state.setupComplete,
+            hasPlannedStart = (selectedAgenda + stillOpen).any { DailyAgenda.canOpenStart(it, selectedEpochDay) },
         ),
         onStartFree = openStartSheet,
         walkInHeroVisible = walkInHeroVisible,
