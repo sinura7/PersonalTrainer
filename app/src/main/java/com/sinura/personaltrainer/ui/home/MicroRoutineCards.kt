@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -54,9 +53,6 @@ import com.sinura.personaltrainer.domain.MicroRoutineSlot
 import com.sinura.personaltrainer.domain.Phase1Copy
 import com.sinura.personaltrainer.domain.WorkoutGuideCatalog
 import com.sinura.personaltrainer.ui.components.CatalogStillThumb
-import com.sinura.personaltrainer.ui.components.GhostButton
-import com.sinura.personaltrainer.ui.components.PrimaryButton
-import com.sinura.personaltrainer.ui.components.SecondaryButton
 import com.sinura.personaltrainer.ui.components.ThumbSize
 import com.sinura.personaltrainer.ui.theme.Hairline
 import com.sinura.personaltrainer.ui.theme.InstrumentType
@@ -397,7 +393,7 @@ private fun StepChip(
     val border = if (selected) Volt else Hairline
     Column(
         modifier = Modifier
-            .width(Metrics.space9 + Metrics.space9)
+            .width(Metrics.space9 + Metrics.space9 + Metrics.space4)
             .clip(shape)
             .background(Surface2)
             .border(if (selected) Metrics.emphasisBorder else Metrics.hairline, border, shape)
@@ -407,11 +403,20 @@ private fun StepChip(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Metrics.space1),
     ) {
-        Box {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(Metrics.space9)
+                .clip(RoundedCornerShape(Radius.xs))
+                .background(Pit),
+        ) {
             CatalogStillThumb(
                 imageKey = item.imageKey,
-                size = ThumbSize.header,
+                modifier = Modifier.fillMaxSize(),
                 exerciseId = item.id,
+                framed = false,
+                fill = true,
+                contentScale = ContentScale.Crop,
             )
             Text(
                 text = "${index + 1}",
@@ -437,7 +442,7 @@ private fun StepChip(
             }
         }
         Text(
-            item.shortName,
+            chipLabel(item),
             style = InstrumentType.caption,
             color = if (selected) TextPrimary else TextSecondary,
             maxLines = 2,
@@ -570,46 +575,46 @@ private fun SheetActions(
         horizontalArrangement = Arrangement.spacedBy(Metrics.space2),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        GhostButton(
+        SheetBarButton(
             label = Phase1Copy.CLOSE,
             onClick = onClose,
-            modifier = Modifier
-                .weight(0.9f)
-                .testTag(MicroRoutineTags.CLOSE),
+            filled = false,
+            modifier = Modifier.testTag(MicroRoutineTags.CLOSE),
         )
         when {
             done -> {
-                SecondaryButton(
+                SheetBarButton(
                     label = Phase1Copy.UNDO,
                     onClick = onUndo,
+                    filled = false,
                     modifier = Modifier
-                        .weight(2f)
+                        .weight(1f)
                         .testTag(MicroRoutineTags.MARK_DONE),
                 )
             }
             item.isReps -> {
-                PrimaryButton(
+                SheetBarButton(
                     label = Phase1Copy.MARK_DONE,
                     onClick = onMarkDone,
+                    filled = true,
                     modifier = Modifier
-                        .weight(2f)
+                        .weight(1f)
                         .testTag(MicroRoutineTags.MARK_DONE),
                 )
             }
             else -> {
-                SecondaryButton(
+                SheetBarButton(
                     label = Phase1Copy.MARK_DONE,
                     onClick = onMarkDone,
-                    modifier = Modifier
-                        .weight(1.2f)
-                        .testTag(MicroRoutineTags.MARK_DONE),
+                    filled = false,
+                    modifier = Modifier.testTag(MicroRoutineTags.MARK_DONE),
                 )
                 val primaryLabel = when {
                     awaitingSwitch -> Phase1Copy.START_OTHER_SIDE
                     timerRunning -> Phase1Copy.HOLD_SKIP
                     else -> Phase1Copy.START_TIMER
                 }
-                PrimaryButton(
+                SheetBarButton(
                     label = primaryLabel,
                     onClick = {
                         when {
@@ -618,12 +623,42 @@ private fun SheetActions(
                             else -> onStartTimer()
                         }
                     },
+                    filled = true,
                     modifier = Modifier
-                        .weight(1.8f)
+                        .weight(1f)
                         .testTag(MicroRoutineTags.START_TIMER),
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun SheetBarButton(
+    label: String,
+    onClick: () -> Unit,
+    filled: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val shape = RoundedCornerShape(Radius.md)
+    Box(
+        modifier = modifier
+            .height(Metrics.rowMin)
+            .clip(shape)
+            .background(if (filled) Volt else Surface2)
+            .border(Metrics.hairline, if (filled) Volt else Hairline, shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = Metrics.space3),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            label,
+            style = InstrumentType.bodyStrong,
+            color = if (filled) Pit else TextPrimary,
+            maxLines = 1,
+            softWrap = false,
+            textAlign = TextAlign.Center,
+        )
     }
 }
 
@@ -693,6 +728,9 @@ private fun HoldCheckinClock(
         }
     }
 }
+
+private fun chipLabel(item: MicroRoutineItem): String =
+    if (item.id == "ex-copenhagen-plank-short-lever") "Copenhagen" else item.shortName
 
 private fun nextIncompleteIndex(slot: MicroRoutineSlotUi, completedId: String): Int {
     val next = slot.items.indexOfFirst { it.id != completedId && it.id !in slot.completedIds }

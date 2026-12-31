@@ -67,6 +67,20 @@ class MicroCheckinSheetRenderTest {
         compose.onNodeWithTag(MicroRoutineTags.MARK_DONE).assertIsDisplayed()
         compose.onNodeWithTag(MicroRoutineTags.START_TIMER).assertDoesNotExist()
         capture("morning-step-6")
+    }
+
+    @Test
+    fun eveningStripScrolledToTheLastStep() {
+        showEvening()
+        waitForSheet()
+        compose.onNodeWithTag(MicroRoutineTags.STRIP)
+            .performScrollToNode(hasTestTag(MicroRoutineTags.chipTag(MicroRoutineSlot.EVENING, "ex-hamstring-stretch")))
+        compose.onNodeWithTag(MicroRoutineTags.chipTag(MicroRoutineSlot.EVENING, "ex-hamstring-stretch"))
+            .performClick()
+        compose.waitUntil(10_000) {
+            compose.onAllNodesWithText("Step 7 of 7").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithText("Hamstring Stretch").assertIsDisplayed()
         capture("strip-scrolled")
     }
 
@@ -82,6 +96,7 @@ class MicroCheckinSheetRenderTest {
             compose.onAllNodesWithText("Step 4 of 7").fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithText("Copenhagen Plank Short-Lever").assertIsDisplayed()
+        compose.onNodeWithText("Copenhagen").assertIsDisplayed()
         compose.onNodeWithText(Phase1Copy.START_TIMER).assertIsDisplayed()
         capture("evening-step-4")
     }
