@@ -65,6 +65,8 @@ fun MoveKitPreviewThumb(
     imageKey: String?,
     modifier: Modifier = Modifier,
     size: Dp = ThumbSize.guide,
+    fill: Boolean = false,
+    contentScale: ContentScale = ContentScale.Fit,
 ) {
     val preview = MoveKitPreviewCatalog.previewFor(exerciseId)
     val context = LocalContext.current
@@ -94,12 +96,12 @@ fun MoveKitPreviewThumb(
     } else {
         MoveKitPreviewTags.FALLBACK
     }
+    val sized = if (fill) modifier.fillMaxSize() else modifier.size(size)
     Box(
-        modifier = modifier
-            .size(size)
+        modifier = sized
             .clip(shape)
             .background(Pit)
-            .border(Metrics.hairline, Hairline, shape)
+            .then(if (fill) Modifier else Modifier.border(Metrics.hairline, Hairline, shape))
             .testTag(tag),
         contentAlignment = Alignment.Center,
     ) {
@@ -109,6 +111,8 @@ fun MoveKitPreviewThumb(
             exerciseId = exerciseId,
             forceCatalog = true,
             framed = false,
+            fill = fill,
+            contentScale = contentScale,
         )
         if (showTestFrame) {
             val frame = remember(testFrame) { decodeFrame(testFrame) }
@@ -118,8 +122,8 @@ fun MoveKitPreviewThumb(
                     contentDescription = null,
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(Metrics.space1),
-                    contentScale = ContentScale.Fit,
+                        .then(if (fill) Modifier else Modifier.padding(Metrics.space1)),
+                    contentScale = contentScale,
                 )
             }
         }
@@ -141,9 +145,7 @@ fun MoveKitPreviewThumb(
                         }
                     }
                 },
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(Metrics.space1),
+                modifier = Modifier.fillMaxSize(),
                 update = { view ->
                     if (!view.isPlaying) {
                         view.setVideoPath(path)

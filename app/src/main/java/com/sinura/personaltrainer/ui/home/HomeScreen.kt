@@ -392,9 +392,6 @@ fun HomeScreen(
         onToggle = { itemId ->
             openMicroSlot?.let { viewModel.microRoutines.toggleItem(it, itemId) }
         },
-        onMarkAll = {
-            openMicroSlot?.let { viewModel.microRoutines.markAllDone(it) }
-        },
         onDismiss = { microSlot = null },
     )
 
