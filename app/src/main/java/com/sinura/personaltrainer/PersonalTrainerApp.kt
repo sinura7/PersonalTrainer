@@ -130,6 +130,7 @@ class PersonalTrainerApp : Application() {
                 PendingOccurrence.restore(container)
                 container.plannerRepository.importSlotsIfNeeded()
                 container.programRepository.reconcileActiveStandaloneSchedule()
+                container.programRepository.reconcileActiveKinobodyCardio()
                 ensureCurrentWeekBlocking()
             } catch (error: CancellationException) {
                 throw error

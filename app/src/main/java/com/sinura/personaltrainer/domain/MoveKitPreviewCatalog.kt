@@ -130,5 +130,10 @@ object MoveKitPreviewCatalog {
         "ex-assisted-dip" to MoveKitPreview("ex-assisted-dip", 709, "assisted-dip-machine"),
         "ex-wall-sit" to MoveKitPreview("ex-wall-sit", 206, "wall-sit"),
         "ex-doorway-chest-stretch" to MoveKitPreview("ex-doorway-chest-stretch", 728, "doorway-chest-stretch"),
+        "ex-banded-standing-hip-flexion" to MoveKitPreview(
+            "ex-banded-standing-hip-flexion",
+            752,
+            "mini-band-standing-hip-flexor-march",
+        ),
     )
 }

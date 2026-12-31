@@ -944,11 +944,16 @@ class HomeReadRecoveryRenderTest {
     }
 
     private fun scrollToAny(vararg tags: String): SemanticsNodeInteraction {
-        scrollBoardBy(amount = -100_000f)
+        scrollBoardToTop()
         repeat(40) {
             tags.forEach { tag ->
                 if (compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()) {
-                    return reachable(compose.onNodeWithTag(tag))
+                    val reached = try {
+                        reachable(compose.onNodeWithTag(tag))
+                    } catch (_: AssertionError) {
+                        null
+                    }
+                    if (reached != null) return reached
                 }
             }
             val board = compose.onNodeWithTag(HomeTags.BOARD).fetchSemanticsNode()
@@ -962,10 +967,15 @@ class HomeReadRecoveryRenderTest {
     }
 
     private fun scrollTo(tag: String): SemanticsNodeInteraction {
-        scrollBoardBy(amount = -100_000f)
+        scrollBoardToTop()
         repeat(40) {
             if (compose.onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()) {
-                return reachable(compose.onNodeWithTag(tag))
+                val reached = try {
+                    reachable(compose.onNodeWithTag(tag))
+                } catch (_: AssertionError) {
+                    null
+                }
+                if (reached != null) return reached
             }
             val board = compose.onNodeWithTag(HomeTags.BOARD).fetchSemanticsNode()
             val axis = checkNotNull(board.config.getOrNull(SemanticsProperties.VerticalScrollAxisRange))
@@ -980,6 +990,16 @@ class HomeReadRecoveryRenderTest {
             .config[SemanticsActions.ScrollBy].action!!
         assertTrue("the actual Home board accepts a scroll action", compose.runOnUiThread { scroll(0f, amount) })
         compose.settle()
+    }
+
+    /** One large ScrollBy can stop short of the top once Home is taller. */
+    private fun scrollBoardToTop() {
+        repeat(12) {
+            val board = compose.onNodeWithTag(HomeTags.BOARD).fetchSemanticsNode()
+            val axis = checkNotNull(board.config.getOrNull(SemanticsProperties.VerticalScrollAxisRange))
+            if (axis.value() <= 0f) return
+            scrollBoardBy(amount = -100_000f)
+        }
     }
 
     private fun addVirtualizationBoundary() {

@@ -185,6 +185,7 @@ object CatalogMeta {
         meta("ex-suitcase-carry", 905, setOf("suitcase walk", "single arm carry", "suitcase carry")),
         meta("ex-banded-pallof-press", 910, setOf("band pallof", "pallof")),
         meta("ex-cable-pallof-press", 915, setOf("cable pallof", "pallof press")),
+        meta("ex-banded-standing-hip-flexion", 920, setOf("hip flexion", "hip flexor march", "banded march")),
     )
 
     /** Display order among built-ins; customs sort last. */

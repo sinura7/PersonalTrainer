@@ -35,7 +35,7 @@ internal enum class LiftPose {
 
 internal fun poseFor(movementKey: String?): LiftPose = when (movementKey) {
     "squat" -> LiftPose.SQUAT
-    "lunge", "step-up", "reverse-nordic", "couch-stretch" -> LiftPose.LUNGE
+    "lunge", "step-up", "reverse-nordic", "couch-stretch", "hip-flexion" -> LiftPose.LUNGE
     "leg-press", "leg-extension", "leg-curl", "calf-raise" -> LiftPose.SEATED_MACHINE
     "deadlift", "romanian-deadlift", "good-morning", "kettlebell-swing",
     "pull-through", "back-extension", "nordic-curl",

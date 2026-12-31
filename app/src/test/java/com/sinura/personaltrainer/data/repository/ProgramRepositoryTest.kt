@@ -7,6 +7,7 @@ import com.sinura.personaltrainer.data.local.entity.ScheduleOccurrenceEntity
 import com.sinura.personaltrainer.data.local.entity.ScheduleRuleEntity
 import com.sinura.personaltrainer.data.local.entity.ScheduleSlotEntity
 import com.sinura.personaltrainer.data.local.entity.WorkoutSessionEntity
+import com.sinura.personaltrainer.domain.CardioType
 import com.sinura.personaltrainer.domain.GymDisplay
 import com.sinura.personaltrainer.domain.KinobodyLongTermPlanSeed
 import com.sinura.personaltrainer.domain.KinobodyProgram
@@ -82,13 +83,16 @@ class ProgramRepositoryTest {
         assertTrue(accepted is ProgramRepository.AcceptOutcome.Accepted)
         val outcome = accepted as ProgramRepository.AcceptOutcome.Accepted
         assertEquals(ProgramCycleStatus.ACTIVE.name, outcome.cycle.status)
-        assertEquals(132, outcome.occurrenceCount)
+        assertEquals(48, outcome.occurrenceCount)
         val occ = db.plannerDao().getAllOccurrences()
-        assertEquals(132, occ.size)
+        assertEquals(48, occ.size)
         assertTrue(occ.all { it.status == OccurrenceStatus.PLANNED.name })
         val week1Monday = occ.filter { it.localEpochDay == startMonday }
         assertTrue(week1Monday.any { KinobodyProgram.slotOf(it.ruleId) == "strength" })
-        assertTrue(week1Monday.any { KinobodyProgram.slotOf(it.ruleId) == "zone2" })
+        assertTrue(week1Monday.none { KinobodyProgram.slotOf(it.ruleId) == "zone2" })
+        val week1Saturday = occ.filter { it.localEpochDay == startMonday + 5 }
+        assertTrue(week1Saturday.any { KinobodyProgram.slotOf(it.ruleId) == "zone2" })
+        assertTrue(week1Saturday.none { KinobodyProgram.slotOf(it.ruleId) == "intensive" })
         val rules = db.plannerDao().getRules()
         assertTrue(rules.filter { KinobodyProgram.isProgramRule(it.id) }.all { it.enabled == 0 })
         assertEquals("Kinobody A", db.routineDao().getById(KinobodyProgram.ROUTINE_A_ID)!!.routine.name)
@@ -107,6 +111,34 @@ class ProgramRepositoryTest {
         assertEquals(firstA, routineIds(KinobodyProgram.ROUTINE_A_ID))
         assertEquals(firstB, routineIds(KinobodyProgram.ROUTINE_B_ID))
         assertSeededKinobodyRoutinesMatchPlan()
+    }
+
+    @Test
+    fun reconcileRewritesPlannedCardioAndKeepsCompletedHistory() = runBlocking {
+        val proposed = programs.proposeKinobody(startMonday, gymId = GymDisplay.COTRELLE_ID)
+        programs.accept(proposed.id, sessionLive = false)
+        val cycleId = proposed.id
+        val tuesday = startMonday + 1
+        val saturday = startMonday + 5
+        val weekdayZone2 = KinobodyProgram.ruleId(cycleId, tuesday, "zone2")
+        val intensive = KinobodyProgram.ruleId(cycleId, saturday, "intensive")
+        seedProgramCardio(weekdayZone2, tuesday, OccurrenceStatus.PLANNED.name)
+        seedProgramCardio(
+            KinobodyProgram.ruleId(cycleId, startMonday, "zone2"),
+            startMonday,
+            OccurrenceStatus.DONE.name,
+        )
+        seedProgramCardio(intensive, saturday, OccurrenceStatus.PLANNED.name)
+        assertTrue(programs.reconcileActiveKinobodyCardio())
+        val occ = db.plannerDao().getAllOccurrences()
+        assertTrue(occ.none { it.ruleId == weekdayZone2 })
+        assertTrue(occ.none { it.ruleId == intensive && it.status == OccurrenceStatus.PLANNED.name })
+        assertEquals(
+            OccurrenceStatus.DONE.name,
+            occ.single { it.ruleId == KinobodyProgram.ruleId(cycleId, startMonday, "zone2") }.status,
+        )
+        assertTrue(occ.any { it.ruleId == KinobodyProgram.ruleId(cycleId, saturday, "zone2") })
+        assertEquals(49, occ.size)
     }
 
     @Test
@@ -336,6 +368,43 @@ class ProgramRepositoryTest {
             .items.single { it.item.exerciseId == "ex-copenhagen-plank-short-lever" }
         assertEquals(15, copenhagen.item.targetSeconds)
         assertEquals(30, copenhagen.item.targetSecondsMax)
+    }
+
+    private suspend fun seedProgramCardio(ruleId: String, epochDay: Long, status: String) {
+        db.plannerDao().upsertRule(
+            ScheduleRuleEntity(
+                id = ruleId,
+                weekday = 1,
+                hour = 7,
+                minute = 0,
+                modality = "CARDIO",
+                zonePolicy = "FOLLOW_DEVICE",
+                fixedZoneId = null,
+                routineId = null,
+                templateId = ScheduleKind.cardio(CardioType.WALK),
+                focusKind = null,
+                reminderOffsetMinutes = 0,
+                enabled = 0,
+                createdAtMs = 1_000L,
+                updatedAtMs = 1_000L,
+            ),
+        )
+        db.plannerDao().upsertOccurrence(
+            ScheduleOccurrenceEntity(
+                id = "occ-$ruleId-$epochDay",
+                ruleId = ruleId,
+                status = status,
+                instantMs = 1_000L,
+                zoneId = "UTC",
+                offsetSeconds = 0,
+                localEpochDay = epochDay,
+                hour = 7,
+                minute = 0,
+                completedActivityId = null,
+                createdAtMs = 1_000L,
+                updatedAtMs = 1_000L,
+            ),
+        )
     }
 
     private suspend fun seedStandaloneStrength(

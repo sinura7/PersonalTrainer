@@ -432,5 +432,23 @@ object WorkoutGuideCatalog {
             ),
             tempo = "Lift for one count, lower for two. Breathe out as the legs rise.",
         ),
+        "ex-side-plank" to WorkoutGuide(
+            setup = "Lie on one side with the elbow under the shoulder and the feet stacked.",
+            cues = listOf(
+                "Lift the hips into a straight line.",
+                "Keep the top hip stacked over the bottom hip.",
+                "Do not let the waist drop.",
+            ),
+            tempo = "Hold still. Breathe evenly.",
+        ),
+        "ex-banded-standing-hip-flexion" to WorkoutGuide(
+            setup = "Stand tall with a mini band around the feet and a wall or rack for balance.",
+            cues = listOf(
+                "Drive one knee up toward hip height.",
+                "Keep the standing hip square.",
+                "Lower slowly without leaning back.",
+            ),
+            tempo = "Lift for two counts, lower for two. Breathe out as the knee rises.",
+        ),
     )
 }

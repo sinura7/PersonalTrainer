@@ -54,9 +54,14 @@ class MicroRoutineCardsRenderTest {
         compose.onNodeWithText("Hamstring").assertIsDisplayed()
         compose.onNodeWithText("Tibialis").assertIsDisplayed()
         compose.onNodeWithText("Calf").assertIsDisplayed()
-        compose.onAllNodesWithText("0 of 5").fetchSemanticsNodes().let { nodes ->
+        compose.onAllNodesWithText("0 of 6").fetchSemanticsNodes().let { nodes ->
             assertTrue(nodes.isNotEmpty())
         }
+        compose.onAllNodesWithText("0 of 7").fetchSemanticsNodes().let { nodes ->
+            assertTrue(nodes.isNotEmpty())
+        }
+        compose.onNodeWithText("Side plank").assertIsDisplayed()
+        compose.onNodeWithText("Hip flexion").assertIsDisplayed()
         compose.onNodeWithText(Phase1Copy.EVENING_TITLE).assertIsDisplayed()
         compose.onNodeWithText(Phase1Copy.MORNING_TITLE).assertIsDisplayed()
         capture("today-cards")
@@ -85,9 +90,9 @@ class MicroRoutineCardsRenderTest {
         }
         compose.onNodeWithTag(MicroRoutineTags.SHEET).assertIsDisplayed()
         compose.onAllNodesWithText("Morning").fetchSemanticsNodes().let { assertTrue(it.isNotEmpty()) }
-        compose.onNodeWithText("6 min · 0 of 5 done").assertIsDisplayed()
-        compose.onNodeWithText("Step 1 of 5").assertIsDisplayed()
-        compose.onAllNodesWithText("Joint circles").fetchSemanticsNodes().let { assertTrue(it.isNotEmpty()) }
+        compose.onNodeWithText("8 min · 0 of 6 done").assertIsDisplayed()
+        compose.onNodeWithText("Step 1 of 6").assertIsDisplayed()
+        compose.onAllNodesWithText("Joint Circles").fetchSemanticsNodes().let { assertTrue(it.isNotEmpty()) }
         compose.onNodeWithText(Phase1Copy.HOW_TO).assertIsDisplayed()
         compose.onNodeWithText("Stand tall with space around you.").assertIsDisplayed()
         compose.onNodeWithText("1. Circle the wrists, elbows, shoulders, hips, and ankles in turn.")
@@ -95,10 +100,21 @@ class MicroRoutineCardsRenderTest {
         compose.onNodeWithTag(MicroRoutineTags.START_TIMER).assertIsDisplayed()
         compose.onNodeWithTag(MicroRoutineTags.MARK_DONE).assertIsDisplayed()
         compose.onNodeWithText(Phase1Copy.ALL_STEPS).performScrollTo().assertIsDisplayed()
-        compose.onAllNodesWithText("Ankle rocks").fetchSemanticsNodes().let { assertTrue(it.isNotEmpty()) }
-        compose.onAllNodesWithText("30s per side (60s total)").fetchSemanticsNodes().let {
+        compose.onAllNodesWithText("Ankle Rocks").fetchSemanticsNodes().let { assertTrue(it.isNotEmpty()) }
+        compose.onAllNodesWithText("60s").fetchSemanticsNodes().let {
             assertTrue(it.isNotEmpty())
         }
+        compose.onNodeWithTag(MicroRoutineTags.itemTag(MicroRoutineSlot.MORNING, "ex-banded-standing-hip-flexion"))
+            .performScrollTo()
+            .performClick()
+        compose.waitUntil(10_000) {
+            compose.onAllNodesWithText("Step 6 of 6").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onAllNodesWithText("10 reps per side · Mini band").fetchSemanticsNodes().let {
+            assertTrue(it.isNotEmpty())
+        }
+        compose.onNodeWithText("Do the reps slowly, then mark done.").assertIsDisplayed()
+        compose.onNodeWithTag(MicroRoutineTags.START_TIMER).assertDoesNotExist()
         capture("morning-guide-sheet")
     }
 
@@ -121,9 +137,9 @@ class MicroRoutineCardsRenderTest {
             }
         }
         compose.waitUntil(10_000) {
-            compose.onAllNodesWithText("Dead hang").fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithText("Dead Hang").fetchSemanticsNodes().isNotEmpty()
         }
-        compose.onNodeWithText("6 min · 0 of 5 done").assertIsDisplayed()
+        compose.onNodeWithText("7 min · 0 of 7 done").assertIsDisplayed()
         compose.onAllNodesWithText("30s hold · Pull-up bar").fetchSemanticsNodes().let {
             assertTrue(it.isNotEmpty())
         }
@@ -131,9 +147,9 @@ class MicroRoutineCardsRenderTest {
             .performScrollTo()
             .performClick()
         compose.waitUntil(10_000) {
-            compose.onAllNodesWithText("Step 5 of 5").fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithText("Step 4 of 7").fetchSemanticsNodes().isNotEmpty()
         }
-        compose.onNodeWithText("Step 5 of 5").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Step 4 of 7").performScrollTo().assertIsDisplayed()
         compose.onAllNodesWithText("20s per side (40s total) · Bench").fetchSemanticsNodes().let {
             assertTrue(it.isNotEmpty())
         }

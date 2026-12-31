@@ -92,7 +92,7 @@ class MoveKitPreviewRenderTest {
             .performScrollTo()
             .performClick()
         compose.waitUntil(10_000) {
-            compose.onAllNodesWithText("Dead bug").fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithText("Dead Bug").fetchSemanticsNodes().isNotEmpty()
         }
         compose.waitUntil(10_000) {
             compose.onAllNodesWithTag(MoveKitPreviewTags.PREVIEW, useUnmergedTree = true)
@@ -100,15 +100,15 @@ class MoveKitPreviewRenderTest {
         }
         compose.onNodeWithTag(MicroRoutineTags.FOCUSED).performScrollTo()
         compose.onNodeWithTag(MoveKitPreviewTags.PREVIEW, useUnmergedTree = true).assertIsDisplayed()
-        compose.onAllNodesWithText("Dead bug").fetchSemanticsNodes().let { assertTrue(it.isNotEmpty()) }
+        compose.onAllNodesWithText("Dead Bug").fetchSemanticsNodes().let { assertTrue(it.isNotEmpty()) }
         capture("morning-movekit-preview")
     }
 
     @Test
     fun morningGuideKeepsTemperStillOnJointCircles() {
         showMorningSheet()
-        compose.onNodeWithText("Step 1 of 5").assertIsDisplayed()
-        compose.onAllNodesWithText("Joint circles").fetchSemanticsNodes().let { assertTrue(it.isNotEmpty()) }
+        compose.onNodeWithText("Step 1 of 6").assertIsDisplayed()
+        compose.onAllNodesWithText("Joint Circles").fetchSemanticsNodes().let { assertTrue(it.isNotEmpty()) }
         compose.onNodeWithTag(MoveKitPreviewTags.PREVIEW, useUnmergedTree = true).assertDoesNotExist()
         capture("morning-keep-temper-still")
     }
@@ -121,7 +121,7 @@ class MoveKitPreviewRenderTest {
             .performScrollTo()
             .performClick()
         compose.waitUntil(10_000) {
-            compose.onAllNodesWithText("Dead bug").fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithText("Dead Bug").fetchSemanticsNodes().isNotEmpty()
         }
         compose.waitUntil(10_000) {
             compose.onAllNodesWithTag(MoveKitPreviewTags.FALLBACK, useUnmergedTree = true)

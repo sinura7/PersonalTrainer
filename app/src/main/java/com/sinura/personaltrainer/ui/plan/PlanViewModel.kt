@@ -363,6 +363,7 @@ class PlanViewModel @JvmOverloads constructor(
         viewModelScope.launch {
             runCatchingCancellable {
                 container.programRepository.reconcileActiveStandaloneSchedule()
+                container.programRepository.reconcileActiveKinobodyCardio()
             }
         }
     }

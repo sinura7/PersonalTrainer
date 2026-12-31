@@ -5,7 +5,7 @@ package com.sinura.personaltrainer.domain
  *
  * Week 1 is A-B-A on Monday, Wednesday, Friday. Week 2 is B-A-B.
  * Blocks 1, 2 and 3 each end on a deload week (4, 8, 12). Saturday is
- * intensive cardio. Every day carries Zone 2.
+ * one 40 minute Zone 2 session. Weekday lunch Zone 2 is gone.
  */
 object KinobodyProgram {
     const val NAME = "Kinobody A/B"
@@ -85,8 +85,8 @@ object KinobodyProgram {
                 deload = ProgramCycleWeeks.isDeload(week),
                 blockIndex = ProgramCycleWeeks.blockIndex(week),
                 lift = liftOn(week, date.dayOfWeek),
-                intensiveCardio = date.dayOfWeek == Weekday.SATURDAY,
-                zone2 = true,
+                intensiveCardio = false,
+                zone2 = date.dayOfWeek == Weekday.SATURDAY,
             )
         }
     }

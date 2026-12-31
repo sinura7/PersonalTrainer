@@ -15,6 +15,11 @@
 > Executors verify current decisions in `docs/architecture/`, not by grepping
 > `Signed:` in this file.
 >
+> 31 Dec 2026 — Weekly plan: morning and evening micros every day,
+> Saturday 40 min Zone 2 with the talk test, no weekday lunch cardio.
+> Catalog v13 adds Banded Standing Hip Flexion. Room stays v9.
+> `debugLiveCode` stays 141. This packet does not publish a phone build.
+>
 > 31 Dec 2026 — Approved MoveKit rows keep frozen ids, take the recommended
 > display name, and show the evaluation preview on guide surfaces. Keep
 > Temper rows keep their stills. Room stays v9. `debugLiveCode` stays 141.

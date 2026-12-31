@@ -132,16 +132,28 @@ data class WalkInLineup(
 
         private val MICRO_SHORT_NAMES = mapOf(
             "Joint circles" to "Joint circles",
+            "Joint Circles" to "Joint circles",
             "Ankle rocks" to "Ankle rocks",
+            "Ankle Rocks" to "Ankle rocks",
             "90/90 hip switches" to "90/90",
+            "90/90 Hip Switches" to "90/90",
             "90/90 hips" to "90/90 hips",
             "Couch stretch" to "Couch stretch",
+            "Couch Stretch with pelvic tuck" to "Couch stretch",
             "Dead bug" to "Dead bug",
+            "Dead Bug" to "Dead bug",
             "Dead hang" to "Dead hang",
+            "Dead Hang" to "Dead hang",
             "Calf stretch" to "Calf",
+            "Calf Stretch" to "Calf",
             "Hamstring stretch" to "Hamstring",
+            "Hamstring Stretch" to "Hamstring",
             "Slant-board tibialis raise" to "Tibialis",
+            "Slant-Board Tibialis Raise" to "Tibialis",
             "Copenhagen plank short-lever" to "Copenh",
+            "Copenhagen Plank Short-Lever" to "Copenh",
+            "Side Plank" to "Side plank",
+            "Banded Standing Hip Flexion" to "Hip flexion",
         )
 
         fun stationBadge(gymId: String, exercise: Exercise): String {

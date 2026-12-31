@@ -21,12 +21,13 @@ class KinobodyProgramTest {
     }
 
     @Test
-    fun twelveWeeksCarryDeloadOnFourEightTwelveAndDailyZoneTwo() {
+    fun twelveWeeksCarryDeloadOnFourEightTwelveAndSaturdayZoneTwo() {
         val days = KinobodyProgram.days(monday)
         assertEquals(84, days.size)
         assertEquals(36, days.count { it.lift != null })
-        assertEquals(12, days.count { it.intensiveCardio })
-        assertTrue(days.all { it.zone2 })
+        assertEquals(0, days.count { it.intensiveCardio })
+        assertEquals(12, days.count { it.zone2 })
+        assertTrue(days.filter { it.zone2 }.all { it.weekday == Weekday.SATURDAY })
         assertEquals(setOf(4, 8, 12), days.filter { it.deload }.map { it.week }.toSet())
         assertEquals(1, days.first { it.week == 4 }.blockIndex)
         assertEquals(2, days.first { it.week == 8 }.blockIndex)

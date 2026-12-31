@@ -71,12 +71,19 @@ object KinobodyLongTermPlanSeed {
     data class MicroItem(
         val id: String,
         val exerciseId: String,
-        val seconds: Int,
+        val seconds: Int? = null,
+        val reps: Int? = null,
         val label: String,
         val perSide: Boolean = false,
         val equipmentNote: String? = null,
     ) {
-        val totalSeconds: Int get() = if (perSide) seconds * 2 else seconds
+        val totalSeconds: Int
+            get() {
+                val sides = if (perSide) 2 else 1
+                seconds?.let { return it * sides }
+                val count = reps ?: return 0
+                return count * MicroRoutineCatalog.SECONDS_PER_SLOW_REP * sides
+            }
     }
 
     data class MicroRoutine(
@@ -109,6 +116,7 @@ object KinobodyLongTermPlanSeed {
         val lifts: List<LiftSpec>,
         val lunchCardio: CardioSpec?,
         val intensiveCardio: CardioSpec?,
+        val saturdayCardio: CardioSpec?,
         val eveningFree: Boolean,
         val morningMicro: MicroRoutine,
         val eveningMicro: MicroRoutine,
@@ -149,31 +157,37 @@ object KinobodyLongTermPlanSeed {
         CapabilityMetric("rptTopSet", "RPT top-set strength", "kg and reps"),
     )
 
-    val LUNCH_ZONE_2 = CardioSpec(
-        title = "Lunch Zone 2",
-        minutesMin = 10,
-        minutesMax = 20,
-        gymId = WORK_GYM_ID,
-        notes = "Daily 10 to 20 minute easy cardio at lunch",
-    )
-
-    val SATURDAY_INTENSIVE = CardioSpec(
-        title = "Saturday intensive cardio",
-        minutesMin = 15,
-        minutesMax = 25,
+    val SATURDAY_ZONE_2 = CardioSpec(
+        title = "Saturday Zone 2",
+        minutesMin = 40,
+        minutesMax = 40,
         gymId = PRIMARY_GYM_ID,
-        notes = "Saturday only, 15 to 25 minutes",
+        notes = "40 min Zone 2 on bike, incline walk, or elliptical. Talk test: can speak in full sentences.",
     )
 
     val MORNING_MICRO = microRoutine(
         slot = MicroRoutineSlot.MORNING,
         name = "Morning",
         items = listOf(
-            MicroItem(id = "morning-joint-circles", exerciseId = "ex-joint-circles", seconds = 60, label = "Joint circles"),
-            MicroItem(id = "morning-ankle-rocks", exerciseId = "ex-ankle-rocks", seconds = 30, label = "Ankle rocks", perSide = true),
-            MicroItem(id = "morning-90-90", exerciseId = "ex-90-90-hips", seconds = 30, label = "90/90 hip switches", perSide = true),
-            MicroItem(id = "morning-couch", exerciseId = "ex-couch-stretch", seconds = 30, label = "Couch stretch", perSide = true),
-            MicroItem(id = "morning-dead-bug", exerciseId = "ex-dead-bug", seconds = 60, label = "Dead bug"),
+            MicroItem(id = "morning-joint-circles", exerciseId = "ex-joint-circles", seconds = 60, label = "Joint Circles"),
+            MicroItem(id = "morning-ankle-rocks", exerciseId = "ex-ankle-rocks", seconds = 60, label = "Ankle Rocks"),
+            MicroItem(id = "morning-90-90", exerciseId = "ex-90-90-hips", seconds = 60, label = "90/90 Hip Switches"),
+            MicroItem(
+                id = "morning-couch",
+                exerciseId = "ex-couch-stretch",
+                seconds = 45,
+                label = "Couch Stretch with pelvic tuck",
+                perSide = true,
+            ),
+            MicroItem(id = "morning-dead-bug", exerciseId = "ex-dead-bug", seconds = 60, label = "Dead Bug"),
+            MicroItem(
+                id = "morning-hip-flexion",
+                exerciseId = "ex-banded-standing-hip-flexion",
+                reps = 10,
+                label = "Banded Standing Hip Flexion",
+                perSide = true,
+                equipmentNote = "Mini band",
+            ),
         ),
     )
 
@@ -182,40 +196,54 @@ object KinobodyLongTermPlanSeed {
         name = "Evening",
         items = listOf(
             MicroItem(
+                id = "evening-couch",
+                exerciseId = "ex-couch-stretch",
+                seconds = 30,
+                label = "Couch Stretch with pelvic tuck",
+                perSide = true,
+            ),
+            MicroItem(
                 id = "evening-dead-hang",
                 exerciseId = "ex-dead-hang",
                 seconds = 30,
-                label = "Dead hang",
+                label = "Dead Hang",
                 equipmentNote = "Pull-up bar",
-            ),
-            MicroItem(
-                id = "evening-calf",
-                exerciseId = "ex-calf-stretch",
-                seconds = 45,
-                label = "Calf stretch",
-                perSide = true,
-            ),
-            MicroItem(
-                id = "evening-hamstring",
-                exerciseId = "ex-hamstring-stretch",
-                seconds = 45,
-                label = "Hamstring stretch",
-                perSide = true,
             ),
             MicroItem(
                 id = "evening-tibialis",
                 exerciseId = "ex-slant-board-tibialis-raise",
-                seconds = 40,
-                label = "Slant-board tibialis raise",
+                seconds = 45,
+                label = "Slant-Board Tibialis Raise",
                 equipmentNote = "Slant board",
             ),
             MicroItem(
                 id = "evening-copenhagen",
                 exerciseId = "ex-copenhagen-plank-short-lever",
                 seconds = 20,
-                label = "Copenhagen plank short-lever",
+                label = "Copenhagen Plank Short-Lever",
                 perSide = true,
                 equipmentNote = "Bench",
+            ),
+            MicroItem(
+                id = "evening-side-plank",
+                exerciseId = "ex-side-plank",
+                seconds = 20,
+                label = "Side Plank",
+                perSide = true,
+            ),
+            MicroItem(
+                id = "evening-calf",
+                exerciseId = "ex-calf-stretch",
+                seconds = 30,
+                label = "Calf Stretch",
+                perSide = true,
+            ),
+            MicroItem(
+                id = "evening-hamstring",
+                exerciseId = "ex-hamstring-stretch",
+                seconds = 30,
+                label = "Hamstring Stretch",
+                perSide = true,
             ),
         ),
     )
@@ -442,8 +470,9 @@ object KinobodyLongTermPlanSeed {
             weekKind = kind,
             lift = lift,
             lifts = prescribed,
-            lunchCardio = LUNCH_ZONE_2,
-            intensiveCardio = if (weekday == Weekday.SATURDAY) SATURDAY_INTENSIVE else null,
+            lunchCardio = null,
+            intensiveCardio = null,
+            saturdayCardio = if (weekday == Weekday.SATURDAY) SATURDAY_ZONE_2 else null,
             eveningFree = weekday == Weekday.TUESDAY || weekday == Weekday.THURSDAY,
             morningMicro = MORNING_MICRO,
             eveningMicro = EVENING_MICRO,
@@ -486,18 +515,17 @@ object KinobodyLongTermPlanSeed {
             add(it.label)
             add(it.unit)
         }
-        add(LUNCH_ZONE_2.title)
-        add(LUNCH_ZONE_2.notes)
-        add(SATURDAY_INTENSIVE.title)
-        add(SATURDAY_INTENSIVE.notes)
+        add(SATURDAY_ZONE_2.title)
+        add(SATURDAY_ZONE_2.notes)
         add(MORNING_MICRO.title)
         MORNING_MICRO.items.forEach { add(it.label) }
         add(EVENING_MICRO.title)
         EVENING_MICRO.items.forEach { add(it.label) }
         (WORKOUT_A + WORKOUT_B).forEach { add(it.notes) }
         add("Home is the quick-session and longevity hub")
-        add("Work is lunch cardio and backup")
-        add("Tuesday and Thursday evenings stay free")
+        add("Work is backup")
+        add("Tuesday and Thursday evenings stay free of lifting")
+        add("Sunday is rest apart from the two micro routines and an optional easy walk")
         add("Week 12 capability benchmark")
     }
 
@@ -513,6 +541,7 @@ object KinobodyLongTermPlanSeed {
                     name = item.label,
                     kind = MicroRoutineItemKind.HOLD,
                     seconds = item.seconds,
+                    reps = item.reps,
                     imageKey = item.exerciseId.replace('-', '_'),
                     perSide = item.perSide,
                     equipmentNote = item.equipmentNote,

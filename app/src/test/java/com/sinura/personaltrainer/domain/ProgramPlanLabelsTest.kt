@@ -33,7 +33,7 @@ class ProgramPlanLabelsTest {
             rule = cardioRule("program-cycle:20000:zone2", CardioType.WALK),
         )
         assertEquals(ProgramCopy.ZONE2, ProgramPlanLabels.rowCopy(zone2, deload = false).title)
-        assertEquals(ProgramCopy.WALK, ProgramPlanLabels.rowCopy(zone2, deload = false).caption)
+        assertEquals(ProgramCopy.ZONE2_CAPTION, ProgramPlanLabels.rowCopy(zone2, deload = false).caption)
 
         val intensive = AgendaItem(
             occurrence = occurrence("program-cycle:20005:intensive"),

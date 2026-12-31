@@ -5,7 +5,7 @@ package com.sinura.personaltrainer.domain
  *
  * Generic agenda titles fall back to Strength / Workout when a routine
  * name is missing, and cardio uses the same type word twice. Program
- * rows name Kinobody A or B, Zone 2, or intensive cardio, and a deload
+ * rows name Kinobody A or B, or Saturday Zone 2, and a deload
  * week adds a Deload subtitle on the strength row.
  */
 object ProgramPlanLabels {
@@ -26,7 +26,7 @@ object ProgramPlanLabels {
             )
             "zone2" -> RowCopy(
                 title = ProgramCopy.ZONE2,
-                caption = ProgramCopy.WALK,
+                caption = ProgramCopy.ZONE2_CAPTION,
             )
             "intensive" -> RowCopy(
                 title = ProgramCopy.INTENSIVE,

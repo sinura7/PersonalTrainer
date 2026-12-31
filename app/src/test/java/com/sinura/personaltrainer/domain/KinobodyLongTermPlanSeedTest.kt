@@ -106,8 +106,8 @@ class KinobodyLongTermPlanSeedTest {
             listOf("gym-af-contrelle", "gym-af-major-mackenzie", "gym-af-weston"),
             KinobodyLongTermPlanSeed.ANYTIME_GYM_IDS,
         )
-        assertEquals(5, KinobodyLongTermPlanSeed.MORNING_MICRO.items.size)
-        assertEquals(5, KinobodyLongTermPlanSeed.EVENING_MICRO.items.size)
+        assertEquals(6, KinobodyLongTermPlanSeed.MORNING_MICRO.items.size)
+        assertEquals(7, KinobodyLongTermPlanSeed.EVENING_MICRO.items.size)
         assertEquals(
             MicroRoutineCatalog.estimatedMinutes(MicroRoutineSlot.MORNING),
             KinobodyLongTermPlanSeed.MORNING_MICRO.targetMinutes,
@@ -116,19 +116,29 @@ class KinobodyLongTermPlanSeedTest {
             MicroRoutineCatalog.estimatedMinutes(MicroRoutineSlot.EVENING),
             KinobodyLongTermPlanSeed.EVENING_MICRO.targetMinutes,
         )
-        assertEquals(6, KinobodyLongTermPlanSeed.MORNING_MICRO.targetMinutes)
-        assertEquals(6, KinobodyLongTermPlanSeed.EVENING_MICRO.targetMinutes)
+        assertEquals(8, KinobodyLongTermPlanSeed.MORNING_MICRO.targetMinutes)
+        assertEquals(7, KinobodyLongTermPlanSeed.EVENING_MICRO.targetMinutes)
         assertTrue(KinobodyLongTermPlanSeed.MORNING_MICRO.items.any { it.perSide })
         assertTrue(KinobodyLongTermPlanSeed.EVENING_MICRO.items.any { it.equipmentNote == "Pull-up bar" })
         val tuesday = KinobodyLongTermPlanSeed.day(1, Weekday.TUESDAY)
         val thursday = KinobodyLongTermPlanSeed.day(1, Weekday.THURSDAY)
         val saturday = KinobodyLongTermPlanSeed.day(1, Weekday.SATURDAY)
+        val sunday = KinobodyLongTermPlanSeed.day(1, Weekday.SUNDAY)
         assertTrue(tuesday.eveningFree)
         assertTrue(thursday.eveningFree)
-        assertEquals(10, tuesday.lunchCardio?.minutesMin)
-        assertEquals(20, tuesday.lunchCardio?.minutesMax)
-        assertEquals(15, saturday.intensiveCardio?.minutesMin)
-        assertEquals(25, saturday.intensiveCardio?.minutesMax)
+        assertNull(tuesday.lunchCardio)
+        assertNull(thursday.lunchCardio)
+        assertNull(saturday.intensiveCardio)
+        assertEquals(40, saturday.saturdayCardio?.minutesMin)
+        assertEquals(40, saturday.saturdayCardio?.minutesMax)
+        assertTrue(saturday.saturdayCardio!!.notes.contains("full sentences"))
+        assertEquals(KinobodyLongTermPlanSeed.MORNING_MICRO, tuesday.morningMicro)
+        assertEquals(KinobodyLongTermPlanSeed.EVENING_MICRO, tuesday.eveningMicro)
+        assertEquals(KinobodyLongTermPlanSeed.EVENING_MICRO, thursday.eveningMicro)
+        assertEquals(KinobodyLongTermPlanSeed.MORNING_MICRO, sunday.morningMicro)
+        assertEquals(KinobodyLongTermPlanSeed.EVENING_MICRO, sunday.eveningMicro)
+        assertNull(sunday.saturdayCardio)
+        assertNull(sunday.lift)
         assertFalse(AccountSyncGate.SYNC_PAUSED)
         assertFalse(AccountSyncGate.IN_APP_DELETE_AVAILABLE)
     }
