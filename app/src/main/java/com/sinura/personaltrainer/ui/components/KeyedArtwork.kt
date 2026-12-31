@@ -26,6 +26,7 @@ private val KEYED: Map<String, Int> = mapOf(
     "ex_assisted_pull_up" to R.drawable.ex_assisted_pull_up,
     "ex_back_extension" to R.drawable.ex_back_extension,
     "ex_banded_pallof_press" to R.drawable.ex_banded_pallof_press,
+    "ex_banded_standing_hip_flexion" to R.drawable.ex_banded_standing_hip_flexion,
     "ex_barbell_back_squat" to R.drawable.ex_barbell_back_squat,
     "ex_barbell_bench_press" to R.drawable.ex_barbell_bench_press,
     "ex_barbell_curl" to R.drawable.ex_barbell_curl,

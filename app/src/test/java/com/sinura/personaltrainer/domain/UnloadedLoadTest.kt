@@ -10,7 +10,7 @@ class UnloadedLoadTest {
     @Test
     fun catalogNamesThatAllowZeroAreExactlyTheSeedRows() {
         assertEquals(ZERO_WEIGHT_CATALOG, UnloadedLoad.names())
-        assertEquals(76, UnloadedLoad.catalog().size)
+        assertEquals(77, UnloadedLoad.catalog().size)
         assertTrue("Dumbbell Walking Lunges" in ZERO_WEIGHT_CATALOG)
         assertTrue("Dumbbell Reverse Lunge" in ZERO_WEIGHT_CATALOG)
         assertTrue("Dumbbell Bulgarian Split Squat" in ZERO_WEIGHT_CATALOG)
@@ -219,6 +219,7 @@ class UnloadedLoadTest {
             "Copenhagen Plank Short-Lever",
             "Copenhagen Plank Full-Lever",
             "Banded Pallof Press",
+            "Banded Standing Hip Flexion",
         )
     }
 }

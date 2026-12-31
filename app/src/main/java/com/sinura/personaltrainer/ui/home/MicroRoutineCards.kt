@@ -341,6 +341,13 @@ private fun FocusedStepCard(
                 onFinished = onComplete,
             )
         }
+        if (item.isReps && !done) {
+            Text(
+                "Do the reps slowly, then mark done.",
+                style = InstrumentType.caption,
+                color = TextSecondary,
+            )
+        }
         if (done) {
             SecondaryButton(
                 label = Phase1Copy.UNDO,

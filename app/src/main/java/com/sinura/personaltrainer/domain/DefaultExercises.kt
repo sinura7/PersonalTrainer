@@ -65,9 +65,13 @@ data class SeedExercise(
  * v12 swaps approved MoveKit display names onto the same frozen ids.
  * No new lifts. No Room bump. Built-in stills for those rows become
  * the bundled MoveKit poster. Keep Temper rows keep their stills.
+ *
+ * v13 adds Banded Standing Hip Flexion for the morning micro-routine.
+ * Additive upsert. No Room bump. The still is the MoveKit poster for
+ * Mini-Band Standing Hip Flexor March.
  */
 object DefaultExercises {
-    const val CATALOG_VERSION = 12
+    const val CATALOG_VERSION = 13
 
     /**
      * The family vocabulary. Batch 1 shipped 23 families and batch 2 adds three; a later batch
@@ -91,6 +95,8 @@ object DefaultExercises {
         "elephant-walk", "couch-stretch", "pigeon",
         // Batch 7 (v9): floor Extra stretches / CARs.
         "joint-circles",
+        // Batch 9 (v13): morning hip-flexor strength.
+        "hip-flexion",
     )
 
     fun catalog(): List<SeedExercise> = CATALOG
@@ -1203,6 +1209,16 @@ object DefaultExercises {
             movementKey = "twist",
             primary = "core",
             secondaries = listOf("shoulders" to 0.25),
+        ),
+        seed(
+            id = "ex-banded-standing-hip-flexion",
+            name = "Banded Standing Hip Flexion",
+            muscleGroup = "Quads",
+            equipment = EquipmentType.BAND,
+            loadType = LoadType.BODYWEIGHT_PLUS,
+            movementKey = "hip-flexion",
+            primary = "quadriceps",
+            secondaries = listOf("core" to 0.25),
         ),
     )
 

@@ -16,13 +16,13 @@ import org.junit.Test
 class DefaultExercisesTest {
 
     @Test
-    fun catalogHasExactly157EntriesAtVersion12() {
+    fun catalogHasExactly158EntriesAtVersion13() {
         // Batch 1 (37) + batch 2 (33) + batch 3 (28) + batch 4 (3) + batch 5 (28 Hyper Pro)
         // + batch 6 (6 paste-corpus holds) + batch 7 (8 floor Extra stretches)
         // + batch 8 (14 Kinobody longevity / slant-board / Hyper Pro extras).
-        // v12 renames approved MoveKit rows. Count and ids stay 157.
-        assertEquals(157, DefaultExercises.catalog().size)
-        assertEquals(12, DefaultExercises.CATALOG_VERSION)
+        // v12 renames approved MoveKit rows. v13 adds Banded Standing Hip Flexion.
+        assertEquals(158, DefaultExercises.catalog().size)
+        assertEquals(13, DefaultExercises.CATALOG_VERSION)
     }
 
     @Test
@@ -270,10 +270,10 @@ class DefaultExercisesTest {
             "ex-close-grip-bench-press", "ex-plank", "ex-hanging-leg-raise", "ex-cable-crunch",
         )
 
-        /** The plan's per-bucket totals for the 157-lift catalog. */
+        /** The plan's per-bucket totals for the 158-lift catalog. */
         val BUCKET_COUNTS = mapOf(
             "Chest" to 15, "Back" to 22, "Hinge" to 11, "Shoulders" to 15, "Biceps" to 9,
-            "Triceps" to 8, "Quads" to 23, "Hamstrings" to 11, "Glutes" to 11, "Calves" to 11,
+            "Triceps" to 8, "Quads" to 24, "Hamstrings" to 11, "Glutes" to 11, "Calves" to 11,
             "Core" to 21,
         )
 
@@ -335,6 +335,7 @@ class DefaultExercisesTest {
                 "ex-wall-sit", "ex-deep-squat-hold", "ex-couch-stretch",
                 "ex-slant-board-patrick-step-up", "ex-slant-board-atg-split-squat",
                 "ex-heel-elevated-atg-split-squat",
+                "ex-banded-standing-hip-flexion",
             ),
             "Hamstrings" to listOf(
                 "ex-romanian-deadlift", "ex-leg-curl",

@@ -115,8 +115,11 @@ class PlanProgramLayoutRenderTest {
         compose.onNodeWithTag(PlanTags.CONTENT)
             .performScrollToNode(hasTestTag(PlanTags.day(startMonday.toEpochDay())))
         compose.onNodeWithText("Kinobody A").assertIsDisplayed()
-        assertTrue(compose.onAllNodesWithText(ProgramCopy.ZONE2).fetchSemanticsNodes().isNotEmpty())
-        assertTrue(compose.onAllNodesWithText(ProgramCopy.WALK).fetchSemanticsNodes().isNotEmpty())
+        assertTrue(compose.onAllNodesWithText(ProgramCopy.ZONE2).fetchSemanticsNodes().isEmpty())
+        compose.onNodeWithTag(PlanTags.CONTENT)
+            .performScrollToNode(hasTestTag(PlanTags.day(startMonday.toEpochDay() + 5)))
+        compose.onNodeWithText(ProgramCopy.ZONE2).assertIsDisplayed()
+        compose.onNodeWithText(ProgramCopy.ZONE2_CAPTION).assertIsDisplayed()
     }
 
     @Test

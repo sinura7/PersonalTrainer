@@ -200,8 +200,10 @@ class ProgramRepository(
         val rules = mutableListOf<ScheduleRule>()
         val occurrences = mutableListOf<ScheduleOccurrence>()
         for (day in days) {
-            rules += zone2Rule(cycle.id, day, nowMs)
-            occurrences += occurrence(rules.last(), day.epochDay, deviceZoneId, nowMs)
+            if (day.zone2) {
+                rules += zone2Rule(cycle.id, day, nowMs)
+                occurrences += occurrence(rules.last(), day.epochDay, deviceZoneId, nowMs)
+            }
             if (day.lift != null) {
                 rules += strengthRule(cycle.id, day, nowMs)
                 occurrences += occurrence(rules.last(), day.epochDay, deviceZoneId, nowMs)
@@ -218,6 +220,73 @@ class ProgramRepository(
             syncAuthoring?.onScheduleChanged()
         }
         return occurrences.size
+    }
+
+    /**
+     * Phones that already accepted Kinobody still have weekday lunch
+     * Zone 2 and Saturday intensive rows. Rewrite planned cardio to the
+     * current seed. Done, skipped, missed, and moved rows stay.
+     */
+    suspend fun reconcileActiveKinobodyCardio(
+        deviceZoneId: String = time.defaultZoneId(),
+        nowMs: Long = nowMillis(),
+    ): Boolean {
+        val cycle = active() ?: return false
+        if (ProgramSplitKind.fromStorage(cycle.splitKind) != ProgramSplitKind.KINOBODY_AB) {
+            return false
+        }
+        val days = KinobodyProgram.days(cycle.startEpochDay)
+        val desiredRules = mutableListOf<ScheduleRule>()
+        val desiredOccurrences = mutableListOf<ScheduleOccurrence>()
+        for (day in days) {
+            if (day.zone2) {
+                desiredRules += zone2Rule(cycle.id, day, nowMs)
+                desiredOccurrences += occurrence(desiredRules.last(), day.epochDay, deviceZoneId, nowMs)
+            }
+            if (day.lift != null) {
+                desiredRules += strengthRule(cycle.id, day, nowMs)
+                desiredOccurrences += occurrence(desiredRules.last(), day.epochDay, deviceZoneId, nowMs)
+            }
+            if (day.intensiveCardio) {
+                desiredRules += intensiveRule(cycle.id, day, nowMs)
+                desiredOccurrences += occurrence(desiredRules.last(), day.epochDay, deviceZoneId, nowMs)
+            }
+        }
+        val desiredIds = desiredRules.map { it.id }.toSet()
+        val prefix = KinobodyProgram.RULE_PREFIX + cycle.id
+        val existingOccurrences = database.plannerDao().getAllOccurrences().map { it.toDomain() }
+        val existingRules = database.plannerDao().getRules().map { it.toDomain() }
+        val existingById = existingOccurrences.associateBy { it.id }
+        var changed = false
+        database.withTransaction {
+            existingOccurrences.forEach { occurrence ->
+                if (!occurrence.ruleId.startsWith(prefix)) return@forEach
+                if (occurrence.ruleId in desiredIds) return@forEach
+                if (occurrence.status != OccurrenceStatus.PLANNED) return@forEach
+                database.plannerDao().deleteOccurrence(occurrence.id)
+                changed = true
+            }
+            val remaining = database.plannerDao().getAllOccurrences()
+            existingRules.forEach { rule ->
+                if (!rule.id.startsWith(prefix)) return@forEach
+                if (rule.id in desiredIds) return@forEach
+                if (remaining.none { it.ruleId == rule.id }) {
+                    database.plannerDao().deleteRule(rule.id)
+                    changed = true
+                }
+            }
+            desiredRules.forEachIndexed { index, rule ->
+                val occurrence = desiredOccurrences[index]
+                val stored = existingById[occurrence.id]
+                if (stored == null) {
+                    database.plannerDao().upsertRule(rule.copy(enabled = false).toEntity())
+                    database.plannerDao().upsertOccurrence(occurrence.toEntity())
+                    changed = true
+                }
+            }
+            if (changed) syncAuthoring?.onScheduleChanged()
+        }
+        return changed
     }
 
     suspend fun rptSuggestion(

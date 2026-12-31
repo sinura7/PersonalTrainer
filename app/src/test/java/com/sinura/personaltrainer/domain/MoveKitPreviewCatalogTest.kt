@@ -12,9 +12,9 @@ class MoveKitPreviewCatalogTest {
     fun previewRowsAreExactlyTheApprovedUseMoveKitIds() {
         val catalogIds = DefaultExercises.catalog().map { it.id }.toSet()
         val previewIds = MoveKitPreviewCatalog.knownIds()
-        assertEquals(106, previewIds.size)
+        assertEquals(107, previewIds.size)
         assertTrue(previewIds.all { it in catalogIds })
-        assertEquals(157, catalogIds.size)
+        assertEquals(158, catalogIds.size)
         assertEquals(51, catalogIds.size - previewIds.size)
     }
 

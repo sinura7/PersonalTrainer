@@ -58,7 +58,7 @@ class GymDetailViewModelTest {
         val vm = GymDetailViewModel(ApplicationProvider.getApplicationContext(), deps)
             .also { viewModel = it }
         vm.bind("gym-af-contrelle")
-        val loaded = vm.uiState.awaitFirst { it.gym != null && it.rows.size >= 157 }
+        val loaded = vm.uiState.awaitFirst { it.gym != null && it.rows.size >= 158 }
         assertEquals("Anytime Fitness Cotrelle", loaded.gym?.name)
         assertEquals("Cotrelle", loaded.gym?.shortName)
         val planIds = GymPhotoList.planExerciseIds("gym-af-contrelle")

@@ -26,17 +26,17 @@ const V11_NEW_LIFTS = [
   'ex-cable-pallof-press',
 ] as const;
 
-describe('MCP catalog sync with Android Catalog v11', () => {
+describe('MCP catalog sync with Android Catalog v13', () => {
   const android = loadAndroidCatalog();
 
   it('keeps catalog.generated.ts identical to the Android sources', () => {
     expect(readFileSync(GENERATED_CATALOG_PATH, 'utf8')).toBe(generateCatalogSource());
   });
 
-  it('ships all 157 Catalog v11 lifts with matching ids and metadata', () => {
-    expect(android.version).toBe(11);
-    expect(android.lifts).toHaveLength(157);
-    expect(BUILTIN_CATALOG).toHaveLength(157);
+  it('ships all 158 Catalog v13 lifts with matching ids and metadata', () => {
+    expect(android.version).toBe(13);
+    expect(android.lifts).toHaveLength(158);
+    expect(BUILTIN_CATALOG).toHaveLength(158);
     expect(BUILTIN_CATALOG.map((row) => row.id)).toEqual(android.lifts.map((row) => row.id));
 
     for (const [index, lift] of android.lifts.entries()) {

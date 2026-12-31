@@ -90,7 +90,7 @@ npm run generate:catalog
 npm run check:catalog
 ```
 
-`src/seed/catalog.generated.ts` must stay identical to `DefaultExercises.kt` and `CatalogMeta.kt`. Catalog v11 is 157 lifts.
+`src/seed/catalog.generated.ts` must stay identical to `DefaultExercises.kt` and `CatalogMeta.kt`. Catalog v13 is 158 lifts.
 
 The suite proves:
 

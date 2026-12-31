@@ -25,6 +25,7 @@ object ProgramCopy {
     const val NO_GYM_HISTORY = "No history at this gym yet"
     const val RPT_CAPTION = "Heavy top set, then two lighter back off sets"
     const val ZONE2 = "Zone 2"
+    const val ZONE2_CAPTION = "40 min, talk test"
     const val INTENSIVE = "Intensive cardio"
     const val DELOAD_BADGE = "Deload"
     const val WORKOUT = "Workout"
