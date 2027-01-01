@@ -289,8 +289,8 @@ private fun WeekCell(
     selected: Boolean,
     onClick: () -> Unit,
     flat: Boolean,
-    focus: Boolean = false,
     modifier: Modifier = Modifier,
+    focus: Boolean = false,
 ) {
     if (focus) {
         FocusWeekCell(
