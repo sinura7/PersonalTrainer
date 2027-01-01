@@ -29,6 +29,7 @@ import com.sinura.personaltrainer.domain.HomeStartCopy
 import com.sinura.personaltrainer.domain.HomeToday
 import com.sinura.personaltrainer.domain.MoveToToday
 import com.sinura.personaltrainer.domain.PlanDayCopy
+import com.sinura.personaltrainer.domain.ProgramPlanLabels
 import com.sinura.personaltrainer.domain.Routine
 import com.sinura.personaltrainer.domain.ScheduleKind
 import com.sinura.personaltrainer.domain.ScheduleModality
@@ -36,6 +37,7 @@ import com.sinura.personaltrainer.domain.SessionOrderCopy
 import com.sinura.personaltrainer.domain.Weekday
 import com.sinura.personaltrainer.domain.DayBlockCopy
 import com.sinura.personaltrainer.domain.HomeLogged
+import com.sinura.personaltrainer.domain.KinobodyProgram
 import com.sinura.personaltrainer.domain.OccurrenceStatus
 import com.sinura.personaltrainer.domain.SessionSummary
 import com.sinura.personaltrainer.domain.sessionLifts
@@ -244,8 +246,49 @@ fun DailyAgendaCard(
     }
 }
 
+/** Leftover sessions that used to sit under Today. The missed-week sheet hosts them now. */
 @Composable
-private fun AgendaRow(
+fun StillOpenLeftoverList(
+    items: List<AgendaItem>,
+    routines: List<Routine>,
+    today: Long,
+    sessionLive: Boolean,
+    mutationEnabled: Boolean,
+    onOpen: (String) -> Unit,
+    onSkip: (String) -> Unit,
+) {
+    if (items.isEmpty()) return
+    Kicker(MoveToToday.STILL_OPEN)
+    Text(
+        MoveToToday.STILL_OPEN_BODY,
+        style = InstrumentType.caption,
+        color = TextSecondary,
+    )
+    Column(
+        modifier = Modifier.testTag(HomeTags.STILL_OPEN),
+        verticalArrangement = Arrangement.spacedBy(Metrics.cardGap),
+    ) {
+        items.forEachIndexed { index, item ->
+            AgendaRow(
+                item = item,
+                routines = routines,
+                todayEpochDay = today,
+                sessionLive = sessionLive,
+                leftoverLabel = true,
+                showReorder = false,
+                index = index,
+                lastIndex = items.lastIndex,
+                onMove = { _, _ -> },
+                onOpen = { onOpen(item.occurrence.id) },
+                onSkip = { onSkip(item.occurrence.id) },
+                mutationEnabled = mutationEnabled,
+            )
+        }
+    }
+}
+
+@Composable
+internal fun AgendaRow(
     item: AgendaItem,
     routines: List<Routine>,
     todayEpochDay: Long,
@@ -276,7 +319,9 @@ private fun AgendaRow(
         status = item.occurrence.status,
         modality = item.rule?.modality ?: ScheduleModality.STRENGTH,
         minutes = sessionMinutes(routineId, routines),
-        caption = pack?.caption,
+        caption = pack?.caption ?: item.rule?.takeIf { KinobodyProgram.isProgramRule(it.id) }?.let {
+            ProgramPlanLabels.rowCopy(item, deload = false).caption
+        },
         startable = openable,
     )
     val canStart = openable && !sessionLive

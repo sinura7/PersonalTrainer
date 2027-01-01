@@ -110,8 +110,10 @@ internal fun homeStartRank(
     hasPlan: Boolean,
     loggedToday: Boolean,
     setupComplete: Boolean,
+    hasPlannedStart: Boolean = false,
 ): FreeStartRank = when {
     sessionLive -> FreeStartRank.HIDDEN
+    hasPlannedStart -> FreeStartRank.TEXT
     surface == HomeToday.Surface.AGENDA || (trainingToday && !loggedToday) ->
         if (quietStart) FreeStartRank.SECONDARY else FreeStartRank.PRIMARY
     !hasPlan -> OneFilledVolt.leftoverFreeStart(

@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import com.sinura.personaltrainer.domain.CardioCopy
 import com.sinura.personaltrainer.domain.CardioType
 import com.sinura.personaltrainer.domain.CivilDate
+import com.sinura.personaltrainer.domain.ProgramCopy
 import com.sinura.personaltrainer.domain.DayFill
 import com.sinura.personaltrainer.domain.SuggestedTrainingDay
 import com.sinura.personaltrainer.domain.WeekBoard
@@ -389,6 +390,7 @@ object WeekStripTags {
 private val WIDTH_REFERENCE = listOf(
     "Rest", "Workout", "Cardio", "Mixed", "Suggested", "Suggested Rest", "2 activities",
     "1 completed", "1 skipped", "1 missed", "1 planned",
+    ProgramCopy.ZONE2, ProgramCopy.INTENSIVE,
 ) + CardioType.entries.map(CardioCopy::name)
 private val TODAY_MARKER_WIDTH = 16.dp
 private val TODAY_MARKER_HEIGHT = 3.dp

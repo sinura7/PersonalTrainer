@@ -254,7 +254,6 @@ class HistoryCapturedDateTravelRenderTest : HistoryPeriodTestHost() {
                         onOpenSession = { routes += HistoryKind.WORKOUT to it },
                         onOpenActivity = { routes += HistoryKind.ACTIVITY to it },
                         onOpenActiveSession = { throw AssertionError("travel review cannot resume training") },
-                        onOpenStartSheet = { throw AssertionError("travel review cannot author training") },
                         viewModel = history,
                     )
                 }

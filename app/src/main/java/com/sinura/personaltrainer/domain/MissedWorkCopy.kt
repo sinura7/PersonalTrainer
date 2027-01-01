@@ -5,12 +5,20 @@ package com.sinura.personaltrainer.domain
  * Recurrence never changes; the copy must not teach that word.
  */
 object MissedWorkCopy {
-    const val KEEP = "Keep the dates"
+    const val KEEP = "Keep dates"
     const val MOVE = "Move them later this week"
     const val ADAPT = "Rebuild the rest of the week"
     const val SKIP = "Skip them"
     const val OTHER = "Other choices"
+    const val BANNER = "Missed this week"
     const val CAPTION = "Choose once. This week will not ask again."
+
+    fun banner(overdueCount: Int): String =
+        if (overdueCount == 1) {
+            "Missed 1 this week"
+        } else {
+            "Missed $overdueCount this week"
+        }
 
     fun body(overdueCount: Int): String =
         if (overdueCount == 1) {
@@ -50,6 +58,6 @@ object MissedWorkCopy {
         return restOfHome + actionsHeightDp(otherChoicesOpen) + startRow <= usable
     }
 
-    /** Keep-the-dates is the Volt. Recovery Replay/Suggest/Use stay quiet while this prompt is up. */
+    /** Keep dates is the Volt. Recovery Replay/Suggest/Use stay quiet while this prompt is up. */
     fun suppressRecoveryVolt(missedWorkPrompt: Boolean): Boolean = missedWorkPrompt
 }

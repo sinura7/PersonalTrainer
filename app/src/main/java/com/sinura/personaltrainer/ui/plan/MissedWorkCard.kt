@@ -1,31 +1,47 @@
 package com.sinura.personaltrainer.ui.plan
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import com.sinura.personaltrainer.domain.MissedWorkCopy
-import com.sinura.personaltrainer.ui.components.GymCard
-import com.sinura.personaltrainer.ui.components.Kicker
-import com.sinura.personaltrainer.ui.components.PrimaryGymButton
 import com.sinura.personaltrainer.ui.components.SecondaryGymButton
 import com.sinura.personaltrainer.ui.theme.InstrumentType
 import com.sinura.personaltrainer.ui.theme.Metrics
+import com.sinura.personaltrainer.ui.theme.Surface3
 import com.sinura.personaltrainer.ui.theme.TextPrimary
 import com.sinura.personaltrainer.ui.theme.TextSecondary
 
 /**
  * One missed-work prompt (FND-017). Never guilt-repeats. Recurrence stays put;
- * the gym-floor copy never teaches that word. Keep-the-dates is the one Volt.
- * Move / Adapt / Skip sit behind Other choices so today's Start stays on
- * the first screen of a short phone.
+ * the gym-floor copy never teaches that word. The banner is one 48 dp row so
+ * today's planned row and its Start stay the dominant element. Keep dates is
+ * quiet. Move / Adapt / Skip, and any leftover sessions, sit in the sheet
+ * opened by tapping the row.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MissedWorkCard(
     overdueCount: Int,
@@ -34,49 +50,89 @@ fun MissedWorkCard(
     onKeepDates: () -> Unit,
     onSkipMissed: () -> Unit,
     mutationEnabled: Boolean = true,
+    sheetExtra: @Composable (closeSheet: () -> Unit) -> Unit = {},
 ) {
     var otherChoices by rememberSaveable { mutableStateOf(false) }
-    GymCard {
-        Column(verticalArrangement = Arrangement.spacedBy(Metrics.space2)) {
-            Kicker("Missed this week")
+    val banner = MissedWorkCopy.banner(overdueCount)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(Metrics.touchMin)
+            .clickable { otherChoices = true }
+            .testTag(MissedWorkTags.OTHER)
+            .semantics {
+                contentDescription = "$banner. ${MissedWorkCopy.OTHER}"
+            },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Metrics.space2),
+    ) {
+        Text(
+            banner,
+            modifier = Modifier
+                .weight(1f)
+                .semantics { contentDescription = MissedWorkCopy.body(overdueCount) },
+            style = InstrumentType.body,
+            color = TextSecondary,
+        )
+        TextButton(
+            onClick = onKeepDates,
+            enabled = mutationEnabled,
+            contentPadding = PaddingValues(horizontal = Metrics.space2, vertical = Metrics.space1),
+            modifier = Modifier
+                .heightIn(min = Metrics.touchMin)
+                .testTag(MissedWorkTags.KEEP),
+        ) {
             Text(
-                MissedWorkCopy.body(overdueCount),
-                style = InstrumentType.body,
-                color = TextPrimary,
-            )
-            Text(
-                MissedWorkCopy.CAPTION,
-                style = InstrumentType.caption,
+                MissedWorkCopy.KEEP,
+                style = InstrumentType.bodyStrong,
                 color = TextSecondary,
             )
-            PrimaryGymButton(
-                text = MissedWorkCopy.KEEP,
-                onClick = onKeepDates,
-                enabled = mutationEnabled,
-                modifier = Modifier.testTag(MissedWorkTags.KEEP),
-            )
-            SecondaryGymButton(
-                text = MissedWorkCopy.OTHER,
-                onClick = { otherChoices = !otherChoices },
-                modifier = Modifier.testTag(MissedWorkTags.OTHER),
-            )
-            if (otherChoices) {
+        }
+    }
+    if (otherChoices) {
+        val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        ModalBottomSheet(
+            onDismissRequest = { otherChoices = false },
+            sheetState = sheet,
+            containerColor = Surface3,
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = Metrics.gutter)
+                    .padding(bottom = Metrics.space5)
+                    .testTag(MissedWorkTags.SHEET),
+                verticalArrangement = Arrangement.spacedBy(Metrics.space2),
+            ) {
+                Text(MissedWorkCopy.OTHER, style = InstrumentType.title, color = TextPrimary)
+                Text(MissedWorkCopy.CAPTION, style = InstrumentType.caption, color = TextSecondary)
                 SecondaryGymButton(
                     text = MissedWorkCopy.MOVE,
-                    onClick = onMoveRemaining,
+                    onClick = {
+                        otherChoices = false
+                        onMoveRemaining()
+                    },
                     enabled = mutationEnabled,
                     modifier = Modifier.testTag(MissedWorkTags.MOVE),
                 )
                 SecondaryGymButton(
                     text = MissedWorkCopy.ADAPT,
-                    onClick = onAdaptWeek,
+                    onClick = {
+                        otherChoices = false
+                        onAdaptWeek()
+                    },
                     enabled = mutationEnabled,
                 )
                 SecondaryGymButton(
                     text = MissedWorkCopy.SKIP,
-                    onClick = onSkipMissed,
+                    onClick = {
+                        otherChoices = false
+                        onSkipMissed()
+                    },
                     enabled = mutationEnabled,
                 )
+                sheetExtra { otherChoices = false }
             }
         }
     }
@@ -85,5 +141,6 @@ fun MissedWorkCard(
 object MissedWorkTags {
     const val KEEP = "missed-work-keep"
     const val OTHER = "missed-work-other"
-    internal const val MOVE = "missed-work-move"
+    const val MOVE = "missed-work-move"
+    const val SHEET = "missed-work-choices"
 }

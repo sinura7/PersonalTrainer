@@ -805,7 +805,6 @@ fun PersonalTrainerNav(
                             focusBodyRecords = true
                             navController.goToTab(Route.Progress.path)
                         },
-                        onOpenStartSheet = openStartSheet,
                     )
                 }
                 composable(

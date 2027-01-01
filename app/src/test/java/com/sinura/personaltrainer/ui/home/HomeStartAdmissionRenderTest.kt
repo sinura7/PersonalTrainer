@@ -1,6 +1,7 @@
 package com.sinura.personaltrainer.ui.home
 
 import androidx.compose.ui.test.onFirst
+import com.sinura.personaltrainer.ui.plan.MissedWorkTags
 import com.sinura.personaltrainer.ui.start.HomeWithStartChooser
 import com.sinura.personaltrainer.ui.start.StartChooserTestKit
 import com.sinura.personaltrainer.ui.start.StartTags
@@ -37,6 +38,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -614,7 +616,7 @@ class HomeStartAdmissionRenderTest {
         }
         val rulesBefore = runBlocking { base.database.plannerDao().getRules() }
         show()
-        boardNode(HomeTags.agendaRow(originalId)).performClick()
+        leftoverNode(HomeTags.agendaRow(originalId)).performClick()
         StartChooserTestKit.pickWestonOnStrengthPreview(compose)
         writes.held = CompletableDeferred()
         writes.failNext.set(1)
@@ -898,6 +900,17 @@ class HomeStartAdmissionRenderTest {
         // Generic Start is anchored outside the day list. Other targets are lazy items.
         if (tag != HomeTags.START) {
             compose.onNodeWithTag(HomeTags.BOARD).performScrollToNode(hasTestTag(tag))
+        }
+        return reachable(compose.onNodeWithTag(tag))
+    }
+
+    /** Leftovers sit in the missed-week sheet while that prompt is up. */
+    private fun leftoverNode(tag: String): SemanticsNodeInteraction {
+        if (compose.onAllNodesWithTag(MissedWorkTags.OTHER).fetchSemanticsNodes().isNotEmpty()) {
+            compose.onNodeWithTag(MissedWorkTags.OTHER).performClick()
+            compose.waitUntil(10_000) {
+                compose.onAllNodesWithTag(MissedWorkTags.SHEET).fetchSemanticsNodes().isNotEmpty()
+            }
         }
         return reachable(compose.onNodeWithTag(tag))
     }

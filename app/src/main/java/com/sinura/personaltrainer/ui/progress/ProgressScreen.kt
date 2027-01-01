@@ -72,7 +72,6 @@ import com.sinura.personaltrainer.ui.components.InstrumentRow
 import com.sinura.personaltrainer.ui.components.Kicker
 import com.sinura.personaltrainer.ui.components.MetricCluster
 import com.sinura.personaltrainer.ui.components.SecondaryGymButton
-import com.sinura.personaltrainer.ui.start.StartSheetOpener
 import com.sinura.personaltrainer.ui.theme.InstrumentType
 import com.sinura.personaltrainer.ui.theme.instrumentAnimateItem
 import com.sinura.personaltrainer.ui.theme.Metrics
@@ -182,7 +181,6 @@ fun ProgressScreen(
         BodyWindowPicker(
             window = state.window,
             onSelectWindow = viewModel::setWindow,
-            onOpenStartSheet = onOpenStartSheet,
             gyms = activeGyms,
             gymFilter = gymFilter,
             onSelectGym = viewModel::setGymFilter,
@@ -411,7 +409,6 @@ fun ProgressScreen(
 internal fun BodyWindowPicker(
     window: HeatWindow,
     onSelectWindow: (HeatWindow) -> Unit,
-    onOpenStartSheet: () -> Unit = {},
     gyms: List<Gym> = emptyList(),
     gymFilter: GymFilter = GymFilter.All,
     onSelectGym: (GymFilter) -> Unit = {},
@@ -438,10 +435,6 @@ internal fun BodyWindowPicker(
                 modifier = Modifier.semantics { heading() },
                 style = InstrumentType.display,
                 color = TextPrimary,
-            )
-            StartSheetOpener(
-                onOpen = onOpenStartSheet,
-                modifier = Modifier.testTag(BodyTags.START_SHEET),
             )
         }
         InstrumentChoiceGroup {

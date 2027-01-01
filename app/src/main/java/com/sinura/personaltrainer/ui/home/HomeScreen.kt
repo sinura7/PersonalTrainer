@@ -779,6 +779,7 @@ fun HomeScreen(
             quietStart = state.missedWorkPrompt, trainingToday = trainingToday,
             hasPlan = trainingToday || nextDay != null, loggedToday = loggedSelected,
             setupComplete = state.setupComplete,
+            hasPlannedStart = (selectedAgenda + stillOpen).any { DailyAgenda.canOpenStart(it, selectedEpochDay) },
         ),
         onStartFree = openStartSheet,
         walkInHeroVisible = walkInHeroVisible,
@@ -906,6 +907,29 @@ fun HomeScreen(
                             com.sinura.personaltrainer.domain.MissedWorkChoice.SKIP_MISSED,
                         )
                     },
+                    sheetExtra = { closeSheet ->
+                        StillOpenLeftoverList(
+                            items = stillOpen,
+                            routines = state.routines,
+                            today = today,
+                            sessionLive = sessionLive,
+                            mutationEnabled = state.mutationEnabled,
+                            onOpen = { id ->
+                                closeSheet()
+                                if (viewModel.canEditStartChoice() && viewModel.dismissStart()) {
+                                    fallbackStartPending = null
+                                    plannedStartPending = HomePlannedStart(
+                                        requestId = UUID.randomUUID().toString(),
+                                        occurrenceId = id,
+                                    )
+                                }
+                            },
+                            onSkip = { id ->
+                                closeSheet()
+                                viewModel.skipOccurrence(id)
+                            },
+                        )
+                    },
                 )
             }
         }
@@ -996,7 +1020,11 @@ fun HomeScreen(
                         showStartAction = false,
                         routines = state.routines,
                         kicker = if (walkInHeroVisible) "Also today" else dayKicker,
-                        stillOpen = stillOpen,
+                        stillOpen = if (state.missedWorkPrompt && !missedWork.retained) {
+                            emptyList()
+                        } else {
+                            stillOpen
+                        },
                         today = today,
                         quietStart = state.missedWorkPrompt,
                         canEditDay = selectedEpochDay >= today,

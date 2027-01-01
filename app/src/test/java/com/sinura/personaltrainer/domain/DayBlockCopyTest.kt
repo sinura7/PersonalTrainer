@@ -144,6 +144,11 @@ class DayBlockCopyTest {
         assertEquals(SessionOrderCopy.EMPTY_PREVIEW, strength.meta)
 
         val cardio = DayBlockCopy.lines(emptyList(), OccurrenceStatus.PLANNED, ScheduleModality.CARDIO)
+        val zone2 = DayBlockCopy.lines(
+            emptyList(), OccurrenceStatus.PLANNED, ScheduleModality.CARDIO,
+            caption = ProgramCopy.ZONE2_CAPTION,
+        )
+        assertEquals(ProgramCopy.ZONE2_CAPTION, zone2.meta)
         assertEquals(SessionOrderCopy.READY, cardio.meta)
 
         val doneCardio = DayBlockCopy.lines(emptyList(), OccurrenceStatus.DONE, ScheduleModality.CARDIO, startable = false)
