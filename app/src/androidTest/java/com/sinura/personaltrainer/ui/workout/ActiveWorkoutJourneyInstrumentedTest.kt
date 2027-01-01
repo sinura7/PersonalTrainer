@@ -5,10 +5,8 @@ import android.graphics.BitmapFactory
 import android.os.Build
 import android.os.SystemClock
 import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.isEnabled
@@ -37,7 +35,6 @@ import com.sinura.personaltrainer.PersonalTrainerApp
 import com.sinura.personaltrainer.data.repository.SaveExerciseResult
 import com.sinura.personaltrainer.domain.Exercise
 import com.sinura.personaltrainer.domain.LoadClass
-import com.sinura.personaltrainer.domain.LogCommitCopy
 import com.sinura.personaltrainer.domain.NumericEntry
 import com.sinura.personaltrainer.domain.SavePosture
 import com.sinura.personaltrainer.domain.SetCopy
@@ -126,15 +123,8 @@ class ActiveWorkoutJourneyInstrumentedTest {
                 .fetchSemanticsNodes().isNotEmpty()
         }
         compose.waitUntil(15_000) {
-            compose.onAllNodes(
-                hasTestTag(WorkoutTestTags.LOG_SET) and SemanticsMatcher.expectValue(
-                    SemanticsProperties.StateDescription,
-                    LogCommitCopy.EFFORT_MISSING,
-                ),
-            )
-                .fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodes(hasTestTag(WorkoutTestTags.LOG_SET)).fetchSemanticsNodes().isNotEmpty()
         }
-        compose.onNodeWithTag(WorkoutTestTags.LOG_SET).assertIsNotEnabled()
         compose.onAllNodes(isDialog()).assertCountEquals(0)
 
         // Enter the actual result through the same numeric dialogs a lifter uses. The
@@ -164,23 +154,32 @@ class ActiveWorkoutJourneyInstrumentedTest {
         assertTrue("the actual reps must differ from the prefill", suggestedReps != ACTUAL_REPS)
         repsField.performTextReplacement(ACTUAL_REPS.toString())
         compose.onNodeWithText("Set").performClick()
-        compose.onNodeWithTag(WorkoutTestTags.LOG_SET).assertIsNotEnabled()
-        assertTrue(runBlocking(Dispatchers.IO) {
-            checkNotNull(container.workoutRepository.getSession(fixture.sessionId)).sets.isEmpty()
-        })
-
-        // A working set logs only with its effort (P2a): the 8 chip, scrolled into view and tapped.
-        compose.revealFloorControlAboveTempo(WorkoutTestTags.rpeChoice(8))
-        compose.onNodeWithTag(WorkoutTestTags.rpeChoice(8)).performClick()
         compose.waitUntil(15_000) {
             compose.onAllNodes(hasTestTag(WorkoutTestTags.LOG_SET) and isEnabled())
                 .fetchSemanticsNodes().isNotEmpty()
         }
+        assertTrue(runBlocking(Dispatchers.IO) {
+            checkNotNull(container.workoutRepository.getSession(fixture.sessionId)).sets.isEmpty()
+        })
+
         captureWindow("before-log")
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).performClick()
         awaitCondition("logged working set") {
             runBlocking(Dispatchers.IO) {
                 container.workoutRepository.getSession(fixture.sessionId)?.sets?.size == 1
+            }
+        }
+        compose.onNodeWithTag(WorkoutTestTags.CONTENT)
+            .performScrollToNode(hasTestTag(WorkoutTestTags.LOGGED_EFFORT))
+        compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT).performClick()
+        compose.waitUntil(15_000) {
+            compose.onAllNodes(hasTestTag(WorkoutTestTags.rpeChoice(8))).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag(WorkoutTestTags.rpeChoice(8)).performClick()
+        compose.onNodeWithText("Done").performClick()
+        awaitCondition("optional effort lands on the saved set") {
+            runBlocking(Dispatchers.IO) {
+                container.workoutRepository.getSession(fixture.sessionId)?.sets?.singleOrNull()?.rpe == 8
             }
         }
         val live = runBlocking(Dispatchers.IO) {
