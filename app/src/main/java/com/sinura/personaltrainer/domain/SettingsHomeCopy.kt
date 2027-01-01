@@ -10,7 +10,6 @@ object SettingsHomeCopy {
     const val GYMS = "Gyms"
     const val DISPLAY = "Display"
     const val REMINDERS = "Reminders"
-    const val GENERATOR = "Week generator"
     const val REST = "Rest timer"
     const val PERMISSIONS_TITLE = PermissionsCopy.SETTINGS_ROW_TITLE
     const val PERMISSIONS_SUBTITLE = PermissionsCopy.SETTINGS_ROW_SUBTITLE
@@ -70,16 +69,6 @@ object SettingsHomeCopy {
         } else {
             days
         }
-    }
-
-    fun generatorSummary(
-        daysPerWeek: Int,
-        preferredDays: Set<Weekday>,
-        split: SplitStyle,
-        goal: TrainingGoal,
-    ): String {
-        val days = if (preferredDays.isNotEmpty()) preferredDays.size else daysPerWeek
-        return "$days days · ${split.displayName} · ${goal.displayName}"
     }
 
     fun restSummary(preferences: RestTimerPreferences): String =

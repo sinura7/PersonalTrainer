@@ -5,14 +5,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.test.core.app.ApplicationProvider
 import com.sinura.personaltrainer.FakeAppDependencies
 import com.sinura.personaltrainer.clearAndJoinForTest
-import com.sinura.personaltrainer.domain.EquipmentType
-import com.sinura.personaltrainer.domain.OnboardingAnswers
-import com.sinura.personaltrainer.domain.TrainingAge
-import com.sinura.personaltrainer.domain.TrainingEmphasis
-import com.sinura.personaltrainer.domain.TrainingFocus
-import com.sinura.personaltrainer.domain.TrainingGoal
-import com.sinura.personaltrainer.domain.TrainingPlace
-import com.sinura.personaltrainer.domain.Weekday
+import com.sinura.personaltrainer.domain.KinobodyProgram
 import com.sinura.personaltrainer.domain.WeightUnit
 import com.sinura.personaltrainer.testutil.TestWaits
 import kotlinx.coroutines.Dispatchers
@@ -26,6 +19,7 @@ import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -57,7 +51,7 @@ class OnboardingViewModelTest {
     }
 
     @Test
-    fun previewRebuildsWhenCatalogSeedsAfterSetupOpens() = runBlocking {
+    fun previewWaitsForTheCatalogThenBecomesReady() = runBlocking {
         deps = FakeAppDependencies(
             ApplicationProvider.getApplicationContext(),
             scheduler = dispatcher,
@@ -67,33 +61,14 @@ class OnboardingViewModelTest {
             SavedStateHandle(),
             deps,
         )
-        assertNull(viewModel!!.uiState.value.preview)
+        assertFalse(viewModel!!.uiState.value.catalogReady)
 
         deps.dbMaintenance.seedCatalog()
-        viewModel!!.setFocus(TrainingFocus.STRENGTH)
-        viewModel!!.setExperience(TrainingAge.NEW)
-        repeat(6) { viewModel!!.next() }
+        viewModel!!.next()
         withTimeout(TestWaits.FLOW_MS) {
-            viewModel!!.uiState.first { it.step == OnboardingStep.PREVIEW && it.preview != null }
+            viewModel!!.uiState.first { it.step == OnboardingStep.PREVIEW && it.catalogReady }
         }
         assertFalse(viewModel!!.uiState.value.preparingPlan)
-    }
-
-    @Test
-    fun previewStaysNullUntilTheCatalogArrivesThenTracksDays() = runBlocking {
-        deps = FakeAppDependencies(
-            ApplicationProvider.getApplicationContext(),
-            scheduler = dispatcher,
-        )
-        viewModel = OnboardingViewModel(ApplicationProvider.getApplicationContext<Application>(), SavedStateHandle(), deps)
-        assertNull(viewModel!!.uiState.value.preview)
-
-        deps.dbMaintenance.seedCatalog()
-        val afterSeed = withTimeout(TestWaits.FLOW_MS) { viewModel!!.uiState.first { it.preview != null }.preview!! }
-        assertEquals(OnboardingAnswers().daysPerWeek, afterSeed.trainingDayCount)
-
-        viewModel!!.setDaysPerWeek(6)
-        assertEquals(6, withTimeout(TestWaits.FLOW_MS) { viewModel!!.uiState.first { it.preview?.trainingDayCount == 6 } }.preview!!.trainingDayCount)
     }
 
     @Test
@@ -103,19 +78,12 @@ class OnboardingViewModelTest {
             scheduler = dispatcher,
         )
         viewModel = OnboardingViewModel(ApplicationProvider.getApplicationContext<Application>(), SavedStateHandle(), deps)
-        assertNull(viewModel!!.uiState.value.preview)
+        assertFalse(viewModel!!.uiState.value.catalogReady)
 
-        // Retry is the recovery path: it seeds, then waits for Room. Closing the
-        // in-memory database to force a failure hangs `observeAll().first()` instead
-        // of throwing, so the fail-empty branch is locked by the constant, not by
-        // breaking Room.
         viewModel!!.retryCatalog()
-        withTimeout(TestWaits.FLOW_MS) { viewModel!!.uiState.first { it.preview != null } }
+        withTimeout(TestWaits.FLOW_MS) { viewModel!!.uiState.first { it.catalogReady } }
         assertNull(viewModel!!.uiState.value.error)
-        assertEquals(
-            "Couldn't load the lift catalog. Try again, or build your own.",
-            CATALOG_MISSING_MESSAGE,
-        )
+        assertEquals("Couldn't load the lift catalog. Try again.", CATALOG_MISSING_MESSAGE)
     }
 
     @Test
@@ -158,9 +126,8 @@ class OnboardingViewModelTest {
         deps.dbMaintenance.seedCatalog()
         viewModel = OnboardingViewModel(ApplicationProvider.getApplicationContext<Application>(), SavedStateHandle(), deps)
 
-        withTimeout(TestWaits.FLOW_MS) { viewModel!!.uiState.first { it.preview != null } }
-        val storedBefore = deps.preferencesRepository.weightUnit.first()
-        assertEquals(WeightUnit.LBS, storedBefore)
+        withTimeout(TestWaits.FLOW_MS) { viewModel!!.uiState.first { it.catalogReady } }
+        assertEquals(WeightUnit.LBS, deps.preferencesRepository.weightUnit.first())
 
         viewModel!!.setWeightUnit(WeightUnit.KG)
         withTimeout(TestWaits.FLOW_MS) { viewModel!!.uiState.first { it.weightUnit == WeightUnit.KG } }
@@ -173,11 +140,6 @@ class OnboardingViewModelTest {
         Unit
     }
 
-    /**
-     * UX07-AC04: a recreated process reopens setup on the same question with the same answers,
-     * and restoring writes nothing — no routine, no schedule, no completion flag — until the
-     * lifter taps Use this plan.
-     */
     @Test
     fun processRecreationRestoresTheStepAndAnswersWithoutWritingAPlan() = runBlocking {
         deps = FakeAppDependencies(
@@ -186,33 +148,24 @@ class OnboardingViewModelTest {
         )
         val handle = SavedStateHandle()
         val first = OnboardingViewModel(ApplicationProvider.getApplicationContext<Application>(), handle, deps)
-        first.setFocus(TrainingFocus.STRENGTH)
-        first.setExperience(TrainingAge.RETURNING)
-        first.setDaysPerWeek(4)
-        first.toggleDay(Weekday.MONDAY)
-        first.toggleDay(Weekday.THURSDAY)
+        first.setBodyweight(80.0)
         first.setWeightUnit(WeightUnit.KG)
+        first.next()
         val before = withTimeout(5_000) {
-            first.uiState.first { it.answers.daysPerWeek == 4 && it.answers.preferredDays.size == 2 }
+            first.uiState.first { it.step == OnboardingStep.PREVIEW && it.answers.bodyweightKg == 80.0 }
         }
-        assertEquals(OnboardingStep.DAYS_PER_WEEK, before.step)
+        assertEquals(OnboardingStep.PREVIEW, before.step)
         first.clearAndJoinForTest()
 
-        // The same handle is what the framework hands the recreated ViewModel.
         viewModel = OnboardingViewModel(ApplicationProvider.getApplicationContext<Application>(), handle, deps)
         val restored = withTimeout(5_000) {
-            viewModel!!.uiState.first { it.answers.daysPerWeek == 4 && it.weightUnit == WeightUnit.KG }
+            viewModel!!.uiState.first { it.answers.bodyweightKg == 80.0 && it.weightUnit == WeightUnit.KG }
         }
-        assertEquals(OnboardingStep.DAYS_PER_WEEK, restored.step)
-        assertEquals(TrainingAge.RETURNING, restored.answers.trainingAge)
-        assertEquals(setOf(Weekday.MONDAY, Weekday.THURSDAY), restored.answers.preferredDays)
-        assertEquals(TrainingFocus.STRENGTH, restored.answers.focus)
+        assertEquals(OnboardingStep.PREVIEW, restored.step)
 
-        // The stored-answers seed runs after recreation too; it must not clobber the draft.
         dispatcher.scheduler.advanceUntilIdle()
-        assertEquals(4, viewModel!!.uiState.value.answers.daysPerWeek)
+        assertEquals(80.0, viewModel!!.uiState.value.answers.bodyweightKg!!, 0.0)
 
-        // Nothing was written by either instance.
         assertFalse(deps.onboardingApplier.hasExistingProgram())
         assertEquals(0, deps.routineRepository.count())
         assertFalse(deps.preferencesRepository.onboardingComplete.first())
@@ -220,16 +173,16 @@ class OnboardingViewModelTest {
     }
 
     @Test
-    fun backKeepsTheAnswerThatWasChosen() = runBlocking {
+    fun backKeepsTheBodyweightThatWasChosen() = runBlocking {
         deps = FakeAppDependencies(context = ApplicationProvider.getApplicationContext(), scheduler = dispatcher)
         viewModel = OnboardingViewModel(ApplicationProvider.getApplicationContext<Application>(), SavedStateHandle(), deps)
-        viewModel!!.setFocus(TrainingFocus.BOTH)
+        viewModel!!.setBodyweight(80.0)
+        viewModel!!.next()
         assertTrue(viewModel!!.back())
         val returned = withTimeout(TestWaits.FLOW_MS) {
-            viewModel!!.uiState.first { it.step == OnboardingStep.FOCUS && it.answers.focus == TrainingFocus.BOTH }
+            viewModel!!.uiState.first { it.step == OnboardingStep.BODYWEIGHT && it.answers.bodyweightKg == 80.0 }
         }
-        assertEquals(OnboardingStep.FOCUS, returned.step)
-        assertEquals(TrainingFocus.BOTH, returned.answers.focus)
+        assertEquals(OnboardingStep.BODYWEIGHT, returned.step)
         assertFalse(deps.onboardingApplier.hasExistingProgram())
     }
 
@@ -255,20 +208,20 @@ class OnboardingViewModelTest {
         deps = FakeAppDependencies(context = ApplicationProvider.getApplicationContext(), scheduler = dispatcher)
         deps.dbMaintenance.seedCatalog()
         viewModel = OnboardingViewModel(ApplicationProvider.getApplicationContext<Application>(), SavedStateHandle(), deps)
-        deps.onboardingApplier.throwBeforeCatch = true
-        withTimeout(TestWaits.FLOW_MS) { viewModel!!.uiState.first { it.preview != null } }
+        viewModel!!.throwBeforeAccept = true
+        withTimeout(TestWaits.FLOW_MS) { viewModel!!.uiState.first { it.catalogReady } }
         viewModel!!.applyPlan()
         val refused = withTimeout(TestWaits.FLOW_MS) {
             viewModel!!.uiState.first { !it.applying && it.error != null }
         }
         assertEquals(
-            "Couldn’t build that plan. Your answers are saved — try again.",
+            "Couldn't start that plan. Your answers are saved. Try again.",
             refused.error,
         )
         assertFalse(viewModel!!.finished.value)
         assertEquals(0, deps.routineRepository.count())
 
-        deps.onboardingApplier.throwBeforeCatch = false
+        viewModel!!.throwBeforeAccept = false
         viewModel!!.applyPlan()
         withTimeout(TestWaits.FLOW_MS) { viewModel!!.finished.first { it } }
         withTimeout(TestWaits.FLOW_MS) { viewModel!!.uiState.first { !it.applying } }
@@ -289,100 +242,52 @@ class OnboardingViewModelTest {
     }
 
     @Test
-    fun changingDaysAndEquipmentUpdatesThePreviewAndKeepsTheOtherAnswers() = runBlocking {
-        deps = FakeAppDependencies(context = ApplicationProvider.getApplicationContext(), scheduler = dispatcher)
-        deps.dbMaintenance.seedCatalog()
-        viewModel = OnboardingViewModel(ApplicationProvider.getApplicationContext<Application>(), SavedStateHandle(), deps)
-        viewModel!!.setFocus(TrainingFocus.STRENGTH)
-        viewModel!!.setExperience(TrainingAge.RETURNING)
-        viewModel!!.setDaysPerWeek(3)
-        viewModel!!.next()
-        viewModel!!.next()
-        viewModel!!.next()
-        viewModel!!.setGoal(TrainingGoal.STRENGTH)
-        viewModel!!.setEmphasis(TrainingEmphasis.UPPER)
-        viewModel!!.setBodyweight(80.0)
-        viewModel!!.next()
-        val first = withTimeout(TestWaits.FLOW_MS) {
-            viewModel!!.uiState.first { it.step == OnboardingStep.PREVIEW && it.preview?.trainingDayCount == 3 }
-        }
-        val gymLifts = first.preview!!.routines.flatMap { it.lifts }
-        assertTrue(gymLifts.any { it.equipment == EquipmentType.BARBELL })
-
-        repeat(4) { assertTrue(viewModel!!.back()) }
-        val onPlace = withTimeout(TestWaits.FLOW_MS) {
-            viewModel!!.uiState.first { it.step == OnboardingStep.PLACE }
-        }
-        assertEquals(OnboardingStep.PLACE, onPlace.step)
-        viewModel!!.togglePlace(TrainingPlace.BODYWEIGHT_ONLY)
-        repeat(2) { assertTrue(viewModel!!.back()) }
-        val onDays = withTimeout(TestWaits.FLOW_MS) {
-            viewModel!!.uiState.first { it.step == OnboardingStep.DAYS_PER_WEEK }
-        }
-        assertEquals(OnboardingStep.DAYS_PER_WEEK, onDays.step)
-        viewModel!!.setDaysPerWeek(5)
-        repeat(6) { viewModel!!.next() }
-
-        val updated = withTimeout(TestWaits.FLOW_MS) {
-            viewModel!!.uiState.first { it.step == OnboardingStep.PREVIEW && it.preview?.trainingDayCount == 5 }
-        }
-        assertEquals(TrainingFocus.STRENGTH, updated.answers.focus)
-        assertEquals(TrainingGoal.STRENGTH, updated.answers.goal)
-        assertEquals(TrainingEmphasis.UPPER, updated.answers.emphasis)
-        assertEquals(80.0, updated.answers.bodyweightKg!!, 0.0)
-        assertEquals(TrainingPlace.BODYWEIGHT_ONLY, updated.answers.place)
-        val homeLifts = updated.preview!!.routines.flatMap { it.lifts }
-        assertTrue(homeLifts.none { it.equipment == EquipmentType.BARBELL })
-        assertFalse(first.preview.sameProgramAs(updated.preview))
-        assertEquals(0, deps.routineRepository.count())
-    }
-
-    @Test
     fun theSameVisitAcceptsThePlanOnce() = runBlocking {
         deps = FakeAppDependencies(context = ApplicationProvider.getApplicationContext(), scheduler = dispatcher)
         deps.dbMaintenance.seedCatalog()
         val handle = SavedStateHandle()
         val first = OnboardingViewModel(ApplicationProvider.getApplicationContext<Application>(), handle, deps)
-        withTimeout(TestWaits.FLOW_MS) { first.uiState.first { it.preview != null } }
+        withTimeout(TestWaits.FLOW_MS) { first.uiState.first { it.catalogReady } }
         first.applyPlan()
         withTimeout(TestWaits.FLOW_MS) { first.finished.first { it } }
         withTimeout(TestWaits.FLOW_MS) { first.uiState.first { !it.applying } }
         val routines = deps.routineRepository.count()
-        val slots = deps.scheduleRepository.slots().size
         assertTrue(routines > 0)
-        assertTrue(slots > 0)
+        assertNotNull(deps.programRepository.active())
+        assertNotNull(deps.routineRepository.getById(KinobodyProgram.ROUTINE_A_ID))
+        assertNotNull(deps.routineRepository.getById(KinobodyProgram.ROUTINE_B_ID))
 
         first.applyPlan()
         withTimeout(TestWaits.FLOW_MS) { first.uiState.first { !it.applying } }
         assertEquals(routines, deps.routineRepository.count())
-        assertEquals(slots, deps.scheduleRepository.slots().size)
         first.clearAndJoinForTest()
 
         viewModel = OnboardingViewModel(ApplicationProvider.getApplicationContext<Application>(), handle, deps)
-        withTimeout(TestWaits.FLOW_MS) { viewModel!!.uiState.first { it.preview != null } }
+        withTimeout(TestWaits.FLOW_MS) { viewModel!!.uiState.first { it.catalogReady } }
         viewModel!!.applyPlan()
         withTimeout(TestWaits.FLOW_MS) { viewModel!!.finished.first { it } }
         withTimeout(TestWaits.FLOW_MS) { viewModel!!.uiState.first { !it.applying } }
         assertEquals(routines, deps.routineRepository.count())
-        assertEquals(slots, deps.scheduleRepository.slots().size)
     }
 
     @Test
-    fun aNewSetupVisitCanAddAnotherWeek() = runBlocking {
+    fun aNewSetupVisitDoesNotMintASecondKinobodyCycle() = runBlocking {
         deps = FakeAppDependencies(context = ApplicationProvider.getApplicationContext(), scheduler = dispatcher)
         deps.dbMaintenance.seedCatalog()
         val first = OnboardingViewModel(ApplicationProvider.getApplicationContext<Application>(), SavedStateHandle(), deps)
-        withTimeout(TestWaits.FLOW_MS) { first.uiState.first { it.preview != null } }
+        withTimeout(TestWaits.FLOW_MS) { first.uiState.first { it.catalogReady } }
         first.applyPlan()
         withTimeout(TestWaits.FLOW_MS) { first.finished.first { it } }
         val afterFirst = deps.routineRepository.count()
+        val cycleId = deps.programRepository.active()!!.id
         first.clearAndJoinForTest()
 
         viewModel = OnboardingViewModel(ApplicationProvider.getApplicationContext<Application>(), SavedStateHandle(), deps)
-        withTimeout(TestWaits.FLOW_MS) { viewModel!!.uiState.first { it.preview != null } }
+        withTimeout(TestWaits.FLOW_MS) { viewModel!!.uiState.first { it.catalogReady } }
         viewModel!!.applyPlan()
         withTimeout(TestWaits.FLOW_MS) { viewModel!!.finished.first { it } }
-        assertTrue(deps.routineRepository.count() > afterFirst)
+        assertEquals(afterFirst, deps.routineRepository.count())
+        assertEquals(cycleId, deps.programRepository.active()!!.id)
     }
 
     @Test
@@ -390,11 +295,9 @@ class OnboardingViewModelTest {
         deps = FakeAppDependencies(context = ApplicationProvider.getApplicationContext(), scheduler = dispatcher)
         deps.dbMaintenance.seedCatalog()
         viewModel = OnboardingViewModel(ApplicationProvider.getApplicationContext<Application>(), SavedStateHandle(), deps)
-        viewModel!!.setFocus(TrainingFocus.STRENGTH)
-        viewModel!!.setExperience(TrainingAge.NEW)
-        repeat(6) { viewModel!!.next() }
+        viewModel!!.next()
         withTimeout(TestWaits.FLOW_MS) {
-            viewModel!!.uiState.first { it.step == OnboardingStep.PREVIEW && it.preview != null }
+            viewModel!!.uiState.first { it.step == OnboardingStep.PREVIEW && it.catalogReady }
         }
         while (viewModel!!.back()) Unit
         assertFalse(deps.preferencesRepository.onboardingComplete.first())
@@ -403,25 +306,21 @@ class OnboardingViewModelTest {
     }
 
     @Test
-    fun acceptingCardioTwiceDoesNotStartASecondBlock() = runBlocking {
+    fun acceptingTwiceDoesNotStartASecondBlock() = runBlocking {
         deps = FakeAppDependencies(context = ApplicationProvider.getApplicationContext(), scheduler = dispatcher)
+        deps.dbMaintenance.seedCatalog()
         val handle = SavedStateHandle()
         viewModel = OnboardingViewModel(ApplicationProvider.getApplicationContext<Application>(), handle, deps)
-        viewModel!!.setFocus(TrainingFocus.CARDIO)
-        withTimeout(TestWaits.FLOW_MS) {
-            viewModel!!.uiState.first { it.answers.focus == TrainingFocus.CARDIO && it.preview != null }
-        }
+        withTimeout(TestWaits.FLOW_MS) { viewModel!!.uiState.first { it.catalogReady } }
         viewModel!!.setBodyweight(70.0)
         viewModel!!.applyPlan()
         withTimeout(TestWaits.FLOW_MS) { viewModel!!.finished.first { it } }
-        val block = deps.preferencesRepository.trainingBlock.first()
+        val cycle = deps.programRepository.active()
         assertEquals(1, deps.preferencesRepository.bodyweightLog.first().size)
-        assertEquals(0, deps.routineRepository.count())
 
         viewModel!!.applyPlan()
         withTimeout(TestWaits.FLOW_MS) { viewModel!!.uiState.first { !it.applying } }
-        assertEquals(block, deps.preferencesRepository.trainingBlock.first())
+        assertEquals(cycle?.id, deps.programRepository.active()?.id)
         assertEquals(1, deps.preferencesRepository.bodyweightLog.first().size)
-        assertEquals(0, deps.scheduleRepository.slots().size)
     }
 }

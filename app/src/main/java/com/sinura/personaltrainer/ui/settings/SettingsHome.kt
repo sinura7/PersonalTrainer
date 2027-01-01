@@ -12,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
-import com.sinura.personaltrainer.domain.PlanSetupCopy
 import com.sinura.personaltrainer.domain.SettingsHomeCopy
 import com.sinura.personaltrainer.ui.components.GroupedList
 import com.sinura.personaltrainer.ui.components.HairlineDivider
@@ -27,11 +26,9 @@ internal fun SettingsHome(
     gymsSummary: String,
     displaySummary: String,
     remindersSummary: String,
-    generatorSummary: String,
     restSummary: String,
     permissionsSummary: String,
     bodyweightSummary: String,
-    savePostureSummary: String,
     accountSummary: String,
     onOpen: (SettingsPage) -> Unit,
     modifier: Modifier = Modifier,
@@ -90,14 +87,6 @@ internal fun SettingsHome(
                 )
                 IndexHairline()
                 SettingsIndexRow(
-                    title = SettingsHomeCopy.GENERATOR,
-                    subtitle = generatorSummary,
-                    icon = TemperIcons.Generator,
-                    tag = SettingsTags.ROW_GENERATOR,
-                    onClick = { onOpen(SettingsPage.GENERATOR) },
-                )
-                IndexHairline()
-                SettingsIndexRow(
                     title = SettingsHomeCopy.REST,
                     subtitle = restSummary,
                     icon = TemperIcons.Rest,
@@ -125,14 +114,6 @@ internal fun SettingsHome(
         item(key = "keep") {
             GroupedList {
                 SettingsIndexRow(
-                    title = SettingsHomeCopy.SAVE_POSTURE,
-                    subtitle = savePostureSummary,
-                    icon = TemperIcons.Backup,
-                    tag = SettingsTags.ROW_SAVE_POSTURE,
-                    onClick = { onOpen(SettingsPage.SAVE_POSTURE) },
-                )
-                IndexHairline()
-                SettingsIndexRow(
                     title = SettingsHomeCopy.ACCOUNT,
                     subtitle = accountSummary,
                     icon = TemperIcons.Settings,
@@ -147,26 +128,10 @@ internal fun SettingsHome(
                     tag = SettingsTags.ROW_BACKUP,
                     onClick = { onOpen(SettingsPage.BACKUP) },
                 )
-                IndexHairline()
-                SettingsIndexRow(
-                    title = SettingsHomeCopy.PLAN,
-                    subtitle = PlanSetupCopy.ROW_TITLE,
-                    icon = TemperIcons.YourPlan,
-                    tag = SettingsTags.ROW_PLAN,
-                    onClick = { onOpen(SettingsPage.PLAN) },
-                )
             }
         }
         item(key = "about") {
             GroupedList {
-                SettingsIndexRow(
-                    title = SettingsHomeCopy.DIAGNOSTICS,
-                    subtitle = SettingsHomeCopy.DIAGNOSTICS_SUMMARY,
-                    icon = TemperIcons.Diagnostics,
-                    tag = SettingsTags.ROW_DIAGNOSTICS,
-                    onClick = { onOpen(SettingsPage.DIAGNOSTICS) },
-                )
-                IndexHairline()
                 SettingsIndexRow(
                     title = SettingsHomeCopy.ABOUT,
                     subtitle = SettingsHomeCopy.ABOUT_SUMMARY,

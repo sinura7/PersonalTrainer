@@ -7,8 +7,8 @@ import org.junit.Test
 class PlanSetupCopyTest {
     @Test
     fun rerunCopySaysItAddsABlockAndDoesNotDeleteHistory() {
-        assertTrue(PlanSetupCopy.CAPTION.startsWith("This adds a new block."))
+        assertTrue(PlanSetupCopy.CAPTION.contains("Kinobody"))
         assertTrue(PlanSetupCopy.CAPTION.contains("It does not delete history."))
-        assertEquals("Add a new block", PlanSetupCopy.ROW_TITLE)
+        assertEquals("Start the 12-week plan", PlanSetupCopy.ROW_TITLE)
     }
 }

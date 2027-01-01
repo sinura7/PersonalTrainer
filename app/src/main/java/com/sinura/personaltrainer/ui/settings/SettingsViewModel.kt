@@ -17,7 +17,6 @@ import com.sinura.personaltrainer.domain.ExactAlarmAttempt
 import com.sinura.personaltrainer.domain.ReminderPreferences
 import com.sinura.personaltrainer.domain.RestTimer
 import com.sinura.personaltrainer.domain.RestTimerPreferences
-import com.sinura.personaltrainer.domain.RoutineGenerator
 import com.sinura.personaltrainer.domain.SavePosture
 import com.sinura.personaltrainer.domain.SavePostureState
 import com.sinura.personaltrainer.domain.SchedulePreferences
@@ -29,14 +28,11 @@ import com.sinura.personaltrainer.domain.TrainingPlace
 import com.sinura.personaltrainer.domain.Weekday
 import com.sinura.personaltrainer.domain.DistanceUnit
 import com.sinura.personaltrainer.domain.WeightUnit
-import com.sinura.personaltrainer.data.repository.ApplyPlanResult
 import com.sinura.personaltrainer.logging.AppLog
 import com.sinura.personaltrainer.reminder.WorkoutAlarmScheduler
 import com.sinura.personaltrainer.timer.RestTimerAlerts
 import com.sinura.personaltrainer.timer.exactAlarmSettingsIntent as buildExactAlarmSettingsIntent
 import com.sinura.personaltrainer.util.runCatchingCancellable
-import com.sinura.personaltrainer.util.toLocalDate
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -233,13 +229,6 @@ class SettingsViewModel @JvmOverloads constructor(
     private val _pendingSettingsSubpage = MutableStateFlow<SettingsPage?>(null)
     val pendingSettingsSubpage: StateFlow<SettingsPage?> = _pendingSettingsSubpage.asStateFlow()
 
-    private val _generateNotice = MutableStateFlow<String?>(null)
-    val generateNotice: StateFlow<String?> = _generateNotice.asStateFlow()
-
-    /** "Generate a week" asks first: it adds a set of routines to the week (audit UI-3). */
-    private val _generateConfirm = MutableStateFlow(false)
-    val generateConfirm: StateFlow<Boolean> = _generateConfirm.asStateFlow()
-
     /** The "Rest alerts" sentence was answered in this run, whether or not the answer is saved yet. */
     private val restAlertsAnswered = MutableStateFlow(false)
 
@@ -328,10 +317,6 @@ class SettingsViewModel @JvmOverloads constructor(
 
     fun consumePendingSettingsSubpage() {
         _pendingSettingsSubpage.value = null
-    }
-
-    fun dismissGenerateNotice() {
-        _generateNotice.value = null
     }
 
     fun refreshAlarmCapability() {
@@ -472,65 +457,6 @@ class SettingsViewModel @JvmOverloads constructor(
                     if (names == gymFloor) emptySet() else names
                 },
             )
-        }
-    }
-
-    /** The generation in flight: a second confirm before it lands would add a second set. */
-    private var generateJob: Job? = null
-
-    fun requestGenerateWeek() {
-        if (generateJob?.isActive == true) return
-        _generateConfirm.value = true
-    }
-
-    fun cancelGenerateWeek() {
-        _generateConfirm.value = false
-    }
-
-    /** The confirmed "Generate a week": fresh routines inside the current block. */
-    fun generateWeek() {
-        _generateConfirm.value = false
-        if (generateJob?.isActive == true) return
-        // A notice left from the last run would make this one look like it did nothing.
-        _generateNotice.value = null
-        generateJob = viewModelScope.launch {
-            runCatchingCancellable {
-                var catalog = container.exerciseRepository.observeAll().first()
-                if (catalog.isEmpty()) {
-                    container.dbMaintenance.seedCatalog()
-                    catalog = container.exerciseRepository.observeAll().first()
-                }
-                val answers = container.preferencesRepository.storedOnboardingAnswers()
-                val schedule = container.preferencesRepository.schedulePreferences.first()
-                val blueprint = RoutineGenerator.generate(
-                    answers,
-                    catalog,
-                    schedule.weekStart,
-                    schedule.splitStyle,
-                )
-                when (
-                    val result = container.onboardingApplier.apply(
-                        answers = answers,
-                        blueprint = blueprint,
-                        catalog = catalog,
-                        weekStart = schedule.weekStart,
-                        today = civilToday().toLocalDate(),
-                        keepCurrentBlock = true,
-                    )
-                ) {
-                    is ApplyPlanResult.Applied -> {
-                        container.plannerRepository.publishPinnedWeek(
-                            schedule.weekStart,
-                            todayEpochDay(),
-                        )
-                        _generateNotice.value = "Week generated"
-                    }
-                    is ApplyPlanResult.Failed -> _generateNotice.value = result.message
-                }
-            }.onFailure { thrown ->
-                AppLog.w(TAG, "Generating a week failed", thrown)
-                _generateNotice.value = "Could not generate a week. Try again."
-            }
         }
     }
 

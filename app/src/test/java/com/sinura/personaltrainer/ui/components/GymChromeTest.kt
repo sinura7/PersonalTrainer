@@ -12,7 +12,6 @@ class GymChromeTest {
             "library/ExerciseLibraryScreen.kt",
             "history/SessionDetailScreen.kt",
             "activity/ActivityDetailScreen.kt",
-            "routines/CustomWeekScreen.kt",
             "plan/PlanDayScreen.kt",
             "routines/RoutineEditorScreen.kt",
             "exercise/ExerciseDetailScreen.kt",
@@ -36,7 +35,7 @@ class GymChromeTest {
         dockSites.forEach { path ->
             assertTrue(path, readUi(path).contains("PinnedDock("))
         }
-        assertEquals(9, headerSites.size)
+        assertEquals(8, headerSites.size)
         assertEquals(7, dockSites.size)
         assertTrue(readOwned("ScreenHeader.kt").contains("fun ScreenHeader("))
         val pinned = readOwned("PinnedDock.kt")

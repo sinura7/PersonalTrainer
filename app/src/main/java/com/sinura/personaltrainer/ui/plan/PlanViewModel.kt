@@ -9,7 +9,7 @@ import com.sinura.personaltrainer.domain.AgendaItem
 import com.sinura.personaltrainer.domain.AuxiliaryPacks
 import com.sinura.personaltrainer.domain.CardioType
 import com.sinura.personaltrainer.domain.CivilDate
-import com.sinura.personaltrainer.domain.CustomWeekPolicy
+import com.sinura.personaltrainer.domain.WeekdayRoutineCopy
 import com.sinura.personaltrainer.domain.DayBlockOrder
 import com.sinura.personaltrainer.domain.DailyAgenda
 import com.sinura.personaltrainer.domain.ExistingLayoutMatcher
@@ -27,7 +27,6 @@ import com.sinura.personaltrainer.data.repository.DayBlocks
 import com.sinura.personaltrainer.domain.InsightFailure
 import com.sinura.personaltrainer.domain.LighterWeek
 import com.sinura.personaltrainer.domain.Routine
-import com.sinura.personaltrainer.domain.RoutineGenerator
 import com.sinura.personaltrainer.domain.SchedulePreferences
 import com.sinura.personaltrainer.domain.SessionFocusKind
 import com.sinura.personaltrainer.domain.BlockReview
@@ -424,7 +423,7 @@ class PlanViewModel @JvmOverloads constructor(
     fun buildDay(epochDay: Long, hour: Int = SlotRuleImport.DEFAULT_STRENGTH_HOUR) {
         write("Could not build that day. Try again.") {
             val weekday = dayOfWeekFor(epochDay)
-            val name = CustomWeekPolicy.routineName(weekday)
+            val name = WeekdayRoutineCopy.routineName(weekday)
             val pinnedIds = uiState.value.week?.days?.mapNotNull { it.routineId }?.toSet().orEmpty()
             val reusable = uiState.value.routines.firstOrNull { routine ->
                 routine.name.equals(name, ignoreCase = true) && routine.id !in pinnedIds
@@ -521,27 +520,8 @@ class PlanViewModel @JvmOverloads constructor(
                 actionError.value = WeekTwoCopy.MATCH_FAILED
                 return@launch
             }
-            val answers = runCatchingCancellable {
-                container.preferencesRepository.storedOnboardingAnswers()
-            }.getOrElse { thrown ->
-                AppLog.w(TAG, "Reading stored answers failed", thrown)
-                actionError.value = WeekTwoCopy.MATCH_FAILED
-                return@launch
-            }
-            val catalog = runCatchingCancellable {
-                container.exerciseRepository.observeAll().first()
-            }.getOrElse { thrown ->
-                AppLog.w(TAG, "Reading the catalog for replay failed", thrown)
-                emptyList()
-            }
             val matched = withContext(container.computeDispatcher) {
-                val blueprint = RoutineGenerator.generate(
-                    answers = answers,
-                    catalog = catalog,
-                    weekStart = week.preferences.weekStart,
-                )
-                ExistingLayoutMatcher.match(
-                    blueprint = blueprint,
+                ExistingLayoutMatcher.matchExisting(
                     existing = current.routines,
                     weekStartEpochDay = week.weekStartEpochDay,
                     todayEpochDay = todayEpochDay(),
@@ -643,7 +623,7 @@ class PlanViewModel @JvmOverloads constructor(
     fun composeLaterSession(epochDay: Long, hour: Int? = null) {
         write("Could not add that session. Try again.") {
             val weekday = dayOfWeekFor(epochDay)
-            val name = CustomWeekPolicy.extraRoutineName(weekday)
+            val name = WeekdayRoutineCopy.extraRoutineName(weekday)
             val used = container.plannerRepository.rules().mapNotNull { it.routineId }.toSet()
             val reusable = uiState.value.routines.firstOrNull { routine ->
                 routine.name.equals(name, ignoreCase = true) && routine.id !in used

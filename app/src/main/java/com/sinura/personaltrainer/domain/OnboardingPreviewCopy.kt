@@ -43,8 +43,7 @@ object OnboardingPreviewCopy {
 
     /** Shown above Use this plan when the phone already has routines. */
     const val EXISTING_PROGRAM =
-        "You already have routines. These will be added alongside them, not replace them. " +
-            "History stays, and accepting starts a new twelve-week block."
+        "You already have a plan. History stays. Accepting starts the 12-week Kinobody cycle."
 
     const val FULL_WEEK_TITLE = "No rest day this week."
     const val FULL_WEEK_BODY =

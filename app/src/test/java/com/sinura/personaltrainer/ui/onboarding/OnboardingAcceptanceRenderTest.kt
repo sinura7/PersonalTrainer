@@ -8,15 +8,12 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.lifecycle.SavedStateHandle
 import androidx.test.core.app.ApplicationProvider
 import com.sinura.personaltrainer.FakeAppDependencies
 import com.sinura.personaltrainer.clearAndJoinForTest
 import com.sinura.personaltrainer.domain.OnboardingPreviewCopy
-import com.sinura.personaltrainer.domain.TrainingAge
-import com.sinura.personaltrainer.domain.TrainingFocus
 import com.sinura.personaltrainer.testutil.TestWaits
 import com.sinura.personaltrainer.ui.theme.PersonalTrainerTheme
 import kotlinx.coroutines.Dispatchers
@@ -28,7 +25,6 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 import org.junit.After
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -73,21 +69,14 @@ class OnboardingAcceptanceRenderTest {
         )
         viewModel = model
         runBlocking {
-            model.setFocus(TrainingFocus.STRENGTH)
-            model.setExperience(TrainingAge.RETURNING)
-            repeat(6) { model.next() }
+            model.next()
             withTimeout(TestWaits.FLOW_MS) {
-                model.uiState.first { it.step == OnboardingStep.PREVIEW && it.existingProgram && it.preview != null }
+                model.uiState.first { it.step == OnboardingStep.PREVIEW && it.existingProgram && it.catalogReady }
             }
         }
-        var builtOwn = false
         compose.setContent {
             PersonalTrainerTheme {
-                OnboardingScreen(
-                    onFinished = {},
-                    onBuildMyOwn = { _, _ -> builtOwn = true },
-                    viewModel = model,
-                )
+                OnboardingScreen(onFinished = {}, viewModel = model)
             }
         }
         compose.waitForIdle()
@@ -102,13 +91,7 @@ class OnboardingAcceptanceRenderTest {
             .fetchSemanticsNode().boundsInRoot.top
         val buttonTop = compose.onNodeWithText("Use this plan").fetchSemanticsNode().boundsInRoot.top
         assertTrue(explanationTop < buttonTop)
-        val before = runBlocking { deps.routineRepository.count() }
-        scrollTo("I'll build my own")
-        compose.onNodeWithText("I'll build my own").performClick()
-        compose.waitForIdle()
-        assertTrue(builtOwn)
-        assertEquals(before, runBlocking { deps.routineRepository.count() })
-        assertEquals(0, runBlocking { deps.scheduleRepository.slots().size })
+        compose.onNodeWithText("I'll build my own").assertDoesNotExist()
     }
 
     @Test
@@ -121,16 +104,14 @@ class OnboardingAcceptanceRenderTest {
         )
         viewModel = model
         runBlocking {
-            model.setFocus(TrainingFocus.STRENGTH)
-            model.setExperience(TrainingAge.NEW)
-            repeat(6) { model.next() }
+            model.next()
             withTimeout(TestWaits.FLOW_MS) {
-                model.uiState.first { it.step == OnboardingStep.PREVIEW && !it.existingProgram && it.preview != null }
+                model.uiState.first { it.step == OnboardingStep.PREVIEW && !it.existingProgram && it.catalogReady }
             }
         }
         compose.setContent {
             PersonalTrainerTheme {
-                OnboardingScreen(onFinished = {}, onBuildMyOwn = { _, _ -> }, viewModel = model)
+                OnboardingScreen(onFinished = {}, viewModel = model)
             }
         }
         compose.waitForIdle()

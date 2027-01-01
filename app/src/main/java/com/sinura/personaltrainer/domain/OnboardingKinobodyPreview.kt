@@ -13,7 +13,7 @@ object OnboardingKinobodyPreview {
     const val WORKOUT_A = "Workout A"
     const val WORKOUT_B = "Workout B"
     const val APPLY_CAPTION =
-        "Use this plan writes the week from your answers. Plan can start this 12-week cycle."
+        "Use this plan starts this 12-week cycle. Morning and Evening stay on Today."
 
     data class LiftLine(
         val name: String,

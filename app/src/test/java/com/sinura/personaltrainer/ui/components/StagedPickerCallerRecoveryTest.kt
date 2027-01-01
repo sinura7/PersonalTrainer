@@ -25,7 +25,6 @@ import com.sinura.personaltrainer.domain.WeightUnit
 import com.sinura.personaltrainer.testutil.awaitFirst
 import com.sinura.personaltrainer.ui.activity.ActivityComposerViewModel
 import com.sinura.personaltrainer.ui.activity.StrengthAdderFields
-import com.sinura.personaltrainer.ui.routines.CustomWeekViewModel
 import com.sinura.personaltrainer.util.IdFactory
 import com.sinura.personaltrainer.util.JvmTime
 import java.io.File
@@ -60,7 +59,6 @@ class StagedPickerCallerRecoveryTest {
     private lateinit var custom: CustomExerciseDrafts
     private lateinit var store: DurableDraftStore
     private val activities = mutableListOf<ActivityComposerViewModel>()
-    private val weeks = mutableListOf<CustomWeekViewModel>()
     private val io = object : DraftFileIO by AtomicDraftFiles {
         var failParent = false
         var failCleanup = false
@@ -105,7 +103,7 @@ class StagedPickerCallerRecoveryTest {
             maintenance = deps.dbMaintenance, restoreOpen = { false }, dispatcher = dispatcher)
     }
     @After fun close() {
-        runBlocking { activities.forEach { it.clearAndJoinForTest() }; weeks.forEach { it.clearAndJoinForTest() } }
+        runBlocking { activities.forEach { it.clearAndJoinForTest() } }
         deps.close(); Dispatchers.resetMain()
     }
     private fun activity(
@@ -118,11 +116,7 @@ class StagedPickerCallerRecoveryTest {
         }),
         container = deps, ids = IdFactory.Uuid, clock = JvmTime, forms = forms, contexts = contexts, customDrafts = custom,
     ).also { activities += it }
-    private fun week() = CustomWeekViewModel(application = ApplicationProvider.getApplicationContext(),
-        savedStateHandle = SavedStateHandle(), container = deps, forms = forms, contexts = contexts, customDrafts = custom,
-    ).also { weeks += it }
     private suspend fun ready(vm: ActivityComposerViewModel) { checkNotNull(vm.formRecovery).status.awaitFirst { it.ready } }
-    private suspend fun ready(vm: CustomWeekViewModel) { checkNotNull(vm.formRecovery).status.awaitFirst { it.ready } }
     private suspend fun picker(recovery: OwnedPickerRecovery) {
         recovery.view.open(); recovery.view.status.awaitFirst { !it.busy }
         assertEquals(null, recovery.view.status.value.error)
@@ -187,25 +181,6 @@ class StagedPickerCallerRecoveryTest {
         reopened.save(); reopened.savedId.awaitFirst { it != null }
         assertEquals(1, deps.database.activityDao().getAllGraphs().size)
         assertEquals(null, deps.exerciseRepository.getById(id))
-    }
-
-    @Test fun corruptWeekPickerResetPreservesDayTargetsAndStagedIdentity() = runBlocking {
-        val lift = seedLift(); val vm = week(); ready(vm); vm.selectDay(Weekday.FRIDAY); vm.selectPickerExercise(lift)
-        val row = vm.uiState.awaitFirst { it.selectedLifts.isNotEmpty() }.selectedLifts.single()
-        vm.stageTargets(itemId = row.id, sets = 4, reps = 9, rest = 75, weightKg = 17.5, seconds = null, secondsMax = null)
-        assertTrue(checkNotNull(vm.formRecovery).flush()); vm.setPickerVisible(true)
-        val recovery = checkNotNull(vm.pickerRecovery); picker(recovery); recovery.openCreate()
-        recovery.create.status.awaitFirst { it.phase == PickerCreatePhase.EDITING }
-        val id = checkNotNull(recovery.create.status.value.fields).createId
-        recovery.backToList(); recovery.view.fields.awaitFirst { !it.creating }
-        corruptChild(id); recovery.discardPrivate(); recovery.view.fields.awaitFirst { it.customDraftId == null }
-        assertTrue(vm.formRecovery.flush()); vm.clearAndJoinForTest(); weeks.remove(vm)
-        val reopened = week(); ready(reopened)
-        val fields = reopened.uiState.awaitFirst { it.selectedLifts.isNotEmpty() }
-        assertEquals(Weekday.FRIDAY, fields.selectedDay); assertEquals(row.id, fields.selectedLifts.single().id)
-        assertEquals(4, fields.selectedLifts.single().targetSets); assertEquals(9, fields.selectedLifts.single().targetReps)
-        assertEquals(17.5, fields.selectedLifts.single().targetWeightKg)
-        assertEquals(null, deps.exerciseRepository.getById(id)); assertFalse(reopened.finished.value)
     }
 
     @Test fun missingExerciseAfterGenerationChangeRetainsFieldsAndBlocksSubmission() = runBlocking {
@@ -294,34 +269,6 @@ class StagedPickerCallerRecoveryTest {
         assertTrue(deps.database.activityDao().getAllGraphs().isEmpty())
     }
 
-    @Test fun weekSelectionsTargetsAndDayScopedSearchSurviveFreshNavigation() = runBlocking {
-        val lift = seedLift(); val first = week(); ready(first)
-        first.selectDay(Weekday.TUESDAY); first.selectPickerExercise(lift)
-        val row = first.uiState.awaitFirst { it.selectedLifts.isNotEmpty() }.selectedLifts.single()
-        first.stageTargets(itemId = row.id, sets = 4, reps = 9, rest = 75, weightKg = 17.5, seconds = null, secondsMax = null)
-        first.setPickerVisible(true); val recovery = checkNotNull(first.pickerRecovery); picker(recovery)
-        recovery.change(PickerContextSnapshot(query = "  Tuesday press  "))
-        recovery.leave { first.setPickerVisible(false) }
-        first.uiState.awaitFirst { !it.showPicker }; assertTrue(checkNotNull(first.formRecovery).flush())
-        first.clearAndJoinForTest(); weeks.remove(first)
-        val reopened = week(); ready(reopened)
-        val state = reopened.uiState.awaitFirst { it.selectedLifts.isNotEmpty() }
-        assertEquals(Weekday.TUESDAY, state.selectedDay)
-        assertEquals(row.id, state.selectedLifts.single().id); assertEquals(4, state.selectedLifts.single().targetSets)
-        assertEquals(9, state.selectedLifts.single().targetReps)
-        reopened.setPickerVisible(true); picker(checkNotNull(reopened.pickerRecovery))
-        assertEquals("  Tuesday press  ", reopened.pickerRecovery.view.fields.value.query)
-        reopened.pickerRecovery.leave { reopened.setPickerVisible(false) }
-        reopened.uiState.awaitFirst { !it.showPicker }
-        reopened.pickerRecovery.view.closeVisit()
-        reopened.selectDay(Weekday.THURSDAY)
-        val thursday = reopened.uiState.awaitFirst { it.selectedDay == Weekday.THURSDAY }
-        reopened.setPickerVisible(true); picker(reopened.pickerRecovery)
-        assertEquals("", reopened.pickerRecovery.view.fields.value.query)
-        assertTrue(thursday.selectedLifts.isEmpty())
-        assertFalse(reopened.finished.value)
-    }
-
     @Test fun savedActivityCreateWaitsForDurableSelectionAndRetriesWithoutAnotherCreate() = runBlocking {
         val vm = activity(); ready(vm); vm.setPickerVisible(true)
         val recovery = checkNotNull(vm.pickerRecovery); picker(recovery)
@@ -341,28 +288,6 @@ class StagedPickerCallerRecoveryTest {
         val reopened = activity(); ready(reopened)
         assertEquals(identity, reopened.adderFields.value.pickedId)
         assertTrue(deps.database.activityDao().getAllGraphs().isEmpty())
-    }
-
-    @Test fun savedWeekCreateResumesTheSameDayAndDoesNotDuplicateTheStagedLift() = runBlocking {
-        val vm = week(); ready(vm); vm.selectDay(Weekday.FRIDAY); vm.setPickerVisible(true)
-        val recovery = checkNotNull(vm.pickerRecovery); picker(recovery)
-        recovery.openCreate(); recovery.create.status.awaitFirst { it.phase == PickerCreatePhase.EDITING }
-        recovery.create.update(name = "Exact Friday custom", muscle = "Chest", loadType = LoadType.EXTERNAL, notes = "")
-        val identity = checkNotNull(recovery.create.status.value.fields).createId
-        io.failParent = true; recovery.saveCreate()
-        recovery.create.status.awaitFirst { it.phase == PickerCreatePhase.SAVED && it.message?.contains("Selection was not confirmed") == true }
-        vm.selectDay(Weekday.MONDAY)
-        assertEquals(Weekday.FRIDAY, vm.uiState.awaitFirst { it.selectedLifts.isNotEmpty() }.selectedDay)
-        val stagedId = vm.uiState.value.selectedLifts.single().id
-        io.failParent = false; recovery.useSaved()
-        recovery.create.status.awaitFirst { it.phase == PickerCreatePhase.CLOSED }
-        assertEquals(stagedId, vm.uiState.value.selectedLifts.single().id)
-        assertEquals(identity, vm.uiState.value.selectedLifts.single().exercise.id)
-        assertEquals(1, deps.database.exerciseDao().getAllCustom().count { it.id == identity })
-        vm.clearAndJoinForTest(); weeks.remove(vm)
-        val reopened = week(); ready(reopened)
-        assertEquals(stagedId, reopened.uiState.awaitFirst { it.selectedLifts.isNotEmpty() }.selectedLifts.single().id)
-        assertFalse(reopened.finished.value)
     }
 
     @Test fun failedOrderlyExitKeepsFieldsActionableUntilAnAcknowledgedCheckpoint() = runBlocking {
@@ -436,23 +361,6 @@ class StagedPickerCallerRecoveryTest {
         val encoded = WeekFormCodec.encodeDraft(fields).asJsonObject
         encoded.remove("selectedDay")
         assertTrue(runCatching { WeekFormCodec.decodeDraft(encoded) }.isFailure)
-    }
-
-    @Test fun closingAWeekPickerKeepsTheParentBeforeExitAndOffersExactRetryOnFailure() = runBlocking {
-        val lift = seedLift(); val vm = week(); ready(vm)
-        vm.setPickerVisible(true); val recovery = checkNotNull(vm.pickerRecovery); picker(recovery)
-        vm.togglePicked(lift)
-        val row = vm.uiState.awaitFirst { it.selectedLifts.isNotEmpty() }.selectedLifts.single()
-        io.failParent = true; vm.setPickerVisible(false)
-        vm.uiState.awaitFirst { it.pickerProgress.canRetry && !it.pickerProgress.busy }
-        assertTrue(vm.uiState.value.showPicker); assertFalse(recovery.canSelect())
-        recovery.openCreate(); assertEquals(PickerCreatePhase.CLOSED, recovery.create.status.value.phase)
-        io.failParent = false; vm.retryPicker()
-        vm.uiState.awaitFirst { !it.showPicker }
-        vm.clearAndJoinForTest(); weeks.remove(vm)
-        val reopened = week(); ready(reopened)
-        assertEquals(row.id, reopened.uiState.awaitFirst { it.selectedLifts.isNotEmpty() }.selectedLifts.single().id)
-        assertEquals(lift.id, reopened.uiState.value.selectedLifts.single().exercise.id)
     }
 
     @Test fun aNewerSavedStateDraftIsNotReplacedByTheOlderPrivateFile() = runBlocking {

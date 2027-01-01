@@ -10,7 +10,6 @@ enum class SettingsPage {
     GYM_DETAIL,
     DISPLAY,
     REMINDERS,
-    GENERATOR,
     REST,
     PERMISSIONS,
     BODYWEIGHT,

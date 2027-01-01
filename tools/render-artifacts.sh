@@ -1,17 +1,14 @@
 #!/bin/sh
 # Re-render every committed review artifact.
 #
-# Both are golden-file tested, so neither can be edited by hand — which leaves exactly
-# one supported way to change them: edit the source of truth, run this, commit both.
+# The catalog review is golden-file tested, so it cannot be edited by hand — which
+# leaves exactly one supported way to change it: edit the source of truth, run this,
+# commit both.
 #
 #   catalog-v<n>-review.md          the built-in exercise catalog (CatalogReviewRenderer)
-#   onboarding-programs-review.md   every program the guided setup generates
-#                                   (PlanReviewRenderer)
 #
 # The catalog writes one file per version, so a batch bump produces a new artifact beside
-# the previous one rather than a rewrite whose diff hides what actually changed. The
-# programs artifact is a single file — it describes the CURRENT generator, and its diff
-# is the review.
+# the previous one rather than a rewrite whose diff hides what actually changed.
 #
 # Same jar bootstrap as run-domain-tests.sh, for the same reason: this environment
 # has no Android SDK, and domain/ is pure Kotlin so it does not need one.
@@ -60,7 +57,6 @@ STUB
 
 cat > "$WORK/gen/Main.kt" <<'GEN'
 import com.sinura.personaltrainer.domain.CatalogReviewRenderer
-import com.sinura.personaltrainer.domain.PlanReviewRenderer
 import java.io.File
 
 fun main() {
@@ -71,7 +67,6 @@ fun main() {
         println("wrote ${file.path}")
     }
     write(CatalogReviewRenderer.artifactName(), CatalogReviewRenderer.render())
-    write(PlanReviewRenderer.artifactName(), PlanReviewRenderer.render())
 }
 GEN
 

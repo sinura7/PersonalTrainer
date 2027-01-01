@@ -2,7 +2,7 @@ package com.sinura.personaltrainer.data.repository
 
 import com.sinura.personaltrainer.domain.CardioType
 import com.sinura.personaltrainer.domain.CivilDate
-import com.sinura.personaltrainer.domain.CustomWeekPolicy
+import com.sinura.personaltrainer.domain.WeekdayRoutineCopy
 import com.sinura.personaltrainer.domain.ScheduleKind
 import com.sinura.personaltrainer.domain.ScheduleModality
 import com.sinura.personaltrainer.domain.SlotRuleImport
@@ -158,9 +158,9 @@ object DayBlocks {
         val weekday = CivilDate.fromEpochDay(epochDay).dayOfWeek
         val hasStrength = hasStrengthOnWeekday(planner, epochDay, weekday)
         val name = if (once || hasStrength) {
-            CustomWeekPolicy.extraRoutineName(weekday)
+            WeekdayRoutineCopy.extraRoutineName(weekday)
         } else {
-            CustomWeekPolicy.routineName(weekday)
+            WeekdayRoutineCopy.routineName(weekday)
         }
         val used = planner.rules().mapNotNull { it.routineId }.toSet()
         val reusable = routines.observeAll().first().firstOrNull { routine ->

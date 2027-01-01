@@ -9,7 +9,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.sinura.personaltrainer.domain.CustomWeekPolicy
 import com.sinura.personaltrainer.ui.activity.ElapsedReadout
 import com.sinura.personaltrainer.ui.components.PrimaryGymButton
 import com.sinura.personaltrainer.ui.components.SecondaryGymButton
@@ -33,7 +32,7 @@ private fun RemainingEditorsPreview() {
         RemainingPreviewColumn {
             RoutineEditorHeader(onBack = {})
             SecondaryGymButton(text = "Add lifts", onClick = {})
-            PrimaryGymButton(text = CustomWeekPolicy.confirmCta(3), onClick = {})
+            PrimaryGymButton(text = "Use this plan", onClick = {})
         }
     }
 }

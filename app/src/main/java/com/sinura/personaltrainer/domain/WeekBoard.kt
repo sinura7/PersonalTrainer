@@ -103,7 +103,7 @@ object WeekBoard {
     }
 
     fun spoken(cell: WeekBoardCell, today: Long, selected: Long): String {
-        val name = CustomWeekPolicy.routineName(cell.weekday)
+        val name = WeekdayRoutineCopy.routineName(cell.weekday)
         val fill = if (cell.fill == DayFill.EMPTY) REST else "${cell.caption}, ${status(cell)}"
         val extra = buildList {
             if (cell.epochDay == selected) add("selected")
@@ -154,7 +154,7 @@ object WeekBoard {
     private fun weekdayNamed(name: String?): Weekday? {
         if (name.isNullOrBlank()) return null
         return Weekday.entries.firstOrNull {
-            CustomWeekPolicy.routineName(it).equals(name, ignoreCase = true)
+            WeekdayRoutineCopy.routineName(it).equals(name, ignoreCase = true)
         }
     }
 

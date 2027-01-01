@@ -50,7 +50,7 @@ object AccessibilityMatrix {
             title = "Plan",
             states = requiredStates,
             voltAction = "Add session",
-            talkBackNotes = "Library and Add session are named. Start lives on Home, not on Plan. Routines are visible directly, with complete names, ordered exercise previews, and separate options; tapping a routine edits it. Generator lives on Settings. Settings is a tab, not a header gear. Reminders live on Settings.",
+            talkBackNotes = "Library and Add session are named. Start lives on Home, not on Plan. Routines are visible directly, with complete names, ordered exercise previews, and separate options; tapping a routine edits it. Settings is a tab, not a header gear. Reminders live on Settings.",
             automatedEvidence = true,
         ),
         PagePass(
@@ -82,7 +82,7 @@ object AccessibilityMatrix {
             title = "Settings",
             states = requiredStates,
             voltAction = "Export to file",
-            talkBackNotes = "Settings is a tab. The root is a short index of rows. Display, Reminders, Week generator, Rest timer, Backup, and About open focused screens. Back is gone on the index. Reminders are per-day workout alarms with a scroll time and AM/PM. The week generator lives on its own Settings screen. Export is Backup's Volt. Restore is never the gym act. Share diagnostics is quiet.",
+            talkBackNotes = "Settings is a tab. The root is a short index of rows. Display, Reminders, Rest timer, Backup, Account, and About open focused screens. Back is gone on the index. Reminders are per-day workout alarms with a scroll time and AM/PM. How you save lives on Backup. Diagnostics live under About. Export is Backup's Volt. Restore is never the gym act. Share diagnostics is quiet.",
             automatedEvidence = true,
         ),
         PagePass(

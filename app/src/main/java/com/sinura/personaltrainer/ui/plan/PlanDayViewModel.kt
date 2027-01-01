@@ -12,7 +12,7 @@ import com.sinura.personaltrainer.domain.AuxiliaryPacks
 import com.sinura.personaltrainer.domain.CardioType
 import com.sinura.personaltrainer.domain.CapturedCivilTime
 import com.sinura.personaltrainer.domain.CivilDate
-import com.sinura.personaltrainer.domain.CustomWeekPolicy
+import com.sinura.personaltrainer.domain.WeekdayRoutineCopy
 import com.sinura.personaltrainer.domain.DailyAgenda
 import com.sinura.personaltrainer.domain.DayBlockOrder
 import com.sinura.personaltrainer.domain.ExtraEquipment
@@ -147,7 +147,7 @@ class PlanDayViewModel @JvmOverloads constructor(
         ) { acceptedAt ->
             val weekday = dayOfWeekFor(epochDay)
             val routineId = acceptedRoutineId ?: run {
-                val name = CustomWeekPolicy.routineName(weekday)
+                val name = WeekdayRoutineCopy.routineName(weekday)
                 val pinnedIds = container.scheduleRepository.slots().mapNotNull { it.routineId }.toSet()
                 val reusable = container.routineRepository.observeAll().first().firstOrNull { routine ->
                     routine.name.equals(name, ignoreCase = true) && routine.id !in pinnedIds
@@ -251,7 +251,7 @@ class PlanDayViewModel @JvmOverloads constructor(
         ) { acceptedAt ->
             val weekday = dayOfWeekFor(epochDay)
             val routineId = acceptedRoutineId ?: run {
-                val name = CustomWeekPolicy.extraRoutineName(weekday)
+                val name = WeekdayRoutineCopy.extraRoutineName(weekday)
                 val used = container.plannerRepository.rules().mapNotNull { it.routineId }.toSet()
                 val reusable = container.routineRepository.observeAll().first().firstOrNull { routine ->
                     routine.name.equals(name, ignoreCase = true) && routine.id !in used

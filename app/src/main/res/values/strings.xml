@@ -160,7 +160,7 @@
     </plurals>
     <!-- R5 plan week (blueprint 4.2) -->
     <string name="plan_empty_title">No week yet</string>
-    <string name="plan_empty_cta">Build the week</string>
+    <string name="plan_empty_cta">Start the 12-week plan</string>
     <string name="plan_suggested_caption">Suggested. Change anything.</string>
     <string name="plan_live_row">Workout in progress</string>
     <string name="plan_error_retry">Try again</string>

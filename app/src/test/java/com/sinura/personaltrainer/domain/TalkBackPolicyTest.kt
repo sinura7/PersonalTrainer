@@ -59,9 +59,8 @@ class TalkBackPolicyTest {
         assertTrue(weekStrip.contains("selectableGroup()"))
 
         val onboarding = readOwned("ui/onboarding/OnboardingScreen.kt")
-        assertTrue(onboarding.contains("Role.RadioButton"))
-        assertTrue(onboarding.contains("RadioButton("))
         assertTrue(onboarding.contains("heading()"))
+        assertTrue(onboarding.contains("BodyweightWheel("))
 
         val wheel = readOwned("ui/onboarding/BodyweightWheel.kt")
         assertTrue(wheel.contains("NumberEntryDialog("))

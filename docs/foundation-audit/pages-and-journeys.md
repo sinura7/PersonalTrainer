@@ -59,83 +59,43 @@ Runtime evidence: [live session bar](evidence/12-live-session-bar.png).
 **Files:** [`OnboardingScreen.kt`](../../app/src/main/java/com/sinura/personaltrainer/ui/onboarding/OnboardingScreen.kt),
 [`OnboardingViewModel.kt`](../../app/src/main/java/com/sinura/personaltrainer/ui/onboarding/OnboardingViewModel.kt)
 
-**Job:** Turn a stranger’s answers into an immediately startable week.
+**Job:** Ask one optional weigh-in, then start the locked-in Kinobody 12-week A/B plan.
 
 **Steps**
 
-1. Strength, cardio, or both
-2. Lifting experience (skipped for cardio-only)
-3. Days per week
-4. Preferred weekdays or automatic spacing
-5. Training place/equipment (gym, Hyper Pro, home dumbbells, bodyweight; mixable)
-6. Goal (skipped for cardio-only)
-7. Emphasis (skipped for cardio-only)
-8. Optional bodyweight
-9. Generated block preview
+1. Optional bodyweight, with Skip this or Continue
+2. Kinobody preview and Use this plan
 
-**Reads:** exercise catalog, week-start preference, current unit, existing routines.
+**Reads:** exercise catalog, current unit, existing program.
 
-**Writes:** Nothing until “Use this plan.” Apply then writes preferences, routines, schedule
-slots, block start, and setup completion.
+**Writes:** Nothing until “Use this plan.” Apply then records the weigh-in if one was
+entered, accepts the Kinobody cycle, and marks setup complete.
 
-**States:** catalog loading/error, answer steps, preview, apply in progress, full-seven-day
-confirmation, warning when rebuilding around an existing program.
+**States:** catalog loading/error, bodyweight, preview, apply in progress, warning when
+a program already exists.
 
 **What works**
 
-- one question per screen;
-- the split is derived instead of making beginners understand program jargon;
-- the real generated lifts appear before commitment;
+- one question, then the real Kinobody lifts before commitment;
 - rerunning setup does not delete history;
 - bodyweight is optional.
 
 **Friction and gaps**
 
-- experience and goal choices are visually selected but do not expose an obvious explicit
-  “selected” semantic in every custom card;
-- a first install opens Home with generate / build / workout; the questionnaire is optional;
+- a first install opens Home; setup is reached from Settings, About, Your plan;
 - bodyweight explains twelve-week use but is not connected to a general measurable-goal
-  system;
-- the questionnaire cannot ask for multiple daily activity times or cardio intent.
+  system.
 
 Runtime evidence:
-[fork](evidence/01-onboarding-fork.png),
 [generated preview](evidence/02-plan-preview.png),
 [font scale 2.0](evidence/19-font-scale-2.png).
+The earlier fork frame at `evidence/01-onboarding-fork.png` is historical.
 
 ### 3.2 Custom week
 
-**Files:** [`CustomWeekScreen.kt`](../../app/src/main/java/com/sinura/personaltrainer/ui/routines/CustomWeekScreen.kt),
-[`CustomWeekViewModel.kt`](../../app/src/main/java/com/sinura/personaltrainer/ui/routines/CustomWeekViewModel.kt)
-
-**Job:** Let a user construct a Monday–Sunday strength week manually.
-
-**Reads:** exercise catalog, week start, optional answers carried from the guided flow.
-
-**Writes:** routines, routine exercises, schedule pins, preferences, and block only on
-confirmation.
-
-**States:** blank day, populated day, picker open, expanded lift targets, applying, full-week
-warning.
-
-**What works**
-
-- all seven days fit at the audited 360 dp width;
-- empty state has a direct Add lifts action;
-- one picker supports multi-add;
-- `SessionLiftStrip` lines the custom builder with the routine editor.
-
-**Friction and gaps**
-
-- it builds strength lifts only;
-- a day is either one lift collection or rest—there is no morning/evening occurrence model;
-- inline target entry inherits the routine editor’s compressed labels;
-- the page name “Your week” and the Plan tab’s schedule vocabulary are not unified.
-
-Runtime evidence:
-[custom week](evidence/03-custom-week.png),
-[exercise picker](evidence/05-exercise-picker.png) and
-[Library catalog](evidence/08-library.png) for catalog anatomy.
+Removed 31 Dec 2026. The builder, its view model, and the week generator are gone.
+First launch and Your plan now start Kinobody A/B. Historical evidence remains at
+[custom week](evidence/03-custom-week.png).
 
 ## 4. Tab destinations
 
@@ -157,7 +117,7 @@ or answer replay, navigate to Settings/Plan/History/Exercise Detail. Alternate s
 
 | State | Primary behavior |
 |---|---|
-| Empty week, no routines | Suggest a week |
+| Empty week, no routines | Start the 12-week plan |
 | Empty week, routines exist | Use stored answers again |
 | Agenda today | One Volt: Start {title} (strength preferred). Numbered lift order on the strength row. |
 | Leftover planned today | Start this session |
@@ -300,8 +260,8 @@ Runtime evidence: [History](evidence/17-history.png).
 
 **Job:** Own preferences and data survival.
 
-**Sections:** units, schedule, coaching/equipment, rest timer, backup/import/Drive, setup
-rerun, About.
+**Sections:** Gyms, Display, Reminders, Rest timer, Permissions, Bodyweight, Account,
+Backup (including How you save), About (Your plan, Diagnostics, and debug Log / Foundation).
 
 **States:** Drive signed out/in, old/no backup, operation progress, success/error, restore
 confirm, restore blocked while live.

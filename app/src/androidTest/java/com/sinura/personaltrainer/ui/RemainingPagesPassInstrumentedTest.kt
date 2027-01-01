@@ -25,7 +25,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.sinura.personaltrainer.domain.CustomWeekPolicy
 import com.sinura.personaltrainer.ui.activity.ActivityDetailTags
 import com.sinura.personaltrainer.ui.activity.CardioTags
 import com.sinura.personaltrainer.ui.activity.ComposerTags
@@ -37,7 +36,6 @@ import com.sinura.personaltrainer.ui.exercise.ExerciseDetailTags
 import com.sinura.personaltrainer.ui.history.SessionDetailTestTags
 import com.sinura.personaltrainer.ui.history.sessionDeleteTitle
 import com.sinura.personaltrainer.ui.onboarding.OnboardingTags
-import com.sinura.personaltrainer.ui.routines.CustomWeekTags
 import com.sinura.personaltrainer.ui.routines.RoutineEditorHeader
 import com.sinura.personaltrainer.ui.routines.RoutineEditorTags
 import com.sinura.personaltrainer.ui.settings.SettingsTags
@@ -74,17 +72,16 @@ class RemainingPagesPassInstrumentedTest {
     }
 
     @Test
-    fun customWeekConfirmStaysNamedAt360Font2() {
-        val cta = CustomWeekPolicy.confirmCta(3)
+    fun onboardingUsePlanStaysNamedAt360Font2() {
         setConstrainedContent(2f) {
             PrimaryGymButton(
-                text = cta,
+                text = "Use this plan",
                 onClick = {},
-                modifier = Modifier.testTag(CustomWeekTags.CONFIRM),
+                modifier = Modifier.testTag(OnboardingTags.USE_PLAN),
             )
         }
-        compose.onNodeWithTag(CustomWeekTags.CONFIRM).assertIsDisplayed()
-        compose.onNodeWithText(cta).assertIsDisplayed()
+        compose.onNodeWithTag(OnboardingTags.USE_PLAN).assertIsDisplayed()
+        compose.onNodeWithText("Use this plan").assertIsDisplayed()
     }
 
     @Test

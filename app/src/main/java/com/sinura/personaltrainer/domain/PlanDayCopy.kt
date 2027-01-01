@@ -45,7 +45,7 @@ object PlanDayCopy {
     const val PICK_NAMED_PINNED = "Or create a named routine on Plan, then pick it here."
     const val PICK_NAMED_OPEN = "Or pick a routine you already named."
 
-    fun weekdayTitle(day: Weekday): String = CustomWeekPolicy.routineName(day)
+    fun weekdayTitle(day: Weekday): String = WeekdayRoutineCopy.routineName(day)
 
     fun everyWeekday(day: Weekday): String = "Every ${day.titleLabel()}"
 
