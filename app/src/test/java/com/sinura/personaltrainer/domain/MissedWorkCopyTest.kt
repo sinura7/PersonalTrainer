@@ -16,10 +16,12 @@ class MissedWorkCopyTest {
             "3 planned sessions were not done. Next week still starts the same way.",
             MissedWorkCopy.body(3),
         )
-        assertEquals("Keep the dates", MissedWorkCopy.KEEP)
+        assertEquals("Keep dates", MissedWorkCopy.KEEP)
         assertEquals("Other choices", MissedWorkCopy.OTHER)
         assertEquals("Choose once. This week will not ask again.", MissedWorkCopy.CAPTION)
         assertEquals("Missed this week", MissedWorkCopy.BANNER)
+        assertEquals("Missed 1 this week", MissedWorkCopy.banner(1))
+        assertEquals("Missed 3 this week", MissedWorkCopy.banner(3))
     }
 
     @Test

@@ -1,5 +1,6 @@
 package com.sinura.personaltrainer.ui.home
 
+import com.sinura.personaltrainer.ui.plan.MissedWorkTags
 import com.sinura.personaltrainer.ui.plan.PickerHeaderTags
 import com.sinura.personaltrainer.ui.start.HomeWithStartChooser
 import com.sinura.personaltrainer.ui.start.StartChooserTestKit
@@ -703,7 +704,17 @@ class HomeReadRecoveryRenderTest {
         compose.awaitThat("the actual leftover row", vm.uiState::value) {
             vm.uiState.value.readState == HomeReadState.CURRENT && vm.uiState.value.occurrences.any { it.id == occurrenceId && it.localEpochDay == todayEpochDay() - 1 }
         }
-        val skip = scrollTo(HomeTags.skipRow(occurrenceId))
+        if (compose.onAllNodesWithTag(MissedWorkTags.OTHER).fetchSemanticsNodes().isNotEmpty()) {
+            compose.onNodeWithTag(MissedWorkTags.OTHER).performClick()
+            compose.waitUntil(10_000) {
+                compose.onAllNodesWithTag(HomeTags.skipRow(occurrenceId)).fetchSemanticsNodes().isNotEmpty()
+            }
+        }
+        val skip = if (compose.onAllNodesWithTag(HomeTags.skipRow(occurrenceId)).fetchSemanticsNodes().isNotEmpty()) {
+            reachable(compose.onNodeWithTag(HomeTags.skipRow(occurrenceId)))
+        } else {
+            scrollTo(HomeTags.skipRow(occurrenceId))
+        }
         compose.mainClock.autoAdvance = false
         try {
             skip.performClick()

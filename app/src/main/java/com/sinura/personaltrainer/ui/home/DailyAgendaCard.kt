@@ -246,8 +246,49 @@ fun DailyAgendaCard(
     }
 }
 
+/** Leftover sessions that used to sit under Today. The missed-week sheet hosts them now. */
 @Composable
-private fun AgendaRow(
+fun StillOpenLeftoverList(
+    items: List<AgendaItem>,
+    routines: List<Routine>,
+    today: Long,
+    sessionLive: Boolean,
+    mutationEnabled: Boolean,
+    onOpen: (String) -> Unit,
+    onSkip: (String) -> Unit,
+) {
+    if (items.isEmpty()) return
+    Kicker(MoveToToday.STILL_OPEN)
+    Text(
+        MoveToToday.STILL_OPEN_BODY,
+        style = InstrumentType.caption,
+        color = TextSecondary,
+    )
+    Column(
+        modifier = Modifier.testTag(HomeTags.STILL_OPEN),
+        verticalArrangement = Arrangement.spacedBy(Metrics.cardGap),
+    ) {
+        items.forEachIndexed { index, item ->
+            AgendaRow(
+                item = item,
+                routines = routines,
+                todayEpochDay = today,
+                sessionLive = sessionLive,
+                leftoverLabel = true,
+                showReorder = false,
+                index = index,
+                lastIndex = items.lastIndex,
+                onMove = { _, _ -> },
+                onOpen = { onOpen(item.occurrence.id) },
+                onSkip = { onSkip(item.occurrence.id) },
+                mutationEnabled = mutationEnabled,
+            )
+        }
+    }
+}
+
+@Composable
+internal fun AgendaRow(
     item: AgendaItem,
     routines: List<Routine>,
     todayEpochDay: Long,

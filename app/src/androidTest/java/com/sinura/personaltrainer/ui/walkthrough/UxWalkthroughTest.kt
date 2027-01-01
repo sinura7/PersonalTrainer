@@ -538,10 +538,14 @@ class UxWalkthroughTest {
         // still shows the gym pills, and the walk-in hero stays hidden because
         // today's leftover does not belong on a day that routine is not pinned to.
         harnessWaitUntil(120_000) {
-            if (compose.onAllNodesWithTag(WalkInTags.HERO).fetchSemanticsNodes().isEmpty()) {
+            val heroVisible = compose.onAllNodesWithTag(WalkInTags.HERO).fetchSemanticsNodes().isNotEmpty()
+            val pillsVisible = compose.onAllNodesWithTag(WalkInTags.GYM_PILLS).fetchSemanticsNodes().isNotEmpty()
+            if (!heroVisible && !pillsVisible) {
+                // Rest days hide the walk-in hero. Scrolling to a missing hero
+                // walks the lazy board to the bottom and leaves the gym chips uncomposed.
                 runCatching {
                     compose.onNodeWithTag(HomeTags.BOARD)
-                        .performScrollToNode(hasTestTag(WalkInTags.HERO))
+                        .performScrollToNode(hasTestTag(WalkInTags.GYM_PILLS))
                 }
             }
             compose.onAllNodesWithTag(WalkInTags.HERO).fetchSemanticsNodes().isNotEmpty() ||

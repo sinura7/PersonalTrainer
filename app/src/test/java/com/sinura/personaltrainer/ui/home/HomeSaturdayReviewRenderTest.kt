@@ -14,6 +14,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import com.sinura.personaltrainer.FakeAppDependencies
@@ -113,10 +114,13 @@ class HomeSaturdayReviewRenderTest {
         compose.waitUntil(20_000) {
             viewModel?.uiState?.value?.missedWorkPrompt == true
         }
-        compose.onNodeWithText(MissedWorkCopy.BANNER).assertIsDisplayed()
+        val overdue = checkNotNull(viewModel).uiState.value.overdueCount
+        compose.onNodeWithText(MissedWorkCopy.banner(overdue)).assertIsDisplayed()
         compose.onNodeWithText(MissedWorkCopy.KEEP).assertIsDisplayed()
-        compose.onNodeWithText(MissedWorkCopy.OTHER).assertIsDisplayed()
         compose.onNodeWithTag(MissedWorkTags.KEEP).assertIsDisplayed()
+        compose.onNodeWithText(MissedWorkCopy.OTHER).assertDoesNotExist()
+        compose.onNodeWithText("Still open").assertDoesNotExist()
+        compose.onNodeWithText("Do it today").assertDoesNotExist()
         compose.onAllNodesWithText(ProgramCopy.ZONE2).fetchSemanticsNodes().let { nodes ->
             assertTrue("Saturday names Zone 2 on the strip and the planned row", nodes.size >= 2)
         }
@@ -127,6 +131,9 @@ class HomeSaturdayReviewRenderTest {
             .performScrollTo()
             .assertIsDisplayed()
         capture("after-week-strip")
+        compose.onNodeWithTag(MissedWorkTags.OTHER).performClick()
+        compose.onNodeWithText(MissedWorkCopy.MOVE).assertIsDisplayed()
+        compose.onNodeWithText("Still open").assertIsDisplayed()
     }
 
     private fun capture(name: String) {
