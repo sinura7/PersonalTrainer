@@ -179,12 +179,16 @@ fun SetPillRow(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(horizontal = Metrics.gutter),
 ) {
+    // Effort on each chip makes the row wider than a phone. Anchor the row on
+    // the newest chip so the set just logged, and Add effort, stay on screen.
+    val newestFirst = pills.asReversed()
     LazyRow(
+        reverseLayout = true,
         modifier = modifier.testTag("workout-set-pill-row"),
         contentPadding = contentPadding,
         horizontalArrangement = Arrangement.spacedBy(Metrics.space2),
     ) {
-        items(pills, key = { pill -> pill.key }) { pill ->
+        items(newestFirst, key = { pill -> pill.key }) { pill ->
             SetPill(
                 state = pill.state,
                 label = pill.label,

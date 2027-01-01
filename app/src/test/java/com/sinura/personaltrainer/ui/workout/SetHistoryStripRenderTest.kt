@@ -59,11 +59,13 @@ class SetHistoryStripRenderTest {
         current: CurrentSetMark? = CurrentSetMark(mark = "3", label = "Set 3 of 3"),
         enabled: Boolean = true,
         focused: Boolean = false,
+        showEffort: Boolean = false,
+        targetSets: Int = 3,
     ) {
         compose.showFloor {
             SetHistoryStrip(
                 sets = sets,
-                targetSets = 3,
+                targetSets = targetSets,
                 loadClass = LoadClass.LOADED,
                 unit = FLOOR_UNIT,
                 editingSetId = editingSetId,
@@ -74,6 +76,8 @@ class SetHistoryStripRenderTest {
                 onEdit = { edited = it },
                 onDelete = { deleted = it },
                 onOpenAll = { openedAll += 1 },
+                showEffort = showEffort,
+                onEffort = {},
             )
         }
     }
@@ -89,6 +93,20 @@ class SetHistoryStripRenderTest {
         assertEquals(null, deleted)
         assertEquals(0, openedAll)
         compose.onNodeWithTag(WorkoutTestTags.setChip("set-1")).assertIsDisplayed()
+    }
+
+    @Test
+    fun focusKeepsTheLatestEffortChipOnScreenWhenTheRowOverflows() {
+        val sets = (1..4).map { floorSet(it, FLOOR_KG70, 10) }
+        showStrip(
+            sets = sets,
+            focused = true,
+            showEffort = true,
+            current = CurrentSetMark(mark = "5", label = "Set 5 of 5"),
+            targetSets = 5,
+        )
+        compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT).assertIsDisplayed()
+        compose.onNodeWithTag(WorkoutTestTags.setChip("set-4")).assertIsDisplayed()
     }
 
     @Test
