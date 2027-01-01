@@ -38,6 +38,7 @@ import com.sinura.personaltrainer.ui.theme.Radius
 import com.sinura.personaltrainer.ui.theme.Surface2
 import com.sinura.personaltrainer.ui.theme.SurfacePressed
 import com.sinura.personaltrainer.ui.theme.TextDisabled
+import com.sinura.personaltrainer.ui.theme.TextPrimary
 import com.sinura.personaltrainer.ui.theme.TextSecondary
 import com.sinura.personaltrainer.ui.theme.Volt
 import com.sinura.personaltrainer.ui.theme.VoltDim
@@ -78,6 +79,8 @@ fun InstrumentChip(
      */
     compact: Boolean = false,
     labelStyle: TextStyle = InstrumentType.bodyStrong,
+    /** Floor lift chips stay quiet: lime is reserved for Log and done sets. */
+    accentSelected: Boolean = true,
     /**
      * Floor RPE uses radio. Warm-up and ramp chips stay toggle/checkbox.
      */
@@ -97,7 +100,8 @@ fun InstrumentChip(
     val background by animateColorAsState(
         targetValue = when {
             pressed && enabled -> SurfacePressed
-            selected -> VoltDim
+            selected && accentSelected -> VoltDim
+            selected -> Surface2
             else -> Surface2
         },
         animationSpec = instrumentTween(Motion.FIELD_MS),
@@ -112,7 +116,7 @@ fun InstrumentChip(
             .border(
                 if (focused) Metrics.emphasisBorder else Metrics.hairline,
                 // A Volt edge means this value is chosen. A suggestion wears the dot below.
-                if (focused || selected) Volt else Hairline,
+                if (focused || (selected && accentSelected)) Volt else if (selected) TextPrimary else Hairline,
                 RoundedCornerShape(Radius.xs),
             )
             // selectable, not clickable: this replaced FilterChip everywhere in the app, and
@@ -179,7 +183,8 @@ fun InstrumentChip(
                 // Volt ink on the dim fill: Pit ink was only legible against a solid accent.
                 color = when {
                     !enabled -> TextDisabled
-                    selected -> Volt
+                    selected && accentSelected -> Volt
+                    selected -> TextPrimary
                     else -> TextSecondary
                 },
             )

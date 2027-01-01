@@ -965,16 +965,15 @@ class ActiveWorkoutViewModelTest {
         val fixture = seedTwoLifts()
         val vm = createViewModel(fixture.session.id)
         vm.awaitPrefilled()
-        vm.setRpe(7)
         vm.logSetAndSettle()
         awaitSession(fixture.session.id) { it.sets.size == 1 }
         dispatcher.scheduler.advanceUntilIdle()
-        vm.awaitState { it.draft.rpe == 7 && it.effortSource == EffortSource.PREFILL_LAST }
+        vm.awaitState { it.draft.rpe == null && it.effortSource == EffortSource.NONE }
         vm.selectExercise(ROW)
         vm.awaitState { it.selectedExerciseId == ROW && it.liftReadiness.allowsCommit() }
         vm.selectExercise(SQUAT)
-        val back = vm.awaitState { it.selectedExerciseId == SQUAT && it.draft.rpe == 7 }
-        assertEquals(EffortSource.PREFILL_LAST, back.effortSource)
+        val back = vm.awaitState { it.selectedExerciseId == SQUAT && it.draft.rpe == null }
+        assertEquals(EffortSource.NONE, back.effortSource)
     }
 
     @Test
@@ -983,9 +982,10 @@ class ActiveWorkoutViewModelTest {
         val vm = createViewModel(fixture.session.id)
         vm.awaitState { it.loadState == SessionLoadState.FOUND && it.draft.weightKg > 0.0 }
         vm.setWeight(100.0)
-        vm.setRpe(8)
         vm.logSetAndSettle()
-        awaitSession(fixture.session.id) { it.sets.size == 1 }
+        val logged = awaitSession(fixture.session.id) { it.sets.size == 1 }.sets.single()
+        vm.setLoggedEffort(logged.id, 8)
+        awaitSession(fixture.session.id) { it.sets.single().rpe == 8 }
         dispatcher.scheduler.advanceUntilIdle()
         vm.awaitState { it.session?.sets?.size == 1 }
         vm.skipRest()
@@ -1020,22 +1020,20 @@ class ActiveWorkoutViewModelTest {
         val fixture = seedWorkout(targetSets = 3)
         val vm = createViewModel(fixture.session.id)
         vm.awaitPrefilled()
-        vm.setRpe(8)
         vm.logSetAndSettle()
-        awaitSession(fixture.session.id) { it.sets.size == 1 }
+        awaitSession(fixture.session.id) { it.sets.size == 1 && it.sets.single().rpe == null }
         dispatcher.scheduler.advanceUntilIdle()
-        vm.awaitState { it.draft.rpe == 8 && it.canLog }
+        vm.awaitState { it.canLog }
         val laggingUi = StandardTestDispatcher()
         Dispatchers.setMain(laggingUi)
         try {
-            vm.setRpe(9)
             vm.logSet()
             laggingUi.scheduler.advanceUntilIdle()
             dispatcher.scheduler.advanceUntilIdle()
             val session = awaitSession(fixture.session.id) {
-                it.sets.size == 2 && it.sets.last { row -> !row.isWarmup }.rpe == 9
+                it.sets.size == 2 && it.sets.last { row -> !row.isWarmup }.rpe == null
             }
-            assertEquals(9, session.sets.last { row -> !row.isWarmup }.rpe)
+            assertEquals(null, session.sets.last { row -> !row.isWarmup }.rpe)
         } finally {
             // persist() is launched on Dispatchers.Main. While Main is the lagging
             // scheduler, that child stays queued unless this clock is advanced.
@@ -1052,11 +1050,12 @@ class ActiveWorkoutViewModelTest {
         val vm = createViewModel(fixture.session.id)
         vm.awaitState { it.loadState == SessionLoadState.FOUND && it.draft.weightKg > 0.0 }
         vm.setWeight(100.0)
-        vm.setRpe(6)
         vm.logSetAndSettle()
-        awaitSession(fixture.session.id) { it.sets.size == 1 }
+        val logged = awaitSession(fixture.session.id) { it.sets.size == 1 }.sets.single()
+        vm.setLoggedEffort(logged.id, 6)
+        awaitSession(fixture.session.id) { it.sets.single().rpe == 6 }
         dispatcher.scheduler.advanceUntilIdle()
-        vm.awaitState { it.session?.sets?.size == 1 && it.draft.rpe == 6 && it.effortSource == EffortSource.PREFILL_LAST }
+        vm.awaitState { it.session?.sets?.size == 1 && it.draft.rpe == null }
         vm.skipRest()
 
         val rec = checkNotNull(
@@ -1071,10 +1070,10 @@ class ActiveWorkoutViewModelTest {
         assertEquals(102.5, rec.nextWeightKg, 0.0001)
         assertTrue(rec.showApply)
         val draft = vm.awaitState {
-            it.draft.rpe == 6 && it.effortSource == EffortSource.PREFILL_LAST && it.session?.sets?.size == 1
+            it.draft.rpe == null && it.session?.sets?.size == 1
         }.draft
         assertEquals(100.0, draft.weightKg, 0.0001)
-        assertEquals(6, draft.rpe)
+        assertEquals(null, draft.rpe)
     }
 
     @Test
@@ -1499,9 +1498,6 @@ class ActiveWorkoutViewModelTest {
         vm.awaitState { it.loadState == SessionLoadState.FOUND && it.draft.weightKg > 0.0 }
         vm.setWeight(100.0)
         vm.setReps(5)
-        vm.setRpe(8)
-        vm.awaitState { it.draft.rpe == 8 }
-
         vm.logWorkingSet()
         vm.awaitState { !it.logging }
         val receipt = checkNotNull(vm.logReceipt.value)
@@ -1509,10 +1505,9 @@ class ActiveWorkoutViewModelTest {
         assertEquals(row.id, receipt.setId)
         assertEquals(100.0, receipt.weightKg, 0.0001)
         assertEquals(5, receipt.reps)
-        assertEquals(8, receipt.rpe)
+        assertEquals(null, receipt.rpe)
         assertTrue(receipt.line.contains("logged"))
         assertTrue(receipt.line.contains("100 kg × 5"))
-        assertTrue(receipt.line.contains("RPE 8"))
         assertFalse(deps.restTimerStore.current().running)
 
         dispatcher.scheduler.advanceTimeBy(Motion.ROW_SETTLE_MS.toLong())
@@ -1613,12 +1608,14 @@ class ActiveWorkoutViewModelTest {
         vm.awaitState { it.loadState == SessionLoadState.FOUND && it.draft.weightKg > 0.0 }
         vm.setWeight(100.0)
         vm.logSetAndSettle()
-        awaitSession(fixture.session.id) { it.sets.size == 1 }
+        val logged = awaitSession(fixture.session.id) { it.sets.size == 1 }.sets.single()
+        vm.setLoggedEffort(logged.id, 8)
+        awaitSession(fixture.session.id) { it.sets.single().rpe == 8 }
         dispatcher.scheduler.advanceUntilIdle()
         vm.awaitState { it.session?.sets?.size == 1 }
         vm.skipRest()
-        // The logged set carried RPE 8 (every working set does since P2a); the next set has none
-        // chosen yet, and a weight step without one leaves the coach's call as it was.
+        // The logged set can carry an optional RPE 8; the next set has none chosen yet,
+        // and a weight step without one leaves the coach's call as it was.
         val rec = checkNotNull(
             withTimeout(TestWaits.FLOW_MS) {
                 vm.microRec.first { it?.reasonCode == SetMicroRecCalculator.QUALITY }
@@ -2597,7 +2594,7 @@ class ActiveWorkoutViewModelTest {
         }
         assertTrue(state.suggestionUnavailable)
         assertTrue(state.canLog)
-        assertFalse(state.logCommitReady)
+        assertTrue(state.logCommitReady)
     }
 
     @Test
@@ -2721,38 +2718,26 @@ class ActiveWorkoutViewModelTest {
     }
 
     /**
-     * P2a (owner decision of 29 September 2026): a working set logs only with its effort. Log
-     * stays off until one is picked; warm-ups log without one; with an effort the set goes in.
+     * 31 December 2026: a working set logs with weight and reps. Effort is optional and can
+     * be added on the saved row afterwards.
      */
     @Test
-    fun aWorkingSetWithoutAnEffortKeepsLogOffAndAWarmupIsNot() = runBlocking {
+    fun aWorkingSetLogsWithoutAnEffortAndEffortCanBeAddedAfterwards() = runBlocking {
         val fixture = seedWorkout(targetSets = 3)
         val vm = createViewModel(fixture.session.id)
         val prefilled = vm.awaitPrefilled()
         assertTrue(prefilled.canLog)
-        assertFalse(prefilled.logCommitReady)
-        assertTrue(prefilled.effortMissingForCommit)
-        val seen = mutableListOf<LogCommitFeedback>()
-        val job = launch(dispatcher) { vm.logFeedback.collect { seen.add(it) } }
-        try {
-            vm.logSet()
-            assertEquals(0, deps.workoutRepository.getSession(fixture.session.id)!!.sets.size)
-            assertNull(vm.uiState.value.error)
-            assertTrue(seen.isEmpty())
+        assertTrue(prefilled.logCommitReady)
+        assertFalse(prefilled.effortMissingForCommit)
+        vm.logSetAndSettle()
+        val logged = awaitSession(fixture.session.id) { it.sets.size == 1 }.sets.single()
+        assertEquals(null, logged.rpe)
 
-            vm.setWarmup(true)
-            vm.logSetAndSettle()
-            awaitSession(fixture.session.id) { it.sets.size == 1 }
-
-            vm.setWarmup(false)
-            vm.setRpe(8)
-            assertTrue(vm.uiState.value.logCommitReady)
-            vm.logSetAndSettle()
-            awaitSession(fixture.session.id) { it.sets.count { set -> !set.isWarmup } == 1 }
-            assertEquals(8, deps.workoutRepository.getSession(fixture.session.id)!!.sets.first { !it.isWarmup }.rpe)
-        } finally {
-            job.cancel()
-        }
+        vm.setLoggedEffort(logged.id, 8)
+        awaitSession(fixture.session.id) { it.sets.single().rpe == 8 }
+        assertEquals(8, deps.workoutRepository.getSession(fixture.session.id)!!.sets.single().rpe)
+        assertEquals(logged.weightKg, deps.workoutRepository.getSession(fixture.session.id)!!.sets.single().weightKg, 0.0001)
+        assertEquals(logged.reps, deps.workoutRepository.getSession(fixture.session.id)!!.sets.single().reps)
     }
 
     @Test
@@ -2760,12 +2745,11 @@ class ActiveWorkoutViewModelTest {
         val fixture = seedWorkout(targetSets = 3)
         val vm = createViewModel(fixture.session.id)
         vm.awaitPrefilled()
-        vm.setRpe(7)
         vm.logSetAndSettle()
-        awaitSession(fixture.session.id) { it.sets.size == 1 }
+        awaitSession(fixture.session.id) { it.sets.size == 1 && it.sets.single().rpe == null }
         dispatcher.scheduler.advanceUntilIdle()
-        val state = vm.awaitState { it.session?.sets?.size == 1 && it.draft.rpe == 7 }
-        assertEquals(EffortSource.PREFILL_LAST, state.effortSource)
+        val state = vm.awaitState { it.session?.sets?.size == 1 && it.draft.rpe == null }
+        assertEquals(EffortSource.NONE, state.effortSource)
         assertTrue(state.logCommitReady)
     }
 
@@ -2774,11 +2758,10 @@ class ActiveWorkoutViewModelTest {
         val fixture = seedWorkout(targetSets = 3)
         val vm = createViewModel(fixture.session.id)
         vm.awaitPrefilled()
-        vm.setRpe(7)
         vm.logSetAndSettle()
         awaitSession(fixture.session.id) { it.sets.size == 1 }
         dispatcher.scheduler.advanceUntilIdle()
-        vm.awaitState { it.draft.rpe == 7 && it.effortSource == EffortSource.PREFILL_LAST }
+        vm.awaitState { it.draft.rpe == null && it.effortSource == EffortSource.NONE }
         vm.setRpe(9)
         val overridden = vm.awaitState { it.draft.rpe == 9 }
         assertEquals(EffortSource.USER, overridden.effortSource)

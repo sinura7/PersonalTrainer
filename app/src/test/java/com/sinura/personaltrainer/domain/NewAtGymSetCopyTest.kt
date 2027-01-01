@@ -101,7 +101,7 @@ class NewAtGymSetCopyTest {
         )
         assertNull(action.payload(WeightUnit.KG, LoadClass.LOADED, loadedWeightUnset = true))
         assertEquals(
-            "no weight × 10 · RPE 7",
+            "no weight × 10",
             action.payload(WeightUnit.KG, LoadClass.LOADED, loadedWeightUnset = false),
         )
     }

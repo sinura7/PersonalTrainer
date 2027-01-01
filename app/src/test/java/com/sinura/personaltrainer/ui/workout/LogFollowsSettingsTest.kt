@@ -462,6 +462,9 @@ class LogFollowsSettingsTest {
         log.setRpe(7)
         log.awaitLog("the entry at RPE 7") { it.draft.rpe == 7 }
         log.logSetAndSettle(repository = deps.workoutRepository, scheduler = dispatcher.scheduler)
+        val loggedId = checkNotNull(log.uiState.value.session?.sets?.singleOrNull()?.id)
+        log.setLoggedEffort(loggedId, 7)
+        log.awaitLog("optional effort on the logged set") { it.session?.sets?.singleOrNull()?.rpe == 7 }
         awaitRestRunning()
         log.skipRest()
         // The rest a log starts is priced from the call when the save is acknowledged, which can be

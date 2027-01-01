@@ -1,7 +1,9 @@
 package com.sinura.personaltrainer.ui.workout
 
 import android.app.Application
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -45,7 +47,8 @@ class LiftSwitcherStripRenderTest {
         compose.onNodeWithTag(LiftSwitcherStripTags.STRIP).assertIsDisplayed()
         compose.onNodeWithText("1 Barbell Incline 1/3").assertIsDisplayed()
         compose.onNodeWithText("2 Barbell Overhead 0/3").assertIsDisplayed()
-        compose.onNodeWithText("1 of 6 sets logged").assertIsDisplayed()
+        compose.onNodeWithTag(LiftSwitcherStripTags.STRIP)
+            .assert(hasContentDescription("1 of 6 sets logged"))
         compose.onNodeWithTag(LiftSwitcherStripTags.chip(press.id)).performClick()
         assertEquals(press.id, picked)
     }

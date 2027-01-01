@@ -92,7 +92,7 @@ class NextSetRecommendationRenderTest {
         assertEquals(listOf("Next set, 70 lb × 10"), numbers.spokenDescriptions())
         // Nine of ten at RPE 8: close, so the call is one more rep at the same weight.
         shown("+1 rep")
-        shown("Close — add a rep · Target RPE 8")
+        shown("Close, add a rep · Target RPE 8")
         compose.onNodeWithTag(WorkoutTestTags.MICRO_REC_WHY).assertIsDisplayed().assertHeightIsAtLeast(Metrics.touchMin)
         compose.onNodeWithTag(WorkoutTestTags.MICRO_REC_APPLY).assertIsDisplayed().assertIsEnabled()
         // The reason cites its evidence, as a control of its own.
@@ -107,22 +107,22 @@ class NextSetRecommendationRenderTest {
         // A clean set at the target holds the weight.
         rec = recAfter(set(reps = 10, rpe = 8))
         shown("Hold the load")
-        shown("Clean set — hold the weight · Target RPE 8")
+        shown("Clean set, hold the weight · Target RPE 8")
         compose.onNodeWithTag(WorkoutTestTags.MICRO_REC).assertTextEquals("70 lb × 10")
         // Two hard sets in a row hold the weight too, and say why.
         rec = recAfter(set(reps = 10, rpe = 9), set(reps = 10, rpe = 10))
         assertEquals(SetMicroRecCalculator.RPE_HOLD, rec.reasonCode)
         shown("Hold the load")
-        shown("Hard set — hold the weight · Target RPE 10")
+        shown("Hard set, hold the weight · Target RPE 10")
         // A missed target backs off.
         rec = recAfter(set(reps = 6, rpe = 9))
         shown("Back off")
-        shown("Missed target — go lighter · Target RPE 9")
+        shown("Missed target, go lighter · Target RPE 9")
         // Reps in the tank add the kit's step, said as the step itself.
         rec = recAfter(set(reps = 10, rpe = 7))
         shown("+5")
         compose.onNodeWithTag(WorkoutTestTags.MICRO_REC).assertTextEquals("75 lb × 9")
-        shown("Had more in you — add weight · Target RPE 7")
+        shown("Had more in you, add weight · Target RPE 7")
         // The first set has nothing to move from, so there is no change line.
         rec = recAfter()
         compose.onNodeWithTag(WorkoutTestTags.MICRO_REC).assertTextEquals("70 lb × 10")
@@ -137,10 +137,10 @@ class NextSetRecommendationRenderTest {
         // the numbers cannot hold the goal's words and Target RPE too: with them the line was
         // cut mid-word and Target RPE was lost. So the card keeps the rule and Target RPE, and
         // the Why sheet's Rule line carries the call's own words.
-        val strength = "Had more in you — add weight · strength bias keeps reps before big jumps"
+        val strength = "Had more in you, add weight · strength bias keeps reps before big jumps"
         rec = recAfter(set(reps = 10, rpe = 7)).copy(explanation = strength)
         showCard()
-        shown("Had more in you — add weight · Target RPE 7")
+        shown("Had more in you, add weight · Target RPE 7")
         compose.onAllNodesWithText("strength bias", substring = true, useUnmergedTree = true).assertCountEquals(0)
         compose.onNodeWithTag(WorkoutTestTags.MICRO_REC_WHY).performClick()
         compose.onNode(

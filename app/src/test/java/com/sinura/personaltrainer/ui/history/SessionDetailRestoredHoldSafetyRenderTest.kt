@@ -227,7 +227,7 @@ class SessionDetailRestoredHoldSafetyRenderTest {
     @Test fun unknownLoadZeroWeightIsAnExplicitRefusalWithNoInventoryChange() =
         verify(holdFixture(planned = false, originalWeight = 0.0), refusal = SetLogRules.ZERO_WORKING_WEIGHT)
     @Test fun stopwatchStrengthStillRequiresEffortThroughItsActualEditor() =
-        verify(holdFixture(planned = false, originalReps = 8), Draft.CLEAR_EFFORT, SetLogRules.EFFORT_MISSING)
+        verify(holdFixture(planned = false, originalReps = 8), Draft.CLEAR_EFFORT)
     @Test fun historicalPositiveRepsUnderHoldMetadataNudgeAndSaveOneHundredAndTwoExactly() =
         verify(holdFixture(planned = true, originalReps = 101), Draft.REP_NUDGE)
 

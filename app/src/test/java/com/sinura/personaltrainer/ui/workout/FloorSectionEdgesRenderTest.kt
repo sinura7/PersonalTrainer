@@ -113,9 +113,6 @@ class FloorSectionEdgesRenderTest {
         val vm = openLegExtension(deps, viewModels, loggedSets = twoWorkingSetsLogged())
         show(vm, fontScale = 2f)
         assertFramedAndDrawn()
-        // R1 EffortChips: at font scale 2.0 the scale splits 6–8 and 9–10 (acceptance A09).
-        val tops = RpeCopy.VALUES.map { compose.onNodeWithTag(WorkoutTestTags.rpeChoice(it)).windowBounds().top }
-        assertEquals("effort chips use two rows at font scale 2.0, tops were $tops", 2, tops.map { it.toInt() }.toSet().size)
     }
 
     @Test
@@ -170,7 +167,7 @@ class FloorSectionEdgesRenderTest {
         // The block is inside its frame, not beside it.
         compose.onNodeWithTag(WorkoutTestTags.SET_HISTORY)
             .assert(hasAnyAncestor(hasTestTag(WorkoutTestTags.SECTION_SET_HISTORY)))
-        compose.onNodeWithTag(WorkoutTestTags.RPE_TRACK)
+        compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT)
             .assert(hasAnyAncestor(hasTestTag(WorkoutTestTags.SECTION_RPE)))
         val window = compose.drawWindow()
         // Focus uses one entry panel. Effort and the saved/Tempo row remain accessible

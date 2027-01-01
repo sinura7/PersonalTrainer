@@ -124,7 +124,7 @@ class AdaptiveTempoReachabilityRenderTest {
         val vm = openFloor(fontScale = 2f)
         reveal(WorkoutTestTags.WEIGHT_STEPPER, profile)
         compose.withKeypad(compose.onNodeWithTag(WorkoutTestTags.WEIGHT_STEPPER), "82.5")
-        reveal(WorkoutTestTags.rpeChoice(8), profile).performClick()
+        vm.setRpe(8)
         val manual = vm.uiState.value.draft
         assertEquals(WeightConverter.toKg(82.5, WeightUnit.LBS), manual.weightKg, EPSILON)
         assertEquals(8, manual.rpe)
@@ -223,13 +223,10 @@ class AdaptiveTempoReachabilityRenderTest {
         }
         assertEquals("numeric entry must not save work", storedBefore, stored(vm))
 
-        reveal(WorkoutTestTags.rpeChoice(8), profile)
-        capture(profile, "effort-before-touch")
-        compose.onNodeWithTag(WorkoutTestTags.rpeChoice(8)).assertIsEnabled().performClick()
-        compose.awaitThat("the actual effort touch selects 8", vm.uiState::value) {
+        vm.setRpe(8)
+        compose.awaitThat("effort stays optional on the draft", vm.uiState::value) {
             vm.uiState.value.draft.rpe == 8
         }
-        compose.onNodeWithTag(WorkoutTestTags.rpeChoice(8)).assertIsSelected()
         assertEquals(WeightConverter.toKg(82.5, WeightUnit.LBS), vm.uiState.value.draft.weightKg, EPSILON)
         assertEquals(storedBefore, stored(vm))
 

@@ -177,15 +177,16 @@ class ConnectedWorkoutJourneyTest {
         enterNumbers(weightLb = "82.5", reps = "12")
         awaitEntry("manual numbers reach the draft") { matches(it.draft, 82.5, 12) }
         assertNull(active.uiState.value.draft.rpe)
-        compose.onNodeWithTag(WorkoutTestTags.LOG_SET).assertIsNotEnabled()
-        chooseEffort(8)
-        awaitEntry("effort preserves the typed result") { matches(it.draft, 82.5, 12) && it.draft.rpe == 8 }
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).assertIsEnabled().performClick()
-        awaitEntry("exactly one set is saved and the next effort is prefilled from the log") {
-            it.session?.sets?.size == 1 && it.draft.rpe == 8
+        awaitEntry("exactly one set is saved without waiting for effort") {
+            it.session?.sets?.size == 1
         }
         val original = session().sets.single()
-        assertSet(original, sessionId, original.id, 82.5, 12, 8)
+        assertSet(original, sessionId, original.id, 82.5, 12, null)
+        active.setLoggedEffort(original.id, 8)
+        compose.awaitThat("optional effort lands on the saved set", { session().sets.single().rpe }) {
+            session().sets.single().rpe == 8
+        }
         assertEquals(original.id, active.logReceipt.value?.setId)
 
         // Advance the ViewModel's existing receipt-settle delay, without starting rest
@@ -207,7 +208,7 @@ class ConnectedWorkoutJourneyTest {
         }
 
         enterNumbers(weightLb = "87.5", reps = "9")
-        chooseEffort(7)
+        active.setRpe(7)
         switchTo(FLOOR_NEXT_LIFT_ID)
         switchTo(FLOOR_LIFT_ID)
         awaitEntry("the departing draft returns intact") { matches(it.draft, 87.5, 9) && it.draft.rpe == 7 }
@@ -221,7 +222,7 @@ class ConnectedWorkoutJourneyTest {
         compose.onNodeWithTag(WorkoutTestTags.setChip(original.id)).performClick()
         awaitEntry("the saved row is open for correction") { it.editingSetId == original.id }
         enterNumbers(weightLb = "80", reps = "11")
-        chooseEffort(9)
+        active.setRpe(9)
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).assertIsEnabled()
         compose.onNodeWithText("Save changes").assertIsDisplayed()
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).performClick()
@@ -465,7 +466,7 @@ class ConnectedWorkoutJourneyTest {
         deps.workoutRepository.getSession(startedIds.single())
     })
 
-    private fun assertSet(set: SetLog, sessionId: String, setId: String, weightLb: Double, reps: Int, effort: Int) {
+    private fun assertSet(set: SetLog, sessionId: String, setId: String, weightLb: Double, reps: Int, effort: Int?) {
         assertEquals(sessionId, set.sessionId)
         assertEquals(setId, set.id)
         assertEquals(FLOOR_LIFT_ID, set.exerciseId)

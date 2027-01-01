@@ -62,13 +62,11 @@ object SetLogRules {
     /**
      * Whether a set must carry an effort (RPE) before it is saved.
      *
-     * Working sets do (owner decision of 29 September 2026, P2a: "force the user to input
-     * the rpe so it can force an accurate history for the personal trainer to recommend").
-     * Warm-ups and timed holds do not: the coach never reads effort on either, so asking
-     * would add taps without adding evidence. Supersedes W1b's "Effort · optional"
-     * (ADR-026 decision 3, amended).
+     * None do. Owner decision of 31 December 2026: a working set logs with weight and
+     * reps, and effort is optional afterwards. Warm-ups and holds were already optional.
+     * Supersedes the 29 September 2026 requirement (P2a).
      */
-    fun requiresEffort(isWarmup: Boolean, isHold: Boolean): Boolean = !isWarmup && !isHold
+    fun requiresEffort(isWarmup: Boolean, isHold: Boolean): Boolean = false
 
     /**
      * [EFFORT_MISSING] when a set that [requiresEffort] has none, else null. Separate from

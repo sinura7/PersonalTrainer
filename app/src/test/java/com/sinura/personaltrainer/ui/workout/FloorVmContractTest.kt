@@ -118,8 +118,10 @@ class FloorVmContractTest {
         val vm = viewModel(sessionId, handle)
         vm.awaitState { it.loadState == SessionLoadState.FOUND && it.draft.weightKg > 0.0 }
         vm.setWeight(100.0)
-        vm.setRpe(8)
         vm.logSetAndLand()
+        val loggedId = storedSession(sessionId).sets.single().id
+        vm.setLoggedEffort(loggedId, 8)
+        vm.awaitState { it.session?.sets?.singleOrNull()?.rpe == 8 && !it.entryLocked }
         vm.skipRest()
         val rec = checkNotNull(
             withTimeout(TestWaits.FLOW_MS) {
@@ -156,22 +158,21 @@ class FloorVmContractTest {
         val handle = handleFor(sessionId)
         val vm = viewModel(sessionId, handle)
         vm.awaitState { it.loadState == SessionLoadState.FOUND && it.draft.weightKg > 0.0 }
-        vm.setRpe(8)
         vm.logSetAndLand()
         vm.skipRest()
-        vm.awaitState { it.draft.rpe == 8 && it.effortSource == EffortSource.PREFILL_LAST }
+        vm.awaitState { it.draft.rpe == null && it.effortSource == EffortSource.NONE }
         val saved = checkNotNull(SavedStateWorkoutDraft(handle).read(sessionId))
-        assertEquals(8, saved.rpe)
-        assertEquals(EffortSource.PREFILL_LAST, saved.effortSource)
+        assertEquals(null, saved.rpe)
+        assertEquals(EffortSource.NONE, saved.effortSource)
         vm.clearAndJoinForTest()
         viewModels.remove(vm)
         deps.workoutDraftCache.clearAll()
         val revived = viewModel(sessionId, handle)
         val state = revived.awaitState {
-            it.loadState == SessionLoadState.FOUND && it.draft.rpe == 8 && it.effortSource == EffortSource.PREFILL_LAST
+            it.loadState == SessionLoadState.FOUND && it.draft.rpe == null && it.effortSource == EffortSource.NONE
         }
-        assertEquals(8, state.draft.rpe)
-        assertEquals("prefill survives process death", EffortSource.PREFILL_LAST, state.effortSource)
+        assertEquals(null, state.draft.rpe)
+        assertEquals("the next draft stays unrated after process death", EffortSource.NONE, state.effortSource)
         assertEquals(1, storedSession(sessionId).sets.size)
     }
 

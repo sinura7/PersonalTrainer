@@ -136,7 +136,7 @@ class RpeSelectorRenderTest {
         val heading = compose.onNode(hasText("Effort"), useUnmergedTree = true)
             .assertIsDisplayed()
             .assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
-        assertEquals(listOf("Effort, needed for a working set"), heading.spokenDescriptions())
+        assertEquals(listOf("Effort, optional"), heading.spokenDescriptions())
         compose.onAllNodesWithText("RPE", useUnmergedTree = true).assertCountEquals(0)
         compose.onNodeWithTag(WorkoutTestTags.RPE_TRACK)
             .assertIsDisplayed()
@@ -237,7 +237,7 @@ class RpeSelectorRenderTest {
     }
 
     /**
-     * The heading reads "Effort" at every size (spoken "Effort, needed for a working set")
+     * The heading reads "Effort" at every size (spoken "Effort, optional")
      * whether or not a value is chosen: choosing
      * then leaves Clear a whole 48 dp button on one line, and the track does not grow. With the
      * long heading Clear was squeezed to 25 dp across five lines at font 2.0.
@@ -246,7 +246,7 @@ class RpeSelectorRenderTest {
         showTrack(fontScale = fontScale)
         val height = compose.onNodeWithTag(HOST).getBoundsInRoot().height
         val heading = compose.onNode(hasText("Effort"), useUnmergedTree = true).assertIsDisplayed()
-        assertEquals(listOf("Effort, needed for a working set"), heading.spokenDescriptions())
+        assertEquals(listOf("Effort, optional"), heading.spokenDescriptions())
         rpe = 8
         compose.waitForIdle()
         compose.onNode(hasText("Effort"), useUnmergedTree = true).assertIsDisplayed()

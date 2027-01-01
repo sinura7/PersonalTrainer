@@ -414,31 +414,25 @@ class SessionDetailViewModelTest {
         assertEquals(live.id, vm.navigateToSession.value)
     }
 
-    /**
-     * P2a (owner decision of 29 September 2026): a corrected or added working set needs its
-     * effort as a fresh one does; a warm-up and a hold (no reps) do not. Nothing is written
-     * on a refusal.
-     */
+    /** 31 December 2026: a corrected or added working set may omit effort. */
     @Test
-    fun aWorkingSetCorrectionOrAdditionWithoutAnEffortIsRefusedAndWritesNothing() = runBlocking {
+    fun aWorkingSetCorrectionOrAdditionWithoutAnEffortIsSaved() = runBlocking {
         val fixture = seedFinished()
         val original = fixture.sets.single()
         val vm = createViewModel(fixture.id)
         vm.uiState.awaitFirst { !it.isLoading }
 
         vm.updateSet(original.id, 105.0, 6, rpe = null, isWarmup = false)
-        assertEquals(SetLogRules.EFFORT_MISSING, vm.error.awaitFirst { it == SetLogRules.EFFORT_MISSING })
-        vm.onErrorShown()
-        assertEquals(100.0, deps.workoutRepository.getSession(fixture.id)!!.sets.single().weightKg, 0.0001)
+        val corrected = awaitSession(fixture.id) { session ->
+            session.sets.single().weightKg == 105.0 && session.sets.single().rpe == null
+        }
+        assertEquals(6, corrected.sets.single().reps)
 
         vm.addSet(TEST_EXERCISE, 90.0, 8, rpe = null, isWarmup = false)
-        assertEquals(SetLogRules.EFFORT_MISSING, vm.error.awaitFirst { it == SetLogRules.EFFORT_MISSING })
-        vm.onErrorShown()
-        assertEquals(1, deps.workoutRepository.getSession(fixture.id)!!.sets.size)
+        assertEquals(2, awaitSession(fixture.id) { it.sets.size == 2 }.sets.size)
 
-        // A warm-up still goes in without one.
         vm.addSet(TEST_EXERCISE, 40.0, 8, rpe = null, isWarmup = true)
-        assertTrue(awaitSession(fixture.id) { it.sets.size == 2 }.sets.any { it.isWarmup })
+        assertTrue(awaitSession(fixture.id) { it.sets.size == 3 }.sets.any { it.isWarmup })
     }
 
     @Test

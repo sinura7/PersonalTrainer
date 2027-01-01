@@ -7,14 +7,14 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SetLogRulesTest {
-    /** P2a (owner decision of 29 September 2026): a working set needs its effort; warm-ups and holds do not. */
+    /** 31 December 2026: a working set logs with weight and reps; effort is optional afterwards. */
     @Test
-    fun aWorkingSetNeedsAnEffortAndWarmupsAndHoldsDoNot() {
-        assertEquals(SetLogRules.EFFORT_MISSING, SetLogRules.validateEffort(rpe = null, isWarmup = false, isHold = false))
+    fun aWorkingSetLogsWithoutAnEffort() {
+        assertNull(SetLogRules.validateEffort(rpe = null, isWarmup = false, isHold = false))
         assertNull(SetLogRules.validateEffort(rpe = 8, isWarmup = false, isHold = false))
         assertNull(SetLogRules.validateEffort(rpe = null, isWarmup = true, isHold = false))
         assertNull(SetLogRules.validateEffort(rpe = null, isWarmup = false, isHold = true))
-        assertTrue(SetLogRules.requiresEffort(isWarmup = false, isHold = false))
+        assertFalse(SetLogRules.requiresEffort(isWarmup = false, isHold = false))
         assertFalse(SetLogRules.requiresEffort(isWarmup = true, isHold = false))
         assertFalse(SetLogRules.requiresEffort(isWarmup = false, isHold = true))
         // The refusal is a field message: the floor shows it by the entry, History as its error.

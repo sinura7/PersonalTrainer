@@ -35,6 +35,7 @@ class RpeModifierTest {
         assertEquals(ProgressionAction.INCREASE, RpeModifier.apply(increaseHint(), listOf(10, null)).action)
         assertEquals(ProgressionAction.INCREASE, RpeModifier.apply(increaseHint(), listOf(10)).action)
         assertEquals(ProgressionAction.INCREASE, RpeModifier.apply(increaseHint(), emptyList()).action)
+        assertEquals(ProgressionAction.INCREASE, RpeModifier.apply(increaseHint(), listOf(null, null)).action)
     }
 
     @Test

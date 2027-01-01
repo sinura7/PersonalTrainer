@@ -151,8 +151,8 @@ class WorkoutMicroRecTest {
                 coachPrefs = CoachPreferences(goal = TrainingGoal.STRENGTH),
             ),
         )
-        assertEquals("Had more in you — add weight", general.explanationShort)
-        assertEquals("Had more in you — add weight · strength goal holds two reps in reserve", strength.explanationShort)
+        assertEquals("Had more in you, add weight", general.explanationShort)
+        assertEquals("Had more in you, add weight · strength goal holds two reps in reserve", strength.explanationShort)
         assertNotEquals(general.explanationShort, strength.explanationShort)
         assertEquals(general.weightKg, strength.weightKg, 1e-9)
         assertTrue(strength.reps < general.reps)
