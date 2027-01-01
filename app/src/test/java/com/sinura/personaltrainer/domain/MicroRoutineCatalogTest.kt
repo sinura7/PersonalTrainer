@@ -125,7 +125,7 @@ class MicroRoutineCatalogTest {
             "ex-calf-stretch" to "Calf",
             "ex-hamstring-stretch" to "Hamstring",
             "ex-slant-board-tibialis-raise" to "Tibialis",
-            "ex-copenhagen-plank-short-lever" to "Copenh",
+            "ex-copenhagen-plank-short-lever" to "Copenhagen",
             "ex-side-plank" to "Side plank",
         )
         (MicroRoutineCatalog.MORNING + MicroRoutineCatalog.EVENING).forEach { item ->

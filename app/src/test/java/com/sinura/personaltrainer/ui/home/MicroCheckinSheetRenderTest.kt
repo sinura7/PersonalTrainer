@@ -70,6 +70,18 @@ class MicroCheckinSheetRenderTest {
     }
 
     @Test
+    fun eveningSheetOpensOnStepOneWithTheSelectedChipVisible() {
+        showEvening()
+        waitForSheet()
+        compose.onNodeWithText("Step 1 of 7").assertIsDisplayed()
+        compose.onNodeWithText("Couch Stretch with pelvic tuck").assertIsDisplayed()
+        compose.onNodeWithTag(MicroRoutineTags.chipTag(MicroRoutineSlot.EVENING, "ex-couch-stretch"))
+            .assertIsDisplayed()
+        compose.onNodeWithTag(MicroRoutineTags.FOCUSED).assertIsDisplayed()
+        capture("evening-open-step-1")
+    }
+
+    @Test
     fun eveningStripScrolledToTheLastStep() {
         showEvening()
         waitForSheet()

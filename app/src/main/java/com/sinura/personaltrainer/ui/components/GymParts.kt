@@ -3,19 +3,18 @@ package com.sinura.personaltrainer.ui.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -346,6 +345,7 @@ private fun RadioDot(selected: Boolean, pending: Boolean) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun GymFilterRow(
     gyms: List<Gym>,
@@ -354,13 +354,12 @@ fun GymFilterRow(
     modifier: Modifier = Modifier,
     showUnassigned: Boolean = false,
 ) {
-    val scroll = rememberScrollState()
-    Row(
+    FlowRow(
         modifier = modifier
             .fillMaxWidth()
-            .horizontalScroll(scroll)
             .padding(vertical = Metrics.space1),
         horizontalArrangement = Arrangement.spacedBy(Metrics.space2),
+        verticalArrangement = Arrangement.spacedBy(Metrics.space2),
     ) {
         FilterChip(stringResource(R.string.gym_filter_all), selected is GymFilter.All, GymTags.filter("all")) {
             onSelect(GymFilter.All)
@@ -383,7 +382,7 @@ fun GymFilterRow(
 }
 
 @Composable
-private fun RowScope.FilterChip(label: String, selected: Boolean, tag: String, onClick: () -> Unit) {
+private fun FilterChip(label: String, selected: Boolean, tag: String, onClick: () -> Unit) {
     val shape = RoundedCornerShape(Metrics.space4)
     val fill = if (selected) VoltDim else Surface2
     val border = if (selected) Volt else SectionEdge

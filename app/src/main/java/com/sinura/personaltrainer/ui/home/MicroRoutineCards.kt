@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -161,35 +163,37 @@ private fun SlotCard(
                 color = TextSecondary,
             )
         }
-        slot.items.chunked(3).forEach { rowItems ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(Metrics.space1),
+        SlotItemGrid(slot.items)
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SlotItemGrid(items: List<MicroRoutineItem>) {
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(Metrics.space1, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(Metrics.space2),
+    ) {
+        items.forEach { item ->
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(Metrics.space1),
             ) {
-                rowItems.forEach { item ->
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(Metrics.space1),
-                    ) {
-                        CatalogStillThumb(
-                            imageKey = item.imageKey,
-                            size = ThumbSize.row,
-                            exerciseId = item.id,
-                        )
-                        Text(
-                            item.shortName,
-                            style = InstrumentType.roleTag,
-                            color = TextSecondary,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                            textAlign = TextAlign.Center,
-                        )
-                    }
-                }
-                repeat(3 - rowItems.size) {
-                    Column(modifier = Modifier.weight(1f)) {}
-                }
+                CatalogStillThumb(
+                    imageKey = item.imageKey,
+                    size = ThumbSize.row,
+                    exerciseId = item.id,
+                )
+                Text(
+                    item.shortName,
+                    style = InstrumentType.roleTag,
+                    color = TextSecondary,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Visible,
+                    textAlign = TextAlign.Center,
+                )
             }
         }
     }
@@ -729,8 +733,7 @@ private fun HoldCheckinClock(
     }
 }
 
-private fun chipLabel(item: MicroRoutineItem): String =
-    if (item.id == "ex-copenhagen-plank-short-lever") "Copenhagen" else item.shortName
+private fun chipLabel(item: MicroRoutineItem): String = item.shortName
 
 private fun nextIncompleteIndex(slot: MicroRoutineSlotUi, completedId: String): Int {
     val next = slot.items.indexOfFirst { it.id != completedId && it.id !in slot.completedIds }

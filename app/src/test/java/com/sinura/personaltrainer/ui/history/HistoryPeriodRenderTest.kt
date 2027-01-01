@@ -419,6 +419,15 @@ class HistoryPeriodRenderTest : HistoryPeriodTestHost() {
         assertWords(compose.onNodeWithText("History", useUnmergedTree = true), "History")
         assertScoped(setOf(HistoryKind.WORKOUT to HistoryPeriodTestHost.CURRENT_ID, HistoryKind.WORKOUT to HistoryPeriodTestHost.START_ID, HistoryKind.ACTIVITY to HistoryPeriodTestHost.CURRENT_ID))
         capture("month-initial")
+        reachTag(HistoryTags.weekday(0))
+        val sunday = compose.onNodeWithTag(HistoryTags.weekday(6))
+        if (compose.activity.resources.configuration.screenWidthDp >= 360) {
+            sunday.assertIsDisplayed()
+            assertVisible(sunday)
+        } else {
+            reachTag(HistoryTags.weekday(6))
+        }
+        assertWords(sunday, "Sun")
         for (horizon in AnalyticsHorizon.entries) {
             val chip = reachTag(HistoryTags.horizon(horizon))
             assertTarget(chip, Role.RadioButton)
