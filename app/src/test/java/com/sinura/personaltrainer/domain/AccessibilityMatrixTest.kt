@@ -30,7 +30,7 @@ class AccessibilityMatrixTest {
             assertTrue(page.id, page.automatedEvidence)
         }
         assertEquals(
-            "Start a workout (sheet: free / routine / cardio / Extra). Planned rows confirm, then start.",
+            "Start the hero session. Other workout opens the free / routine / cardio / Extra sheet.",
             AccessibilityMatrix.page("home").voltAction,
         )
         assertEquals(
@@ -55,7 +55,7 @@ class AccessibilityMatrixTest {
             AccessibilityMatrix.page("plan").talkBackNotes,
         )
         assertEquals(
-            "Settings is a tab. Home week strip picks the day. Selected day is filled, not faint type. Planned rows open a start confirm, and a row skipped today still opens one. A day block is one button: title, order and count, then its state or Start on the foot; Skip and Up / Down sit inside it. The filled Volt is Start a workout and opens a sheet: free, a Plan routine, cardio, or Extra. Extra asks what equipment is here, then shows matching warm-up and mobility pictures. There is no Get started sheet and no Add row on Home. Day blocks have no clocks; Up / Down rearranges them. This week, Library, Goals and the ready-to-progress list stay off this screen.",
+            "Settings is a tab. Home week strip picks the day. The selected day has a box and a lime underline. The hero Start opens a start confirm. Gym choice lives on the hero location row. Other workout opens a sheet: free, a Plan routine, cardio, or Extra. There is no Get started sheet and no Add row on Home. This week, Library, Goals and the ready-to-progress list stay off this screen.",
             AccessibilityMatrix.page("home").talkBackNotes,
         )
     }

@@ -7,10 +7,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -43,12 +45,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.sinura.personaltrainer.domain.DailyAgenda
 import com.sinura.personaltrainer.domain.GymAdmission
 import com.sinura.personaltrainer.domain.GymDisplay
-import com.sinura.personaltrainer.domain.WalkInLineup
-import com.sinura.personaltrainer.domain.estimatedSessionMinutes
 import com.sinura.personaltrainer.domain.ScheduleModality
 import com.sinura.personaltrainer.domain.CanonicalMuscle
-import com.sinura.personaltrainer.domain.DayRelation
 import com.sinura.personaltrainer.domain.HomeToday
+import com.sinura.personaltrainer.domain.KinobodyProgram
 import com.sinura.personaltrainer.domain.LighterWeek
 import com.sinura.personaltrainer.domain.MastheadCopy
 import com.sinura.personaltrainer.domain.PlanDayCopy
@@ -61,11 +61,17 @@ import com.sinura.personaltrainer.domain.WeekBoard
 import com.sinura.personaltrainer.domain.Weekday
 import com.sinura.personaltrainer.domain.WeightConverter
 import com.sinura.personaltrainer.domain.HomeLogged
+import com.sinura.personaltrainer.domain.MicroRoutineCatalog
 import com.sinura.personaltrainer.domain.MicroRoutineSlot
+import com.sinura.personaltrainer.domain.TodayFocusCopy
+import com.sinura.personaltrainer.domain.TodayFocusModel
+import com.sinura.personaltrainer.domain.TodayFocusTile
+import com.sinura.personaltrainer.domain.TodayRoutineProgress
 import com.sinura.personaltrainer.domain.featuredSession
 import com.sinura.personaltrainer.domain.leftoverLiftNames
 import com.sinura.personaltrainer.domain.nextSessionReason
 import com.sinura.personaltrainer.ui.components.GymCard
+import com.sinura.personaltrainer.ui.components.PrimaryGymButton
 import com.sinura.personaltrainer.ui.components.LocalExerciseGymId
 import com.sinura.personaltrainer.ui.plan.MissedWorkPreviewSheet
 import com.sinura.personaltrainer.ui.plan.MissedWorkRetainedCard
@@ -75,7 +81,6 @@ import com.sinura.personaltrainer.ui.components.GymErrorBanner
 import com.sinura.personaltrainer.ui.components.GymUndoHost
 import com.sinura.personaltrainer.ui.components.Kicker
 import com.sinura.personaltrainer.ui.components.NumberEntryDialog
-import com.sinura.personaltrainer.ui.components.OutlinedMarks
 import com.sinura.personaltrainer.ui.components.ResumeOrDiscardDialog
 import com.sinura.personaltrainer.ui.components.ScreenLoading
 import com.sinura.personaltrainer.ui.components.WeekStrip
@@ -430,6 +435,9 @@ fun HomeScreen(
     val gymVisits by viewModel.gymVisits.collectAsStateWithLifecycle()
     val catalogExercises by viewModel.catalogExercises.collectAsStateWithLifecycle()
     var walkInGymChoice by rememberSaveable { mutableStateOf<String?>(null) }
+    var gymSheetOpen by rememberSaveable { mutableStateOf(false) }
+    var missedReviewOpen by rememberSaveable { mutableStateOf(false) }
+    var missedChoicesOpen by rememberSaveable { mutableStateOf(false) }
     val walkInGymId = walkInGymChoice
         ?: gymVisits.maxByOrNull { it.value.lastAtMs ?: 0L }?.key?.takeIf { id -> gyms.any { it.id == id } }
         ?: gyms.firstOrNull { it.id == GymDisplay.COTRELLE_ID }?.id
@@ -783,6 +791,27 @@ fun HomeScreen(
         ),
         onStartFree = openStartSheet,
         walkInHeroVisible = walkInHeroVisible,
+        hideDock = true,
+        focusFooter = {
+            val earlier = (
+                state.occurrences.filter {
+                    it.status == com.sinura.personaltrainer.domain.OccurrenceStatus.PLANNED &&
+                        it.localEpochDay < today
+                }.map { it.id } + stillOpen.map { it.occurrence.id }
+                ).toSet().size
+            val restLike = selectedAgenda.none { DailyAgenda.canOpenStart(it, selectedEpochDay) }
+            TodayFocusFooter(
+                earlierOpen = earlier,
+                otherLabel = when {
+                    restLike && Weekday.fromEpochDay(selectedEpochDay) == Weekday.SUNDAY ->
+                        TodayFocusCopy.LOG_OPTIONAL_WALK
+                    restLike -> TodayFocusCopy.LOG_ANOTHER
+                    else -> TodayFocusCopy.OTHER_WORKOUT
+                },
+                onReview = { missedReviewOpen = true },
+                onOtherWorkout = openStartSheet,
+            )
+        },
     ) {
         if (state.readProblem != null) {
             item(key = "home-read-recovery") {
@@ -796,14 +825,16 @@ fun HomeScreen(
                     // The masthead describes the DAY, never the session. The live bar owns
                     // live, and a masthead that switched to narrating the workout would be a
                     // second answer to "where is my workout" on the screen that had three.
-                    headline = MastheadCopy.headline(
-                        day = mastheadDay,
-                        loggedOnDay = loggedSelected,
-                        liftCount = liftCount,
-                        hasPlan = hasPlan,
-                        agenda = selectedAgenda,
-                        relation = DayRelation.of(epochDay = selectedEpochDay, todayEpochDay = today),
-                    ),
+                    headline = if (
+                        Weekday.fromEpochDay(selectedEpochDay) == Weekday.SUNDAY &&
+                        selectedAgenda.isEmpty()
+                    ) {
+                        TodayFocusCopy.REST_DAY
+                    } else {
+                        TodayFocusModel.programWeek(state.occurrences, state.rules, selectedEpochDay)
+                            ?.let { (week, deload) -> TodayFocusCopy.weekContext(week, deload) }
+                            .orEmpty()
+                    },
                     onBackToToday = MastheadCopy.backToTodayTarget(
                         selectedEpochDay = selectedEpochDay,
                         todayEpochDay = today,
@@ -819,6 +850,7 @@ fun HomeScreen(
                     onSelectDay = selectDay,
                     stripState = weekStripState,
                     flat = true,
+                    focus = true,
                 )
                 if (dayResumed) Text("Selected day restored.", style = InstrumentType.caption, color = TextSecondary)
                 if (dayMemory.saving) {
@@ -882,10 +914,21 @@ fun HomeScreen(
         if (missedWork.retained || missedWork.error != null || missedWork.receipt != null) {
             item(key = "home-retained-missed-work") { MissedWorkRetainedCard(viewModel.missedWork) }
         }
-        if (state.missedWorkPrompt && !missedWork.retained) {
+        if (
+            (state.missedWorkPrompt || stillOpen.isNotEmpty()) &&
+            !missedWork.retained &&
+            (missedReviewOpen || missedChoicesOpen)
+        ) {
             item(key = "home-missed-work") {
                 com.sinura.personaltrainer.ui.plan.MissedWorkCard(
                     overdueCount = state.overdueCount,
+                    showBanner = false,
+                    requestedOpen = missedReviewOpen,
+                    onRequestedOpenConsumed = {
+                        missedReviewOpen = false
+                        missedChoicesOpen = true
+                    },
+                    onChoicesClosed = { missedChoicesOpen = false },
                     mutationEnabled = state.mutationEnabled && !missedWork.busy,
                     onMoveRemaining = {
                         viewModel.applyMissedWork(
@@ -942,48 +985,76 @@ fun HomeScreen(
                 )
             }
         }
-        if (selectedEpochDay == today && !compactHome) {
-            item(key = "home-walkin-gym") {
-                WalkInGymPills(
-                    gyms = gyms,
-                    selectedId = walkInGymId,
-                    onPick = { walkInGymChoice = it },
+        if (sessionLive && liveSessionId != null) {
+            item(key = "home-focus-resume") {
+                PrimaryGymButton(
+                    text = "Resume workout",
+                    onClick = { onResumeWorkout(liveSessionId) },
+                    modifier = Modifier.fillMaxWidth().testTag(HomeTags.TODAY_RESUME),
                 )
             }
-            val walkRoutine = todayStartRoutine
-            val walkGym = walkInGymId
-            if (walkInHeroVisible) {
-                item(key = "home-walkin-hero") {
-                    val routine = checkNotNull(walkRoutine)
-                    val gymId = checkNotNull(walkGym)
-                    val catalogById = catalogExercises.associateBy { it.id } +
-                        routine.exercises.associate { it.exercise.id to it.exercise }
-                    WalkInHeroCard(
-                        title = routine.name,
-                        phaseLabel = null,
-                        lineup = WalkInLineup.fromRoutine(
-                            routine = routine,
-                            gymId = gymId,
-                            catalog = catalogById,
-                            minutes = estimatedSessionMinutes(routine),
-                        ),
-                        onStart = openTodayLineup,
-                    )
+        }
+        if (!sessionLive) {
+            item(key = "home-focus-hero") {
+                val morning = microUi.morning.toFocusProgress()
+                val evening = microUi.evening.toFocusProgress()
+                val hero = TodayFocusModel.hero(
+                    selectedEpochDay = selectedEpochDay,
+                    todayEpochDay = today,
+                    agenda = selectedAgenda,
+                    routines = state.routines,
+                    morning = morning,
+                    evening = evening,
+                    catalog = catalogExercises.associateBy { it.id },
+                    leftoverTitle = leftoverDay?.takeUnless { it.isRest }?.let { day ->
+                        state.routines.firstOrNull { it.id == day.routineId }?.name ?: day.focusTitle
+                    },
+                    leftoverRoutineId = leftoverDay?.routineId,
+                )
+                val gymName = walkInGymId?.let { id ->
+                    GymDisplay.name(id, gyms.firstOrNull { it.id == id }?.name)
                 }
+                TodayFocusHero(
+                    model = hero,
+                    gymName = gymName,
+                    startEnabled = state.mutationEnabled,
+                    onStart = {
+                        val occurrenceId = hero.occurrenceId
+                        val slot = hero.routineSlot
+                        when {
+                            occurrenceId != null -> {
+                                if (viewModel.canEditStartChoice() && viewModel.dismissStart()) {
+                                    fallbackStartPending = null
+                                    plannedStartPending = HomePlannedStart(
+                                        requestId = UUID.randomUUID().toString(),
+                                        occurrenceId = occurrenceId,
+                                    )
+                                }
+                            }
+                            slot != null && leftoverDay?.takeUnless { it.isRest } == null -> microSlot = slot.name
+                            leftoverDay?.takeUnless { it.isRest } != null -> {
+                                if (viewModel.canEditStartChoice() && viewModel.dismissStart()) {
+                                    plannedStartPending = null
+                                    fallbackStartPending = HomeFallbackStart(
+                                        requestId = UUID.randomUUID().toString(),
+                                        day = leftoverDay,
+                                    )
+                                }
+                            }
+                            else -> openStartSheet()
+                        }
+                    },
+                    onChangeGym = { gymSheetOpen = true },
+                )
             }
         }
+        val heroOccurrence = selectedAgenda.firstOrNull { DailyAgenda.canOpenStart(it, selectedEpochDay) }?.occurrence?.id
+        val agendaBesideHero = selectedAgenda.filter { it.occurrence.id != heroOccurrence }
+        val hideHeroDuplicateAgenda = agendaBesideHero.isEmpty() && offPlanLogged.isEmpty()
+        val showDayBoard = daySurface == HomeToday.Surface.AGENDA && !hideHeroDuplicateAgenda
+        if (showDayBoard) {
         item(key = "home-day-board") {
             Column(verticalArrangement = Arrangement.spacedBy(Metrics.space2)) {
-                val heroRoutineId = todayStartRoutine?.id
-                val agendaBesideHero = if (walkInHeroVisible && heroRoutineId != null) {
-                    selectedAgenda.filter { it.rule?.routineId != heroRoutineId }
-                } else {
-                    selectedAgenda
-                }
-                val hideHeroDuplicateAgenda = walkInHeroVisible &&
-                    agendaBesideHero.isEmpty() &&
-                    stillOpen.isEmpty() &&
-                    offPlanLogged.isEmpty()
                 when (daySurface) {
                     HomeToday.Surface.AGENDA -> if (!hideHeroDuplicateAgenda) DailyAgendaCard(
                         items = agendaBesideHero,
@@ -1037,7 +1108,7 @@ fun HomeScreen(
                         onOpenSession = onOpenSession,
                         onOpenActivity = onOpenActivity,
                     )
-                    HomeToday.Surface.WEEK_FALLBACK -> if (!walkInHeroVisible) ThisWeekCard(
+                    HomeToday.Surface.WEEK_FALLBACK -> if (false && !walkInHeroVisible) ThisWeekCard(
                         day = leftoverDay,
                         nextDay = nextDay,
                         loggedToday = loggedSelected,
@@ -1077,12 +1148,70 @@ fun HomeScreen(
                 }
             }
         }
+        }
         if (selectedEpochDay == today) {
             item(key = "home-micro-routines") {
-                MicroRoutineCards(
-                    ui = microUi,
-                    onOpenSlot = { slot -> microSlot = slot.name },
+                val morning = microUi.morning.toFocusProgress()
+                val evening = microUi.evening.toFocusProgress()
+                val hero = TodayFocusModel.hero(
+                    selectedEpochDay = selectedEpochDay,
+                    todayEpochDay = today,
+                    agenda = selectedAgenda,
+                    routines = state.routines,
+                    morning = morning,
+                    evening = evening,
+                    catalog = catalogExercises.associateBy { it.id },
                 )
+                val restLike = hero.kind == com.sinura.personaltrainer.domain.TodayFocusKind.ROUTINE ||
+                    hero.kind == com.sinura.personaltrainer.domain.TodayFocusKind.FREE
+                val (trailing, rows) = TodayFocusModel.routineRows(hero, morning, evening, restLike)
+                val heading = if (restLike && hero.routineSlot != null) {
+                    TodayFocusCopy.LATER_TONIGHT
+                } else {
+                    TodayFocusCopy.DAILY_ROUTINES
+                }
+                Spacer(modifier = Modifier.height(Metrics.space2))
+                TodayRoutineSection(
+                    heading = heading,
+                    trailing = if (restLike) "Home" else trailing,
+                    rows = rows,
+                    onOpen = { slot -> microSlot = slot.name },
+                )
+                if (restLike) {
+                    val next = state.occurrences
+                        .filter { it.localEpochDay > selectedEpochDay }
+                        .minByOrNull { it.localEpochDay }
+                    val nextEpoch = next?.localEpochDay ?: ((1..7).map { selectedEpochDay + it }.firstOrNull { day ->
+                        val weekday = Weekday.fromEpochDay(day)
+                        state.rules.any { rule ->
+                            rule.weekday == weekday && rule.modality == ScheduleModality.STRENGTH
+                        }
+                    })
+                    val nextRule = next?.let { occ -> state.rules.firstOrNull { it.id == occ.ruleId } }
+                        ?: nextEpoch?.let { day ->
+                            state.rules.firstOrNull { rule ->
+                                rule.weekday == Weekday.fromEpochDay(day) && rule.modality == ScheduleModality.STRENGTH
+                            }
+                        }
+                    val nextTitle = nextRule?.let { rule ->
+                        state.routines.firstOrNull { it.id == rule.routineId }?.name
+                            ?: when (rule.routineId) {
+                                KinobodyProgram.ROUTINE_A_ID -> "Kinobody A"
+                                KinobodyProgram.ROUTINE_B_ID -> "Kinobody B"
+                                else -> rule.templateId
+                            }
+                    }
+                    if (nextEpoch != null && nextTitle != null) {
+                        Spacer(modifier = Modifier.height(Metrics.space4))
+                        TodayNextLiftRow(
+                            label = TodayFocusCopy.nextLifting(
+                                Weekday.fromEpochDay(nextEpoch).titleLabel(),
+                                nextTitle,
+                            ),
+                            onPlan = onOpenPlan,
+                        )
+                    }
+                }
             }
         }
         if (state.bodyweightCheckInDue) {
@@ -1117,6 +1246,34 @@ fun HomeScreen(
     MissedWorkPreviewSheet(form = viewModel.missedWork,
         routines = state.routines, onReviewCurrent = viewModel::reviewMissedWork)
     }
+    TodayGymSheet(
+        visible = gymSheetOpen,
+        gyms = gyms,
+        selectedId = walkInGymId,
+        onPick = { walkInGymChoice = it },
+        onDismiss = { gymSheetOpen = false },
+    )
+}
+
+private fun MicroRoutineSlotUi.toFocusProgress(): TodayRoutineProgress {
+    val first = items.firstOrNull()
+    return TodayRoutineProgress(
+        slot = slot,
+        title = if (slot == MicroRoutineSlot.MORNING) TodayFocusCopy.MORNING_ROUTINE else TodayFocusCopy.EVENING_ROUTINE,
+        minutes = MicroRoutineCatalog.estimatedMinutes(items),
+        doneCount = doneCount,
+        total = items.size,
+        done = complete,
+        imageKey = first?.imageKey,
+        exerciseId = first?.id,
+        tiles = items.take(3).map { item ->
+            TodayFocusTile(
+                imageKey = item.imageKey,
+                exerciseId = item.id,
+                caption = TodayFocusCopy.tileCaption(item.shortName),
+            )
+        },
+    )
 }
 
 /**
@@ -1342,23 +1499,21 @@ internal fun HomeMasthead(
     dateSelectionEnabled: Boolean = true,
 ) {
     val dateLine = remember(epochDay) {
-        DateCopy.weekdayFullDate(LocalDate.ofEpochDay(epochDay))
+        DateCopy.focusTitle(LocalDate.ofEpochDay(epochDay))
     }
     Column(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(Metrics.space2),
     ) {
-        // Browsing another day of the week keeps a one-tap way back (D01). The week strip's
-        // Volt bar still marks today; this is the route, not a second marker. A flow row, so
-        // at large text sizes the route drops to its own line instead of eliding the date.
-        FlowRow(
+        Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             val dateText: @Composable (Modifier) -> Unit = { textModifier -> Text(
                 text = dateLine,
-                style = InstrumentType.kicker,
-                color = TextSecondary,
+                style = InstrumentType.display,
+                color = TextPrimary,
                 modifier = textModifier
                     .testTag(HomeTags.DATE)
                     .semantics {
@@ -1373,9 +1528,15 @@ internal fun HomeMasthead(
                         .semantics { contentDescription = "Choose a day in this week" },
                 ) {
                     dateText(Modifier.weight(1f, fill = false))
-                    Icon(OutlinedMarks.ExpandMore, contentDescription = null, tint = TextSecondary,
-                        modifier = Modifier.padding(start = Metrics.space1).size(Metrics.chevron))
                 }
+            }
+            if (headline.isNotBlank()) {
+                Text(
+                    text = headline,
+                    style = InstrumentType.caption,
+                    color = TextSecondary,
+                    modifier = Modifier.align(Alignment.CenterVertically),
+                )
             }
             if (onBackToToday != null) {
                 TextButton(
@@ -1394,14 +1555,6 @@ internal fun HomeMasthead(
                 }
             }
         }
-        Text(
-            text = if (epochDay == LocalTodayEpochDay.current) "Your day." else
-                "${com.sinura.personaltrainer.domain.Weekday.fromEpochDay(epochDay).titleLabel()}.",
-            modifier = Modifier.semantics { heading() },
-            style = InstrumentType.display,
-            color = TextPrimary,
-        )
-        Text(text = headline, style = InstrumentType.caption, color = TextSecondary)
     }
 }
 

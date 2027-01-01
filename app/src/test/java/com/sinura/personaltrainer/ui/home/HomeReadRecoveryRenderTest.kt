@@ -230,7 +230,7 @@ class HomeReadRecoveryRenderTest {
         } finally { compose.mainClock.autoAdvance = true }
         failRead()
         proveRecovery("retained-board-stale")
-        val row = scrollTo(HomeTags.agendaRow(occurrenceId)).assertIsNotEnabled()
+        val row = scrollTo(TodayFocusTags.START).assertIsNotEnabled()
         assertEquals(Role.Button, row.fetchSemanticsNode().config.getOrNull(SemanticsProperties.Role))
         assertNull(openedSession)
         retry()
@@ -529,7 +529,7 @@ class HomeReadRecoveryRenderTest {
         failRead()
         scrollBoardBy(amount = -100_000f)
         compose.onNodeWithTag(HomeTags.SESSION).assertDoesNotExist()
-        compose.onNodeWithTag(WalkInTags.START).assertDoesNotExist()
+        compose.onNodeWithTag(TodayFocusTags.START).assertDoesNotExist()
         compose.runOnUiThread { oldConfirm() }
         compose.onNodeWithTag(WorkoutPreviewTags.BEGIN).assertIsNotEnabled()
         assertEquals(before, inventory())
@@ -704,7 +704,13 @@ class HomeReadRecoveryRenderTest {
         compose.awaitThat("the actual leftover row", vm.uiState::value) {
             vm.uiState.value.readState == HomeReadState.CURRENT && vm.uiState.value.occurrences.any { it.id == occurrenceId && it.localEpochDay == todayEpochDay() - 1 }
         }
-        if (compose.onAllNodesWithTag(MissedWorkTags.OTHER).fetchSemanticsNodes().isNotEmpty()) {
+        if (compose.onAllNodesWithTag(TodayFocusTags.REVIEW).fetchSemanticsNodes().isNotEmpty()) {
+            compose.onNodeWithTag(TodayFocusTags.REVIEW).performClick()
+            compose.waitUntil(10_000) {
+                compose.onAllNodesWithTag(HomeTags.skipRow(occurrenceId)).fetchSemanticsNodes().isNotEmpty() ||
+                    compose.onAllNodesWithTag(MissedWorkTags.SHEET).fetchSemanticsNodes().isNotEmpty()
+            }
+        } else if (compose.onAllNodesWithTag(MissedWorkTags.OTHER).fetchSemanticsNodes().isNotEmpty()) {
             compose.onNodeWithTag(MissedWorkTags.OTHER).performClick()
             compose.waitUntil(10_000) {
                 compose.onAllNodesWithTag(HomeTags.skipRow(occurrenceId)).fetchSemanticsNodes().isNotEmpty()
@@ -943,13 +949,13 @@ class HomeReadRecoveryRenderTest {
     }
 
     private fun openLeftoverPreview() {
-        scrollToAny(WalkInTags.START, HomeTags.SESSION).performClick()
+        scrollToAny(TodayFocusTags.START, HomeTags.SESSION).performClick()
     }
 
     private fun openAgendaPreview(occurrence: String = occurrenceId) {
         val agenda = HomeTags.agendaRow(occurrence)
         val row = runCatching { scrollTo(agenda) }.getOrNull()
-        (row ?: scrollTo(WalkInTags.START)).performClick()
+        (row ?: scrollTo(TodayFocusTags.START)).performClick()
         StartChooserTestKit.pickWestonOnStrengthPreview(compose)
         compose.settle()
     }

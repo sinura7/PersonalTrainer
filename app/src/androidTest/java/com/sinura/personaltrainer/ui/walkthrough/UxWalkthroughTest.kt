@@ -77,7 +77,7 @@ import com.sinura.personaltrainer.ui.history.HistoryTags
 import com.sinura.personaltrainer.ui.home.HomeStartTags
 import com.sinura.personaltrainer.ui.home.HomeTags
 import com.sinura.personaltrainer.ui.home.MicroRoutineTags
-import com.sinura.personaltrainer.ui.home.WalkInTags
+import com.sinura.personaltrainer.ui.home.TodayFocusTags
 import com.sinura.personaltrainer.ui.workout.WorkoutGuideTags
 import com.sinura.personaltrainer.ui.plan.CardioPickTags
 import com.sinura.personaltrainer.ui.intro.ColdStartIntroTags
@@ -503,18 +503,14 @@ class UxWalkthroughTest {
         // still shows the gym pills, and the walk-in hero stays hidden because
         // today's leftover does not belong on a day that routine is not pinned to.
         harnessWaitUntil(120_000) {
-            val heroVisible = compose.onAllNodesWithTag(WalkInTags.HERO).fetchSemanticsNodes().isNotEmpty()
-            val pillsVisible = compose.onAllNodesWithTag(WalkInTags.GYM_PILLS).fetchSemanticsNodes().isNotEmpty()
-            if (!heroVisible && !pillsVisible) {
-                // Rest days hide the walk-in hero. Scrolling to a missing hero
-                // walks the lazy board to the bottom and leaves the gym chips uncomposed.
+            val heroVisible = compose.onAllNodesWithTag(TodayFocusTags.HERO).fetchSemanticsNodes().isNotEmpty()
+            if (!heroVisible) {
                 runCatching {
                     compose.onNodeWithTag(HomeTags.BOARD)
-                        .performScrollToNode(hasTestTag(WalkInTags.GYM_PILLS))
+                        .performScrollToNode(hasTestTag(TodayFocusTags.HERO))
                 }
             }
-            compose.onAllNodesWithTag(WalkInTags.HERO).fetchSemanticsNodes().isNotEmpty() ||
-                compose.onAllNodesWithTag(WalkInTags.GYM_PILLS).fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithTag(TodayFocusTags.HERO).fetchSemanticsNodes().isNotEmpty()
         }
         shot("onboarding-accepted-home")
         shot("today-walkin-hero")

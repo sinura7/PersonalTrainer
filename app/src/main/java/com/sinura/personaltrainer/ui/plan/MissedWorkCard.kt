@@ -17,6 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -51,10 +52,20 @@ fun MissedWorkCard(
     onSkipMissed: () -> Unit,
     mutationEnabled: Boolean = true,
     sheetExtra: @Composable (closeSheet: () -> Unit) -> Unit = {},
+    showBanner: Boolean = true,
+    requestedOpen: Boolean = false,
+    onRequestedOpenConsumed: () -> Unit = {},
+    onChoicesClosed: () -> Unit = {},
 ) {
     var otherChoices by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(requestedOpen) {
+        if (requestedOpen) {
+            otherChoices = true
+            onRequestedOpenConsumed()
+        }
+    }
     val banner = MissedWorkCopy.banner(overdueCount)
-    Row(
+    if (showBanner) Row(
         modifier = Modifier
             .fillMaxWidth()
             .height(Metrics.touchMin)
@@ -92,7 +103,10 @@ fun MissedWorkCard(
     if (otherChoices) {
         val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
         ModalBottomSheet(
-            onDismissRequest = { otherChoices = false },
+            onDismissRequest = {
+                otherChoices = false
+                onChoicesClosed()
+            },
             sheetState = sheet,
             containerColor = Surface3,
         ) {
@@ -108,9 +122,20 @@ fun MissedWorkCard(
                 Text(MissedWorkCopy.OTHER, style = InstrumentType.title, color = TextPrimary)
                 Text(MissedWorkCopy.CAPTION, style = InstrumentType.caption, color = TextSecondary)
                 SecondaryGymButton(
+                    text = MissedWorkCopy.KEEP,
+                    onClick = {
+                        otherChoices = false
+                        onChoicesClosed()
+                        onKeepDates()
+                    },
+                    enabled = mutationEnabled,
+                    modifier = Modifier.testTag(MissedWorkTags.KEEP),
+                )
+                SecondaryGymButton(
                     text = MissedWorkCopy.MOVE,
                     onClick = {
                         otherChoices = false
+                        onChoicesClosed()
                         onMoveRemaining()
                     },
                     enabled = mutationEnabled,
@@ -120,6 +145,7 @@ fun MissedWorkCard(
                     text = MissedWorkCopy.ADAPT,
                     onClick = {
                         otherChoices = false
+                        onChoicesClosed()
                         onAdaptWeek()
                     },
                     enabled = mutationEnabled,
@@ -128,11 +154,15 @@ fun MissedWorkCard(
                     text = MissedWorkCopy.SKIP,
                     onClick = {
                         otherChoices = false
+                        onChoicesClosed()
                         onSkipMissed()
                     },
                     enabled = mutationEnabled,
                 )
-                sheetExtra { otherChoices = false }
+                sheetExtra {
+                    otherChoices = false
+                    onChoicesClosed()
+                }
             }
         }
     }

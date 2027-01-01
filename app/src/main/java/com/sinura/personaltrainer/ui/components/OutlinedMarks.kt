@@ -37,12 +37,20 @@ object OutlinedMarks {
     val MoreVert: ImageVector
         get() = moreVert ?: svgMark("MoreVert", MORE_VERT).also { moreVert = it }
 
+    val Place: ImageVector
+        get() = place ?: svgMark("Place", PLACE).also { place = it }
+
+    val ChevronRight: ImageVector
+        get() = chevronRight ?: svgMark("ChevronRight", CHEVRON_RIGHT, autoMirror = true).also { chevronRight = it }
+
     private var expandLess: ImageVector? = null
     private var expandMore: ImageVector? = null
     private var errorOutline: ImageVector? = null
     private var emojiEvents: ImageVector? = null
     private var playlistAdd: ImageVector? = null
     private var moreVert: ImageVector? = null
+    private var place: ImageVector? = null
+    private var chevronRight: ImageVector? = null
 }
 
 private const val EXPAND_LESS =
@@ -57,6 +65,10 @@ private const val PLAYLIST_ADD =
     "M14 10H2v2h12v-2zm0-4H2v2h12V6zm4 8v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 16h8v-2H2v2z"
 private const val MORE_VERT =
     "M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"
+private const val PLACE =
+    "M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zM7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 2.88-2.88 7.19-5 9.88C9.88 16.21 7 11.92 7 9zm5 1.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+private const val CHEVRON_RIGHT =
+    "M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"
 
 private fun svgMark(name: String, d: String, autoMirror: Boolean = false): ImageVector =
     ImageVector.Builder(
