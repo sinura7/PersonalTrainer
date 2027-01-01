@@ -437,6 +437,7 @@ fun HomeScreen(
     var walkInGymChoice by rememberSaveable { mutableStateOf<String?>(null) }
     var gymSheetOpen by rememberSaveable { mutableStateOf(false) }
     var missedReviewOpen by rememberSaveable { mutableStateOf(false) }
+    var missedChoicesOpen by rememberSaveable { mutableStateOf(false) }
     val walkInGymId = walkInGymChoice
         ?: gymVisits.maxByOrNull { it.value.lastAtMs ?: 0L }?.key?.takeIf { id -> gyms.any { it.id == id } }
         ?: gyms.firstOrNull { it.id == GymDisplay.COTRELLE_ID }?.id
@@ -824,9 +825,16 @@ fun HomeScreen(
                     // The masthead describes the DAY, never the session. The live bar owns
                     // live, and a masthead that switched to narrating the workout would be a
                     // second answer to "where is my workout" on the screen that had three.
-                    headline = TodayFocusModel.programWeek(state.occurrences, state.rules, selectedEpochDay)
-                        ?.let { (week, deload) -> TodayFocusCopy.weekContext(week, deload) }
-                        .orEmpty(),
+                    headline = if (
+                        Weekday.fromEpochDay(selectedEpochDay) == Weekday.SUNDAY &&
+                        selectedAgenda.isEmpty()
+                    ) {
+                        TodayFocusCopy.REST_DAY
+                    } else {
+                        TodayFocusModel.programWeek(state.occurrences, state.rules, selectedEpochDay)
+                            ?.let { (week, deload) -> TodayFocusCopy.weekContext(week, deload) }
+                            .orEmpty()
+                    },
                     onBackToToday = MastheadCopy.backToTodayTarget(
                         selectedEpochDay = selectedEpochDay,
                         todayEpochDay = today,
@@ -906,13 +914,21 @@ fun HomeScreen(
         if (missedWork.retained || missedWork.error != null || missedWork.receipt != null) {
             item(key = "home-retained-missed-work") { MissedWorkRetainedCard(viewModel.missedWork) }
         }
-        if ((state.missedWorkPrompt || stillOpen.isNotEmpty()) && !missedWork.retained) {
+        if (
+            (state.missedWorkPrompt || stillOpen.isNotEmpty()) &&
+            !missedWork.retained &&
+            (missedReviewOpen || missedChoicesOpen)
+        ) {
             item(key = "home-missed-work") {
                 com.sinura.personaltrainer.ui.plan.MissedWorkCard(
                     overdueCount = state.overdueCount,
                     showBanner = false,
                     requestedOpen = missedReviewOpen,
-                    onRequestedOpenConsumed = { missedReviewOpen = false },
+                    onRequestedOpenConsumed = {
+                        missedReviewOpen = false
+                        missedChoicesOpen = true
+                    },
+                    onChoicesClosed = { missedChoicesOpen = false },
                     mutationEnabled = state.mutationEnabled && !missedWork.busy,
                     onMoveRemaining = {
                         viewModel.applyMissedWork(
@@ -1032,11 +1048,13 @@ fun HomeScreen(
                 )
             }
         }
+        val heroOccurrence = selectedAgenda.firstOrNull { DailyAgenda.canOpenStart(it, selectedEpochDay) }?.occurrence?.id
+        val agendaBesideHero = selectedAgenda.filter { it.occurrence.id != heroOccurrence }
+        val hideHeroDuplicateAgenda = agendaBesideHero.isEmpty() && offPlanLogged.isEmpty()
+        val showDayBoard = daySurface == HomeToday.Surface.AGENDA && !hideHeroDuplicateAgenda
+        if (showDayBoard) {
         item(key = "home-day-board") {
             Column(verticalArrangement = Arrangement.spacedBy(Metrics.space2)) {
-                val heroOccurrence = selectedAgenda.firstOrNull { DailyAgenda.canOpenStart(it, selectedEpochDay) }?.occurrence?.id
-                val agendaBesideHero = selectedAgenda.filter { it.occurrence.id != heroOccurrence }
-                val hideHeroDuplicateAgenda = agendaBesideHero.isEmpty() && offPlanLogged.isEmpty()
                 when (daySurface) {
                     HomeToday.Surface.AGENDA -> if (!hideHeroDuplicateAgenda) DailyAgendaCard(
                         items = agendaBesideHero,
@@ -1130,6 +1148,7 @@ fun HomeScreen(
                 }
             }
         }
+        }
         if (selectedEpochDay == today) {
             item(key = "home-micro-routines") {
                 val morning = microUi.morning.toFocusProgress()
@@ -1151,6 +1170,7 @@ fun HomeScreen(
                 } else {
                     TodayFocusCopy.DAILY_ROUTINES
                 }
+                Spacer(modifier = Modifier.height(Metrics.space2))
                 TodayRoutineSection(
                     heading = heading,
                     trailing = if (restLike) "Home" else trailing,

@@ -114,6 +114,7 @@ class TodayFocusHeroRenderTest {
     fun sundayRestShowsMorningRoutineHero() {
         showDay(LocalDate.of(2026, 8, 23), hour = 9)
         compose.onNodeWithText("Sunday, Aug 23").assertIsDisplayed()
+        compose.onNodeWithText(TodayFocusCopy.REST_DAY).assertIsDisplayed()
         compose.onNodeWithText(TodayFocusCopy.RECOVERY_DAY).assertIsDisplayed()
         compose.onNodeWithText("Start Morning routine").assertIsDisplayed()
         compose.onNodeWithText(TodayFocusCopy.LATER_TONIGHT).performScrollTo().assertIsDisplayed()

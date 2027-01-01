@@ -50,6 +50,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
@@ -437,7 +438,11 @@ private fun FocusWeekCell(
         )
         Text(
             text = dayOfMonth.toString(),
-            style = InstrumentType.numeralSm,
+            style = if (selected) {
+                InstrumentType.numeralSm.copy(fontWeight = FontWeight.Bold)
+            } else {
+                InstrumentType.numeralSm
+            },
             color = TextPrimary,
             modifier = Modifier.testTag(WeekStripTags.date(cell.epochDay)),
         )
@@ -457,7 +462,7 @@ private fun FocusWeekCell(
         Box(
             modifier = Modifier
                 .width(Metrics.space4)
-                .height(Metrics.hairline)
+                .height(Metrics.emphasisBorder)
                 .background(if (selected) Volt else Color.Transparent),
         )
     }

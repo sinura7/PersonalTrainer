@@ -18,9 +18,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -89,7 +93,7 @@ fun CatalogStillThumb(
     }
     val trimmed = remember(still, trimLetterbox) {
         val bitmap = still ?: return@remember null
-        if (trimLetterbox) trimLetterboxBars(bitmap) else bitmap
+        if (trimLetterbox) prepareTileStill(bitmap) else bitmap
     }
     val shape = RoundedCornerShape(Radius.xs)
     val sized = if (fill) modifier.fillMaxSize() else modifier.size(size)
@@ -108,19 +112,43 @@ fun CatalogStillThumb(
     ) {
         val destWidth = constraints.maxWidth
         val destHeight = constraints.maxHeight
-        val shown = remember(trimmed, trimLetterbox, destWidth, destHeight) {
-            val bitmap = trimmed ?: return@remember null
-            if (!trimLetterbox) return@remember bitmap
-            cropToFigure(bitmap, destWidth, destHeight)
-        }
+        val shown = trimmed
         shown?.let { bitmap ->
+            val figure = remember(bitmap, trimLetterbox) {
+                if (trimLetterbox) figureBounds(bitmap) else null
+            }
+            val zoom = if (trimLetterbox) {
+                tileFitZoom(
+                    bitmapWidth = bitmap.width,
+                    bitmapHeight = bitmap.height,
+                    destWidth = destWidth,
+                    destHeight = destHeight,
+                    figure = figure,
+                )
+            } else {
+                1f
+            }
+            val focus = tileFocus(
+                bitmapWidth = bitmap.width,
+                bitmapHeight = bitmap.height,
+                destWidth = destWidth,
+                destHeight = destHeight,
+                figure = figure,
+            )
             Image(
                 bitmap = bitmap,
                 contentDescription = null,
                 modifier = Modifier
                     .fillMaxSize()
-                    .then(if (fill) Modifier else Modifier.padding(Metrics.space1)),
-                contentScale = if (trimLetterbox) ContentScale.Crop else contentScale,
+                    .then(if (fill) Modifier else Modifier.padding(Metrics.space1))
+                    .clipToBounds()
+                    .graphicsLayer {
+                        scaleX = zoom
+                        scaleY = zoom
+                        transformOrigin = focus
+                    },
+                contentScale = if (trimLetterbox) ContentScale.Fit else contentScale,
+                filterQuality = FilterQuality.High,
             )
         }
     }
@@ -149,136 +177,166 @@ internal fun trimLetterboxBars(bitmap: ImageBitmap): ImageBitmap {
 }
 
 /**
- * Today tiles reject letterboxing. A MoveKit poster loses its black bars,
- * then crops to the figure at the tile's aspect so [ContentScale.Crop]
- * fills the tile without punching in on the torso. Dark Temper stills
- * take the same crop.
+ * Today tiles reject letterboxing and torso punch-in. A MoveKit poster
+ * loses its black bars and sits on the studio gray. A dark Temper still
+ * keeps its figure and swaps the black field for that same gray. The
+ * tile then fits the whole figure, with zoom capped at [TILE_ZOOM_CAP].
  */
-internal fun prepareTileStill(
-    bitmap: ImageBitmap,
-    destWidth: Int = bitmap.width,
-    destHeight: Int = bitmap.height,
-): ImageBitmap = cropToFigure(trimLetterboxBars(bitmap), destWidth, destHeight)
+internal fun prepareTileStill(bitmap: ImageBitmap): ImageBitmap {
+    val trimmed = trimLetterboxBars(bitmap)
+    return paintStudioField(trimmed)
+}
 
-internal fun cropToFigure(
-    bitmap: ImageBitmap,
-    destWidth: Int = bitmap.width,
-    destHeight: Int = bitmap.height,
-): ImageBitmap {
+/** Largest zoom that still keeps the whole figure inside the tile. */
+internal const val TILE_ZOOM_CAP = 1.15f
+
+/** Near-black field on a Temper still. The figure itself sits above this. */
+internal const val TEMPER_FIELD_MAX = 22
+
+internal fun tileFitZoom(
+    bitmapWidth: Int,
+    bitmapHeight: Int,
+    destWidth: Int,
+    destHeight: Int,
+    figure: FigureBounds?,
+): Float {
+    if (figure == null) return 1f
+    if (bitmapWidth <= 0 || bitmapHeight <= 0 || destWidth <= 0 || destHeight <= 0) return 1f
+    if (destWidth == Int.MAX_VALUE || destHeight == Int.MAX_VALUE) return 1f
+    val fit = minOf(destWidth / bitmapWidth.toFloat(), destHeight / bitmapHeight.toFloat())
+    val drawnW = bitmapWidth * fit
+    val drawnH = bitmapHeight * fit
+    val originX = (destWidth - drawnW) / 2f
+    val originY = (destHeight - drawnH) / 2f
+    val left = originX + figure.left * fit
+    val top = originY + figure.top * fit
+    val right = originX + (figure.right + 1) * fit
+    val bottom = originY + (figure.bottom + 1) * fit
+    val focusX = (left + right) / 2f
+    val focusY = (top + bottom) / 2f
+    val pad = 2f
+    fun axisCap(near: Float, far: Float, focus: Float, limit: Float): Float {
+        val before = (focus - near).coerceAtLeast(0.5f)
+        val after = (far - focus).coerceAtLeast(0.5f)
+        val roomBefore = (focus - pad).coerceAtLeast(0.5f)
+        val roomAfter = (limit - pad - focus).coerceAtLeast(0.5f)
+        return minOf(roomBefore / before, roomAfter / after)
+    }
+    val safe = minOf(
+        axisCap(left, right, focusX, destWidth.toFloat()),
+        axisCap(top, bottom, focusY, destHeight.toFloat()),
+    )
+    if (safe < 1.01f) return 1f
+    return safe.coerceAtMost(TILE_ZOOM_CAP)
+}
+
+internal fun tileFocus(
+    bitmapWidth: Int,
+    bitmapHeight: Int,
+    destWidth: Int,
+    destHeight: Int,
+    figure: FigureBounds?,
+): TransformOrigin {
+    if (figure == null || bitmapWidth <= 0 || bitmapHeight <= 0 || destWidth <= 0 || destHeight <= 0) {
+        return TransformOrigin.Center
+    }
+    if (destWidth == Int.MAX_VALUE || destHeight == Int.MAX_VALUE) return TransformOrigin.Center
+    val fit = minOf(destWidth / bitmapWidth.toFloat(), destHeight / bitmapHeight.toFloat())
+    val drawnW = bitmapWidth * fit
+    val drawnH = bitmapHeight * fit
+    val originX = (destWidth - drawnW) / 2f
+    val originY = (destHeight - drawnH) / 2f
+    val focusX = originX + ((figure.left + figure.right + 1) / 2f) * fit
+    val focusY = originY + ((figure.top + figure.bottom + 1) / 2f) * fit
+    return TransformOrigin(
+        pivotFractionX = (focusX / destWidth).coerceIn(0f, 1f),
+        pivotFractionY = (focusY / destHeight).coerceIn(0f, 1f),
+    )
+}
+
+internal fun paintStudioField(bitmap: ImageBitmap): ImageBitmap {
     val width = bitmap.width
     val height = bitmap.height
     if (width <= 0 || height <= 0) return bitmap
     val pixels = IntArray(width * height)
     bitmap.readPixels(pixels)
-    val crop = figureCropRect(width, height, pixels, destWidth, destHeight) ?: return bitmap
-    if (crop.left == 0 && crop.top == 0 && crop.right == width - 1 && crop.bottom == height - 1) {
-        return bitmap
+    val studio = studioFieldColor(width, height, pixels)
+    val lightStudio = lightFrac(width, height, pixels, height / 2) >= 0.35f
+    if (lightStudio) {
+        for (i in pixels.indices) {
+            if (isStudioPixel(pixels[i])) pixels[i] = studio
+        }
+    } else {
+        floodTemperField(width, height, pixels, studio)
     }
-    val cropped = Bitmap.createBitmap(
-        bitmap.asAndroidBitmap(),
-        crop.left,
-        crop.top,
-        crop.right - crop.left + 1,
-        crop.bottom - crop.top + 1,
-    )
-    return cropped.asImageBitmap()
+    val painted = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+    painted.setPixels(pixels, 0, width, 0, 0, width, height)
+    return painted.asImageBitmap()
 }
 
-internal fun figureCropRect(
-    width: Int,
-    height: Int,
-    pixels: IntArray,
-    destWidth: Int = width,
-    destHeight: Int = height,
-): FigureBounds? {
-    val figure = figureBounds(width, height, pixels) ?: return null
-    val span = maxOf(figure.right - figure.left, figure.bottom - figure.top)
-    val pad = maxOf(4, (span * FIGURE_CROP_PAD).toInt())
-    val figLeft = (figure.left - pad).coerceAtLeast(0)
-    val figTop = (figure.top - pad).coerceAtLeast(0)
-    val figRight = (figure.right + pad).coerceAtMost(width - 1)
-    val figBottom = (figure.bottom + pad).coerceAtMost(height - 1)
-    val figW = (figRight - figLeft + 1).toFloat()
-    val figH = (figBottom - figTop + 1).toFloat()
-    val aspect = if (destWidth > 0 && destHeight > 0 && destWidth != Int.MAX_VALUE && destHeight != Int.MAX_VALUE) {
-        destWidth.toFloat() / destHeight.toFloat()
-    } else {
-        figW / figH
+private fun studioFieldColor(width: Int, height: Int, pixels: IntArray): Int {
+    var red = 0
+    var green = 0
+    var blue = 0
+    var count = 0
+    val y = height / 2
+    val row = y * width
+    for (x in 0 until width) {
+        val color = pixels[row + x]
+        if (!isStudioPixel(color)) continue
+        red += channel(color, 16)
+        green += channel(color, 8)
+        blue += channel(color, 0)
+        count++
     }
-    var cropW = figW
-    var cropH = figH
-    if (cropW / cropH < aspect) {
-        cropW = cropH * aspect
-    } else {
-        cropH = cropW / aspect
-    }
-    if (cropW > width) {
-        cropW = width.toFloat()
-        cropH = (cropW / aspect).coerceAtMost(height.toFloat())
-    }
-    if (cropH > height) {
-        cropH = height.toFloat()
-        cropW = (cropH * aspect).coerceAtMost(width.toFloat())
-    }
-    val square = destWidth > 0 && destHeight > 0 && abs(aspect - 1f) < 0.08f
-    if (square) {
-        val occupyW = figW / cropW
-        val occupyH = figH / cropH
-        val emptier = minOf(occupyW, occupyH)
-        val fuller = maxOf(occupyW, occupyH)
-        if (emptier < SQUARE_FILL_FLOOR && fuller > 0.75f) {
-            val zoom = (SQUARE_FILL_TARGET / emptier).coerceAtMost(SQUARE_FILL_ZOOM_CAP)
-            val side = (minOf(cropW, cropH) / zoom)
-                .coerceAtLeast(1f)
-                .coerceAtMost(minOf(width, height).toFloat())
-            cropW = side
-            cropH = side
+    if (count == 0) return 0xFFE6E6E6.toInt()
+    return (0xFF shl 24) or ((red / count) shl 16) or ((green / count) shl 8) or (blue / count)
+}
+
+private fun isStudioPixel(color: Int): Boolean {
+    val red = channel(color, 16)
+    val green = channel(color, 8)
+    val blue = channel(color, 0)
+    return minOf(red, green, blue) > 200 && maxOf(red, green, blue) - minOf(red, green, blue) < 24
+}
+
+private fun floodTemperField(width: Int, height: Int, pixels: IntArray, studio: Int) {
+    val seen = BooleanArray(pixels.size)
+    val stack = IntArray(pixels.size)
+    var top = 0
+    fun offer(index: Int) {
+        if (index !in pixels.indices || seen[index]) return
+        if (maxOf(channel(pixels[index], 16), channel(pixels[index], 8), channel(pixels[index], 0)) > TEMPER_FIELD_MAX) {
+            return
         }
+        seen[index] = true
+        stack[top++] = index
     }
-    val cw = cropW.toInt().coerceIn(1, width)
-    val ch = cropH.toInt().coerceIn(1, height)
-    val cx = (figLeft + figRight) / 2f
-    val cy = (figTop + figBottom) / 2f
-    val left = (cx - cw / 2f).toInt().coerceIn(0, width - cw)
-    val top = (cy - ch / 2f).toInt().coerceIn(0, height - ch)
-    return FigureBounds(
-        left = left,
-        top = top,
-        right = left + cw - 1,
-        bottom = top + ch - 1,
-    )
+    for (x in 0 until width) {
+        offer(x)
+        offer((height - 1) * width + x)
+    }
+    for (y in 0 until height) {
+        offer(y * width)
+        offer(y * width + width - 1)
+    }
+    while (top > 0) {
+        val index = stack[--top]
+        pixels[index] = studio
+        val x = index % width
+        if (x > 0) offer(index - 1)
+        if (x < width - 1) offer(index + 1)
+        if (index >= width) offer(index - width)
+        if (index + width < pixels.size) offer(index + width)
+    }
 }
 
 internal data class LetterboxTrim(val top: Int, val bottom: Int)
-
-/** MoveKit posters keep a small figure in a wide studio band after the bars come off. */
-internal const val MOVEKIT_FIGURE_ZOOM = 1.2f
-
-/** Zoom until the figure covers this much of the emptier tile axis. */
-internal const val FIGURE_FILL_TARGET = 0.92f
-
-/** Cap so a narrow standing pose still reads as the whole movement. */
-internal const val FIGURE_FILL_ZOOM_CAP = 2f
-
-/** Studio margin kept around a cropped figure so Crop does not clip the plates. */
-internal const val FIGURE_CROP_PAD = 0.10f
-
-/** Square thumbs zoom a tall narrow still until the figure fills the thumb. */
-internal const val SQUARE_FILL_FLOOR = 0.55f
-
-internal const val SQUARE_FILL_TARGET = 0.62f
-
-internal const val SQUARE_FILL_ZOOM_CAP = 3.2f
 
 /** Drop the MoveKit watermark and corner logo; they are far smaller than the figure. */
 internal const val FIGURE_COMPONENT_SHARE = 0.08f
 
 internal data class FigureBounds(val left: Int, val top: Int, val right: Int, val bottom: Int)
-
-internal fun figureZoom(requested: Float, trimLetterbox: Boolean, width: Int, height: Int): Float {
-    val moveKit = trimLetterbox && width > height
-    return maxOf(requested, if (moveKit) MOVEKIT_FIGURE_ZOOM else 1f)
-}
 
 internal fun figureBounds(bitmap: ImageBitmap): FigureBounds? {
     val width = bitmap.width
@@ -346,29 +404,6 @@ internal fun figureBounds(width: Int, height: Int, pixels: IntArray): FigureBoun
         right = kept.maxOf { it.second.right },
         bottom = kept.maxOf { it.second.bottom },
     )
-}
-
-internal fun fillZoom(
-    requested: Float,
-    trimLetterbox: Boolean,
-    bitmapWidth: Int,
-    bitmapHeight: Int,
-    destWidth: Int,
-    destHeight: Int,
-    figure: FigureBounds?,
-): Float {
-    val base = figureZoom(requested, trimLetterbox, bitmapWidth, bitmapHeight)
-    if (!trimLetterbox || figure == null) return base
-    if (bitmapWidth <= 0 || bitmapHeight <= 0 || destWidth <= 0 || destHeight <= 0) return base
-    if (destWidth == Int.MAX_VALUE || destHeight == Int.MAX_VALUE) return base
-    val scale = maxOf(destWidth / bitmapWidth.toFloat(), destHeight / bitmapHeight.toFloat())
-    val figureWidth = (figure.right - figure.left + 1) * scale
-    val figureHeight = (figure.bottom - figure.top + 1) * scale
-    val occupyWidth = minOf(figureWidth, destWidth.toFloat()) / destWidth
-    val occupyHeight = minOf(figureHeight, destHeight.toFloat()) / destHeight
-    val emptier = minOf(occupyWidth, occupyHeight).coerceAtLeast(0.05f)
-    val needed = FIGURE_FILL_TARGET / emptier
-    return maxOf(base, needed).coerceAtMost(FIGURE_FILL_ZOOM_CAP)
 }
 
 private fun channel(color: Int, shift: Int): Int = (color shr shift) and 0xFF

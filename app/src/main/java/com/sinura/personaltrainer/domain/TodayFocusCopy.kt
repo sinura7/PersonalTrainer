@@ -4,6 +4,7 @@ package com.sinura.personaltrainer.domain
 object TodayFocusCopy {
     const val UP_NEXT = "Up next"
     const val RECOVERY_DAY = "Recovery day"
+    const val REST_DAY = "Rest day"
     const val SATURDAY_MORNING = "Saturday morning"
     const val TARGET_TIME = "Target time"
     const val EFFORT_CHECK = "Effort check"

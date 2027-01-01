@@ -42,7 +42,7 @@ import com.sinura.personaltrainer.ui.theme.Hairline
 import com.sinura.personaltrainer.ui.theme.HairlineStrong
 import com.sinura.personaltrainer.ui.theme.InstrumentType
 import com.sinura.personaltrainer.ui.theme.Metrics
-import com.sinura.personaltrainer.ui.theme.Pit
+import com.sinura.personaltrainer.ui.theme.MoveKitStudio
 import com.sinura.personaltrainer.ui.theme.Radius
 import com.sinura.personaltrainer.ui.theme.Surface2
 import com.sinura.personaltrainer.ui.theme.Surface3
@@ -143,7 +143,7 @@ private fun ExerciseTile(tile: TodayFocusTile, modifier: Modifier = Modifier) {
                 .fillMaxWidth()
                 .height(Metrics.space9 + Metrics.space8)
                 .clip(RoundedCornerShape(Radius.sm))
-                .background(Pit),
+                .background(MoveKitStudio),
             contentAlignment = Alignment.Center,
         ) {
             CatalogStillThumb(
@@ -212,8 +212,8 @@ fun TodayRoutineSection(
         verticalArrangement = Arrangement.spacedBy(Metrics.space2),
     ) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(heading, style = InstrumentType.caption, color = TextSecondary)
-            Text(trailing, style = InstrumentType.caption, color = TextSecondary)
+            Text(heading, style = InstrumentType.bodyStrong, color = TextSecondary)
+            Text(trailing, style = InstrumentType.bodyStrong, color = TextSecondary)
         }
         rows.forEach { row ->
             TodayRoutineRow(row = row, onOpen = { onOpen(row.slot) })
@@ -242,7 +242,7 @@ private fun TodayRoutineRow(row: TodayRoutineRowModel, onOpen: () -> Unit) {
             modifier = Modifier
                 .size(Metrics.touchMin)
                 .clip(RoundedCornerShape(Radius.sm))
-                .background(Pit),
+                .background(MoveKitStudio),
         ) {
             CatalogStillThumb(
                 imageKey = row.imageKey,

@@ -13,6 +13,7 @@ class TodayFocusCopyTest {
         assertEquals("pull-ups", TodayFocusCopy.shortLiftSubtitle("ex-pull-up", "Pull-Up"))
         assertEquals("90/90 hips", TodayFocusCopy.tileCaption("90/90"))
         assertEquals("Ankle rocks", TodayFocusCopy.tileCaption("Ankle rocks"))
+        assertEquals("Rest day", TodayFocusCopy.REST_DAY)
     }
 
     @Test

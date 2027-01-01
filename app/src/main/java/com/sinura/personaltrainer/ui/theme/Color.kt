@@ -37,6 +37,9 @@ val Surface1 = Color(0xFF0E1215)
 /** Cards and tiles — the default component surface. */
 val Surface2 = Color(0xFF14191D)
 
+/** MoveKit studio gray. Today tiles sit on this so a poster has no white bars. */
+val MoveKitStudio = Color(0xFFE6E6E6)
+
 /** Sheets, dialogs, menus: the topmost layer. */
 val Surface3 = Color(0xFF1B2126)
 
