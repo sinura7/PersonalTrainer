@@ -4,7 +4,10 @@ import android.app.Application
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
@@ -26,6 +29,9 @@ import com.sinura.personaltrainer.domain.MicroRoutineStatus
 import com.sinura.personaltrainer.domain.TodayFocusCopy
 import com.sinura.personaltrainer.domain.TrainingInsights
 import com.sinura.personaltrainer.testutil.FrozenTime
+import com.sinura.personaltrainer.ui.navigation.InstrumentNavBar
+import com.sinura.personaltrainer.ui.navigation.Route
+import com.sinura.personaltrainer.ui.navigation.shippingTabs
 import com.sinura.personaltrainer.ui.theme.PersonalTrainerTheme
 import com.sinura.personaltrainer.ui.theme.Pit
 import com.sinura.personaltrainer.ui.units.LocalTodayEpochDay
@@ -82,7 +88,9 @@ class TodayFocusHeroRenderTest {
         compose.onNodeWithText(TodayFocusCopy.MORNING_ROUTINE).assertIsDisplayed()
         compose.onNodeWithText("Your day.").assertDoesNotExist()
         compose.onNodeWithText("No streak yet").assertDoesNotExist()
+        compose.onNodeWithTag("primary-navigation").assertIsDisplayed()
         capture("saturday-morning-412")
+        compose.onNodeWithText("1 earlier session open · Review").assertIsDisplayed()
     }
 
     @Test
@@ -93,6 +101,8 @@ class TodayFocusHeroRenderTest {
             compose.onAllNodesWithText("0 lifts").fetchSemanticsNodes().isEmpty()
         }
         compose.onNodeWithText("Start Kinobody B").assertIsDisplayed()
+        compose.onNodeWithText("Romanian deadlift").assertIsDisplayed()
+        compose.onNodeWithText("Barbell Romanian Deadlift").assertDoesNotExist()
         compose.waitUntil(20_000) {
             compose.onAllNodesWithText("Done, 6 of 6 steps").fetchSemanticsNodes().isNotEmpty()
         }
@@ -153,6 +163,7 @@ class TodayFocusHeroRenderTest {
                 gymId = GymDisplay.COTRELLE_ID,
             )
             deps.programRepository.accept(proposed.id, sessionLive = false)
+            seedWalkthroughWeek(day)
             if (morningDone) {
                 val ids = MicroRoutineCatalog.MORNING.map { it.id }
                 deps.phase1Repository.upsertCheckin(
@@ -170,11 +181,20 @@ class TodayFocusHeroRenderTest {
             CompositionLocalProvider(LocalTodayEpochDay provides day.toEpochDay()) {
                 PersonalTrainerTheme {
                     Surface(modifier = Modifier.fillMaxSize(), color = Pit) {
-                        HomeScreen(
-                            onResumeWorkout = {},
-                            onOpenPlan = {},
-                            viewModel = checkNotNull(viewModel),
-                        )
+                        Column(modifier = Modifier.fillMaxSize()) {
+                            Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                                HomeScreen(
+                                    onResumeWorkout = {},
+                                    onOpenPlan = {},
+                                    viewModel = checkNotNull(viewModel),
+                                )
+                            }
+                            InstrumentNavBar(
+                                tabs = shippingTabs,
+                                isSelected = { it.route == Route.Home },
+                                onSelect = {},
+                            )
+                        }
                     }
                 }
             }
@@ -188,6 +208,18 @@ class TodayFocusHeroRenderTest {
         }
         compose.waitUntil(20_000) {
             viewModel?.catalogExercises?.value?.isNotEmpty() == true
+        }
+    }
+
+    private suspend fun seedWalkthroughWeek(day: LocalDate) {
+        val weekStart = day.with(java.time.DayOfWeek.MONDAY).toEpochDay()
+        val friday = weekStart + 4
+        val today = day.toEpochDay()
+        deps.database.plannerDao().getAllOccurrences().forEach { row ->
+            val resolve = row.localEpochDay < today && row.localEpochDay != friday
+            if (resolve && row.status == "PLANNED") {
+                deps.database.plannerDao().upsertOccurrence(row.copy(status = "DONE"))
+            }
         }
     }
 

@@ -50,4 +50,25 @@ object TodayFocusCopy {
     }
 
     fun nextLifting(weekday: String, title: String): String = "$weekday, $title"
+
+    fun shortLift(exerciseId: String, fallback: String): String = when (exerciseId) {
+        "ex-romanian-deadlift" -> "Romanian deadlift"
+        "ex-overhead-press" -> "Overhead press"
+        "ex-pull-up" -> "Pull-up"
+        "ex-barbell-back-squat" -> "Back squat"
+        "ex-barbell-bench-press" -> "Bench press"
+        "ex-barbell-row" -> "Barbell row"
+        "ex-leg-curl" -> "Leg curl"
+        "ex-leg-extension" -> "Leg extension"
+        "ex-back-extension" -> "Back extension"
+        else -> fallback
+    }
+
+    fun shortLiftSubtitle(exerciseId: String, fallback: String): String = when (exerciseId) {
+        "ex-pull-up" -> "pull-ups"
+        else -> shortLift(exerciseId, fallback).replaceFirstChar { it.lowercase() }
+    }
+
+    fun tileCaption(shortName: String): String =
+        if (shortName == "90/90") "90/90 hips" else shortName
 }

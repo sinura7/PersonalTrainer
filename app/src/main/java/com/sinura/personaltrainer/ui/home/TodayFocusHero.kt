@@ -153,13 +153,14 @@ private fun ExerciseTile(tile: TodayFocusTile, modifier: Modifier = Modifier) {
                 framed = false,
                 fill = true,
                 contentScale = ContentScale.Crop,
+                trimLetterbox = true,
             )
         }
         Text(
             tile.caption,
             style = InstrumentType.caption,
             color = TextSecondary,
-            maxLines = 2,
+            maxLines = 1,
             overflow = TextOverflow.Clip,
         )
     }
@@ -180,7 +181,7 @@ private fun LocationRow(gymName: String, onChange: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Metrics.space2),
     ) {
-        Text("⌖", style = InstrumentType.body, color = TextSecondary)
+        Icon(OutlinedMarks.Place, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(Metrics.icon))
         Text(
             gymName,
             style = InstrumentType.body,
@@ -250,6 +251,7 @@ private fun TodayRoutineRow(row: TodayRoutineRowModel, onOpen: () -> Unit) {
                 framed = false,
                 fill = true,
                 contentScale = ContentScale.Crop,
+                trimLetterbox = true,
             )
         }
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Metrics.space1)) {
@@ -264,7 +266,7 @@ private fun TodayRoutineRow(row: TodayRoutineRowModel, onOpen: () -> Unit) {
                 Text("✓", color = Volt, style = InstrumentType.bodyStrong)
             }
         } else {
-            Icon(OutlinedMarks.ExpandMore, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(Metrics.chevron))
+            Icon(OutlinedMarks.ChevronRight, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(Metrics.chevron))
         }
     }
 }
@@ -310,6 +312,8 @@ fun TodayFocusFooter(
                 TodayFocusCopy.earlierOpen(earlierOpen),
                 style = InstrumentType.caption,
                 color = TextSecondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
                     .weight(1f)
                     .clickable(role = Role.Button, onClick = onReview)
@@ -322,6 +326,8 @@ fun TodayFocusFooter(
             otherLabel,
             style = InstrumentType.bodyStrong,
             color = TextSecondary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                 .clickable(role = Role.Button, onClick = onOtherWorkout)
                 .padding(Metrics.space2)
@@ -372,3 +378,4 @@ fun TodayGymSheet(
         }
     }
 }
+

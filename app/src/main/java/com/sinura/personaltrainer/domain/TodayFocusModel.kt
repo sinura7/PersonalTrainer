@@ -65,9 +65,9 @@ object TodayFocusModel {
                 kicker = TodayFocusCopy.UP_NEXT,
                 meta = TodayFocusCopy.liftsLine(minutes, lifts.size),
                 title = leftoverTitle,
-                body = lifts.take(3).joinToString(", ") { it.name }.ifBlank { leftoverTitle },
+                body = liftSubtitle(lifts).ifBlank { leftoverTitle },
                 stats = emptyList(),
-                tiles = lifts.take(3).map { TodayFocusTile(it.imageKey, it.id, it.name) },
+                tiles = lifts.take(3).map { TodayFocusTile(it.imageKey, it.id, TodayFocusCopy.shortLift(it.id, it.name)) },
                 startLabel = TodayFocusCopy.startNamed(leftoverTitle),
                 occurrenceId = null,
                 routineSlot = null,
@@ -115,6 +115,12 @@ object TodayFocusModel {
         }
         return label to rows
     }
+
+    private fun liftSubtitle(lifts: List<Exercise>): String =
+        lifts.take(3).mapIndexed { index, lift ->
+            val short = TodayFocusCopy.shortLiftSubtitle(lift.id, lift.name)
+            if (index == 0) short.replaceFirstChar { it.titlecase() } else short
+        }.joinToString(", ")
 
     private fun programLifts(routineId: String?, catalog: Map<String, Exercise>): List<Exercise> {
         val day = when (routineId) {
@@ -172,8 +178,7 @@ object TodayFocusModel {
         val minutes = sessionMinutes(routineId, routines)
             ?: lifts.size.takeIf { it > 0 }?.let { (it * 8).coerceAtLeast(1) }
             ?: 0
-        val names = lifts.map { it.name }
-        val subtitle = if (names.isEmpty()) item.kindCaption else names.take(3).joinToString(", ")
+        val subtitle = if (lifts.isEmpty()) item.kindCaption else liftSubtitle(lifts)
         return TodayFocusHeroModel(
             kind = TodayFocusKind.LIFT,
             kicker = TodayFocusCopy.UP_NEXT,
@@ -182,7 +187,11 @@ object TodayFocusModel {
             body = subtitle,
             stats = emptyList(),
             tiles = lifts.take(3).map { lift ->
-                TodayFocusTile(imageKey = lift.imageKey, exerciseId = lift.id, caption = lift.name)
+                TodayFocusTile(
+                    imageKey = lift.imageKey,
+                    exerciseId = lift.id,
+                    caption = TodayFocusCopy.shortLift(lift.id, lift.name),
+                )
             },
             startLabel = TodayFocusCopy.startNamed(item.title),
             occurrenceId = item.occurrence.id,

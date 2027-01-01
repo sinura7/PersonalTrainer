@@ -792,7 +792,12 @@ fun HomeScreen(
         walkInHeroVisible = walkInHeroVisible,
         hideDock = true,
         focusFooter = {
-            val earlier = (if (state.missedWorkPrompt) state.overdueCount else 0) + stillOpen.size
+            val earlier = (
+                state.occurrences.filter {
+                    it.status == com.sinura.personaltrainer.domain.OccurrenceStatus.PLANNED &&
+                        it.localEpochDay < today
+                }.map { it.id } + stillOpen.map { it.occurrence.id }
+                ).toSet().size
             val restLike = selectedAgenda.none { DailyAgenda.canOpenStart(it, selectedEpochDay) }
             TodayFocusFooter(
                 earlierOpen = earlier,
@@ -1242,7 +1247,11 @@ private fun MicroRoutineSlotUi.toFocusProgress(): TodayRoutineProgress {
         imageKey = first?.imageKey,
         exerciseId = first?.id,
         tiles = items.take(3).map { item ->
-            TodayFocusTile(imageKey = item.imageKey, exerciseId = item.id, caption = item.shortName)
+            TodayFocusTile(
+                imageKey = item.imageKey,
+                exerciseId = item.id,
+                caption = TodayFocusCopy.tileCaption(item.shortName),
+            )
         },
     )
 }

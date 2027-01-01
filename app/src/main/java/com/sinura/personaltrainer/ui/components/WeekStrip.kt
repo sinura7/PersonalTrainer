@@ -446,10 +446,11 @@ private fun FocusWeekCell(
                 .size(Metrics.space2)
                 .clip(Radius.full)
                 .then(
-                    when (cell.fill) {
-                        DayFill.ALL -> Modifier.background(Volt)
-                        DayFill.EMPTY -> Modifier
-                        else -> Modifier.border(Metrics.hairline, TextTertiary, Radius.full)
+                    when {
+                        selected -> Modifier
+                        cell.fill == DayFill.ALL -> Modifier.background(Volt)
+                        cell.fill == DayFill.EMPTY -> Modifier
+                        else -> Modifier.background(TextTertiary)
                     },
                 ),
         )

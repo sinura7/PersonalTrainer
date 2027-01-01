@@ -59,7 +59,7 @@ internal fun HomeBoardLayout(
                 start = Metrics.gutter, end = Metrics.gutter,
                 top = Metrics.space4, bottom = Metrics.space4,
             ),
-            verticalArrangement = Arrangement.spacedBy(Metrics.space5),
+            verticalArrangement = Arrangement.spacedBy(Metrics.space6),
             content = content,
         )
         val primary = onResume != null || todayStart != null || onBuildWeek != null
