@@ -16,7 +16,7 @@
 > `Signed:` in this file.
 >
 > 1 Jan 2027 — Optional effort and quieter floor: a working set logs with
-> weight and reps, effort is a quiet control on the logged row, and Log no
+> weight and reps, effort sits on the logged set chip, and Log no
 > longer waits for RPE. Room stays v9. This packet does not publish a phone
 > build.
 >

@@ -160,7 +160,6 @@ class FloorSectionEdgesRenderTest {
         compose.waitForIdle()
         val frames = listOf(
             WorkoutTestTags.SECTION_ENTRY,
-            WorkoutTestTags.SECTION_RPE,
             WorkoutTestTags.SECTION_SET_HISTORY,
         )
         frames.forEach { compose.onNodeWithTag(it).assertIsDisplayed() }
@@ -168,7 +167,7 @@ class FloorSectionEdgesRenderTest {
         compose.onNodeWithTag(WorkoutTestTags.SET_HISTORY)
             .assert(hasAnyAncestor(hasTestTag(WorkoutTestTags.SECTION_SET_HISTORY)))
         compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT)
-            .assert(hasAnyAncestor(hasTestTag(WorkoutTestTags.SECTION_RPE)))
+            .assert(hasAnyAncestor(hasTestTag(WorkoutTestTags.SET_HISTORY)))
         val window = compose.drawWindow()
         // Focus uses one entry panel. Effort and the saved/Tempo row remain accessible
         // regions on the bare floor, with no repeated panel chrome.

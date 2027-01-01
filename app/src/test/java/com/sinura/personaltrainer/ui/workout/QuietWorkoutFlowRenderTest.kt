@@ -21,8 +21,11 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
@@ -495,10 +498,11 @@ class QuietWorkoutFlowRenderTest {
 
     /** Scroll only the actual content and accept only a whole, reachable target. */
     private fun reveal(tag: String, profile: String, minimumTargetDp: Float? = null): SemanticsNodeInteraction {
-        val node = compose.onNodeWithTag(tag)
         compose.onNodeWithTag(WorkoutTestTags.CONTENT).performScrollToNode(hasTestTag(tag))
+        compose.onNodeWithTag(tag).performScrollTo()
         compose.waitForIdle()
         for (attempt in 0..3) {
+            val node = compose.onNodeWithTag(tag)
             val target = node.fetchSemanticsNode()
             val bounds = target.boundsInRoot
             val content = compose.onNodeWithTag(WorkoutTestTags.CONTENT).fetchSemanticsNode().boundsInRoot
@@ -516,9 +520,18 @@ class QuietWorkoutFlowRenderTest {
             capture(profile, "$tag-clipped-$attempt")
             check(attempt < 3) { "$tag remains clipped after three real content gestures" }
             check(content.height > target.size.height) { "No scrollable viewport can contain the whole $tag target" }
-            compose.onNodeWithTag(WorkoutTestTags.CONTENT).performTouchInput {
-                if (target.positionInRoot.y < content.top) swipeDown(durationMillis = 300)
-                else swipeUp(durationMillis = 300)
+            val overflowBottom = bounds.bottom - content.bottom
+            val overflowTop = content.top - bounds.top
+            if (overflowBottom > 1f || overflowTop > 1f) {
+                val dy = if (overflowBottom > 1f) overflowBottom + 8f else -(overflowTop + 8f)
+                compose.onNodeWithTag(WorkoutTestTags.CONTENT).performSemanticsAction(SemanticsActions.ScrollBy) {
+                    it(0f, dy)
+                }
+            } else {
+                compose.onNodeWithTag(WorkoutTestTags.CONTENT).performTouchInput {
+                    if (target.positionInRoot.y < content.top) swipeDown(durationMillis = 300)
+                    else swipeUp(durationMillis = 300)
+                }
             }
             compose.waitForIdle()
         }

@@ -191,17 +191,17 @@ class Packet4FloorRenderTest {
         drive()
         compose.waitForIdle()
         val bitmap = compose.runOnIdle {
+            val activity = compose.activity.window.decorView
             val dialog = org.robolectric.shadows.ShadowDialog.getLatestDialog()
                 ?.takeIf { it.isShowing }
                 ?.window
                 ?.decorView
-            val decor = dialog ?: compose.activity.window.decorView
-            val out = Bitmap.createBitmap(
-                decor.width.coerceAtLeast(1),
-                decor.height.coerceAtLeast(1),
-                Bitmap.Config.ARGB_8888,
-            )
-            decor.draw(Canvas(out))
+            val width = maxOf(activity.width, dialog?.width ?: 0).coerceAtLeast(1)
+            val height = maxOf(activity.height, dialog?.height ?: 0).coerceAtLeast(1)
+            val out = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(out)
+            activity.draw(canvas)
+            dialog?.draw(canvas)
             out
         }
         val dir = File("build/packet4-renders").apply { mkdirs() }

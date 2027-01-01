@@ -648,6 +648,7 @@ object SetMicroRecCopy {
         SetMicroRecCalculator.BW_DROP_REP,
         -> "Missed target, go lighter"
         SetMicroRecCalculator.CLOSE_HOLD -> "Close, hold the weight"
+        SetMicroRecCalculator.SKIP_RPE_HOLD -> "Same weight next set"
         SetMicroRecCalculator.NEW_AT_GYM -> "New at this gym, enter the load"
         else -> RuleTraceCopy.reasonLabel(reason)
     }

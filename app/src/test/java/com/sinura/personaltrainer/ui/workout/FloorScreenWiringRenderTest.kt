@@ -139,12 +139,13 @@ class FloorScreenWiringRenderTest {
             WorkoutTestTags.CURRENT_LIFT,
             WorkoutTestTags.SET_ENTRY,
             WorkoutTestTags.TEMPO_LINE,
-            WorkoutTestTags.LOGGED_EFFORT,
             WorkoutTestTags.SET_HISTORY,
         )
         val tops = order.map { compose.onNodeWithTag(it).getBoundsInRoot().top }
         assertEquals("top to bottom: $order", tops.sorted(), tops)
         assertEquals(tops.size, tops.toSet().size)
+        compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT)
+            .assert(hasAnyAncestor(hasTestTag(WorkoutTestTags.SET_HISTORY)))
         if (exists(WorkoutTestTags.TEMPO_COACH_CARD)) {
             compose.onAllNodes(
                 hasTestTag(WorkoutTestTags.TEMPO_COACH_CARD) and hasAnyAncestor(hasTestTag(WorkoutTestTags.FLOOR_DOCK)),

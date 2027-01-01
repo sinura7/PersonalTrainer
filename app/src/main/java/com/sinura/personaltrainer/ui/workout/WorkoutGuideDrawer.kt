@@ -1,11 +1,15 @@
 package com.sinura.personaltrainer.ui.workout
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
@@ -22,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.sinura.personaltrainer.data.repository.ExercisePhotoEncoder
@@ -32,6 +37,7 @@ import com.sinura.personaltrainer.domain.WorkoutGuidePhoto
 import com.sinura.personaltrainer.domain.WorkoutGuidePhotoMode
 import com.sinura.personaltrainer.ui.components.CatalogStillThumb
 import com.sinura.personaltrainer.ui.components.GhostButton
+import com.sinura.personaltrainer.ui.components.keyedArtwork
 import com.sinura.personaltrainer.ui.components.GymCard
 import com.sinura.personaltrainer.ui.components.LocalExerciseGymId
 import com.sinura.personaltrainer.ui.components.LocalExerciseMediaStore
@@ -42,6 +48,7 @@ import com.sinura.personaltrainer.ui.components.ThumbSize
 import com.sinura.personaltrainer.ui.settings.GymPhotoSheet
 import com.sinura.personaltrainer.ui.theme.InstrumentType
 import com.sinura.personaltrainer.ui.theme.Metrics
+import com.sinura.personaltrainer.ui.theme.MoveKitStudio
 import com.sinura.personaltrainer.ui.theme.Radius
 import com.sinura.personaltrainer.ui.theme.SectionEdge
 import com.sinura.personaltrainer.ui.theme.Surface3
@@ -98,11 +105,25 @@ fun WorkoutGuideDrawer(
             horizontalArrangement = Arrangement.spacedBy(Metrics.space3),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            CatalogStillThumb(
-                imageKey = exercise.imageKey,
-                size = ThumbSize.row,
-                exerciseId = exercise.id,
-            )
+            if (keyedArtwork(exercise.imageKey) != null) {
+                Box(
+                    modifier = Modifier
+                        .size(ThumbSize.row)
+                        .clip(RoundedCornerShape(Radius.xs))
+                        .background(MoveKitStudio),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    CatalogStillThumb(
+                        imageKey = exercise.imageKey,
+                        exerciseId = exercise.id,
+                        modifier = Modifier.fillMaxSize(),
+                        framed = false,
+                        fill = true,
+                        contentScale = ContentScale.Fit,
+                        trimLetterbox = true,
+                    )
+                }
+            }
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Metrics.space1)) {
                 Text("Workout guide", style = InstrumentType.bodyStrong, color = TextPrimary)
                 Text("Setup, form cues, tempo", style = InstrumentType.caption, color = TextSecondary)
@@ -138,13 +159,27 @@ fun WorkoutGuideDrawer(
                     horizontalArrangement = Arrangement.spacedBy(Metrics.space4),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    CatalogStillThumb(
-                        imageKey = exercise.imageKey,
-                        size = ThumbSize.header,
-                        exerciseId = exercise.id,
-                        forceCatalog = showFormGuide,
-                        playPreview = showFormGuide,
-                    )
+                    if (showFormGuide || keyedArtwork(exercise.imageKey) != null) {
+                        Box(
+                            modifier = Modifier
+                                .size(ThumbSize.header)
+                                .clip(RoundedCornerShape(Radius.xs))
+                                .background(MoveKitStudio),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            CatalogStillThumb(
+                                imageKey = exercise.imageKey,
+                                exerciseId = exercise.id,
+                                modifier = Modifier.fillMaxSize(),
+                                framed = false,
+                                fill = true,
+                                contentScale = ContentScale.Fit,
+                                trimLetterbox = true,
+                                forceCatalog = showFormGuide,
+                                playPreview = showFormGuide,
+                            )
+                        }
+                    }
                     Column(verticalArrangement = Arrangement.spacedBy(Metrics.space1)) {
                         Text("Workout guide", style = InstrumentType.caption, color = TextSecondary)
                         Text(exercise.name, style = InstrumentType.heroTitle, color = TextPrimary)

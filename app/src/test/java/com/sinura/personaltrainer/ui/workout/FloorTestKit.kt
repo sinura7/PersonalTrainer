@@ -312,9 +312,16 @@ internal suspend fun seedLegExtension(
         targetWeightKg = FLOOR_KG70,
         restSeconds = 120,
         loggedSets = loggedSets,
+        imageKey = "ex_leg_extension",
     )
     if (withNextLift) {
-        val next = insertTestExercise(deps = deps, id = FLOOR_NEXT_LIFT_ID, name = nextLiftName, muscleGroup = "Hamstrings")
+        val next = insertTestExercise(
+            deps = deps,
+            id = FLOOR_NEXT_LIFT_ID,
+            name = nextLiftName,
+            muscleGroup = "Hamstrings",
+            imageKey = "ex_romanian_deadlift",
+        )
         deps.workoutRepository.addExerciseToSession(seeded.session.id, next, targetSets = 3, targetReps = 8, targetWeightKg = 40.0, restSeconds = 90)
     }
     return seeded.session.id

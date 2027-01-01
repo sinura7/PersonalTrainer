@@ -1050,14 +1050,6 @@ private fun ActiveWorkoutContent(
                                 item(key = "rpe") {
                                     Column(modifier = Modifier.fillMaxWidth().testTag(WorkoutTestTags.SECTION_RPE),
                                         verticalArrangement = Arrangement.spacedBy(Metrics.space2)) {
-                                        val latestWorking = logged.lastOrNull { !it.isWarmup && it.reps > 0 }
-                                        if (latestWorking != null && !hold) {
-                                            LoggedEffortControl(
-                                                set = latestWorking,
-                                                enabled = entryEnabled,
-                                                onOpen = { loggedEffortSetId = latestWorking.id },
-                                            )
-                                        }
                                         WorkoutReadiness(
                                             action = primaryState.value,
                                             effortMissing = false,
@@ -1093,8 +1085,12 @@ private fun ActiveWorkoutContent(
                                         onDelete = viewModel::deleteSet,
                                         onOpenAll = { setsOpen = true },
                                         focused = true,
-                                        modifier = Modifier.testTag(WorkoutTestTags.SECTION_SET_HISTORY),
+                                        modifier = Modifier
+                                            .padding(bottom = Metrics.space2)
+                                            .testTag(WorkoutTestTags.SECTION_SET_HISTORY),
                                         trailing = null,
+                                        showEffort = !hold,
+                                        onEffort = { loggedEffortSetId = it },
                                     )
                                 }
                                 item(key = "workout-guide") {

@@ -637,8 +637,7 @@ class ConnectedWorkoutJourneyInstrumentedTest {
 
     private fun assertReadiness(text: String) {
         compose.revealFloorControlAboveTempo(WorkoutTestTags.LOG_READINESS)
-        val readiness = hasTestTag(WorkoutTestTags.LOG_READINESS) and
-            hasAnyAncestor(hasTestTag(WorkoutTestTags.SECTION_RPE))
+        val readiness = hasTestTag(WorkoutTestTags.LOG_READINESS)
         compose.waitUntil(15_000) { compose.onAllNodes(readiness and hasText(text)).fetchSemanticsNodes().isNotEmpty() }
         val node = compose.onNode(readiness).assertIsDisplayed().assertTextEquals(text)
         val layouts = mutableListOf<TextLayoutResult>()

@@ -94,6 +94,8 @@ internal fun SetHistoryStrip(
     modifier: Modifier = Modifier,
     focused: Boolean = false,
     trailing: (@Composable () -> Unit)? = null,
+    showEffort: Boolean = false,
+    onEffort: ((String) -> Unit)? = null,
 ) {
     if (focused) {
         SetPillFocusRow(
@@ -107,6 +109,8 @@ internal fun SetHistoryStrip(
             onEdit = onEdit,
             onOpenAll = onOpenAll,
             modifier = modifier,
+            showEffort = showEffort,
+            onEffort = onEffort,
         )
         return
     }
@@ -234,16 +238,21 @@ private fun SetPillFocusRow(
     onEdit: (String) -> Unit,
     onOpenAll: () -> Unit,
     modifier: Modifier = Modifier,
+    showEffort: Boolean = false,
+    onEffort: ((String) -> Unit)? = null,
 ) {
     val ordinals = SetOrdinalCopy.loggedLines(sets.map { it.isWarmup }, targetSets)
     val marks = SetOrdinalCopy.marks(sets.map { it.isWarmup })
     val latestId = WorkoutAdvance.latestSetId(sets)
+    val latestWorkingId = sets.lastOrNull { !it.isWarmup && it.reps > 0 }?.id
     val visibleSets = if (editingSetId != null) sets.filter { it.id == editingSetId } else sets
     val pills = buildList {
         visibleSets.forEach { set ->
             val index = sets.indexOf(set)
             val value = FloorStatCopy.compactSet(set.weightKg, set.reps, loadClass, unit).take(7)
             val ordinal = ordinals.getOrElse(index) { "Set" }
+            val effortOpen = showEffort && onEffort != null && !set.isWarmup && set.reps > 0 && editingSetId == null
+            val effortLabel = if (effortOpen) set.rpe?.let { "RPE $it" } ?: "Add effort" else null
             val line = SetCopy.setLine(
                 set.weightKg,
                 set.reps,
@@ -283,6 +292,23 @@ private fun SetPillFocusRow(
                     enabled = enabled && editingSetId == null,
                     testTag = WorkoutTestTags.setChip(set.id),
                     contentDescription = spoken,
+                    effortLabel = effortLabel,
+                    onEffortClick = if (effortOpen) {
+                        { onEffort?.invoke(set.id) }
+                    } else {
+                        null
+                    },
+                    effortEnabled = enabled,
+                    effortTestTag = if (effortOpen && set.id == latestWorkingId) {
+                        WorkoutTestTags.LOGGED_EFFORT
+                    } else {
+                        null
+                    },
+                    effortContentDescription = if (effortOpen) {
+                        if (set.rpe == null) "Add effort" else "Effort ${set.rpe}"
+                    } else {
+                        null
+                    },
                 ),
             )
         }

@@ -514,8 +514,8 @@ class FloorRestAndCoachWiringRenderTest {
         val effort = compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT).fetchSemanticsNode().boundsInRoot
         val savedWork = compose.onNodeWithTag(WorkoutTestTags.SET_HISTORY).fetchSemanticsNode().boundsInRoot
         assertTrue("entry sits above inline tempo", entry.bottom <= tempo.top + 1f)
-        assertTrue("inline tempo sits above effort", tempo.bottom <= effort.top + 1f)
-        assertTrue("effort sits above saved work", effort.bottom <= savedWork.top + 1f)
+        assertTrue("inline tempo sits above saved work", tempo.bottom <= savedWork.top + 1f)
+        assertTrue("effort sits on the logged set", effort.top >= savedWork.top - 1f && effort.bottom <= savedWork.bottom + 1f)
         compose.onAllNodes(
             hasTestTag(WorkoutTestTags.TEMPO_COACH_CARD) and hasAnyAncestor(hasTestTag(WorkoutTestTags.FLOOR_DOCK)),
         ).assertCountEquals(0)
