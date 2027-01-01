@@ -9,19 +9,17 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import com.sinura.personaltrainer.FakeAppDependencies
 import com.sinura.personaltrainer.clearAndJoinForTest
 import com.sinura.personaltrainer.domain.GymDisplay
-import com.sinura.personaltrainer.domain.ProgramCopy
-import com.sinura.personaltrainer.domain.SessionOrderCopy
+import com.sinura.personaltrainer.ui.home.TodayFocusTags
 import com.sinura.personaltrainer.domain.TrainingInsights
 import com.sinura.personaltrainer.testutil.FrozenTime
 import com.sinura.personaltrainer.ui.theme.PersonalTrainerTheme
@@ -108,18 +106,14 @@ class HomeSaturdayZone2RenderTest {
             viewModel?.uiState?.value?.isLoading == false &&
                 compose.onAllNodesWithTag(HomeTags.BOARD).fetchSemanticsNodes().isNotEmpty()
         }
-        compose.onNodeWithTag(HomeTags.BOARD)
-            .performScrollToNode(hasText(ProgramCopy.ZONE2))
-        compose.onAllNodesWithText(ProgramCopy.ZONE2).fetchSemanticsNodes().let { nodes ->
-            assertTrue("Saturday names Zone 2 on the strip and the planned row", nodes.size >= 2)
-        }
-        compose.onNodeWithText(ProgramCopy.ZONE2_CAPTION).assertIsDisplayed()
-        compose.onNodeWithText(SessionOrderCopy.START_ROW).assertIsDisplayed()
+        compose.onNodeWithText("Zone 2 cardio").assertIsDisplayed()
+        compose.onNodeWithText("Start Zone 2").assertIsDisplayed()
+        compose.onNodeWithTag(TodayFocusTags.START).assertIsDisplayed()
         compose.onNodeWithTag(HomeTags.START).assertIsDisplayed()
-        compose.onNodeWithText(SessionOrderCopy.FREE_WORKOUT).assertIsDisplayed()
+        compose.onNodeWithText("Other workout").assertIsDisplayed()
         assertTrue(
-            "Saturday keeps one generic Start control",
-            compose.onAllNodesWithText(SessionOrderCopy.FREE_WORKOUT).fetchSemanticsNodes().size == 1,
+            "Saturday keeps one Other workout control",
+            compose.onAllNodesWithText("Other workout").fetchSemanticsNodes().size == 1,
         )
         capture("saturday-zone2")
     }

@@ -177,11 +177,10 @@ class PreviewBeginRenderTest {
         }
         compose.settle()
         if (viaAgendaRow) {
-            compose.onNodeWithTag(HomeTags.BOARD).performScrollToNode(hasTestTag(HomeTags.agendaRow(occurrenceId)))
-            compose.onNodeWithTag(HomeTags.agendaRow(occurrenceId)).performClick()
+            compose.onNodeWithTag(TodayFocusTags.START).performClick()
         } else {
-            compose.onNodeWithTag(WalkInTags.START).assertIsDisplayed().performClick()
-            // Walk-in Start opens today's visual lineup, not the shared chooser.
+            compose.onNodeWithTag(TodayFocusTags.START).assertIsDisplayed().performClick()
+            // Hero Start opens the planned confirm, not the shared chooser.
         }
         compose.settle()
         if (!expectPreview) return

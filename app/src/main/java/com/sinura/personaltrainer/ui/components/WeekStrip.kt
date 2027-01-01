@@ -2,6 +2,7 @@ package com.sinura.personaltrainer.ui.components
 
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -165,6 +166,7 @@ fun WeekStrip(
     proposals: Map<Long, SuggestedTrainingDay> = emptyMap(),
     stripState: WeekStripState = rememberWeekStripState(),
     flat: Boolean = false,
+    focus: Boolean = false,
 ) {
     val density = LocalDensity.current
     val direction = LocalLayoutDirection.current
@@ -203,7 +205,11 @@ fun WeekStrip(
             firstEpochDay = cells.firstOrNull()?.epochDay ?: 0L,
         )
         val fittingWidthPx = ((viewportPx - gapPx * (Weekday.DAYS_IN_WEEK - 1)) / Weekday.DAYS_IN_WEEK)
-        val cellWidthPx = maxOf(baseWidthPx, fittingWidthPx).coerceAtMost(viewportPx)
+        val cellWidthPx = if (focus) {
+            fittingWidthPx.coerceAtLeast(1).coerceAtMost(viewportPx)
+        } else {
+            maxOf(baseWidthPx, fittingWidthPx).coerceAtMost(viewportPx)
+        }
         // New geometry requires fresh actual placements, not stale coordinates from the previous width.
         val positions = remember(geometry) { mutableStateMapOf<Long, CellLayoutRect>() }
         var contentWidthPx by remember(geometry) { mutableIntStateOf(0) }
@@ -255,6 +261,7 @@ fun WeekStrip(
                         selected = cell.epochDay == selected,
                         onClick = { onSelectDay(cell.epochDay) },
                         flat = flat,
+                        focus = focus,
                         modifier = Modifier
                             .width(with(density) { cellWidthPx.toDp() })
                             .fillMaxHeight()
@@ -282,8 +289,18 @@ private fun WeekCell(
     selected: Boolean,
     onClick: () -> Unit,
     flat: Boolean,
+    focus: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
+    if (focus) {
+        FocusWeekCell(
+            cell = cell,
+            selected = selected,
+            onClick = onClick,
+            modifier = modifier,
+        )
+        return
+    }
     val dayOfMonth = remember(cell.epochDay) { CivilDate.fromEpochDay(cell.epochDay).dayOfMonth }
     val preview = cell.fill == DayFill.EMPTY && proposal != null
     val label = if (preview) {
@@ -375,6 +392,73 @@ private fun WeekCell(
             Box(Modifier.fillMaxWidth().height(Metrics.hairline)
                 .background(if (selected) HairlineStrong else Color.Transparent))
         }
+    }
+}
+
+@Composable
+private fun FocusWeekCell(
+    cell: WeekBoardCell,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val dayOfMonth = remember(cell.epochDay) { CivilDate.fromEpochDay(cell.epochDay).dayOfMonth }
+    val spoken = buildList {
+        add(DateCopy.weekdayFullDate(LocalDate.ofEpochDay(cell.epochDay)))
+        if (cell.fill == DayFill.ALL) add("done")
+        else if (cell.fill != DayFill.EMPTY) add("not done")
+        if (selected) add("selected")
+    }.joinToString(", ")
+    val shape = RoundedCornerShape(Radius.sm)
+    Column(
+        modifier = modifier
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick)
+            .heightIn(min = Metrics.touchMin)
+            .then(
+                if (selected) {
+                    Modifier
+                        .clip(shape)
+                        .border(Metrics.hairline, HairlineStrong, shape)
+                } else {
+                    Modifier
+                },
+            )
+            .padding(horizontal = Metrics.space1, vertical = Metrics.space2)
+            .testTag(WeekStripTags.cell(cell.epochDay))
+            .semantics { contentDescription = spoken },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Metrics.space1),
+    ) {
+        Text(
+            text = cell.weekday.shortLabel(),
+            style = InstrumentType.caption,
+            color = if (selected) TextPrimary else TextSecondary,
+            modifier = Modifier.testTag(WeekStripTags.weekday(cell.epochDay)),
+        )
+        Text(
+            text = dayOfMonth.toString(),
+            style = InstrumentType.numeralSm,
+            color = TextPrimary,
+            modifier = Modifier.testTag(WeekStripTags.date(cell.epochDay)),
+        )
+        Box(
+            modifier = Modifier
+                .size(Metrics.space2)
+                .clip(Radius.full)
+                .then(
+                    when (cell.fill) {
+                        DayFill.ALL -> Modifier.background(Volt)
+                        DayFill.EMPTY -> Modifier
+                        else -> Modifier.border(Metrics.hairline, TextTertiary, Radius.full)
+                    },
+                ),
+        )
+        Box(
+            modifier = Modifier
+                .width(Metrics.space4)
+                .height(Metrics.hairline)
+                .background(if (selected) Volt else Color.Transparent),
+        )
     }
 }
 

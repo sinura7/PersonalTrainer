@@ -48,6 +48,8 @@ internal fun HomeBoardLayout(
     onResume: (() -> Unit)? = null,
     onBuildWeek: (() -> Unit)? = null,
     walkInHeroVisible: Boolean = false,
+    hideDock: Boolean = false,
+    focusFooter: (@Composable () -> Unit)? = null,
     content: LazyListScope.() -> Unit,
 ) {
     Column(modifier = modifier.fillMaxSize()) {
@@ -61,7 +63,12 @@ internal fun HomeBoardLayout(
             content = content,
         )
         val primary = onResume != null || todayStart != null || onBuildWeek != null
-        if (startRank != FreeStartRank.HIDDEN || primary) {
+        if (hideDock && focusFooter != null) {
+            HairlineDivider(startIndent = 0.dp)
+            Box(modifier = Modifier.fillMaxWidth().padding(horizontal = Metrics.gutter, vertical = Metrics.space2)) {
+                focusFooter()
+            }
+        } else if (!hideDock && (startRank != FreeStartRank.HIDDEN || primary)) {
             HairlineDivider(startIndent = 0.dp)
             val padded = Modifier.fillMaxWidth().padding(horizontal = Metrics.gutter, vertical = Metrics.space2)
             // With Today's own Start in front, the generic start sheet steps back to text.

@@ -21,8 +21,7 @@ import com.sinura.personaltrainer.FakeAppDependencies
 import com.sinura.personaltrainer.clearAndJoinForTest
 import com.sinura.personaltrainer.domain.GymDisplay
 import com.sinura.personaltrainer.domain.MissedWorkCopy
-import com.sinura.personaltrainer.domain.ProgramCopy
-import com.sinura.personaltrainer.domain.SessionOrderCopy
+import com.sinura.personaltrainer.ui.home.TodayFocusTags
 import com.sinura.personaltrainer.domain.TrainingInsights
 import com.sinura.personaltrainer.testutil.FrozenTime
 import com.sinura.personaltrainer.ui.components.WeekStripTags
@@ -115,25 +114,22 @@ class HomeSaturdayReviewRenderTest {
             viewModel?.uiState?.value?.missedWorkPrompt == true
         }
         val overdue = checkNotNull(viewModel).uiState.value.overdueCount
-        compose.onNodeWithText(MissedWorkCopy.banner(overdue)).assertIsDisplayed()
-        compose.onNodeWithText(MissedWorkCopy.KEEP).assertIsDisplayed()
-        compose.onNodeWithTag(MissedWorkTags.KEEP).assertIsDisplayed()
-        compose.onNodeWithText(MissedWorkCopy.OTHER).assertDoesNotExist()
+        compose.onNodeWithText(MissedWorkCopy.banner(overdue)).assertDoesNotExist()
+        compose.onNodeWithText("Your day.").assertDoesNotExist()
+        compose.onNodeWithText("No streak yet").assertDoesNotExist()
         compose.onNodeWithText("Still open").assertDoesNotExist()
         compose.onNodeWithText("Do it today").assertDoesNotExist()
-        compose.onAllNodesWithText(ProgramCopy.ZONE2).fetchSemanticsNodes().let { nodes ->
-            assertTrue("Saturday names Zone 2 on the strip and the planned row", nodes.size >= 2)
-        }
-        compose.onNodeWithText(SessionOrderCopy.START_ROW).assertIsDisplayed()
+        compose.onNodeWithText("Zone 2 cardio").assertIsDisplayed()
+        compose.onNodeWithText("Start Zone 2").assertIsDisplayed()
         compose.onNodeWithText("Walk").assertDoesNotExist()
         capture("after-today-saturday")
-        compose.onNodeWithTag(WeekStripTags.caption(saturday.toEpochDay()), useUnmergedTree = true)
-            .performScrollTo()
+        compose.onNodeWithTag(WeekStripTags.date(saturday.toEpochDay()), useUnmergedTree = true)
             .assertIsDisplayed()
         capture("after-week-strip")
-        compose.onNodeWithTag(MissedWorkTags.OTHER).performClick()
+        compose.onNodeWithTag(TodayFocusTags.REVIEW).performClick()
         compose.onNodeWithText(MissedWorkCopy.MOVE).assertIsDisplayed()
-        compose.onNodeWithText("Still open").assertIsDisplayed()
+        compose.onNodeWithTag(MissedWorkTags.KEEP).assertIsDisplayed()
+        assertTrue("Saturday still counts the missed sessions", overdue >= 1)
     }
 
     private fun capture(name: String) {

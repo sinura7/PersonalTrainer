@@ -40,6 +40,8 @@ object DateCopy {
         DateTimeFormatter.ofPattern("d MMM yyyy", LOCALE)
     private val CIVIL_DATE: DateTimeFormatter =
         DateTimeFormatter.ofPattern("d MMMM yyyy", LOCALE)
+    private val FOCUS_TITLE: DateTimeFormatter =
+        DateTimeFormatter.ofPattern("EEEE, MMM d", LOCALE)
 
     fun dateTime(
         millis: Long,
@@ -61,6 +63,9 @@ object DateCopy {
     fun weekdayLong(day: LocalDate): String = WEEKDAY_LONG.format(day)
 
     fun weekdayFullDate(day: LocalDate): String = WEEKDAY_FULL_DATE.format(day)
+
+    /** Today header: Saturday, Aug 22. */
+    fun focusTitle(day: LocalDate): String = FOCUS_TITLE.format(day)
 
     fun weekdayShort(day: LocalDate): String = WEEKDAY_SHORT.format(day)
 

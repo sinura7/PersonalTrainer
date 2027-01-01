@@ -42,6 +42,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.test.core.app.ApplicationProvider
@@ -578,7 +579,7 @@ class HomeStartAdmissionRenderTest {
         createGraph(plannedDay = selectedDay)
         show()
         selectDay(selectedDay)
-        boardNode(HomeTags.agendaRow(checkNotNull(occurrenceId))).performClick()
+        boardNode(TodayFocusTags.START).performClick()
         StartChooserTestKit.pickWestonOnStrengthPreview(compose)
         val date = reachable(compose.onNodeWithTag(HomeStartTags.DATE))
         date.assertTextContains("Planned: ${DateCopy.civilDate(selectedDay)}", substring = true)
@@ -745,11 +746,11 @@ class HomeStartAdmissionRenderTest {
         profile = "412x840-font10-actual-home"
         createGraph(plannedDay = today, visual = true)
         show(withNavigation = true)
-        val planned = compose.onNodeWithTag(WalkInTags.START).assertIsDisplayed()
+        val planned = compose.onNodeWithTag(TodayFocusTags.START).assertIsDisplayed()
         compose.onNodeWithTag(HomeTags.START).assertIsDisplayed()
         val navigation = compose.onNodeWithTag("primary-navigation").assertIsDisplayed().fetchSemanticsNode().boundsInWindow
         val start = compose.onNodeWithTag(HomeTags.START).fetchSemanticsNode().boundsInWindow
-        assertTrue("general Start stays above the real navigation", start.bottom <= navigation.top)
+        assertTrue("Other workout stays above the real navigation", start.bottom <= navigation.top)
         val bitmap = compose.runOnUiThread {
             val decor = compose.activity.window.decorView
             Bitmap.createBitmap(decor.width, decor.height, Bitmap.Config.ARGB_8888).also { decor.draw(Canvas(it)) }
@@ -898,7 +899,7 @@ class HomeStartAdmissionRenderTest {
 
     private fun boardNode(tag: String): SemanticsNodeInteraction {
         // Generic Start is anchored outside the day list. Other targets are lazy items.
-        if (tag != HomeTags.START) {
+        if (tag != HomeTags.START && tag != TodayFocusTags.START) {
             compose.onNodeWithTag(HomeTags.BOARD).performScrollToNode(hasTestTag(tag))
         }
         return reachable(compose.onNodeWithTag(tag))
@@ -906,7 +907,12 @@ class HomeStartAdmissionRenderTest {
 
     /** Leftovers sit in the missed-week sheet while that prompt is up. */
     private fun leftoverNode(tag: String): SemanticsNodeInteraction {
-        if (compose.onAllNodesWithTag(MissedWorkTags.OTHER).fetchSemanticsNodes().isNotEmpty()) {
+        if (compose.onAllNodesWithTag(TodayFocusTags.REVIEW).fetchSemanticsNodes().isNotEmpty()) {
+            compose.onNodeWithTag(TodayFocusTags.REVIEW).performClick()
+            compose.waitUntil(10_000) {
+                compose.onAllNodesWithTag(MissedWorkTags.SHEET).fetchSemanticsNodes().isNotEmpty()
+            }
+        } else if (compose.onAllNodesWithTag(MissedWorkTags.OTHER).fetchSemanticsNodes().isNotEmpty()) {
             compose.onNodeWithTag(MissedWorkTags.OTHER).performClick()
             compose.waitUntil(10_000) {
                 compose.onAllNodesWithTag(MissedWorkTags.SHEET).fetchSemanticsNodes().isNotEmpty()

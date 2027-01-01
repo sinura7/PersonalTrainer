@@ -13,7 +13,6 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasTestTag
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollToNode
@@ -25,7 +24,6 @@ import com.sinura.personaltrainer.domain.AnalyticsHorizon
 import com.sinura.personaltrainer.domain.HeatWindow
 import com.sinura.personaltrainer.domain.HistoryCopy
 import com.sinura.personaltrainer.domain.MuscleLoadCalculator
-import com.sinura.personaltrainer.domain.PlanDayCopy
 import com.sinura.personaltrainer.domain.TrainingInsights
 import com.sinura.personaltrainer.domain.WeightUnit
 import com.sinura.personaltrainer.ui.history.HistoryScreen
@@ -33,6 +31,7 @@ import com.sinura.personaltrainer.ui.history.HistoryTags
 import com.sinura.personaltrainer.ui.history.HistoryViewModel
 import com.sinura.personaltrainer.ui.home.HomeScreen
 import com.sinura.personaltrainer.ui.home.HomeTags
+import com.sinura.personaltrainer.ui.home.TodayFocusTags
 import com.sinura.personaltrainer.ui.home.HomeViewModel
 import com.sinura.personaltrainer.ui.plan.PlanScreen
 import com.sinura.personaltrainer.ui.plan.PlanTags
@@ -119,8 +118,8 @@ class ShippingTabsRenderTest {
         compose.awaitThat("Home's loaded synthetic day", vm.uiState::value) { !vm.uiState.value.isLoading }
         assertNull(vm.uiState.value.error)
         compose.waitForIdle()
-        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(PlanDayCopy.EMPTY))
-        capture("home", compose.onNodeWithText(PlanDayCopy.EMPTY))
+        compose.onNodeWithTag(TodayFocusTags.HERO).assertExists()
+        capture("home", compose.onNodeWithTag(TodayFocusTags.HERO))
         compose.onNodeWithTag(HomeTags.START).assertExists()
     }
 

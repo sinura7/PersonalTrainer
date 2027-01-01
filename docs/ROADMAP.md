@@ -15,6 +15,11 @@
 > Executors verify current decisions in `docs/architecture/`, not by grepping
 > `Signed:` in this file.
 >
+> 1 Jan 2027 — Today redesign, Direction A Focus Hero: date title, dotted
+> week strip, one hero Start, gym choice on the hero, daily routine rows,
+> and a quiet earlier-sessions footer. Room stays v9. This packet does
+> not publish a phone build.
+>
 > 31 Dec 2026 — Settings trim: main list keeps Gyms, Display, Reminders,
 > Rest, Permissions, Bodyweight, Backup, Account, and About. How you save
 > lives on Backup. Diagnostics and Your plan live under About. First launch
