@@ -164,7 +164,7 @@ class ExerciseDetailThisWorkoutRenderTest {
         val (sessionId, vm) = seed(lastTimeLb = 150.0, lastTimeReps = 10)
         show(vm, 360, 640, 1f)
         compose.waitUntil(WAIT_MS) { vm.uiState.value.history.sessions.isNotEmpty() }
-        assertTheSession(sessionId, "standing-best-360x640-font1.0", best = listOf("Best set · Est. 1RM", "150 × 10"))
+        assertTheSession(vm, sessionId, "standing-best-360x640-font1.0", best = listOf("Best set · Est. 1RM", "150 × 10"))
     }
 
     /** A lift's first session: nothing finished yet, but the session's sets are the floor's and show. */
@@ -174,7 +174,7 @@ class ExerciseDetailThisWorkoutRenderTest {
         show(vm, 360, 640, 2f)
         compose.waitUntil(WAIT_MS) { vm.uiState.value.exercise != null }
         // Nothing finished to beat, so the record names its kind rather than "Today".
-        assertTheSession(sessionId, "first-session-360x640-font2.0", best = listOf("Best set · Est. 1RM", "135 × 10"))
+        assertTheSession(vm, sessionId, "first-session-360x640-font2.0", best = listOf("Best set · Est. 1RM", "135 × 10"))
         compose.onNode(hasScrollAction()).performScrollToNode(hasText("Nothing logged yet"))
         compose.onNode(hasText("Nothing logged yet")).assertIsDisplayed()
     }
@@ -193,7 +193,7 @@ class ExerciseDetailThisWorkoutRenderTest {
         runBlocking {
             deps.workoutRepository.logSet(sessionId = sessionId, exerciseId = LIFT, weightKg = WeightConverter.lbsToKg(135.0), reps = 10, rpe = null, isWarmup = false)
         }
-        assertTheSession(sessionId, "after-first-set-360x640-font1.0", best = listOf("Best set · Today", "135 × 10"))
+        assertTheSession(vm, sessionId, "after-first-set-360x640-font1.0", best = listOf("Best set · Today", "135 × 10"))
     }
 
     /** A warm-up is preparation, not the session's work: still no card. */
@@ -251,7 +251,7 @@ class ExerciseDetailThisWorkoutRenderTest {
         assertTrue(write is ActivityWrite.Accepted)
         show(vm, 360, 640, 1f)
         compose.waitUntil(WAIT_MS) { vm.uiState.value.history.sessions.any { it.kind == HistoryKind.ACTIVITY } }
-        assertTheSession(sessionId, "activity-not-a-record-360x640-font1.0", best = listOf("Best set · Today", "135 × 10"))
+        assertTheSession(vm, sessionId, "activity-not-a-record-360x640-font1.0", best = listOf("Best set · Today", "135 × 10"))
     }
 
     /**
@@ -318,17 +318,31 @@ class ExerciseDetailThisWorkoutRenderTest {
         val (sessionId, vm) = seed(lastTimeLb = 90.0)
         show(vm, widthDp, heightDp, fontScale)
         compose.waitUntil(WAIT_MS) { vm.uiState.value.history.sessions.isNotEmpty() }
-        assertTheSession(sessionId, "details-${widthDp}x$heightDp-font$fontScale", best = listOf("Best set · Today", "135 × 10"))
+        assertTheSession(vm, sessionId, "details-${widthDp}x$heightDp-font$fontScale", best = listOf("Best set · Today", "135 × 10"))
         assertCardLayout()
     }
 
     /**
      * Best and Volume are shown, reachable, under "Session in progress", in the floor's words and
      * TalkBack's, and the Last cell the floor keeps is not repeated.
+     *
+     * History can arrive before the in-progress workout. The card is optional and starts absent
+     * (`liveInputs` emits null first), so this waits for that session the same 20 s the rest of
+     * the class already gives Room, then for the Best cell. A 5 s tag wait failed the 412 dp
+     * frame on a loaded CI runner while the same tree passed locally.
      */
-    private fun assertTheSession(sessionId: String, frame: String, best: List<String>) {
+    private fun assertTheSession(vm: ExerciseDetailViewModel, sessionId: String, frame: String, best: List<String>) {
         val found = runCatching {
-            compose.waitUntil(STATS_WAIT_MS) { compose.onAllNodesWithTag(WorkoutTestTags.STAT_BEST).fetchSemanticsNodes().isNotEmpty() }
+            compose.waitUntil(WAIT_MS) { vm.uiState.value.sessionInProgress != null }
+            compose.waitUntil(WAIT_MS) {
+                if (compose.onAllNodesWithTag(WorkoutTestTags.STAT_BEST).fetchSemanticsNodes().isEmpty()) {
+                    runCatching {
+                        compose.onNode(hasScrollAction())
+                            .performScrollToNode(hasTestTag(ExerciseDetailTags.THIS_WORKOUT))
+                    }
+                }
+                compose.onAllNodesWithTag(WorkoutTestTags.STAT_BEST).fetchSemanticsNodes().isNotEmpty()
+            }
         }.isSuccess
         compose.waitForIdle()
         capture(frame)
@@ -518,9 +532,6 @@ class ExerciseDetailThisWorkoutRenderTest {
 
         /** The heading, as the kicker draws it: the app's own words for a live workout (StartOptionsSheet). */
         const val KICKER = "Session in progress"
-
-        /** How long a Details that will never show the cells is given to show them. */
-        const val STATS_WAIT_MS = 5_000L
 
         /** How long a card that must not appear is given to appear. */
         const val ABSENCE_WAIT_MS = 3_000L
