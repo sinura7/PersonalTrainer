@@ -63,7 +63,6 @@ import com.sinura.personaltrainer.domain.PersonalRecordCopy
 import com.sinura.personaltrainer.domain.SessionOrderCopy
 import com.sinura.personaltrainer.domain.SetCopy
 import com.sinura.personaltrainer.domain.SetMicroRecCopy
-import com.sinura.personaltrainer.domain.SetLogRules
 import com.sinura.personaltrainer.domain.SetOrdinalCopy
 import com.sinura.personaltrainer.domain.SetStopwatchCopy
 import com.sinura.personaltrainer.domain.SetWork
@@ -93,7 +92,6 @@ import com.sinura.personaltrainer.ui.components.NotesBlock
 import com.sinura.personaltrainer.ui.components.NotesLeaveDialog
 import com.sinura.personaltrainer.ui.components.PersonalRecordBanner
 import com.sinura.personaltrainer.ui.components.PinnedDock
-import com.sinura.personaltrainer.ui.components.EffortChips
 import com.sinura.personaltrainer.ui.components.PrimaryGymButton
 import com.sinura.personaltrainer.ui.components.TempoLine
 import com.sinura.personaltrainer.ui.components.ScreenLoading
@@ -179,6 +177,7 @@ object WorkoutTestTags {
     const val DOCK_FINISH = "workout-dock-finish"
     const val ANOTHER_SET = "workout-another-set"
     const val RPE_TRACK = "workout-rpe-track"
+    const val LOGGED_EFFORT = "workout-logged-effort"
     const val RPE_HELPER = "workout-rpe-helper"
     const val RPE_CLEAR = "workout-clear-rpe"
     const val RPE_WARMUP_REASON = "workout-rpe-warmup-reason"
@@ -312,6 +311,7 @@ private fun ActiveWorkoutContent(
     var setsOpen by rememberSaveable { mutableStateOf(false) }
     var setOptionsOpen by rememberSaveable { mutableStateOf(false) }
     var effortHelpOpen by rememberSaveable { mutableStateOf(false) }
+    var loggedEffortSetId by rememberSaveable { mutableStateOf<String?>(null) }
     LaunchedEffect(state.entryLocked) {
         if (state.entryLocked) {
             confirmEnd = false
@@ -912,16 +912,6 @@ private fun ActiveWorkoutContent(
                                 }.coerceAtLeast(0)
                                 val entryEnabled = !state.entryLocked
                                 val hold = HoldWork.isHold(currentLift.exercise)
-                                val effortEntryReady = SetLogRules.validate(
-                                    weightKg = state.draft.weightKg,
-                                    reps = state.draft.reps,
-                                    isWarmup = state.draft.isWarmup,
-                                    loadType = currentLift.exercise.loadType,
-                                    durationSeconds = state.draft.durationSeconds ?: currentLift.targetSeconds,
-                                    isHold = hold,
-                                    equipment = currentLift.exercise.equipment,
-                                    movementKey = currentLift.exercise.movementKey,
-                                ) == null
                                 item(key = "exercise-header") {
                                     val orderedIds = session.exercises.map { it.exercise.id }
                                     val liftId = currentLift.exercise.id
@@ -1059,28 +1049,10 @@ private fun ActiveWorkoutContent(
                                 }
                                 item(key = "rpe") {
                                     Column(modifier = Modifier.fillMaxWidth().testTag(WorkoutTestTags.SECTION_RPE),
-                                        verticalArrangement = Arrangement.spacedBy(Metrics.space1)) {
-                                        EffortChips(
-                                            selected = state.effortChipSelected,
-                                            prefilled = state.effortChipPrefilled,
-                                            last = state.lastPerformance?.topSet?.rpe,
-                                            recommended = microRec?.nextRpe,
-                                            enabled = entryEnabled && effortEntryReady,
-                                            hiddenForWarmup = state.draft.isWarmup || hold,
-                                            warmupCaption = null,
-                                            entryReady = effortEntryReady,
-                                            showError = state.effortMissingForCommit && state.effortValue == null,
-                                            onSelect = { value ->
-                                                if (state.effortChipSelected == value) {
-                                                    viewModel.setRpe(null)
-                                                } else {
-                                                    viewModel.setRpe(value)
-                                                }
-                                            },
-                                        )
+                                        verticalArrangement = Arrangement.spacedBy(Metrics.space2)) {
                                         WorkoutReadiness(
                                             action = primaryState.value,
-                                            effortMissing = state.effortMissingForCommit,
+                                            effortMissing = false,
                                             resumed = privateRecovery.resumed,
                                             keepEntry = privateRecovery.phase == WorkoutPrivatePhase.PRESERVATION_FAILED && !state.save.pending,
                                         )
@@ -1113,8 +1085,12 @@ private fun ActiveWorkoutContent(
                                         onDelete = viewModel::deleteSet,
                                         onOpenAll = { setsOpen = true },
                                         focused = true,
-                                        modifier = Modifier.testTag(WorkoutTestTags.SECTION_SET_HISTORY),
+                                        modifier = Modifier
+                                            .padding(bottom = Metrics.space2)
+                                            .testTag(WorkoutTestTags.SECTION_SET_HISTORY),
                                         trailing = null,
+                                        showEffort = !hold,
+                                        onEffort = { loggedEffortSetId = it },
                                     )
                                 }
                                 item(key = "workout-guide") {
@@ -1240,6 +1216,16 @@ private fun ActiveWorkoutContent(
     if (effortHelpOpen) {
         GymDialog(title = RpeCopy.HELP_TITLE, body = RpeCopy.helpBody(), confirmLabel = "Done",
             onConfirm = { effortHelpOpen = false }, onDismiss = { effortHelpOpen = false }, dismissLabel = null)
+    }
+    loggedEffortSetId?.let { setId ->
+        val effortSet = session?.sets?.firstOrNull { it.id == setId }
+        if (effortSet != null) {
+            LoggedEffortDialog(
+                selected = effortSet.rpe,
+                onSelect = { value -> viewModel.setLoggedEffort(setId, value) },
+                onDismiss = { loggedEffortSetId = null },
+            )
+        }
     }
 
     if (setsOpen && selected != null) {

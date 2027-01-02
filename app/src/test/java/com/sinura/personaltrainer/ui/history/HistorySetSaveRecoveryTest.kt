@@ -11,7 +11,6 @@ import com.sinura.personaltrainer.data.local.relation.SessionWithDetails
 import com.sinura.personaltrainer.ui.components.NotesSaveStatus
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import com.sinura.personaltrainer.domain.SetLogRules
 import com.sinura.personaltrainer.domain.WorkoutSession
 import com.sinura.personaltrainer.testutil.TestSetInput
 import com.sinura.personaltrainer.testutil.TestWaits
@@ -296,16 +295,18 @@ class HistorySetSaveRecoveryTest {
         assertEquals(listOf(1, 2, 3), stored(session.id).sets.map { it.setNumber })
     }
 
-    @Test fun missingEffortRetainsEditableValuesWithoutAnyWriteOrPendingOperation() = runBlocking {
+    @Test fun missingEffortStillSavesTheCorrection() = runBlocking {
         val session = seed()
         val vm = model(session)
         armed = true
         vm.saveCorrection(session.sets.single().id, 125.0, 10, null, false, null)
-        assertEquals(SetLogRules.EFFORT_MISSING, vm.error.value)
-        assertFalse(vm.setSave.value.pending)
-        assertNull(vm.setEditorExit.value)
-        assertEquals(0, corrections)
-        assertEquals(session, stored(session.id))
+        val exit = checkNotNull(vm.setEditorExit.awaitFirst { it != null })
+        assertEquals(1, corrections)
+        val saved = stored(session.id).sets.single()
+        assertEquals(125.0, saved.weightKg, 0.0001)
+        assertEquals(10, saved.reps)
+        assertNull(saved.rpe)
+        assertEquals(exit.setId, saved.id)
     }
 
     @Test fun openingSnapshotSurvivesRecreationAndDismissReopenUsesTheNewSavedRecord() = runBlocking {

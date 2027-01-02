@@ -33,9 +33,6 @@ import com.sinura.personaltrainer.ui.theme.Radius
 import com.sinura.personaltrainer.ui.theme.Surface2
 import com.sinura.personaltrainer.ui.theme.TextPrimary
 import com.sinura.personaltrainer.ui.theme.TextSecondary
-import com.sinura.personaltrainer.ui.theme.Volt
-import com.sinura.personaltrainer.ui.theme.VoltContainer
-import com.sinura.personaltrainer.ui.theme.Danger
 import com.sinura.personaltrainer.ui.workout.WorkoutTestTags
 import androidx.compose.foundation.background
 import androidx.compose.foundation.selection.selectable
@@ -56,6 +53,7 @@ fun EffortChips(
     hiddenForWarmup: Boolean = false,
     warmupCaption: String? = null,
     entryReady: Boolean = true,
+    showHeading: Boolean = true,
 ) {
     if (hiddenForWarmup) {
         Text(
@@ -84,11 +82,13 @@ fun EffortChips(
     val twoRows = fontScale >= 2f
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Metrics.space2)) {
         Column(verticalArrangement = Arrangement.spacedBy(Metrics.space1)) {
-            Text(
-                text = if (showError) stringResource(R.string.live_effort_missing) else stringResource(R.string.live_effort_label),
-                style = InstrumentType.bodyStrong,
-                color = if (showError) Danger else TextSecondary,
-            )
+            if (showHeading) {
+                Text(
+                    text = stringResource(R.string.live_effort_label),
+                    style = InstrumentType.bodyStrong,
+                    color = TextSecondary,
+                )
+            }
             val hintRpe = when {
                 selected != null || prefilled != null -> null
                 recommended != null -> recommended
@@ -159,19 +159,14 @@ private fun EffortChip(
             .widthIn(min = Metrics.touchMin)
             .heightIn(min = if (fontScale >= 1.3f) Metrics.control else Metrics.control)
             .clip(shape)
-            .background(
-                when {
-                    selected -> VoltContainer
-                    else -> Surface2
-                },
-            )
+            .background(Surface2)
             .then(
                 when {
-                    selected -> Modifier.border(Metrics.emphasisBorder, Volt, shape)
+                    selected -> Modifier.border(Metrics.emphasisBorder, TextPrimary, shape)
                     prefilled -> Modifier.drawWithContent {
                         drawContent()
                         drawRoundRect(
-                            color = Volt,
+                            color = TextSecondary,
                             cornerRadius = CornerRadius(Radius.sm.toPx()),
                             style = Stroke(
                                 width = Metrics.emphasisBorder.toPx(),
@@ -197,7 +192,7 @@ private fun EffortChip(
             style = if (selected) InstrumentType.bodyStrong else InstrumentType.body,
             color = when {
                 !enabled -> TextSecondary
-                selected || prefilled -> Volt
+                selected || prefilled -> TextPrimary
                 else -> TextPrimary
             },
             textAlign = TextAlign.Center,

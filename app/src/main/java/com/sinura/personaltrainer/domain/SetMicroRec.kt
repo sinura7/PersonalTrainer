@@ -637,18 +637,19 @@ object SetMicroRecCopy {
     fun ruleLine(reason: String): String = when (reason) {
         SetMicroRecCalculator.TOP_SET,
         SetMicroRecCalculator.RPE_HOLD,
-        -> "Hard set — hold the weight"
-        SetMicroRecCalculator.QUALITY -> "Clean set — hold the weight"
-        SetMicroRecCalculator.IN_TANK -> "Had more in you — add weight"
+        -> "Hard set, hold the weight"
+        SetMicroRecCalculator.QUALITY -> "Clean set, hold the weight"
+        SetMicroRecCalculator.IN_TANK -> "Had more in you, add weight"
         SetMicroRecCalculator.CLIMB_REPS,
         SetMicroRecCalculator.BW_ADD_REP,
-        -> "Close — add a rep"
+        -> "Close, add a rep"
         SetMicroRecCalculator.FAILED_DROP,
         SetMicroRecCalculator.SKIP_RPE_DROP,
         SetMicroRecCalculator.BW_DROP_REP,
-        -> "Missed target — go lighter"
-        SetMicroRecCalculator.CLOSE_HOLD -> "Close — hold the weight"
-        SetMicroRecCalculator.NEW_AT_GYM -> "New at this gym — enter the load"
+        -> "Missed target, go lighter"
+        SetMicroRecCalculator.CLOSE_HOLD -> "Close, hold the weight"
+        SetMicroRecCalculator.SKIP_RPE_HOLD -> "Same weight next set"
+        SetMicroRecCalculator.NEW_AT_GYM -> "New at this gym, enter the load"
         else -> RuleTraceCopy.reasonLabel(reason)
     }
 

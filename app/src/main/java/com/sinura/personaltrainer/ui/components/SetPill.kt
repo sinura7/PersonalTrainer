@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -14,6 +15,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -50,6 +52,11 @@ fun SetPill(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     contentDescription: String? = null,
+    effortLabel: String? = null,
+    onEffortClick: (() -> Unit)? = null,
+    effortEnabled: Boolean = true,
+    effortTestTag: String? = null,
+    effortContentDescription: String? = null,
 ) {
     val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
     val labelsOnly = fontScale >= 1.3f
@@ -94,8 +101,11 @@ fun SetPill(
         SetPillState.Extra -> TextPrimary
         SetPillState.Selected -> TextPrimary
     }
-    Column(
-        modifier = modifier
+    val effortTap = onEffortClick
+    val effortText = effortLabel
+    val showEffort = effortTap != null && !effortText.isNullOrBlank()
+    Row(
+        modifier = Modifier
             .widthIn(min = Metrics.touchMin + Metrics.space1)
             .heightIn(min = Metrics.touchMin)
             .clip(shape)
@@ -111,30 +121,53 @@ fun SetPill(
                         .background(background)
                         .border(borderWidth, borderColor, shape)
                 },
-            )
-            .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = Metrics.space2, vertical = Metrics.space1)
-            .semantics {
-                this.contentDescription = contentDescription ?: buildString {
-                    append(label)
-                    if (!value.isNullOrBlank()) append(" $value")
-                }
-            },
-        verticalArrangement = Arrangement.Center,
+            ),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text = label,
-            style = InstrumentType.kicker,
-            color = labelColor,
-            maxLines = 1,
-        )
-        if (!labelsOnly && !value.isNullOrBlank()) {
+        Column(
+            modifier = modifier
+                .heightIn(min = Metrics.touchMin)
+                .clickable(enabled = enabled, onClick = onClick)
+                .padding(horizontal = Metrics.space2, vertical = Metrics.space1)
+                .semantics {
+                    this.contentDescription = contentDescription ?: buildString {
+                        append(label)
+                        if (!value.isNullOrBlank()) append(" $value")
+                    }
+                },
+            verticalArrangement = Arrangement.Center,
+        ) {
             Text(
-                text = value,
-                style = InstrumentType.numeralSm,
-                color = valueColor,
+                text = label,
+                style = InstrumentType.kicker,
+                color = labelColor,
                 maxLines = 1,
-                overflow = TextOverflow.Clip,
+            )
+            if (!labelsOnly && !value.isNullOrBlank()) {
+                Text(
+                    text = value,
+                    style = InstrumentType.numeralSm,
+                    color = valueColor,
+                    maxLines = 1,
+                    overflow = TextOverflow.Clip,
+                )
+            }
+        }
+        if (showEffort) {
+            Text(
+                text = checkNotNull(effortText),
+                style = InstrumentType.caption,
+                color = TextSecondary,
+                maxLines = 1,
+                modifier = Modifier
+                    .widthIn(min = Metrics.touchMin)
+                    .heightIn(min = Metrics.touchMin)
+                    .clickable(enabled = effortEnabled, onClick = checkNotNull(effortTap))
+                    .padding(horizontal = Metrics.space2, vertical = Metrics.space1)
+                    .then(if (effortTestTag != null) Modifier.testTag(effortTestTag) else Modifier)
+                    .semantics {
+                        this.contentDescription = effortContentDescription ?: effortText.orEmpty()
+                    },
             )
         }
     }
@@ -146,12 +179,16 @@ fun SetPillRow(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(horizontal = Metrics.gutter),
 ) {
+    // Effort on each chip makes the row wider than a phone. Anchor the row on
+    // the newest chip so the set just logged, and Add effort, stay on screen.
+    val newestFirst = pills.asReversed()
     LazyRow(
+        reverseLayout = true,
         modifier = modifier.testTag("workout-set-pill-row"),
         contentPadding = contentPadding,
         horizontalArrangement = Arrangement.spacedBy(Metrics.space2),
     ) {
-        items(pills, key = { pill -> pill.key }) { pill ->
+        items(newestFirst, key = { pill -> pill.key }) { pill ->
             SetPill(
                 state = pill.state,
                 label = pill.label,
@@ -159,6 +196,11 @@ fun SetPillRow(
                 onClick = pill.onClick,
                 enabled = pill.enabled,
                 contentDescription = pill.contentDescription,
+                effortLabel = pill.effortLabel,
+                onEffortClick = pill.onEffortClick,
+                effortEnabled = pill.effortEnabled,
+                effortTestTag = pill.effortTestTag,
+                effortContentDescription = pill.effortContentDescription,
                 modifier = Modifier.testTag(pill.testTag),
             )
         }
@@ -174,4 +216,9 @@ data class SetPillModel(
     val enabled: Boolean = true,
     val testTag: String = "workout-set-pill-$key",
     val contentDescription: String? = null,
+    val effortLabel: String? = null,
+    val onEffortClick: (() -> Unit)? = null,
+    val effortEnabled: Boolean = true,
+    val effortTestTag: String? = null,
+    val effortContentDescription: String? = null,
 )

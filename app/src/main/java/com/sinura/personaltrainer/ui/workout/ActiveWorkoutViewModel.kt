@@ -1388,13 +1388,7 @@ class ActiveWorkoutViewModel internal constructor(
                             ?: planned?.targetWeightKg
                             ?: 0.0
                     }
-                    val seededEffort = EffortPrefillPolicy.effortForAutomaticSeed(
-                        isWarmup = false,
-                        isHold = hold,
-                        exerciseId = exerciseId,
-                        sessionSets = current.sets,
-                        priorWorkingSets = priorHistory.value,
-                    )
+                    val seededEffort: Int? = null
                     draft.value = ActiveExerciseDraft(
                         weightKg = lastWeight,
                         reps = if (hold) 0 else targetReps.coerceAtLeast(1),
@@ -1428,13 +1422,7 @@ class ActiveWorkoutViewModel internal constructor(
                 if (!saves.pending && !draftDirty.value && editingSetId.value == null &&
                     (!keepDraft || draft.value.weightKg <= 0.0)
                 ) {
-                    val seededEffort = EffortPrefillPolicy.effortForAutomaticSeed(
-                        isWarmup = false,
-                        isHold = hold,
-                        exerciseId = exerciseId,
-                        sessionSets = session.value?.sets.orEmpty(),
-                        priorWorkingSets = priorHistory.value,
-                    )
+                    val seededEffort: Int? = null
                     draft.value = ActiveExerciseDraft(
                         weightKg = livePlanned?.targetWeightKg ?: 0.0,
                         reps = if (hold) 0 else targetReps.coerceAtLeast(1),
@@ -1791,6 +1779,26 @@ class ActiveWorkoutViewModel internal constructor(
      * recommendation still appears the moment the RPE is set; it sits above the Log button
      * with its own **Use**, and only that tap moves it into the wells.
      */
+    /**
+     * Optional effort on a set that is already logged. Weight and reps stay as saved.
+     * Warm-ups and holds do not take an effort.
+     */
+    fun setLoggedEffort(setId: String, rpe: Int?) {
+        launchEntryMutation(source = ERR_LOG_SET) {
+            val logged = session.value?.sets?.firstOrNull { it.id == setId } ?: return@launchEntryMutation
+            if (logged.isWarmup || logged.reps < 1) return@launchEntryMutation
+            val effort = rpe?.takeIf { it in 6..10 }
+            container.workoutRepository.updateSet(
+                setId = logged.id,
+                weightKg = logged.weightKg,
+                reps = logged.reps,
+                rpe = effort,
+                isWarmup = logged.isWarmup,
+                durationSeconds = logged.durationSeconds,
+            )
+        }
+    }
+
     fun setRpe(rpe: Int?) {
         if (!canChangeEntry()) return
         if (draft.value.isWarmup) return
@@ -1815,19 +1823,6 @@ class ActiveWorkoutViewModel internal constructor(
             )
             if (isWarmup) {
                 effortSource.value = EffortSource.NONE
-            } else {
-                val liftId = selectedExerciseId.value
-                if (liftId != null && !isHoldLift(liftId)) {
-                    val seeded = automaticEffortForLift(
-                        exerciseId = liftId,
-                        isWarmup = false,
-                        hold = false,
-                    )
-                    if (seeded != null) {
-                        draft.value = draft.value.copy(rpe = seeded)
-                        effortSource.value = EffortSource.PREFILL_LAST
-                    }
-                }
             }
             markDraftDirty()
         }
@@ -2451,7 +2446,7 @@ class ActiveWorkoutViewModel internal constructor(
         val values = WorkoutSetValues(
             weightKg = current.weightKg,
             reps = if (hold) 0 else current.reps,
-            rpe = current.rpe,
+            rpe = if (editingId != null) current.rpe else null,
             isWarmup = current.isWarmup,
             durationSeconds = duration,
         )
@@ -2466,11 +2461,6 @@ class ActiveWorkoutViewModel internal constructor(
             _logFeedback.tryEmit(LogCommitFeedback.REJECT)
             return
         }
-        // A working set logs only with its effort (P2a, owner decision of 29 September 2026).
-        // Here, on the one path every Log, warm-up log, hold log and Save changes takes, so
-        // the floor and the test seam refuse alike; History's corrections check the same rule.
-        // Log is disabled until effort is chosen; this guard catches tests and stray calls.
-        if (SetLogRules.validateEffort(rpe = values.rpe, isWarmup = values.isWarmup, isHold = hold) != null) return
         val command = WorkoutSetSave(
             sessionId = sessionId, exerciseId = exerciseId,
             setId = original?.setId ?: IdFactory.Uuid.newId(),
@@ -2580,15 +2570,8 @@ class ActiveWorkoutViewModel internal constructor(
                 ?.firstOrNull { it.exercise.id == command.exerciseId }
                 ?.exercise
                 ?.let { HoldWork.isHold(it) } == true
-            val seededEffort = EffortPrefillPolicy.effortForAutomaticSeed(
-                isWarmup = false,
-                isHold = hold,
-                exerciseId = command.exerciseId,
-                sessionSets = sessionSetsForEffortSeed(command),
-                priorWorkingSets = priorHistory.value,
-            )
-            draft.value = draft.value.copy(isWarmup = false, rpe = seededEffort)
-            effortSource.value = if (seededEffort != null) EffortSource.PREFILL_LAST else EffortSource.NONE
+            draft.value = draft.value.copy(isWarmup = false, rpe = null)
+            effortSource.value = EffortSource.NONE
             error.clearFrom(source = ERR_LOG_SET, before = error.mark())
             persistDraft()
             clocks.stopHold()

@@ -176,7 +176,7 @@ class WorkoutPrivateRecoveryTest {
         barrier.complete(Unit)
         vm.uiState.awaitFirst { !it.logging && !it.save.pending && it.session?.sets?.size == 1 }
         val row = deps.workoutRepository.getSession(fixture.session.id)!!.sets.single()
-        assertEquals(43.5, row.weightKg, 0.0); assertEquals(12, row.reps); assertEquals(8, row.rpe)
+        assertEquals(43.5, row.weightKg, 0.0); assertEquals(12, row.reps); assertEquals(null, row.rpe)
     }
 
     @Test fun acceptedWriteWithLostAcknowledgementReopensWithoutReplay() = runBlocking {

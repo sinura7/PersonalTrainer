@@ -178,14 +178,14 @@ class SessionDetailSavedDurationCorrectionTest {
         completeMutation(vm) {
             vm.updateSet(original.id, 15.0, 9, null, false, durationSeconds = 50)
         }
-        assertEquals(SetLogRules.EFFORT_MISSING, vm.error.value)
-        assertEquals("a missing effort must not partially save the requested duration", before, inventory())
-        vm.onErrorShown()
-
-        completeMutation(vm) { vm.updateSet(original.id, 15.0, 9, 9, false) }
-        val omittedDuration = original.copy(weightKg = 15.0, reps = 9, rpe = 9)
         assertNull(vm.error.value)
-        assertOnlyOriginalChanged(before, omittedDuration)
+        assertOnlyOriginalChanged(before, original.copy(weightKg = 15.0, reps = 9, rpe = null, durationSeconds = 50))
+
+        val afterMissingEffort = inventory()
+        completeMutation(vm) { vm.updateSet(original.id, 15.0, 9, 9, false) }
+        val omittedDuration = original.copy(weightKg = 15.0, reps = 9, rpe = 9, durationSeconds = 50)
+        assertNull(vm.error.value)
+        assertOnlyOriginalChanged(afterMissingEffort, omittedDuration)
         assertEquals(omittedDuration, dao.getSet(original.id))
 
         val afterFirst = inventory()

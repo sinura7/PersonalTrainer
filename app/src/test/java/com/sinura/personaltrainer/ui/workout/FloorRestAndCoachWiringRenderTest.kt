@@ -373,16 +373,15 @@ class FloorRestAndCoachWiringRenderTest {
     fun whileASaveIsUnderwayTheEffortChoicesAreLocked() {
         val vm = openLegExtension(deps, viewModels, loggedSets = sets(1))
         show(vm)
-        scrollTo(WorkoutTestTags.RPE_TRACK)
-        RpeCopy.VALUES.forEach { compose.onNodeWithTag(WorkoutTestTags.rpeChoice(it)).assertIsEnabled() }
+        scrollTo(WorkoutTestTags.LOGGED_EFFORT)
+        compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT).assertIsEnabled()
         val gate = CompletableDeferred<Unit>().also { insertGate = it }
-        vm.pickEffortIfNeeded()
         compose.waitForIdle()
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).performClick()
         compose.waitUntil(timeoutMillis = WAIT_MS) { vm.uiState.value.entryLocked }
         compose.waitForIdle()
-        scrollTo(WorkoutTestTags.RPE_TRACK)
-        RpeCopy.VALUES.forEach { compose.onNodeWithTag(WorkoutTestTags.rpeChoice(it)).assertIsNotEnabled() }
+        scrollTo(WorkoutTestTags.LOGGED_EFFORT)
+        compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT).assertIsNotEnabled()
         gate.complete(Unit)
         compose.waitUntil(timeoutMillis = WAIT_MS) { !vm.uiState.value.entryLocked && vm.uiState.value.session?.sets?.size == 2 }
     }
@@ -424,20 +423,27 @@ class FloorRestAndCoachWiringRenderTest {
     fun anEffortChipWritesTheDraftAndAWarmupHidesTheTrack() {
         val vm = openLegExtension(deps, viewModels, loggedSets = sets(1))
         show(vm)
-        val choice = if (vm.uiState.value.draft.rpe == 9) 7 else 9
-        compose.scrollFloorTo(WorkoutTestTags.RPE_TRACK, clearTempo = true)
+        val logged = checkNotNull(vm.uiState.value.session?.sets?.lastOrNull { !it.isWarmup })
+        val choice = if (logged.rpe == 9) 7 else 9
+        compose.scrollFloorTo(WorkoutTestTags.LOGGED_EFFORT, clearTempo = true)
+        compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT).performClick()
         compose.onNodeWithTag(WorkoutTestTags.rpeChoice(choice)).performClick()
-        compose.waitUntil(timeoutMillis = WAIT_MS) { vm.uiState.value.draft.rpe == choice }
-        compose.onNodeWithTag(WorkoutTestTags.rpeChoice(choice)).assertIsSelected()
-        compose.onNodeWithTag(WorkoutTestTags.rpeChoice(choice)).performClick()
-        compose.waitUntil(timeoutMillis = WAIT_MS) { vm.uiState.value.draft.rpe == null }
+        compose.waitUntil(timeoutMillis = WAIT_MS) {
+            vm.uiState.value.session?.sets?.firstOrNull { it.id == logged.id }?.rpe == choice
+        }
+        compose.onNodeWithTag(WorkoutTestTags.RPE_CLEAR).performClick()
+        compose.waitUntil(timeoutMillis = WAIT_MS) {
+            vm.uiState.value.session?.sets?.firstOrNull { it.id == logged.id }?.rpe == null
+        }
+        compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT).performClick()
+        compose.waitForIdle()
+        // Done closes the optional effort dialog.
+        compose.onNodeWithText("Done").performClick()
         compose.scrollFloorTo(WorkoutTestTags.WARMUP_CHIP)
         compose.onNodeWithTag(WorkoutTestTags.WARMUP_CHIP).performClick()
         compose.waitUntil(timeoutMillis = WAIT_MS) { vm.uiState.value.draft.isWarmup }
         compose.waitForIdle()
         compose.onNodeWithTag(WorkoutTestTags.RPE_TRACK).assertDoesNotExist()
-        compose.scrollFloorTo(WorkoutTestTags.RPE_WARMUP_REASON, clearTempo = true)
-        compose.onNodeWithTag(WorkoutTestTags.RPE_WARMUP_REASON).assertIsDisplayed()
     }
 
     @Test
@@ -449,9 +455,9 @@ class FloorRestAndCoachWiringRenderTest {
         compose.waitUntil(timeoutMillis = WAIT_MS) { vm.uiState.value.draft.rpe == null && vm.microRec.value?.nextRpe != null }
         compose.waitForIdle()
         val recommended = checkNotNull(vm.microRec.value?.nextRpe)
-        scrollTo(WorkoutTestTags.RPE_TRACK)
-        compose.onNodeWithTag(WorkoutTestTags.rpeChoice(recommended)).assertIsNotSelected()
-        compose.onNodeWithTag(WorkoutTestTags.RPE_LAST_HINT).assert(hasText("Last time $recommended"))
+        scrollTo(WorkoutTestTags.LOGGED_EFFORT)
+        compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT).assertIsDisplayed()
+        compose.onNodeWithTag(WorkoutTestTags.RPE_TRACK).assertDoesNotExist()
     }
 
     @Test
@@ -472,12 +478,8 @@ class FloorRestAndCoachWiringRenderTest {
         assertEquals(rec.nextWeightKg, draft.weightKg, 1e-6)
         assertEquals("Apply copies coach load and effort (R1 COACH)", rec.nextRpe, draft.rpe)
         assertTrue("Apply fills the entry; it never logs", vm.uiState.value.session?.sets?.size == 1)
-        val appliedRpe = checkNotNull(rec.nextRpe)
-        compose.scrollFloorTo(WorkoutTestTags.RPE_TRACK, clearTempo = true)
-        compose.onNodeWithTag(WorkoutTestTags.rpeChoice(appliedRpe)).assertIsSelected()
-        compose.onNodeWithTag(WorkoutTestTags.rpeChoice(appliedRpe))
-            .assert(hasContentDescription("Effort $appliedRpe selected"))
         compose.onNodeWithTag(WorkoutTestTags.TEMPO_LINE).assertDoesNotExist()
+        compose.onNodeWithTag(WorkoutTestTags.RPE_TRACK).assertDoesNotExist()
     }
 
     @Test
@@ -493,10 +495,7 @@ class FloorRestAndCoachWiringRenderTest {
         assertTempoCoachCardOnScreen(vm)
         compose.onNodeWithTag(WorkoutTestTags.MICRO_REC_APPLY).performClick()
         compose.waitUntil(timeoutMillis = WAIT_MS) { vm.uiState.value.draft.rpe == 8 }
-        compose.scrollFloorTo(WorkoutTestTags.RPE_TRACK, clearTempo = true)
-        compose.onNodeWithTag(WorkoutTestTags.rpeChoice(8)).assertIsSelected()
-        compose.onNodeWithTag(WorkoutTestTags.rpeChoice(8))
-            .assert(hasContentDescription("Effort 8 selected"))
+        compose.onNodeWithTag(WorkoutTestTags.RPE_TRACK).assertDoesNotExist()
     }
 
     @Test
@@ -512,11 +511,11 @@ class FloorRestAndCoachWiringRenderTest {
         assertTempoCoachCardOnScreen(vm)
         val entry = compose.onNodeWithTag(WorkoutTestTags.SET_ENTRY).fetchSemanticsNode().boundsInRoot
         val tempo = compose.onNodeWithTag(WorkoutTestTags.TEMPO_LINE).fetchSemanticsNode().boundsInRoot
-        val effort = compose.onNodeWithTag(WorkoutTestTags.RPE_TRACK).fetchSemanticsNode().boundsInRoot
+        val effort = compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT).fetchSemanticsNode().boundsInRoot
         val savedWork = compose.onNodeWithTag(WorkoutTestTags.SET_HISTORY).fetchSemanticsNode().boundsInRoot
         assertTrue("entry sits above inline tempo", entry.bottom <= tempo.top + 1f)
-        assertTrue("inline tempo sits above effort", tempo.bottom <= effort.top + 1f)
-        assertTrue("effort sits above saved work", effort.bottom <= savedWork.top + 1f)
+        assertTrue("inline tempo sits above saved work", tempo.bottom <= savedWork.top + 1f)
+        assertTrue("effort sits on the logged set", effort.top >= savedWork.top - 1f && effort.bottom <= savedWork.bottom + 1f)
         compose.onAllNodes(
             hasTestTag(WorkoutTestTags.TEMPO_COACH_CARD) and hasAnyAncestor(hasTestTag(WorkoutTestTags.FLOOR_DOCK)),
         ).assertCountEquals(0)
@@ -534,8 +533,7 @@ class FloorRestAndCoachWiringRenderTest {
         compose.waitForIdle()
         // Look where the card would be: the effort track's warm-up line sits just above it,
         // so the card's place is composed and a card there would be found.
-        scrollTo(WorkoutTestTags.RPE_WARMUP_REASON)
-        compose.onNodeWithTag(WorkoutTestTags.RPE_WARMUP_REASON).assertIsDisplayed()
+        compose.onNodeWithTag(WorkoutTestTags.RPE_TRACK).assertDoesNotExist()
         compose.onAllNodesWithTag(WorkoutTestTags.TEMPO_LINE).assertCountEquals(0)
     }
 
@@ -557,7 +555,7 @@ class FloorRestAndCoachWiringRenderTest {
         // the strength reason on the Why sheet, not the goal-free one it used to get.
         compose.onNodeWithTag(WorkoutTestTags.MICRO_REC_WHY).performClick()
         compose.onNode(
-            hasText("Had more in you — add weight · strength goal holds two reps in reserve", substring = true) and
+            hasText("Had more in you, add weight · strength goal holds two reps in reserve", substring = true) and
                 hasAnyAncestor(hasTestTag(WorkoutTestTags.TEMPO_WHY_SHEET)),
         ).assertIsDisplayed()
     }
@@ -577,7 +575,7 @@ class FloorRestAndCoachWiringRenderTest {
         compose.onNodeWithTag(WorkoutTestTags.SET_OPTIONS_TEMPO).performClick()
         compose.onNodeWithTag(WorkoutTestTags.SET_OPTIONS_SHEET).assertDoesNotExist()
         compose.onNode(
-            hasText("Had more in you — add weight", substring = true) and
+            hasText("Had more in you, add weight", substring = true) and
                 hasAnyAncestor(hasTestTag(WorkoutTestTags.TEMPO_WHY_SHEET)),
         ).assertIsDisplayed()
         compose.onAllNodesWithText("strength goal holds two reps in reserve", substring = true, useUnmergedTree = true).assertCountEquals(0)

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -19,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -37,12 +39,15 @@ import com.sinura.personaltrainer.domain.FloorCompactChrome
 import com.sinura.personaltrainer.ui.theme.LogLoopScale
 import com.sinura.personaltrainer.domain.LoadClass
 import com.sinura.personaltrainer.domain.SessionExercise
+import com.sinura.personaltrainer.ui.components.CatalogStillThumb
 import com.sinura.personaltrainer.ui.components.ExerciseThumb
 import com.sinura.personaltrainer.ui.components.InstrumentChip
 import com.sinura.personaltrainer.ui.components.Kicker
 import com.sinura.personaltrainer.ui.components.QuietButton
 import com.sinura.personaltrainer.ui.components.TemperIcons
+import com.sinura.personaltrainer.ui.components.keyedArtwork
 import com.sinura.personaltrainer.ui.theme.Hairline
+import com.sinura.personaltrainer.ui.theme.MoveKitStudio
 import com.sinura.personaltrainer.ui.theme.InstrumentType
 import com.sinura.personaltrainer.ui.theme.Metrics
 import com.sinura.personaltrainer.ui.theme.Radius
@@ -338,7 +343,9 @@ private fun DetailsStill(
 ) {
     Box(
         modifier = Modifier
-            .clip(RoundedCornerShape(Radius.xs))
+            .size(imageSize)
+            .clip(RoundedCornerShape(Radius.sm))
+            .background(MoveKitStudio)
             .clickable(enabled = enabled, role = Role.Button, onClickLabel = CurrentLiftCopy.OPEN_DETAILS, onClick = onDetails)
             .testTag(WorkoutTestTags.DETAILS)
             .clearAndSetSemantics {
@@ -347,13 +354,26 @@ private fun DetailsStill(
                 // stand and the switch before the way out to the lift's own screen.
                 traversalIndex = 1f
             },
+        contentAlignment = Alignment.Center,
     ) {
-        ExerciseThumb(
-            exercise = lift.exercise,
-            size = imageSize,
-            showBadge = false,
-            artPadding = Metrics.space1,
-        )
+        if (keyedArtwork(lift.exercise.imageKey) != null) {
+            CatalogStillThumb(
+                imageKey = lift.exercise.imageKey,
+                exerciseId = lift.exercise.id,
+                modifier = Modifier.fillMaxSize(),
+                framed = false,
+                fill = true,
+                contentScale = ContentScale.Fit,
+                trimLetterbox = true,
+            )
+        } else {
+            ExerciseThumb(
+                exercise = lift.exercise,
+                size = imageSize,
+                showBadge = false,
+                artPadding = Metrics.space1,
+            )
+        }
         Box(
             modifier = Modifier
                 .align(Alignment.BottomEnd)

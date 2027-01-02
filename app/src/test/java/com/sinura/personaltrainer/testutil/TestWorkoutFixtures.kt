@@ -28,6 +28,7 @@ suspend fun seedTestWorkout(
     finish: Boolean = false,
     notes: String = "",
     gymId: String = TestGymIds.WESTON,
+    imageKey: String? = null,
 ): TestWorkoutFixture {
     deps.database.exerciseDao().insertAll(
         listOf(
@@ -38,6 +39,7 @@ suspend fun seedTestWorkout(
                 notes = "",
                 isCustom = false,
                 nameKey = exerciseName.lowercase(),
+                imageKey = imageKey,
             ),
         ),
     )
@@ -93,6 +95,7 @@ suspend fun insertTestExercise(
     name: String,
     muscleGroup: String = "Back",
     isCustom: Boolean = false,
+    imageKey: String? = null,
 ): Exercise {
     deps.database.exerciseDao().insertAll(
         listOf(
@@ -103,6 +106,7 @@ suspend fun insertTestExercise(
                 notes = "",
                 isCustom = isCustom,
                 nameKey = name.lowercase(),
+                imageKey = imageKey,
             ),
         ),
     )

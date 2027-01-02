@@ -21,8 +21,11 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
@@ -153,13 +156,11 @@ class QuietWorkoutFlowRenderTest {
     fun rtl_largeText() = recordManualResult("360x640-rtl-font20", 2f, LayoutDirection.Rtl)
 
     @Test
-    fun firstEverLiftShowsEffortMissingAndLogDisabled() {
+    fun firstEverLiftLogsWithoutWaitingForEffort() {
         val vm = openScreen(fontScale = 1f)
-        compose.onNodeWithTag(WorkoutTestTags.CONTENT).performScrollToNode(hasTestTag(WorkoutTestTags.SECTION_RPE))
-        compose.onNodeWithTag(WorkoutTestTags.LOG_READINESS, useUnmergedTree = true)
-            .assert(hasText(EFFORT_MISSING))
-        assertPrimaryReachable(enabled = false)
-        assertFalse(vm.uiState.value.logCommitReady)
+        assertPrimaryReachable(enabled = true)
+        assertTrue(vm.uiState.value.logCommitReady)
+        assertFalse(vm.uiState.value.effortMissingForCommit)
     }
 
     @Test @Config(qualifiers = "w360dp-h1600dp-xhdpi")
@@ -168,14 +169,12 @@ class QuietWorkoutFlowRenderTest {
         compose.awaitThat("the first-set advice is ready", vm.tempoCoachTip::value) { vm.tempoCoachTip.value != null }
         val order = listOf(
             WorkoutTestTags.CURRENT_LIFT, WorkoutTestTags.SECTION_ENTRY,
-            WorkoutTestTags.SECTION_RPE, WorkoutTestTags.SECTION_SET_HISTORY,
+            WorkoutTestTags.SECTION_SET_HISTORY,
         )
         val tops = order.map { compose.onNodeWithTag(it).assertIsDisplayed().fetchSemanticsNode().boundsInRoot.top }
         capture("hierarchy-360x1600", "all-context")
         assertEquals("recording precedes the secondary context", tops.sorted(), tops)
         assertEquals("each region has its own place", tops.size, tops.toSet().size)
-        compose.onNodeWithTag(WorkoutTestTags.LOG_READINESS, useUnmergedTree = true)
-            .assert(hasText(EFFORT_MISSING))
         compose.onAllNodesWithTag(WorkoutTestTags.LOG_SET).assertCountEquals(1)
         assertNoFloatingCoach()
         compose.onAllNodesWithTag(WorkoutTestTags.TEMPO_LINE).assertCountEquals(1)
@@ -211,7 +210,7 @@ class QuietWorkoutFlowRenderTest {
         assertPrimaryReachable(enabled = false)
         reveal(WorkoutTestTags.LOG_READINESS, profile)
         compose.onNodeWithTag(WorkoutTestTags.LOG_READINESS).assert(hasText("Saving your entry…"))
-        reveal(WorkoutTestTags.rpeChoice(8), profile).assertIsNotEnabled()
+        compose.onAllNodesWithTag(WorkoutTestTags.LOGGED_EFFORT).fetchSemanticsNodes()
         capture(profile, "saving-held")
 
         gate.complete(Unit)
@@ -256,10 +255,13 @@ class QuietWorkoutFlowRenderTest {
         assertEquals(selected, saved.exerciseId)
         assertManual(saved.weightKg, saved.reps, saved.rpe)
         assertEquals("logging cannot advance the lift", selected, vm.uiState.value.selectedExerciseId)
-        assertEquals("the next working set carries the last logged effort", 8, vm.uiState.value.draft.rpe)
         assertPrimaryReachable(enabled = true)
+        reveal(WorkoutTestTags.LOGGED_EFFORT, profile, minimumTargetDp = 48f).performClick()
+        compose.onNodeWithTag(WorkoutTestTags.rpeChoice(8)).assertIsDisplayed().performClick()
+        compose.awaitThat("optional effort lands on the saved set", vm.uiState::value) {
+            stored(vm).sets.single().rpe == 8
+        }
         inspectSavedSets(vm, profile, fontScale, direction)
-        reveal(WorkoutTestTags.LOG_READINESS, profile).assert(hasText(READY))
         capture(profile, "saved-next-draft")
         writeObservations(profile)
     }
@@ -272,7 +274,7 @@ class QuietWorkoutFlowRenderTest {
         val tags = listOf(
             WorkoutTestTags.WORKING_CHIP, WorkoutTestTags.WARMUP_CHIP,
             WorkoutTestTags.weightPreset(WeightDraftSource.PLAN),
-            WorkoutTestTags.RPE_HELPER, WorkoutTestTags.RPE_CLEAR,
+            WorkoutTestTags.RPE_HELPER,
             WorkoutTestTags.SET_OPTIONS_SETS, WorkoutTestTags.SET_OPTIONS_TEMPO,
             WorkoutTestTags.TEMPO_COACH_DISMISS_MENU, WorkoutTestTags.SET_OPTIONS_DETAILS,
             WorkoutTestTags.STAT_LAST, WorkoutTestTags.STAT_BEST, WorkoutTestTags.STAT_VOLUME,
@@ -320,7 +322,7 @@ class QuietWorkoutFlowRenderTest {
         compose.closeWorkoutSetOptions()
         assertEquals("Inspecting options keeps the exact authored draft", draftBefore, vm.uiState.value.draft)
         assertEquals("Inspecting options cannot write a set", rowsBefore, stored(vm))
-        assertPrimaryReachable().assert(hasText("82.5 lb × 12 · RPE 8"))
+        assertPrimaryReachable().assert(hasText("82.5 lb × 12"))
     }
 
     /** All must retain real text scaling and exact persisted identity, including in RTL. */
@@ -387,9 +389,7 @@ class QuietWorkoutFlowRenderTest {
     }
 
     private fun enterManual(vm: ActiveWorkoutViewModel, profile: String) {
-        assertPrimaryReachable(enabled = false)
-        reveal(WorkoutTestTags.LOG_READINESS, profile).assert(hasText(EFFORT_MISSING))
-        assertReadableReadiness()
+        assertPrimaryReachable(enabled = true)
         reveal(WorkoutTestTags.WEIGHT_STEPPER, profile)
         compose.withKeypad(compose.onNodeWithTag(WorkoutTestTags.WEIGHT_STEPPER), "82.5")
         reveal(WorkoutTestTags.REPS_STEPPER, profile)
@@ -397,17 +397,8 @@ class QuietWorkoutFlowRenderTest {
         compose.awaitThat("manual numbers reach the actual draft", vm.uiState::value) {
             abs(vm.uiState.value.draft.weightKg - kg(82.5)) < EPSILON && vm.uiState.value.draft.reps == 12
         }
-        assertNull(vm.uiState.value.draft.rpe)
         assertTrue("draft editing cannot save a set", stored(vm).sets.isEmpty())
-        reveal(WorkoutTestTags.rpeChoice(8), profile, minimumTargetDp = 48f).assertIsEnabled().performClick()
-        compose.awaitThat("the actual effort touch preserves the manual values", vm.uiState::value) {
-            vm.uiState.value.draft.rpe == 8
-        }
-        compose.onNodeWithTag(WorkoutTestTags.rpeChoice(8)).assertIsSelected()
-        assertManual(vm.uiState.value.draft.weightKg, vm.uiState.value.draft.reps, vm.uiState.value.draft.rpe)
-        reveal(WorkoutTestTags.LOG_READINESS, profile).assert(hasText(READY))
-        assertReadableReadiness()
-        assertPrimaryReachable().assert(hasText("82.5 lb × 12 · RPE 8"))
+        assertPrimaryReachable().assert(hasText("82.5 lb × 12"))
     }
 
     private fun openScreen(fontScale: Float, direction: LayoutDirection = LayoutDirection.Ltr): ActiveWorkoutViewModel {
@@ -445,7 +436,7 @@ class QuietWorkoutFlowRenderTest {
         compose.awaitThat("one intended set is durable and the next entry is unlocked", vm.uiState::value) {
             val state = vm.uiState.value
             state.session?.id == sessionId && state.session?.sets?.size == 1 &&
-                !state.entryLocked && state.draft.rpe == 8
+                !state.entryLocked
         }
         assertEquals(1, stored(vm).sets.size)
         assertFalse(stored(vm).sets.single().isWarmup)
@@ -507,10 +498,11 @@ class QuietWorkoutFlowRenderTest {
 
     /** Scroll only the actual content and accept only a whole, reachable target. */
     private fun reveal(tag: String, profile: String, minimumTargetDp: Float? = null): SemanticsNodeInteraction {
-        val node = compose.onNodeWithTag(tag)
         compose.onNodeWithTag(WorkoutTestTags.CONTENT).performScrollToNode(hasTestTag(tag))
+        compose.onNodeWithTag(tag).performScrollTo()
         compose.waitForIdle()
         for (attempt in 0..3) {
+            val node = compose.onNodeWithTag(tag)
             val target = node.fetchSemanticsNode()
             val bounds = target.boundsInRoot
             val content = compose.onNodeWithTag(WorkoutTestTags.CONTENT).fetchSemanticsNode().boundsInRoot
@@ -528,9 +520,18 @@ class QuietWorkoutFlowRenderTest {
             capture(profile, "$tag-clipped-$attempt")
             check(attempt < 3) { "$tag remains clipped after three real content gestures" }
             check(content.height > target.size.height) { "No scrollable viewport can contain the whole $tag target" }
-            compose.onNodeWithTag(WorkoutTestTags.CONTENT).performTouchInput {
-                if (target.positionInRoot.y < content.top) swipeDown(durationMillis = 300)
-                else swipeUp(durationMillis = 300)
+            val overflowBottom = bounds.bottom - content.bottom
+            val overflowTop = content.top - bounds.top
+            if (overflowBottom > 1f || overflowTop > 1f) {
+                val dy = if (overflowBottom > 1f) overflowBottom + 8f else -(overflowTop + 8f)
+                compose.onNodeWithTag(WorkoutTestTags.CONTENT).performSemanticsAction(SemanticsActions.ScrollBy) {
+                    it(0f, dy)
+                }
+            } else {
+                compose.onNodeWithTag(WorkoutTestTags.CONTENT).performTouchInput {
+                    if (target.positionInRoot.y < content.top) swipeDown(durationMillis = 300)
+                    else swipeUp(durationMillis = 300)
+                }
             }
             compose.waitForIdle()
         }
@@ -546,7 +547,7 @@ class QuietWorkoutFlowRenderTest {
     private fun assertManual(weightKg: Double, reps: Int, effort: Int?) {
         assertEquals(kg(82.5), weightKg, EPSILON)
         assertEquals(12, reps)
-        assertEquals(8, effort)
+        assertEquals(null, effort)
     }
 
     private fun observe(tag: String, detail: String) {

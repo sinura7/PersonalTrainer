@@ -107,18 +107,9 @@ class WorkoutPrimaryActionsTest {
     }
 
     @Test
-    fun aWorkingSetWithNoEffortKeepsLogOffUntilOneIsChosen() {
+    fun aWorkingSetWithNoEffortStillLetsLogAct() {
         val ready = state()
-        assertFalse(derive(ready).enabled)
-        assertTrue(
-            derive(
-                ready.copy(
-                    draft = ready.draft.copy(rpe = 8),
-                    effortValue = 8,
-                    effortSource = EffortSource.USER,
-                ),
-            ).enabled,
-        )
+        assertTrue(derive(ready).enabled)
         assertTrue(derive(ready.copy(draft = ready.draft.copy(isWarmup = true))).enabled)
     }
 

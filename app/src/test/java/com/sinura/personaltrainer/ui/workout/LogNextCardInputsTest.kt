@@ -121,7 +121,7 @@ class LogNextCardInputsTest {
                 it?.reasonCode == SetMicroRecCalculator.IN_TANK
             },
         )
-        assertEquals("the general goal's Rule line", "Rule: Had more in you — add weight", general.ruleLine())
+        assertEquals("the general goal's Rule line", "Rule: Had more in you, add weight", general.ruleLine())
 
         deps.preferencesRepository.setTrainingGoal(TrainingGoal.STRENGTH)
         val strength = checkNotNull(
@@ -131,7 +131,7 @@ class LogNextCardInputsTest {
         )
         assertEquals(
             "a strength goal reaches the Why sheet's Rule line of the Log's Next card",
-            "Rule: Had more in you — add weight · strength goal holds two reps in reserve",
+            "Rule: Had more in you, add weight · strength goal holds two reps in reserve",
             strength.ruleLine(),
         )
     }
@@ -250,7 +250,7 @@ class LogNextCardInputsTest {
             ?: throw AssertionError("Never saw the log receipt; the Log showed ${log.uiState.value}")
         assertEquals(
             "the log receipt names the set in pounds",
-            "Working set 1 of 3 logged · 220.5 lb × 5 · RPE 8",
+            "Working set 1 of 3 logged · 220.5 lb × 5",
             receipt.line,
         )
 
@@ -287,6 +287,13 @@ class LogNextCardInputsTest {
         }
         logSetAndSettle(repository = deps.workoutRepository, scheduler = dispatcher.scheduler)
         awaitState { entry -> entry.session?.sets?.any { it.exerciseId == liftId } == true && !entry.entryLocked }
+        if (rpe != null) {
+            val setId = checkNotNull(uiState.value.session?.sets?.lastOrNull { it.exerciseId == liftId }?.id)
+            setLoggedEffort(setId, rpe)
+            awaitState { entry ->
+                entry.session?.sets?.lastOrNull { it.id == setId }?.rpe == rpe && !entry.entryLocked
+            }
+        }
     }
 
     /** The Log's coach call once it is the one [what] names, waited for with a ceiling. */

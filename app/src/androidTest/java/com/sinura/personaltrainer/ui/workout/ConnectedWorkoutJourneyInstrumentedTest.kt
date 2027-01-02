@@ -13,7 +13,6 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.view.KeyEvent
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -63,7 +62,6 @@ import com.sinura.personaltrainer.domain.CurrentLiftCopy
 import com.sinura.personaltrainer.domain.DebugUpdateCopy
 import com.sinura.personaltrainer.domain.LaunchPermissionCopy
 import com.sinura.personaltrainer.domain.LoadClass
-import com.sinura.personaltrainer.domain.LogCommitCopy
 import com.sinura.personaltrainer.domain.NumericEntry
 import com.sinura.personaltrainer.domain.PhoneCapabilitySnapshot
 import com.sinura.personaltrainer.domain.RestNudgeCopy
@@ -187,25 +185,24 @@ class ConnectedWorkoutJourneyInstrumentedTest {
         compose.onNodeWithTag(WorkoutTestTags.liftCard(fixture.first.id)).assertIsDisplayed()
         assertCatalogIdentity()
         captureWindow("quiet-catalog-identity")
-        assertReadiness("Choose effort to log this set.")
+        compose.onNodeWithTag(WorkoutTestTags.LOG_SET).assertIsEnabled()
         val primaryBottom = assertPrimaryTarget().bottom
         assertNoFloatingCoach()
 
         // Read each rendered prefill before typing different actual numbers. Confirming a
-        // numeric dialog fills the draft; it must not create a saved set or choose effort.
+        // numeric dialog fills the draft; it must not create a saved set.
         enterNumbers(87.5, 4, mustDiffer = true)
-        compose.onNodeWithTag(WorkoutTestTags.LOG_SET).assertIsNotEnabled()
-        assertReadiness("Choose effort to log this set.")
-        assertTrue(session().sets.isEmpty())
-        chooseEffort(8)
         awaitEnabledLog()
-        assertReadiness("Ready to log your entry.")
+        assertTrue(session().sets.isEmpty())
+        assertNoFloatingCoach()
         assertNoFloatingCoach()
         assertEquals("scrolling keeps the primary pinned", primaryBottom, assertPrimaryTarget().bottom, 1f)
         assertNoBlockingDialogs()
         captureWindow("manual-ready")
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).performClick()
         awaitCondition("one exact result is durable") { session().sets.size == 1 }
+        recordLoggedEffort(8)
+        awaitCondition("optional effort lands on the first set") { session().sets.single().rpe == 8 }
         val original = session().sets.single()
         assertSet(original, original.id, 87.5, 4, 8)
         assertNull(session().finishedAt)
@@ -236,18 +233,14 @@ class ConnectedWorkoutJourneyInstrumentedTest {
         compose.waitForIdle()
         assertNoBlockingDialogs()
         awaitEntryWithoutEffort()
-        assertReadiness("Choose effort to log this set.")
 
         // A distinct unsaved draft travels away and back. Neither the switch nor a later
         // correction may turn that draft into a second saved set.
         enterNumbers(92.5, 6)
-        chooseEffort(7)
         switchTo(fixture.second)
         switchTo(fixture.first)
         assertDraftNumbers(92.5, 6)
-        scrollFloorTo(WorkoutTestTags.rpeChoice(7))
-        compose.onNodeWithTag(WorkoutTestTags.rpeChoice(7)).assertIsSelected()
-        assertReadiness("Ready to log your entry.")
+        awaitEnabledLog()
         assertEquals(listOf(original.id), session().sets.map { it.id })
         verifyNotificationAndSettingsReturn(original.id)
 
@@ -258,29 +251,24 @@ class ConnectedWorkoutJourneyInstrumentedTest {
         compose.onNodeWithTag(WorkoutTestTags.setChip(original.id)).performClick()
         assertReadiness("Draft resumed. Save changes updates this saved set.")
         enterNumbers(85.0, 3)
-        // Editing restores the saved effort, not the departing unsaved draft's 7.
-        val savedEffort = checkNotNull(original.rpe)
-        compose.revealFloorControlAboveTempo(WorkoutTestTags.rpeChoice(savedEffort))
-        compose.onNodeWithTag(WorkoutTestTags.rpeChoice(savedEffort)).assertIsDisplayed().assertIsSelected().performClick()
-        compose.onNodeWithTag(WorkoutTestTags.LOG_SET).assertIsNotEnabled()
-        assertReadiness("Draft resumed. Choose effort to save this correction.")
-        assertEquals(listOf(original.id), session().sets.map { it.id })
-        chooseEffort(9)
+        compose.onNodeWithTag(WorkoutTestTags.LOG_SET).assertIsEnabled()
         assertReadiness("Draft resumed. Save changes updates this saved set.")
+        assertEquals(listOf(original.id), session().sets.map { it.id })
         assertPrimaryTarget()
         captureWindow("quiet-correction-ready")
         compose.onNodeWithText("Save changes").assertIsDisplayed()
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).assertIsEnabled().performClick()
         awaitCondition("correction updates the same row") {
-            session().sets.singleOrNull()?.let { it.id == original.id && it.weightKg == 85.0 && it.reps == 3 && it.rpe == 9 } == true
+            session().sets.singleOrNull()?.let { it.id == original.id && it.weightKg == 85.0 && it.reps == 3 } == true
         }
+        recordLoggedEffort(9)
+        awaitCondition("optional effort lands on the correction") { session().sets.single().rpe == 9 }
         val corrected = session().sets.single()
         assertSet(corrected, original.id, 85.0, 3, 9)
         assertEquals(original.completedAt, corrected.completedAt)
         assertEquals(original.setNumber, corrected.setNumber)
         assertFalse("correcting a saved set does not start another rest", container.restTimerStore.current().running)
         awaitEntryWithoutEffort()
-        assertReadiness("Draft resumed. Choose effort to log this set.")
 
         // Eight actual logs share one AppNav session. Continue beyond the second lift's
         // prescription explicitly, including logs while its rest timer is still running.
@@ -291,10 +279,13 @@ class ConnectedWorkoutJourneyInstrumentedTest {
                 compose.onNodeWithTag(WorkoutTestTags.ANOTHER_SET).assertIsDisplayed().performClick()
             }
             enterNumbers(10.0 + number, 2)
-            chooseEffort(8)
             awaitEnabledLog()
             compose.onNodeWithTag(WorkoutTestTags.LOG_SET).performClick()
             awaitCondition("successive log $number saved once") { session().sets.size == number + 1 }
+            recordLoggedEffort(8)
+            awaitCondition("optional effort lands on successive log $number") {
+                session().setsFor(fixture.second.id).last().rpe == 8
+            }
             val result = session().setsFor(fixture.second.id).last()
             assertSet(set = result, setId = result.id, weightKg = 10.0 + number, reps = 2, effort = 8, exerciseId = fixture.second.id)
             intended += result
@@ -637,8 +628,7 @@ class ConnectedWorkoutJourneyInstrumentedTest {
 
     private fun assertReadiness(text: String) {
         compose.revealFloorControlAboveTempo(WorkoutTestTags.LOG_READINESS)
-        val readiness = hasTestTag(WorkoutTestTags.LOG_READINESS) and
-            hasAnyAncestor(hasTestTag(WorkoutTestTags.SECTION_RPE))
+        val readiness = hasTestTag(WorkoutTestTags.LOG_READINESS)
         compose.waitUntil(15_000) { compose.onAllNodes(readiness and hasText(text)).fetchSemanticsNodes().isNotEmpty() }
         val node = compose.onNode(readiness).assertIsDisplayed().assertTextEquals(text)
         val layouts = mutableListOf<TextLayoutResult>()
@@ -724,10 +714,19 @@ class ConnectedWorkoutJourneyInstrumentedTest {
         }
     }
 
-    private fun chooseEffort(value: Int) {
+    private fun recordLoggedEffort(value: Int) {
         assertNoBlockingDialogs()
-        compose.revealFloorControlAboveTempo(WorkoutTestTags.rpeChoice(value))
+        compose.onNodeWithTag(WorkoutTestTags.CONTENT)
+            .performScrollToNode(hasTestTag(WorkoutTestTags.LOGGED_EFFORT))
+        compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT).performClick()
+        compose.waitUntil(15_000) {
+            compose.onAllNodes(hasTestTag(WorkoutTestTags.rpeChoice(value))).fetchSemanticsNodes().isNotEmpty()
+        }
         compose.onNodeWithTag(WorkoutTestTags.rpeChoice(value)).performClick()
+        compose.onNodeWithText("Done").performClick()
+        compose.waitUntil(15_000) {
+            compose.onAllNodes(hasTestTag(WorkoutTestTags.rpeChoice(value))).fetchSemanticsNodes().isEmpty()
+        }
     }
 
     private fun switchTo(exercise: Exercise) {
@@ -753,11 +752,9 @@ class ConnectedWorkoutJourneyInstrumentedTest {
 
     private fun awaitEntryWithoutEffort() {
         compose.waitUntil(30_000) {
-            compose.onAllNodes(hasTestTag(WorkoutTestTags.LOG_SET) and SemanticsMatcher.expectValue(
-                SemanticsProperties.StateDescription, LogCommitCopy.EFFORT_MISSING,
-            )).fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodes(hasTestTag(WorkoutTestTags.LOG_SET) and isEnabled()).fetchSemanticsNodes().isNotEmpty()
         }
-        compose.onNodeWithTag(WorkoutTestTags.LOG_SET).assertIsNotEnabled()
+        compose.onNodeWithTag(WorkoutTestTags.LOG_SET).assertIsEnabled()
     }
 
     private fun awaitEnabledLog() {
@@ -840,7 +837,7 @@ class ConnectedWorkoutJourneyInstrumentedTest {
             val retained = checkNotNull(container.workoutDraftCache.getLift(checkNotNull(sessionId), fixture.first.id))
             assertEquals(92.5, retained.weightKg, EPSILON)
             assertEquals(6, retained.reps)
-            assertEquals(7, retained.rpe)
+            assertEquals(null, retained.rpe)
             assertEquals(listOf(originalSetId), session().sets.map { it.id })
             capturePermissionGuard()
             changeInSystemSettings(true)
@@ -850,9 +847,7 @@ class ConnectedWorkoutJourneyInstrumentedTest {
             }
             assertNoBlockingDialogs()
             assertDraftNumbers(92.5, 6)
-            scrollFloorTo(WorkoutTestTags.rpeChoice(7))
-            compose.onNodeWithTag(WorkoutTestTags.rpeChoice(7)).assertIsSelected()
-            assertReadiness("Draft resumed. Ready to log your entry.")
+            awaitEnabledLog()
             assertEquals(listOf(originalSetId), session().sets.map { it.id })
         } finally {
             if (!notifications.areNotificationsEnabled()) changeInSystemSettings(true)

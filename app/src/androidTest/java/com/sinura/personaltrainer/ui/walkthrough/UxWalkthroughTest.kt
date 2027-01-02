@@ -1119,13 +1119,45 @@ class UxWalkthroughTest {
 
     private fun logWorkingSet(weightKg: Double, reps: Int, rpe: Int) {
         enterNumbers(weightKg, reps)
-        compose.revealFloorControlAboveTempo(WorkoutTestTags.rpeChoice(rpe))
-        compose.onNodeWithTag(WorkoutTestTags.rpeChoice(rpe)).performClick()
         harnessWaitUntil(15_000) {
             compose.onAllNodes(hasTestTag(WorkoutTestTags.LOG_SET) and isEnabled()).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).performClick()
+        // Effort is optional and lives on the logged chip. The floor keeps the
+        // entry wells on screen after a save, so bring the history row back
+        // before looking for that chip. Wider chips can also sit past the
+        // right edge of the row until the row itself scrolls.
+        harnessWaitUntil(15_000) {
+            revealLoggedEffortChip()
+            compose.onAllNodesWithTag(WorkoutTestTags.LOGGED_EFFORT).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT).performClick()
+        harnessWaitUntil(15_000) {
+            compose.onAllNodesWithTag(WorkoutTestTags.rpeChoice(rpe)).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag(WorkoutTestTags.rpeChoice(rpe)).performClick()
+        compose.onNodeWithText("Done").performClick()
+        harnessWaitUntil(15_000) {
+            compose.onAllNodesWithTag(WorkoutTestTags.rpeChoice(rpe)).fetchSemanticsNodes().isEmpty()
+        }
         // Do not waitForIdle here: ROW_SETTLE_MS auto-starts rest; idle wait can miss REST_IDLE.
+    }
+
+    private fun revealLoggedEffortChip() {
+        if (compose.onAllNodesWithTag(WorkoutTestTags.SET_HISTORY).fetchSemanticsNodes().isEmpty()) {
+            runCatching {
+                compose.onNodeWithTag(WorkoutTestTags.CONTENT)
+                    .performScrollToNode(hasTestTag(WorkoutTestTags.SET_HISTORY))
+            }
+        }
+        if (compose.onAllNodesWithTag(WorkoutTestTags.LOGGED_EFFORT).fetchSemanticsNodes().isEmpty() &&
+            compose.onAllNodesWithTag("workout-set-pill-row").fetchSemanticsNodes().isNotEmpty()
+        ) {
+            runCatching {
+                compose.onNodeWithTag("workout-set-pill-row")
+                    .performScrollToNode(hasTestTag(WorkoutTestTags.LOGGED_EFFORT))
+            }
+        }
     }
 
     private fun enterNumbers(weightKg: Double, reps: Int) {

@@ -45,7 +45,7 @@ class WorkoutLogBarTest {
         assertEquals("Log set", working.verb())
         val workingPayload = requireNotNull(working.payload(unit = WeightUnit.KG, loadClass = LoadClass.LOADED))
         assertTrue(workingPayload.contains("× 8"))
-        assertTrue(workingPayload.endsWith(" · RPE 8"))
+        assertFalse(workingPayload.contains("RPE"))
     }
 
     @Test

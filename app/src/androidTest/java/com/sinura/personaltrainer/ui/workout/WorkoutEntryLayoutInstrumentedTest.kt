@@ -123,7 +123,7 @@ class WorkoutEntryLayoutInstrumentedTest(
                 !hasAnyAncestor(hasTestTag(WorkoutTestTags.CONTENT))).assertCountEquals(0)
             compose.onNodeWithTag(WorkoutTestTags.WEIGHT_STEPPER).assertIsDisplayed()
             compose.onNodeWithTag(WorkoutTestTags.REPS_STEPPER).assertIsDisplayed()
-            compose.onNodeWithTag(WorkoutTestTags.RPE_TRACK).assertIsDisplayed()
+            compose.onNodeWithTag(WorkoutTestTags.RPE_TRACK).assertDoesNotExist()
             compose.onNodeWithTag(WorkoutTestTags.LIFT_OPTIONS).performClick()
             compose.onNodeWithText("Set options").performClick()
             compose.onNodeWithTag(WorkoutTestTags.SET_TYPE).assertIsDisplayed()

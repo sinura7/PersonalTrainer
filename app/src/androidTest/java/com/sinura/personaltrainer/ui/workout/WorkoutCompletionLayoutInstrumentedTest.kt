@@ -15,7 +15,6 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasAnyAncestor
@@ -254,20 +253,12 @@ class WorkoutCompletionLayoutInstrumentedTest(
 
     private fun chooseEffort() {
         compose.waitUntil(15_000) { fixture.vm.uiState.value.canLog }
-        compose.onNodeWithTag(WorkoutTestTags.LOG_SET).assertIsNotEnabled()
+        compose.onNodeWithTag(WorkoutTestTags.LOG_SET).assertIsEnabled()
         GoldenCapture.awaitViewport(compose, width, height)
-        compose.onNodeWithTag(WorkoutTestTags.CONTENT)
-            .performScrollToNode(hasTestTag(WorkoutTestTags.rpeChoice(8)))
         effortSelection++
         captureEffort("before-reveal")
-        compose.revealFloorControlAboveTempo(WorkoutTestTags.rpeChoice(8))
-        captureEffort("before-tap")
-        compose.onNodeWithTag(WorkoutTestTags.rpeChoice(8)).assertIsDisplayed().assertIsEnabled().performClick()
+        compose.waitUntil(5_000) { fixture.vm.primaryAction.value.enabled }
         captureEffort("after-tap")
-        compose.waitUntil(5_000) {
-            fixture.vm.uiState.value.draft.rpe == 8 && fixture.vm.primaryAction.value.enabled
-        }
-        compose.onNodeWithTag(WorkoutTestTags.rpeChoice(8)).assertIsSelected()
         // Keep the original entry/layout assertions on their intended viewport.
         compose.onNodeWithTag(WorkoutTestTags.CONTENT).performScrollToNode(hasTestTag(WorkoutTestTags.SET_ENTRY))
     }

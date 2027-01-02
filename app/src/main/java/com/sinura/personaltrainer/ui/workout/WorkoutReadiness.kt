@@ -14,6 +14,8 @@ import com.sinura.personaltrainer.ui.theme.TextSecondary
 /** Explains the existing action beside the draft, without creating another action or write. */
 @Composable
 internal fun WorkoutReadiness(action: WorkoutPrimaryAction, effortMissing: Boolean, resumed: Boolean = false, keepEntry: Boolean = false) {
+    // A ready Log needs no caption. Effort is optional and lives on the logged row.
+    if (!keepEntry && !resumed && action.kind == WorkoutPrimaryKind.LOG_SET && action.enabled) return
     val text = when (action.kind) {
         WorkoutPrimaryKind.CHECKING -> stringResource(R.string.workout_readiness_checking_save)
         WorkoutPrimaryKind.SAVING -> stringResource(R.string.workout_readiness_saving)
@@ -31,13 +33,7 @@ internal fun WorkoutReadiness(action: WorkoutPrimaryAction, effortMissing: Boole
         WorkoutPrimaryKind.GET_READY -> stringResource(R.string.workout_readiness_get_ready)
         WorkoutPrimaryKind.LOG_HOLD -> stringResource(R.string.workout_readiness_log_hold)
         WorkoutPrimaryKind.LOG_WARMUP -> stringResource(R.string.workout_readiness_log_warmup)
-        WorkoutPrimaryKind.LOG_SET -> if (effortMissing) {
-            stringResource(R.string.workout_readiness_log_set_effort)
-        } else if (!action.enabled) {
-            stringResource(R.string.workout_readiness_log_set_waiting)
-        } else {
-            stringResource(R.string.workout_readiness_log_set_ready)
-        }
+        WorkoutPrimaryKind.LOG_SET -> stringResource(R.string.workout_readiness_log_set_waiting)
         WorkoutPrimaryKind.UNAVAILABLE -> stringResource(R.string.workout_readiness_unavailable)
         WorkoutPrimaryKind.ADD_EXERCISE -> stringResource(R.string.workout_readiness_add_exercise)
     }

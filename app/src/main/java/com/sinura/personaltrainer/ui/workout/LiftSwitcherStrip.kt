@@ -5,17 +5,16 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import com.sinura.personaltrainer.domain.SessionExercise
 import com.sinura.personaltrainer.domain.WalkInLineup
 import com.sinura.personaltrainer.ui.components.InstrumentChip
-import com.sinura.personaltrainer.ui.theme.InstrumentType
 import com.sinura.personaltrainer.ui.theme.Metrics
-import com.sinura.personaltrainer.ui.theme.TextSecondary
 
 object LiftSwitcherStripTags {
     const val STRIP = "workout-lift-switcher-strip"
@@ -36,7 +35,8 @@ fun LiftSwitcherStrip(
         modifier = modifier
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState())
-            .testTag(LiftSwitcherStripTags.STRIP),
+            .testTag(LiftSwitcherStripTags.STRIP)
+            .semantics { contentDescription = "$sessionLoggedSets of $sessionPlannedSets sets logged" },
         horizontalArrangement = Arrangement.spacedBy(Metrics.space2),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -48,12 +48,8 @@ fun LiftSwitcherStrip(
                 selected = lift.exercise.id == selectedId,
                 onClick = { onSelect(lift.exercise.id) },
                 modifier = Modifier.testTag(LiftSwitcherStripTags.chip(lift.exercise.id)),
+                accentSelected = false,
             )
         }
-        Text(
-            "$sessionLoggedSets of $sessionPlannedSets sets logged",
-            style = InstrumentType.caption,
-            color = TextSecondary,
-        )
     }
 }

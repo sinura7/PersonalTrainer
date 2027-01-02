@@ -88,9 +88,6 @@ class QuietCompletionReadinessRenderTest {
             targetSets = 2,
         )
         compose.showWorkoutScreen(vm)
-        if (vm.uiState.value.draft.rpe != 8) {
-            reveal(WorkoutTestTags.rpeChoice(8)).assertIsEnabled().performClick()
-        }
         compose.awaitThat("the final planned set is ready", vm.primaryAction::value) {
             vm.primaryAction.value.kind == WorkoutPrimaryKind.LOG_SET && vm.primaryAction.value.enabled
         }
@@ -110,7 +107,7 @@ class QuietCompletionReadinessRenderTest {
         compose.withKeypad(compose.onNodeWithTag(WorkoutTestTags.WEIGHT_STEPPER), "87.5")
         reveal(WorkoutTestTags.REPS_STEPPER)
         compose.withKeypad(compose.onNodeWithTag(WorkoutTestTags.REPS_STEPPER), "12")
-        reveal(WorkoutTestTags.rpeChoice(9)).assertIsEnabled().performClick()
+        vm.setRpe(9)
         compose.awaitThat("the different actual entry is still only a draft", vm.uiState::value) {
             vm.uiState.value.draft.weightKg == 39.7 &&
                 vm.uiState.value.draft.reps == 12 && vm.uiState.value.draft.rpe == 9
@@ -151,7 +148,7 @@ class QuietCompletionReadinessRenderTest {
             assertEquals(manualDraft, vm.uiState.value.draft)
             assertEquals("manual extra cannot save or finish", savedPlan, stored(vm))
             compose.onNodeWithTag(WorkoutTestTags.LOG_SET).assertIsDisplayed().assertIsEnabled()
-                .assert(hasText("87.5 lb × 12 · RPE 9"))
+                .assert(hasText("87.5 lb × 12"))
         }
     }
 

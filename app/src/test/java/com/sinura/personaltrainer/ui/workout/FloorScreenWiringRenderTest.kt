@@ -133,19 +133,19 @@ class FloorScreenWiringRenderTest {
         compose.waitUntil(timeoutMillis = WAIT_MS) { vm.microRec.value != null }
         compose.awaitFloorTag(WorkoutTestTags.TEMPO_LINE, WAIT_MS)
         compose.awaitFloorTag(WorkoutTestTags.SET_HISTORY, WAIT_MS)
-        compose.awaitFloorTag(WorkoutTestTags.RPE_TRACK, WAIT_MS)
+        compose.awaitFloorTag(WorkoutTestTags.LOGGED_EFFORT, WAIT_MS)
         // Quiet gives entry and saved work priority over secondary advice and statistics.
         val order = listOf(
             WorkoutTestTags.CURRENT_LIFT,
             WorkoutTestTags.SET_ENTRY,
             WorkoutTestTags.TEMPO_LINE,
-            WorkoutTestTags.RPE_TRACK,
-            WorkoutTestTags.LOG_READINESS,
             WorkoutTestTags.SET_HISTORY,
         )
         val tops = order.map { compose.onNodeWithTag(it).getBoundsInRoot().top }
         assertEquals("top to bottom: $order", tops.sorted(), tops)
         assertEquals(tops.size, tops.toSet().size)
+        compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT)
+            .assert(hasAnyAncestor(hasTestTag(WorkoutTestTags.SET_HISTORY)))
         if (exists(WorkoutTestTags.TEMPO_COACH_CARD)) {
             compose.onAllNodes(
                 hasTestTag(WorkoutTestTags.TEMPO_COACH_CARD) and hasAnyAncestor(hasTestTag(WorkoutTestTags.FLOOR_DOCK)),
@@ -290,7 +290,7 @@ class FloorScreenWiringRenderTest {
         }
         compose.withKeypad(compose.onNodeWithTag(WorkoutTestTags.WEIGHT_STEPPER), "82.5")
         compose.withKeypad(compose.onNodeWithTag(WorkoutTestTags.REPS_STEPPER), "12")
-        compose.onNodeWithTag(WorkoutTestTags.rpeChoice(8)).performClick()
+        vm.setRpe(8)
         compose.awaitThat("the manual result is authored", vm.uiState::value) { vm.uiState.value.draft.reps == 12 && vm.uiState.value.draft.rpe == 8 }
         val original = storedSession(vm)
         compose.revealWorkoutSetOption(WorkoutTestTags.weightPreset(WeightDraftSource.LAST_TIME))
@@ -326,13 +326,10 @@ class FloorScreenWiringRenderTest {
         compose.awaitThat("the exact warm-up is being corrected", vm.uiState::value) {
             vm.uiState.value.editingSetId == saved.id && vm.uiState.value.draft.isWarmup && vm.uiState.value.draft.rpe == 9
         }
-        compose.scrollFloorTo(WorkoutTestTags.RPE_WARMUP_REASON)
-        compose.onNodeWithTag(WorkoutTestTags.RPE_WARMUP_REASON)
-            .assert(hasText("Warm-ups skip effort and rest"))
         compose.scrollFloorTo(WorkoutTestTags.REPS_STEPPER)
         compose.withKeypad(compose.onNodeWithTag(WorkoutTestTags.REPS_STEPPER), "9")
         compose.awaitThat("the manual correction reaches the draft", vm.uiState::value) { vm.uiState.value.draft.reps == 9 }
-        compose.onNodeWithTag(WorkoutTestTags.LOG_SET).assert(hasText("RPE 9", substring = true)).performClick()
+        compose.onNodeWithTag(WorkoutTestTags.LOG_SET).performClick()
         compose.awaitThat("the same legacy record is corrected once", vm.uiState::value) {
             !vm.uiState.value.entryLocked && vm.uiState.value.editingSetId == null &&
                 vm.uiState.value.session?.sets?.singleOrNull()?.reps == 9

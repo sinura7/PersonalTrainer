@@ -90,7 +90,7 @@ class CoachRecomputeTest {
     fun theLogsNextCardHoldsAcrossAWeightStepAndFollowsAnRpe() = runBlocking {
         val fixture = seedWorkout()
         val log = createLog(fixture.session.id)
-        log.logTheFirstSet()
+        log.logTheFirstSet(8)
         val hold = log.awaitCall("the Log's call after a set at RPE 8") {
             it?.reasonCode == SetMicroRecCalculator.QUALITY
         }
@@ -126,8 +126,8 @@ class CoachRecomputeTest {
     fun aWeightStepAndASecondOfClockDoNotReissueTheLogsCall() = runBlocking {
         val fixture = seedWorkout()
         val log = createLog(fixture.session.id)
-        log.logTheFirstSet()
-        log.awaitState { it.draft.rpe == 8 && !it.entryLocked }
+        log.logTheFirstSet(8)
+        log.awaitState { !it.entryLocked }
         dispatcher.scheduler.advanceUntilIdle()
         val hold = checkNotNull(
             log.awaitCall("the Log's call after a set at RPE 8") {
@@ -141,7 +141,7 @@ class CoachRecomputeTest {
         clock.advance(1_000)
         log.setWeight(102.5)
         dispatcher.scheduler.advanceUntilIdle()
-        log.awaitState { it.draft.weightKg == 102.5 && it.draft.rpe == 8 && !it.entryLocked }
+        log.awaitState { it.draft.weightKg == 102.5 && !it.entryLocked }
         watch.cancel()
 
         val stamps = issued.map { it?.trace?.generatedAtMs }
@@ -181,12 +181,13 @@ class CoachRecomputeTest {
             it.loadState == SessionLoadState.FOUND && it.liftReadiness == LiftEntryReadiness.READY &&
                 it.draft.weightKg == 100.0 && !it.entryLocked
         }
-        if (rpe != null) {
-            setRpe(rpe)
-            awaitState { it.draft.rpe == rpe }
-        }
         logSetAndSettle(repository = deps.workoutRepository, scheduler = dispatcher.scheduler)
         awaitState { it.session?.sets?.size == 1 && !it.entryLocked }
+        if (rpe != null) {
+            val setId = checkNotNull(uiState.value.session?.sets?.single()?.id)
+            setLoggedEffort(setId, rpe)
+            awaitState { it.session?.sets?.single()?.rpe == rpe && !it.entryLocked }
+        }
     }
 
     /** The Log's coach call once it is the one [what] names, waited for with a ceiling. */

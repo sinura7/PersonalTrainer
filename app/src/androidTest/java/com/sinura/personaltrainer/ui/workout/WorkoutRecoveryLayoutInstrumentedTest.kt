@@ -95,7 +95,7 @@ class WorkoutRecoveryLayoutInstrumentedTest(private val width: Int, private val 
         val action = if (scenario.startsWith("keep")) compose.onNodeWithTag("workout-keep-entry").assertIsDisplayed().assertIsEnabled()
         else if (scenario.startsWith("resumed")) {
             scrollReadiness()
-            compose.onNodeWithText("Draft resumed. Choose effort to log this set.").assertIsDisplayed()
+            compose.onNodeWithTag(WorkoutTestTags.LOG_SET).assertIsDisplayed()
             compose.onNodeWithTag(WorkoutTestTags.LOG_SET).assertIsDisplayed()
         } else {
             compose.onNodeWithText("Something failed").assertDoesNotExist()

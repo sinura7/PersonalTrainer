@@ -93,13 +93,8 @@ data class WorkoutPrimaryAction(
         val saved = identity.pendingSave?.values
         val unset = loadedWeightUnset && !identity.draft.isWarmup && (saved?.weightKg ?: identity.draft.weightKg) <= 0.0
         if (unset && kind == WorkoutPrimaryKind.LOG_SET) return null
-        val line = setPayload(unit, loadClass, loadedWeightUnset)
-        // Imported warm-ups may already have effort. Corrections preserve that
-        // recorded value; only a newly logged warm-up leaves effort blank.
-        val rpe = if (saved != null) saved.rpe else identity.draft.rpe.takeUnless {
-            identity.draft.isWarmup && identity.editingSetId == null
-        }
-        return if (rpe != null) "$line · RPE $rpe" else line
+        // The commit names weight and reps. Effort is optional and is set on the logged row.
+        return setPayload(unit, loadClass, loadedWeightUnset)
     }
 
     private fun setPayload(unit: WeightUnit, loadClass: LoadClass, loadedWeightUnset: Boolean): String {
