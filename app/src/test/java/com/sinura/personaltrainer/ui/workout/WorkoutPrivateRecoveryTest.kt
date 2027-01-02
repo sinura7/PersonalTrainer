@@ -12,10 +12,11 @@ import com.sinura.personaltrainer.data.draft.DurableWorkoutDrafts
 import com.sinura.personaltrainer.domain.WeightUnit
 import com.sinura.personaltrainer.domain.WorkoutSetSave
 import com.sinura.personaltrainer.testutil.ControllableTimePort
+import com.sinura.personaltrainer.testutil.TestWaits
 import com.sinura.personaltrainer.testutil.TestWorkoutFixture
 import com.sinura.personaltrainer.testutil.awaitFirst
-import com.sinura.personaltrainer.testutil.seedTestWorkout
 import com.sinura.personaltrainer.testutil.insertTestExercise
+import com.sinura.personaltrainer.testutil.seedTestWorkout
 import com.sinura.personaltrainer.workout.FinishOutcome
 import com.sinura.personaltrainer.workout.WorkoutDraftPersistence
 import com.sinura.personaltrainer.workout.WorkoutDraftRestore
@@ -33,6 +34,7 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -248,31 +250,43 @@ class WorkoutPrivateRecoveryTest {
 
     @Test fun swapSeedKeepsTypedWeightWhenTheFillAlreadyDecidedTheEntryWasUntouched() = runBlocking {
         val vm = active(); ready(vm)
-        val entered = CountDownLatch(1)
+        val entered = CompletableDeferred<Unit>()
         val release = CountDownLatch(1)
-        val decided = CountDownLatch(1)
+        val decided = CompletableDeferred<Unit>()
         vm.beforeUntouchedSeed = {
             vm.beforeUntouchedSeed = null
-            entered.countDown()
+            entered.complete(Unit)
             check(release.await(30, TimeUnit.SECONDS)) { "The untouched-seed pause was not released" }
         }
         vm.afterUntouchedSeed = {
             vm.afterUntouchedSeed = null
-            decided.countDown()
+            decided.complete(Unit)
         }
         try {
             vm.numberEntry.put(WorkoutNumberDraft(fixture.exercise.id, WorkoutNumberField.WEIGHT, "82.", WeightUnit.KG, 3, 3, false))
             val replacement = insertTestExercise(deps, "replacement-seed", "Replacement seed")
             vm.requestSwap(); vm.addExercise(replacement)
+            // addExercise returns as soon as the swap is launched. Waiting on a latch here
+            // used to start before the replacement was selected, and a loaded runner could
+            // miss the untouched-seed pause even though the fill itself was still correct.
+            vm.uiState.awaitFirst {
+                it.selectedExerciseId == replacement.id &&
+                    !it.mutating &&
+                    it.session?.exercises?.singleOrNull()?.exercise?.id == replacement.id
+            }
+            val reached = withTimeoutOrNull(TestWaits.FLOW_MS) { entered.await(); true } == true
             assertTrue(
-                "beforeUntouchedSeed never ran (prefill took keepDraft/dirty/save path or was superseded); see ActiveWorkoutViewModel.prefill pausingForTypedWeight",
-                entered.await(30, TimeUnit.SECONDS),
+                "beforeUntouchedSeed never ran (prefill took keepDraft/dirty/save path or was superseded); " +
+                    "selected=${vm.uiState.value.selectedExerciseId} dirty=${vm.uiState.value.draftDirty} " +
+                    "pending=${vm.uiState.value.save.pending} readiness=${vm.uiState.value.liftReadiness}",
+                reached,
             )
             vm.setWeight(42.5)
             release.countDown()
+            val finished = withTimeoutOrNull(TestWaits.FLOW_MS) { decided.await(); true } == true
             assertTrue(
                 "afterUntouchedSeed never ran (untouched-seed write did not finish on the paused path)",
-                decided.await(30, TimeUnit.SECONDS),
+                finished,
             )
             vm.setReps(12); vm.setRpe(8)
             vm.uiState.awaitFirst {
