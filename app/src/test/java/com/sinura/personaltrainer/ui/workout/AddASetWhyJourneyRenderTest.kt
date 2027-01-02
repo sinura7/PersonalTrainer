@@ -190,8 +190,8 @@ class AddASetWhyJourneyRenderTest {
     }
 
     private fun openWhy() {
-        compose.scrollFloorTo(WorkoutTestTags.MICRO_REC_WHY)
-        compose.onNodeWithTag(WorkoutTestTags.MICRO_REC_WHY).assertIsDisplayed().assertIsEnabled().performClick()
+        compose.scrollFloorTo(WorkoutTestTags.TEMPO_LINE)
+        compose.onNodeWithTag(WorkoutTestTags.TEMPO_LINE).assertIsDisplayed().assertIsEnabled().performClick()
         compose.onNodeWithTag(WorkoutTestTags.TEMPO_WHY_SHEET).assertIsDisplayed()
     }
 

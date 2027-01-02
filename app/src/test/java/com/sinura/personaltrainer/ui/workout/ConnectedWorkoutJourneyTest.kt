@@ -226,6 +226,7 @@ class ConnectedWorkoutJourneyTest {
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).assertIsEnabled()
         compose.onNodeWithText("Save changes").assertIsDisplayed()
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).performClick()
+        compose.dismissEffortSheetIfOpen()
         awaitEntry("correction updates the same set and leaves correction mode") {
             it.editingSetId == null && it.session?.sets?.singleOrNull()?.let { set ->
                 set.id == original.id && abs(set.weightKg - kg(80.0)) < EPSILON && set.reps == 11 && set.rpe == 9

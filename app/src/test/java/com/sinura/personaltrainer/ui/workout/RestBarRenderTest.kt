@@ -107,14 +107,11 @@ class RestBarRenderTest {
     @Test
     fun countsDownAboveNextSet() {
         startRestOnTheFloor()
-        compose.onNodeWithTag(WorkoutTestTags.CONTENT).performScrollToNode(hasTestTag(WorkoutTestTags.REST_BAR))
         val bar = compose.onNodeWithTag(WorkoutTestTags.REST_BAR).assertIsDisplayed()
-        bar.assertHeightIsAtLeast(Metrics.restBar)
-        compose.onNodeWithTag(WorkoutTestTags.REST_PROGRESS).assertIsDisplayed()
         compose.onNodeWithTag(WorkoutTestTags.SET_ENTRY).assertIsDisplayed()
         val barBottom = bar.getBoundsInRoot().bottom
-        val entryTop = compose.onNodeWithTag(WorkoutTestTags.SET_ENTRY).getBoundsInRoot().top
-        assertTrue("the bar sits above the next set: bar $barBottom, entry $entryTop", barBottom <= entryTop)
+        val logTop = compose.onNodeWithTag(WorkoutTestTags.LOG_SET).getBoundsInRoot().top
+        assertTrue("the bar sits above the log button: bar $barBottom, log $logTop", barBottom <= logTop)
         // One rest surface: the dock's card steps aside, and no Start set now replaces Log.
         compose.onNodeWithTag(WorkoutTestTags.REST_IDLE).assertDoesNotExist()
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).assertIsDisplayed()

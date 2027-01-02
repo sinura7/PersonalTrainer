@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -113,6 +114,8 @@ internal fun WeightRepsEditor(
     focused: Boolean = false,
     loadedWeightUnset: Boolean = false,
     otherGymCaption: String? = null,
+    weightHint: String? = null,
+    repsHint: String? = null,
 ) {
     val meaning = loadClass.weightMeaning
     val showWeight = meaning != WeightMeaning.NONE
@@ -192,7 +195,7 @@ internal fun WeightRepsEditor(
             // Only the bar's loading earns this line. The source label said "Plan" to
             // confirm a weight the entry already showed; the quick fills below are what
             // matter when it does not match.
-            caption = otherGymCaption ?: plates ?: weightHero.caption,
+            caption = weightHint ?: otherGymCaption ?: plates ?: weightHero.caption,
             tag = WorkoutTestTags.WEIGHT_STEPPER,
         )
     }
@@ -233,8 +236,9 @@ internal fun WeightRepsEditor(
                 onDecrement = { onRepsChange(FloorStepper.nextReps(reps, -1)) },
                 onIncrement = { onRepsChange(FloorStepper.nextReps(reps, 1)) },
                 onType = { typingReps = true },
-                caption = null,
+                caption = repsHint,
                 tag = WorkoutTestTags.REPS_STEPPER,
+                unitLabel = if (focused) "reps" else null,
                 fieldLabel = if (focused) "Reps" else null,
             )
         }
@@ -263,7 +267,7 @@ internal fun WeightRepsEditor(
                 val work = measurer.measure(if (hold) TIME_SAMPLE else REPS_SAMPLE, style = style, softWrap = false).size.width.toDp()
                 maxOf(weight, work)
             }
-            val ramp = if (focused) listOf(InstrumentType.numeralLg)
+            val ramp = if (focused) listOf(InstrumentType.numeralLg.copy(fontWeight = FontWeight.Bold))
                 else listOf(InstrumentType.numeralXl, InstrumentType.numeralLg)
             ramp.firstOrNull { widest(it) <= textWidth }
                 ?: InstrumentType.numeralMd
@@ -393,9 +397,11 @@ private fun HeroNumeral(
         val sampleWidth = numeralWidth + unitWidth
         val flat = fieldLabel != null
         val labelWidth = fieldLabel?.let { label ->
-            with(density) {
-                measurer.measure(label, style = InstrumentType.bodyStrong, softWrap = false).size.width.toDp()
-            }
+            val labelPx = measurer.measure(label, style = InstrumentType.body, softWrap = false).size.width
+            val captionPx = caption?.let {
+                measurer.measure(it, style = InstrumentType.caption, softWrap = false).size.width
+            } ?: 0
+            with(density) { maxOf(labelPx, captionPx).toDp() }
         } ?: 0.dp
         val stackWells = LogLoopScale.stackEntryWells(density.fontScale)
         val platesFitBeside = sampleWidth + (Metrics.control + Metrics.space2) * 2 <= availableWidth
@@ -427,7 +433,7 @@ private fun HeroNumeral(
                     // underline says "type here" where a readout said nothing, so a lifter no
                     // longer spends ten taps on ± to reach a number they could type.
                     .drawBehind {
-                        if (enabled) {
+                        if (enabled && !flat) {
                             val stroke = Metrics.emphasisBorder.toPx()
                             val y = size.height - stroke / 2
                             drawLine(
@@ -521,12 +527,22 @@ private fun HeroNumeral(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (inlineLabel) {
-                        Text(
-                            text = checkNotNull(fieldLabel),
-                            modifier = Modifier.width(labelWidth).clearAndSetSemantics { },
-                            style = InstrumentType.bodyStrong,
-                            color = TextSecondary,
-                        )
+                        Column(modifier = Modifier.width(labelWidth).clearAndSetSemantics { }) {
+                            Text(
+                                text = checkNotNull(fieldLabel),
+                                style = InstrumentType.body,
+                                color = TextSecondary,
+                            )
+                            if (caption != null) {
+                                Text(
+                                    caption,
+                                    style = InstrumentType.caption,
+                                    color = TextTertiary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Clip,
+                                )
+                            }
+                        }
                     }
                     numeral(Modifier.weight(1f))
                     RoundPlate(label = "−", spoken = decrementSpoken, enabled = enabled, onClick = onDecrement)
@@ -553,7 +569,7 @@ private fun HeroNumeral(
                     RoundPlate(label = "+", spoken = incrementSpoken, enabled = enabled, onClick = onIncrement)
                 }
             }
-            if (caption != null) {
+            if (caption != null && !(flat && inlineLabel)) {
                 Text(
                     caption,
                     modifier = Modifier.fillMaxWidth(),

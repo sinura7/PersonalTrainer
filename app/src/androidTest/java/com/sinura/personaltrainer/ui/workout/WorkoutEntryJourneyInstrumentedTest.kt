@@ -382,11 +382,11 @@ class WorkoutEntryJourneyInstrumentedTest {
         compose.onNodeWithTag(WorkoutTestTags.SET_OPTIONS_DONE).performClick()
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).performClick()
         awaitSets(2)
-        compose.onNodeWithTag(WorkoutTestTags.CONTENT)
-            .performScrollToNode(hasTestTag(WorkoutTestTags.LOGGED_EFFORT))
-        compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT).performClick()
+        compose.waitUntil(15_000) {
+            compose.onAllNodes(hasTestTag(WorkoutTestTags.rpeChoice(8))).fetchSemanticsNodes().isNotEmpty()
+        }
         compose.onNodeWithTag(WorkoutTestTags.rpeChoice(8)).performClick()
-        compose.onNodeWithText("Done").performClick()
+        compose.onNodeWithTag(WorkoutTestTags.EFFORT_SAVE).performClick()
         compose.waitUntil(5_000) { savedSets().single { !it.isWarmup }.rpe == 8 }
         revealSetOption(WorkoutTestTags.RPE_HELPER)
         compose.onNodeWithTag(WorkoutTestTags.RPE_HELPER).performClick()

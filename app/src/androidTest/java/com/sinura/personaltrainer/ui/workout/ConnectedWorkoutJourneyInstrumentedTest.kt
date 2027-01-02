@@ -715,15 +715,11 @@ class ConnectedWorkoutJourneyInstrumentedTest {
     }
 
     private fun recordLoggedEffort(value: Int) {
-        assertNoBlockingDialogs()
-        compose.onNodeWithTag(WorkoutTestTags.CONTENT)
-            .performScrollToNode(hasTestTag(WorkoutTestTags.LOGGED_EFFORT))
-        compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT).performClick()
         compose.waitUntil(15_000) {
             compose.onAllNodes(hasTestTag(WorkoutTestTags.rpeChoice(value))).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag(WorkoutTestTags.rpeChoice(value)).performClick()
-        compose.onNodeWithText("Done").performClick()
+        compose.onNodeWithTag(WorkoutTestTags.EFFORT_SAVE).performClick()
         compose.waitUntil(15_000) {
             compose.onAllNodes(hasTestTag(WorkoutTestTags.rpeChoice(value))).fetchSemanticsNodes().isEmpty()
         }

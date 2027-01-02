@@ -1123,20 +1123,12 @@ class UxWalkthroughTest {
             compose.onAllNodes(hasTestTag(WorkoutTestTags.LOG_SET) and isEnabled()).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).performClick()
-        // Effort is optional and lives on the logged chip. The floor keeps the
-        // entry wells on screen after a save, so bring the history row back
-        // before looking for that chip. Wider chips can also sit past the
-        // right edge of the row until the row itself scrolls.
-        harnessWaitUntil(15_000) {
-            revealLoggedEffortChip()
-            compose.onAllNodesWithTag(WorkoutTestTags.LOGGED_EFFORT).fetchSemanticsNodes().isNotEmpty()
-        }
-        compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT).performClick()
+        // The set is saved first. The effort sheet then opens on its own.
         harnessWaitUntil(15_000) {
             compose.onAllNodesWithTag(WorkoutTestTags.rpeChoice(rpe)).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag(WorkoutTestTags.rpeChoice(rpe)).performClick()
-        compose.onNodeWithText("Done").performClick()
+        compose.onNodeWithTag(WorkoutTestTags.EFFORT_SAVE).performClick()
         harnessWaitUntil(15_000) {
             compose.onAllNodesWithTag(WorkoutTestTags.rpeChoice(rpe)).fetchSemanticsNodes().isEmpty()
         }

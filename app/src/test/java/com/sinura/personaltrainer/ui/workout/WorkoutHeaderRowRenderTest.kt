@@ -21,6 +21,7 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import com.sinura.personaltrainer.FakeAppDependencies
@@ -113,7 +114,8 @@ class WorkoutHeaderRowRenderTest {
         val progress = WorkoutProgressCalculator.of(session = vm.uiState.value.session, selectedExerciseId = vm.uiState.value.selectedExerciseId)
         val spoken = WorkoutProgressCalculator.spoken(progress)
         val line = compose.onNodeWithTag(WorkoutTestTags.PROGRESS_LINE, useUnmergedTree = true).assertIsDisplayed()
-        assertEquals(listOf(WorkoutProgressCalculator.headline(progress)), line.mergedTexts())
+        compose.onNodeWithText("Exercise 1 of 2").assertIsDisplayed()
+        compose.onNodeWithText("1 of 6 sets done").assertIsDisplayed()
         assertEquals("the line is spoken as the plan's words", listOf(spoken), line.spokenDescriptions())
         compose.onAllNodes(hasContentDescription(spoken), useUnmergedTree = true).assertCountEquals(1)
         // The bar is the same numbers as shape: nothing under it is read, and it says nothing.
@@ -174,8 +176,8 @@ class WorkoutHeaderRowRenderTest {
         assertEquals("Saving must not move the content below the header", beforeBottom,
             compose.onNodeWithTag("after-workout-header").fetchSemanticsNode().boundsInRoot.top, 1f)
         assertEquals("Progress retains its vertical anchor", beforeProgress.top, afterProgress.boundsInRoot.top, 1f)
-        assertEquals(listOf("1 of 1 exercise · 1 of 12 sets"),
-            afterProgress.config[SemanticsProperties.Text].map { it.text })
+        compose.onNodeWithText("Exercise 1 of 1").assertIsDisplayed()
+        compose.onNodeWithText("1 of 12 sets done").assertIsDisplayed()
     }
 
     private fun assertOneIdentity(shown: String, hidden: String) {

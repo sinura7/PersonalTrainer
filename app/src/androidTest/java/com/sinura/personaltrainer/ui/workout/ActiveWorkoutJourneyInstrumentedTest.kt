@@ -169,14 +169,11 @@ class ActiveWorkoutJourneyInstrumentedTest {
                 container.workoutRepository.getSession(fixture.sessionId)?.sets?.size == 1
             }
         }
-        compose.onNodeWithTag(WorkoutTestTags.CONTENT)
-            .performScrollToNode(hasTestTag(WorkoutTestTags.LOGGED_EFFORT))
-        compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT).performClick()
         compose.waitUntil(15_000) {
             compose.onAllNodes(hasTestTag(WorkoutTestTags.rpeChoice(8))).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag(WorkoutTestTags.rpeChoice(8)).performClick()
-        compose.onNodeWithText("Done").performClick()
+        compose.onNodeWithTag(WorkoutTestTags.EFFORT_SAVE).performClick()
         awaitCondition("optional effort lands on the saved set") {
             runBlocking(Dispatchers.IO) {
                 container.workoutRepository.getSession(fixture.sessionId)?.sets?.singleOrNull()?.rpe == 8

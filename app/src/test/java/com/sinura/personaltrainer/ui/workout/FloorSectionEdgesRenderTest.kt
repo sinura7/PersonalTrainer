@@ -142,7 +142,7 @@ class FloorSectionEdgesRenderTest {
         compose.waitForIdle()
         compose.scrollFloorTo(WorkoutTestTags.TEMPO_LINE)
         compose.onNodeWithTag(WorkoutTestTags.TEMPO_LINE).assertIsDisplayed()
-        compose.onNodeWithTag(WorkoutTestTags.MICRO_REC_WHY).performClick()
+        compose.onNodeWithTag(WorkoutTestTags.TEMPO_LINE).performClick()
         val callout = compose.onAllNodes(hasAnyAncestor(hasTestTag(WorkoutTestTags.TEMPO_WHY_CALLOUT)), useUnmergedTree = true)
             .fetchSemanticsNodes().filter { androidx.compose.ui.semantics.SemanticsProperties.Text in it.config }
             .first { it.config[androidx.compose.ui.semantics.SemanticsProperties.Text].any { text -> text.text.contains("×") } }

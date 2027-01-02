@@ -256,8 +256,11 @@ class QuietWorkoutFlowRenderTest {
         assertManual(saved.weightKg, saved.reps, saved.rpe)
         assertEquals("logging cannot advance the lift", selected, vm.uiState.value.selectedExerciseId)
         assertPrimaryReachable(enabled = true)
-        reveal(WorkoutTestTags.LOGGED_EFFORT, profile, minimumTargetDp = 48f).performClick()
+        compose.waitUntil(20_000) {
+            compose.onAllNodesWithTag(WorkoutTestTags.rpeChoice(8)).fetchSemanticsNodes().isNotEmpty()
+        }
         compose.onNodeWithTag(WorkoutTestTags.rpeChoice(8)).assertIsDisplayed().performClick()
+        compose.onNodeWithTag(WorkoutTestTags.EFFORT_SAVE).performClick()
         compose.awaitThat("optional effort lands on the saved set", vm.uiState::value) {
             stored(vm).sets.single().rpe == 8
         }
@@ -322,7 +325,7 @@ class QuietWorkoutFlowRenderTest {
         compose.closeWorkoutSetOptions()
         assertEquals("Inspecting options keeps the exact authored draft", draftBefore, vm.uiState.value.draft)
         assertEquals("Inspecting options cannot write a set", rowsBefore, stored(vm))
-        assertPrimaryReachable().assert(hasText("82.5 lb × 12"))
+        assertPrimaryReachable().assert(hasText("82.5 lb x 12"))
     }
 
     /** All must retain real text scaling and exact persisted identity, including in RTL. */
@@ -398,7 +401,7 @@ class QuietWorkoutFlowRenderTest {
             abs(vm.uiState.value.draft.weightKg - kg(82.5)) < EPSILON && vm.uiState.value.draft.reps == 12
         }
         assertTrue("draft editing cannot save a set", stored(vm).sets.isEmpty())
-        assertPrimaryReachable().assert(hasText("82.5 lb × 12"))
+        assertPrimaryReachable().assert(hasText("82.5 lb x 12"))
     }
 
     private fun openScreen(fontScale: Float, direction: LayoutDirection = LayoutDirection.Ltr): ActiveWorkoutViewModel {
@@ -457,9 +460,9 @@ class QuietWorkoutFlowRenderTest {
     }
 
     private fun awaitIllustration() {
-        compose.onNodeWithTag(WorkoutTestTags.CONTENT).performScrollToNode(hasTestTag(WorkoutTestTags.DETAILS))
+        compose.onNodeWithTag(WorkoutTestTags.CONTENT).performScrollToNode(hasTestTag(WorkoutTestTags.CURRENT_LIFT))
         compose.waitForIdle()
-        val still = compose.onNodeWithTag(WorkoutTestTags.DETAILS).assertIsDisplayed().fetchSemanticsNode().boundsInWindow
+        val still = compose.onNodeWithTag(WorkoutTestTags.CURRENT_LIFT).assertIsDisplayed().fetchSemanticsNode().boundsInWindow
         val density = compose.density.density
         // Stay inside the border and above the Details badge in either direction.
         // Ink here proves the async illustration painted; matching the correct pose

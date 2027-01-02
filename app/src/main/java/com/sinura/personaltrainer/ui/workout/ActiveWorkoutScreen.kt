@@ -4,6 +4,7 @@ import com.sinura.personaltrainer.ui.components.RecoverableExercisePickerSheet
 
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -34,6 +35,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
@@ -62,15 +64,12 @@ import com.sinura.personaltrainer.domain.LogCommitFeedback
 import com.sinura.personaltrainer.domain.PersonalRecordCopy
 import com.sinura.personaltrainer.domain.SessionOrderCopy
 import com.sinura.personaltrainer.domain.SetCopy
-import com.sinura.personaltrainer.domain.SetMicroRecCopy
 import com.sinura.personaltrainer.domain.SetOrdinalCopy
 import com.sinura.personaltrainer.domain.SetStopwatchCopy
 import com.sinura.personaltrainer.domain.SetWork
 import com.sinura.personaltrainer.domain.WarmupRamp
 import com.sinura.personaltrainer.domain.coach.TempoCoachTip
 import com.sinura.personaltrainer.domain.WeightDraftSource
-import com.sinura.personaltrainer.domain.WalkInLineup
-import com.sinura.personaltrainer.domain.WorkoutPaste
 import com.sinura.personaltrainer.domain.WorkoutAdvance
 import com.sinura.personaltrainer.domain.WorkoutProgressCalculator
 import com.sinura.personaltrainer.R
@@ -93,10 +92,10 @@ import com.sinura.personaltrainer.ui.components.NotesLeaveDialog
 import com.sinura.personaltrainer.ui.components.PersonalRecordBanner
 import com.sinura.personaltrainer.ui.components.PinnedDock
 import com.sinura.personaltrainer.ui.components.PrimaryGymButton
-import com.sinura.personaltrainer.ui.components.TempoLine
 import com.sinura.personaltrainer.ui.components.ScreenLoading
 import com.sinura.personaltrainer.ui.theme.Haptics
 import com.sinura.personaltrainer.ui.theme.InstrumentType
+import com.sinura.personaltrainer.ui.theme.TextSecondary
 import com.sinura.personaltrainer.ui.theme.Metrics
 import com.sinura.personaltrainer.ui.theme.Motion
 import com.sinura.personaltrainer.ui.units.LocalWeightUnit
@@ -178,6 +177,7 @@ object WorkoutTestTags {
     const val ANOTHER_SET = "workout-another-set"
     const val RPE_TRACK = "workout-rpe-track"
     const val LOGGED_EFFORT = "workout-logged-effort"
+    const val EFFORT_SAVE = "workout-effort-save"
     const val RPE_HELPER = "workout-rpe-helper"
     const val RPE_CLEAR = "workout-clear-rpe"
     const val RPE_WARMUP_REASON = "workout-rpe-warmup-reason"
@@ -364,7 +364,7 @@ private fun ActiveWorkoutContent(
     }
     val workingLogged = advance.workingLogged
     // The bar sits above the next set, so a lift with no next set has no bar.
-    val restBarShown = (restImmersion || restDoneVisible) && !advance.liftComplete
+    val restBarShown = restImmersion || restDoneVisible
     val progress = remember(session, state.selectedExerciseId) {
         WorkoutProgressCalculator.of(session = session, selectedExerciseId = state.selectedExerciseId)
     }
@@ -377,6 +377,10 @@ private fun ActiveWorkoutContent(
         containsText = true,
         containsControls = false,
     ) ?: Motion.STATUS_DWELL_MS
+    LaunchedEffect(logReceipt?.setId) {
+        val receipt = logReceipt ?: return@LaunchedEffect
+        if (!receipt.isWarmup && receipt.reps > 0) loggedEffortSetId = receipt.setId
+    }
     LaunchedEffect(logReceipt, receiptDwell) {
         val receipt = logReceipt ?: return@LaunchedEffect
         // The saved chip may be outside the lazy viewport. Announce the durable
@@ -592,30 +596,27 @@ private fun ActiveWorkoutContent(
             WorkoutHeader(
                 routineName = session?.routineName ?: "Workout",
                 progress = progress,
-                compact = LandscapeChrome.compactHeader(landscape),
+                compact = LandscapeChrome.compactHeader(landscape) || viewportHeightDp < 640,
                 focused = true,
                 onExit = { keepAndExit() },
-                sessionGym = sessionGym,
-                gymMissing = gymMissing,
-                onGymChip = { viewModel.openGymMovePicker() },
+                elapsed = session?.startedAt?.let { FocusFloorCopy.elapsed(it, System.currentTimeMillis()) },
+                exerciseDone = plannedComplete,
                 overflow = {
                     when {
                         selected != null -> LiftOverflowMenu(
                             liftId = selected.id,
                             canEdit = logged.isEmpty(),
                             onSwap = viewModel::requestSwap,
-                            onRemove = viewModel::removeSelectedLift,
-                            onNotes = { notesOpen = true },
-                            onSummary = { sessionSummaryOpen = true },
-                            onSkip = viewModel::skipForNow,
                             onSwitch = { liftSwitcherOpen = true },
-                            onDetails = { onOpenExercise(selected.exercise.id) },
-                            enabled = !state.entryLocked,
                             onSetOptions = { setOptionsOpen = true },
+                            onNotes = { notesOpen = true },
+                            enabled = !state.entryLocked,
                             showDiscardWorkout = state.showDiscard,
                             onDiscardWorkout = { confirmDiscard = true },
                             canFinish = state.canFinish,
                             onFinish = { confirmEnd = true },
+                            onGuide = { guideOpen = true },
+                            onChangeGym = { viewModel.openGymMovePicker() },
                         )
                         // No lift selected: Finish still lives in the session overflow (D3).
                         state.showDiscard || state.canFinish -> SessionOverflowMenu(
@@ -627,22 +628,6 @@ private fun ActiveWorkoutContent(
                     }
                 },
             )
-            val stripSession = session
-            val stripSelected = selected
-            if (stripSession != null && stripSelected != null && !landscape && viewportHeightDp >= 560) {
-                LiftSwitcherStrip(
-                    lifts = stripSession.exercises,
-                    selectedId = stripSelected.exercise.id,
-                    loggedByExercise = stripSession.sets
-                        .filter { !it.isWarmup }
-                        .groupingBy { it.exerciseId }
-                        .eachCount(),
-                    sessionLoggedSets = stripSession.sets.count { !it.isWarmup },
-                    sessionPlannedSets = stripSession.exercises.sumOf { it.targetSets },
-                    onSelect = viewModel::selectExercise,
-                    modifier = Modifier.padding(horizontal = Metrics.gutter, vertical = Metrics.space1),
-                )
-            }
             }
         },
         bottomBar = {
@@ -697,20 +682,38 @@ private fun ActiveWorkoutContent(
                             },
                         )
                     } else if (logBarVisible) {
+                        val restNow = restState.value
+                        if (restNow.running) {
+                            FocusRestStrip(
+                                clock = com.sinura.personaltrainer.domain.RestTimer.formatClock(restNow.remainingSeconds.coerceAtLeast(0)),
+                                fraction = RestBarCopy.fraction(
+                                    restNow.remainingSeconds,
+                                    restNow.totalSeconds,
+                                    RestBarCopy.overtime(restNow.running, restNow.remainingSeconds),
+                                ),
+                                onPlus = { viewModel.nudgeRest(15) },
+                                onSkip = viewModel::skipRest,
+                                onClock = { restDurationRequest += 1 },
+                                modifier = Modifier.padding(start = Metrics.gutter, end = Metrics.gutter, top = Metrics.space2),
+                            )
+                        }
                         WorkoutDock(
                             state = WorkoutDockState(
                                 primaryAction = primaryAction,
                                 // The verb stays short in every orientation. Portrait names the next
                                 // lift on the commit's capped supporting line; a 360 dp landscape has
                                 // no room for a second line there, so it only speaks it.
-                                verb = primaryAction.verb(includeNextName = false),
+                                verb = when (primaryAction.kind) {
+                                    WorkoutPrimaryKind.LOG_SET -> "Log set ${workingLogged + 1}"
+                                    WorkoutPrimaryKind.NEXT_EXERCISE -> "Next: ${primaryAction.nextName.orEmpty()}"
+                                    else -> primaryAction.verb(includeNextName = false)
+                                },
                                 payload = primaryAction.payload(
                                     unit = unit,
                                     loadClass = loadClass,
                                     loadedWeightUnset = state.machineWeightUnset,
-                                )
-                                    ?: primaryAction.nextName.takeIf { !landscape && primaryAction.kind == WorkoutPrimaryKind.NEXT_EXERCISE },
-                                spokenPayload = primaryAction.nextName.takeIf { primaryAction.kind == WorkoutPrimaryKind.NEXT_EXERCISE },
+                                )?.replace(" × ", " x "),
+                                spokenPayload = null,
                                 editing = state.editingSetId != null,
                                 logging = state.logging,
                                 canLog = state.canLog,
@@ -720,12 +723,13 @@ private fun ActiveWorkoutContent(
                                 keepingEntry = state.mutating || state.logging,
                                 error = state.error,
                                 suggestionUnavailable = state.suggestionUnavailable,
-                                showAnother = showAnother && !whatNextVisible,
-                                hideAdvancePrimary = whatNextVisible,
+                                showAnother = false,
+                                hideAdvancePrimary = false,
                                 undoMessage = undoEntries.lastOrNull()?.offer?.message,
                                 undoKey = undoEntries.lastOrNull()?.offer?.key,
                                 undoDwellMs = undoDwellMs,
                                 restImmersion = restBarShown,
+                                hideFocusIdleRest = true,
                                 restDurationRequest = restDurationRequest,
                                 timer = WorkoutDockTimer(
                                     show = showRest,
@@ -889,8 +893,8 @@ private fun ActiveWorkoutContent(
                         contentPadding = PaddingValues(
                             start = Metrics.gutter,
                             end = Metrics.gutter,
-                            top = Metrics.space3,
-                            bottom = Metrics.space8,
+                            top = Metrics.space2,
+                            bottom = Metrics.space6,
                         ),
                         // Compact entry, effort and saved-work regions share a quiet rhythm.
                         // The dock stays separate; secondary context lives in Set options.
@@ -913,51 +917,18 @@ private fun ActiveWorkoutContent(
                                 val entryEnabled = !state.entryLocked
                                 val hold = HoldWork.isHold(currentLift.exercise)
                                 item(key = "exercise-header") {
-                                    val orderedIds = session.exercises.map { it.exercise.id }
-                                    val liftId = currentLift.exercise.id
-                                    val previousId = WorkoutAdvance.previousExerciseId(orderedIds, liftId)
-                                    val nextId = WorkoutAdvance.nextExerciseId(orderedIds, liftId)
-                                    ExerciseHeader(
+                                    val last = state.lastPerformance?.topSet
+                                    FocusExerciseCard(
                                         lift = currentLift,
-                                        number = currentIndex + 1,
-                                        total = session.exercises.size,
-                                        setContext = setContext,
-                                        draftWarmup = state.draft.isWarmup,
-                                        onWarmup = viewModel::setWarmup,
-                                        onOpenSwitcher = { liftSwitcherOpen = true },
-                                        onDetails = { onOpenExercise(currentLift.exercise.id) },
-                                        enabled = entryEnabled,
-                                        focused = true,
-                                        onSwipePrevious = { previousId?.let(viewModel::selectExercise) },
-                                        onSwipeNext = { nextId?.let(viewModel::selectExercise) },
-                                        canSwipePrevious = previousId != null,
-                                        canSwipeNext = nextId != null,
-                                        onSwap = viewModel::requestSwap,
-                                        canSwap = logged.isEmpty(),
-                                        swapToName = session.gymId?.let { gymId ->
-                                            val catalog = WorkoutPaste.catalogExercises()
-                                                .associateBy { it.id } +
-                                                session.exercises.associate { it.exercise.id to it.exercise }
-                                            WalkInLineup.alternative(gymId, currentLift.exercise.id, catalog)?.name
+                                        scheme = FocusFloorCopy.scheme(currentLift.exercise.id, currentLift.targetSets, plannedComplete),
+                                        lastTime = last?.takeIf { it.reps > 0 }?.let {
+                                            FocusFloorCopy.lastTime(it.weightKg, it.reps, loadClass, unit)
                                         },
+                                        complete = plannedComplete,
+                                        onDetails = { onOpenExercise(currentLift.exercise.id) },
                                     )
                                 }
-                                if (restBarShown) {
-                                    item(key = REST_BAR_KEY) {
-                                        RestBar(
-                                            remainingSeconds = rest.remainingSeconds,
-                                            totalSeconds = rest.totalSeconds,
-                                            running = rest.running,
-                                            overtime = RestBarCopy.overtime(rest.running, rest.remainingSeconds),
-                                            completed = !rest.running,
-                                            firstCaption = rest.running && restFirstCaption,
-                                            onNudge = viewModel::nudgeRest,
-                                            onSkip = { viewModel.skipShownRest(rest.timerId) },
-                                            onEditDuration = { restDurationRequest += 1 },
-                                        )
-                                    }
-                                }
-                                item(key = "entry") {
+                                if (!plannedComplete) item(key = "entry") {
                                     val holdTimer = holdState.value
                                     val lastKg = state.hint?.lastWeightKg ?: state.lastPerformance?.topSet?.weightKg
                                     FloorSection(
@@ -991,6 +962,14 @@ private fun ActiveWorkoutContent(
                                             focused = true,
                                             loadedWeightUnset = state.machineWeightUnset && !state.draft.isWarmup,
                                             otherGymCaption = otherGymCaption,
+                                            weightHint = logged.lastOrNull { !it.isWarmup }?.let {
+                                                FocusFloorCopy.weightDrop(it.weightKg, state.draft.weightKg, unit)
+                                            },
+                                            repsHint = FocusFloorCopy.repTarget(
+                                                currentLift.exercise.id,
+                                                workingLogged,
+                                                currentLift.targetReps,
+                                            ),
                                             onWeightKgChange = viewModel::setWeight,
                                             onRepsChange = viewModel::setReps,
                                             onSecondsChange = viewModel::setHoldSeconds,
@@ -1030,76 +1009,93 @@ private fun ActiveWorkoutContent(
                                         }
                                     }
                                 }
-                                floorTempoTip?.let { tip ->
+                                val rptCoach = FocusFloorCopy.coach(
+                                    currentLift.exercise.id,
+                                    workingLogged,
+                                    currentLift.targetSets,
+                                    currentLift.targetReps,
+                                )
+                                val coach = when {
+                                    plannedComplete -> floorAddASet?.tipShort
+                                    else -> rptCoach ?: floorTempoTip?.tipShort
+                                }
+                                if (coach != null && !state.draft.isWarmup && !holdLift) {
                                     item(key = "tempo-line") {
-                                        TempoLine(
-                                            message = tip.tipShort,
-                                            applied = floorTempoApplied,
+                                        FocusCoachLine(
+                                            message = coach,
                                             enabled = floorEntryEnabled,
-                                            onWhy = { checkNotNull(floorTempoCardState).showWhy = true },
-                                            onApply = { viewModel.applyTempoCoachTip(tip) },
-                                            onUndo = { viewModel.undoTopOffer() },
-                                            onDismiss = { viewModel.dismissTempoCoachTip(tip) },
-                                            modifier = Modifier
-                                                .padding(horizontal = Metrics.gutter)
-                                                .padding(bottom = Metrics.space2)
-                                                .testTag(WorkoutTestTags.TEMPO_LINE),
+                                            onInfo = {
+                                                if (floorTempoCardState != null) floorTempoCardState.showWhy = true
+                                                else effortHelpOpen = true
+                                            },
                                         )
                                     }
                                 }
-                                item(key = "rpe") {
-                                    Column(modifier = Modifier.fillMaxWidth().testTag(WorkoutTestTags.SECTION_RPE),
-                                        verticalArrangement = Arrangement.spacedBy(Metrics.space2)) {
-                                        WorkoutReadiness(
-                                            action = primaryState.value,
-                                            effortMissing = false,
-                                            resumed = privateRecovery.resumed,
-                                            keepEntry = privateRecovery.phase == WorkoutPrivatePhase.PRESERVATION_FAILED && !state.save.pending,
-                                        )
-                                    }
+                                if (!plannedComplete) item(key = "rpe") {
+                                    WorkoutReadiness(
+                                        action = primaryState.value,
+                                        effortMissing = false,
+                                        resumed = privateRecovery.resumed,
+                                        keepEntry = privateRecovery.phase == WorkoutPrivatePhase.PRESERVATION_FAILED && !state.save.pending,
+                                    )
                                 }
                                 item(key = "set-history") {
-                                    val current = if (state.editingSetId != null || plannedComplete) {
-                                        null
-                                    } else {
-                                        CurrentSetMark(
-                                            mark = SetOrdinalCopy.draftMark(state.draft.isWarmup, workingLogged),
-                                            label = SetOrdinalCopy.draftChipLabel(
-                                                isWarmup = state.draft.isWarmup,
-                                                warmupLogged = logged.count { it.isWarmup },
-                                                workingLogged = workingLogged,
-                                                targetSets = currentLift.targetSets,
-                                            ),
-                                        )
-                                    }
-                                    SetHistoryStrip(
+                                    FocusSetsSection(
                                         sets = logged,
                                         targetSets = currentLift.targetSets,
+                                        exerciseId = currentLift.exercise.id,
+                                        fallbackReps = currentLift.targetReps,
                                         loadClass = loadClass,
                                         unit = unit,
-                                        editingSetId = state.editingSetId,
-                                        receiptSetId = logReceipt?.setId,
-                                        current = current,
+                                        showNow = !plannedComplete && state.editingSetId == null,
                                         enabled = entryEnabled,
-                                        onEdit = viewModel::editSet,
-                                        onDelete = viewModel::deleteSet,
-                                        onOpenAll = { setsOpen = true },
-                                        focused = true,
-                                        modifier = Modifier
-                                            .padding(bottom = Metrics.space2)
-                                            .testTag(WorkoutTestTags.SECTION_SET_HISTORY),
-                                        trailing = null,
-                                        showEffort = !hold,
                                         onEffort = { loggedEffortSetId = it },
+                                        onEdit = viewModel::editSet,
+                                        onOpenAll = { setsOpen = true },
                                     )
                                 }
-                                item(key = "workout-guide") {
-                                    WorkoutGuideDrawer(
-                                        exercise = currentLift.exercise,
-                                        expanded = guideOpen,
-                                        onToggle = { guideOpen = !guideOpen },
-                                        gym = sessionGym,
+                                if (plannedComplete) {
+                                    val nextId = WorkoutAdvance.nextExerciseId(
+                                        session.exercises.map { it.exercise.id },
+                                        currentLift.exercise.id,
                                     )
+                                    val nextLift = nextId?.let { id -> session.exercises.firstOrNull { it.exercise.id == id } }
+                                    if (nextLift != null) {
+                                        item(key = "next-exercise") {
+                                            val nextIndex = session.exercises.indexOfFirst { it.exercise.id == nextLift.exercise.id } + 1
+                                            FocusNextExerciseCard(
+                                                lift = nextLift,
+                                                indexLabel = "$nextIndex of ${session.exercises.size}",
+                                                scheme = FocusFloorCopy.scheme(nextLift.exercise.id, nextLift.targetSets, false),
+                                                target = "Top set, ${FocusFloorCopy.repTarget(nextLift.exercise.id, 0, nextLift.targetReps)} reps",
+                                                onOpen = { viewModel.selectExercise(nextLift.exercise.id) },
+                                            )
+                                        }
+                                    }
+                                    item(key = "another-set") {
+                                        Text(
+                                            "Add another set of ${currentLift.exercise.name.lowercase()}",
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .heightIn(min = Metrics.touchMin)
+                                                .clickable { viewModel.requestExtraSet() }
+                                                .padding(Metrics.space4)
+                                                .testTag(WorkoutTestTags.ANOTHER_SET),
+                                            style = InstrumentType.body,
+                                            color = TextSecondary,
+                                            textAlign = TextAlign.Center,
+                                        )
+                                    }
+                                }
+                                if (guideOpen) {
+                                    item(key = "workout-guide") {
+                                        WorkoutGuideDrawer(
+                                            exercise = currentLift.exercise,
+                                            expanded = true,
+                                            onToggle = { guideOpen = false },
+                                            gym = sessionGym,
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -1129,28 +1125,8 @@ private fun ActiveWorkoutContent(
             cardState = checkNotNull(floorTempoCardState),
         )
     }
-    if (tempoCoachSheetOpen) {
-        (floorNextTip ?: floorTempoTip)?.let { tip ->
-            if (tip is TempoCoachTip.NextSet) {
-                val currentTarget = SetCopy.setLine(
-                    state.draft.weightKg,
-                    state.draft.reps,
-                    loadClass,
-                    unit,
-                )
-                val suggestedTarget = SetMicroRecCopy.numbers(tip.rec, loadClass, unit)
-                TempoSheet(
-                    tip = tip,
-                    currentTarget = currentTarget,
-                    suggestedTarget = suggestedTarget,
-                    applying = state.logging || state.save.pending,
-                    showIntro = false,
-                    onUse = { viewModel.applyTempoCoachTip(tip) },
-                    onKeep = viewModel::closeTempoCoachSheet,
-                    onDismiss = { viewModel.dismissTempoCoachTip(tip) },
-                )
-            }
-        }
+    LaunchedEffect(tempoCoachSheetOpen) {
+        if (tempoCoachSheetOpen) viewModel.closeTempoCoachSheet()
     }
 
     if (setOptionsOpen && selected != null && session != null && !state.entryLocked) {
@@ -1176,6 +1152,18 @@ private fun ActiveWorkoutContent(
                 }
                 Text("Fills change weight only. Reps and effort stay under your control.", style = InstrumentType.caption)
             }
+            QuietButton(
+                text = "Rest length",
+                onClick = { setOptionsOpen = false; restDurationRequest += 1 },
+                modifier = Modifier.fillMaxWidth(),
+                maxLines = Int.MAX_VALUE,
+            )
+            QuietButton(
+                text = "Start set clock",
+                onClick = { setOptionsOpen = false; viewModel.startSetStopwatch() },
+                modifier = Modifier.fillMaxWidth().testTag(WorkoutTestTags.START_SET_CLOCK),
+                maxLines = Int.MAX_VALUE,
+            )
             QuietButton(text = "View all saved sets", enabled = logged.isNotEmpty(), maxLines = Int.MAX_VALUE,
                 modifier = Modifier.fillMaxWidth().testTag(WorkoutTestTags.SET_OPTIONS_SETS),
                 onClick = { setOptionsOpen = false; setsOpen = true })
@@ -1220,10 +1208,13 @@ private fun ActiveWorkoutContent(
     loggedEffortSetId?.let { setId ->
         val effortSet = session?.sets?.firstOrNull { it.id == setId }
         if (effortSet != null) {
+            val ordinal = session?.setsFor(effortSet.exerciseId)?.filter { !it.isWarmup }?.indexOfFirst { it.id == setId }?.plus(1) ?: 1
             LoggedEffortDialog(
                 selected = effortSet.rpe,
                 onSelect = { value -> viewModel.setLoggedEffort(setId, value) },
                 onDismiss = { loggedEffortSetId = null },
+                title = "Effort for set $ordinal",
+                detail = "${effortSet.exerciseName}, ${FocusFloorCopy.setLine(effortSet.weightKg, effortSet.reps, loadClass, unit)}. Optional.",
             )
         }
     }
@@ -1365,55 +1356,8 @@ private fun ActiveWorkoutContent(
         )
     }
 
-    if (whatNextVisible && selected != null && session != null) {
-        val loadClass = LoadClass.of(selected.exercise.loadType)
-        val addSetLine = SetCopy.setLine(
-            weightKg = state.draft.weightKg,
-            reps = state.draft.reps,
-            loadClass = loadClass,
-            unit = unit,
-            loadedWeightUnset = state.machineWeightUnset && !state.draft.isWarmup && state.draft.weightKg <= 0.0,
-        )
-        val liftsLeft = session.exercises.count { !session.isTargetMet(it.exercise.id) }
-        WhatNextSheet(
-            addSetSubLabel = stringResource(R.string.next_add_set_sub, addSetLine),
-            swapSubLabel = state.swapSiblings.take(2).joinToString(", ") { it.name }.takeIf { it.isNotBlank() }?.let {
-                stringResource(R.string.next_swap_sub, it)
-            },
-            skipSubLabel = stringResource(R.string.next_skip_sub, liftsLeft.coerceAtLeast(1)),
-            primaryLabel = if (advance.showFinish) {
-                stringResource(R.string.next_finish_cta)
-            } else {
-                stringResource(R.string.next_lift_cta, advance.nextName.orEmpty())
-            },
-            showFinish = advance.showFinish,
-            rowsEnabled = !state.entryLocked,
-            onAddSet = {
-                viewModel.requestExtraSet()
-                viewModel.dismissWhatNext()
-            },
-            onSwap = {
-                viewModel.dismissWhatNext()
-                viewModel.requestSwap()
-            },
-            onSkip = {
-                viewModel.dismissWhatNext()
-                liftSwitcherOpen = true
-            },
-            onEditSaved = {
-                viewModel.dismissWhatNext()
-                setsOpen = true
-            },
-            onPrimary = {
-                viewModel.dismissWhatNext()
-                if (advance.showFinish) {
-                    confirmEnd = true
-                } else {
-                    advance.nextExerciseId?.let(viewModel::beginLiftTransition)
-                }
-            },
-            onDismiss = viewModel::dismissWhatNext,
-        )
+    if (whatNextVisible) {
+        LaunchedEffect(Unit) { viewModel.dismissWhatNext() }
     }
 
     if (confirmEnd) {
