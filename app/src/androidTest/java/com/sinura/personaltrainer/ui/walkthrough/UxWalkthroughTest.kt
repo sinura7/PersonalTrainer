@@ -938,6 +938,8 @@ class UxWalkthroughTest {
             compose.onAllNodes(hasTestTag(WorkoutTestTags.liftCard(secondaryLift.id))).fetchSemanticsNodes().isNotEmpty()
         }
         dismissWhatNextSheetIfOpen()
+        compose.onNodeWithTag(WorkoutTestTags.CONTENT)
+            .performScrollToNode(hasTestTag(WorkoutTestTags.SET_ENTRY))
         harnessWaitUntil(15_000) {
             compose.onAllNodes(hasText("At Major Mac:", substring = true))
                 .fetchSemanticsNodes().isNotEmpty() &&

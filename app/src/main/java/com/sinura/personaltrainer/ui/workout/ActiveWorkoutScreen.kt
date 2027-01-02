@@ -885,21 +885,22 @@ private fun ActiveWorkoutContent(
                             onChooseOther = { liftSwitcherOpen = true },
                             modifier = Modifier.fillMaxSize(),
                         )
-                    } else LazyColumn(
-                        state = listState,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .testTag(WorkoutTestTags.CONTENT),
-                        contentPadding = PaddingValues(
-                            start = Metrics.gutter,
-                            end = Metrics.gutter,
-                            top = Metrics.space2,
-                            bottom = Metrics.space6,
-                        ),
-                        // Compact entry, effort and saved-work regions share a quiet rhythm.
-                        // The dock stays separate; secondary context lives in Set options.
-                        verticalArrangement = Arrangement.spacedBy(Metrics.space2),
-                    ) {
+                    } else {
+                        LazyColumn(
+                            state = listState,
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .testTag(WorkoutTestTags.CONTENT),
+                            contentPadding = PaddingValues(
+                                start = Metrics.gutter,
+                                end = Metrics.gutter,
+                                top = Metrics.space2,
+                                bottom = Metrics.space6,
+                            ),
+                            // Compact entry, effort and saved-work regions share a quiet rhythm.
+                            // The dock stays separate; secondary context lives in Set options.
+                            verticalArrangement = Arrangement.spacedBy(Metrics.space2),
+                        ) {
                         if (!session.hasLifts()) {
                             item(key = "empty-lifts") {
                                 EmptyState(
@@ -1087,16 +1088,6 @@ private fun ActiveWorkoutContent(
                                         )
                                     }
                                 }
-                                if (guideOpen) {
-                                    item(key = "workout-guide") {
-                                        WorkoutGuideDrawer(
-                                            exercise = currentLift.exercise,
-                                            expanded = true,
-                                            onToggle = { guideOpen = false },
-                                            gym = sessionGym,
-                                        )
-                                    }
-                                }
                             }
                         }
                         personalRecord?.let { moment ->
@@ -1108,6 +1099,16 @@ private fun ActiveWorkoutContent(
                                     onDismiss = viewModel::onPersonalRecordShown,
                                 )
                             }
+                        }
+                    }
+                        if (guideOpen && selected != null) {
+                            WorkoutGuideDrawer(
+                                exercise = selected.exercise,
+                                expanded = true,
+                                onToggle = { guideOpen = false },
+                                gym = sessionGym,
+                                showCard = false,
+                            )
                         }
                     }
                 }

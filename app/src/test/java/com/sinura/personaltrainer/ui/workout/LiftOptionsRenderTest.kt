@@ -72,6 +72,22 @@ class LiftOptionsRenderTest {
     }
 
     @Test
+    fun openingWorkoutGuideFromTheMenuShowsTheSheet() {
+        val vm = openLegExtension(deps, viewModels, loggedSets = emptyList())
+        compose.showWorkoutScreen(vm)
+        openOptions()
+        compose.onNodeWithTag(WorkoutGuideTags.TOGGLE).performClick()
+        compose.waitUntil(20_000) {
+            compose.onAllNodesWithTag(WorkoutGuideTags.DRAWER).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag(WorkoutGuideTags.DRAWER).assertIsDisplayed()
+        compose.onNodeWithText("Hide workout guide").performClick()
+        compose.waitUntil(20_000) {
+            compose.onAllNodesWithTag(WorkoutGuideTags.DRAWER).fetchSemanticsNodes().isEmpty()
+        }
+    }
+
+    @Test
     fun aLiftWithSavedSetsKeepsSwapInViewAndSaysWhyItWaits() {
         val vm = openLegExtension(deps, viewModels, loggedSets = floorSets(1))
         compose.showWorkoutScreen(vm)

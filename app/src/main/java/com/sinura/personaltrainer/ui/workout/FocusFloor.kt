@@ -241,9 +241,9 @@ internal fun FocusSetsSection(
     showNow: Boolean,
     enabled: Boolean,
     onEffort: (String) -> Unit,
+    modifier: Modifier = Modifier,
     onEdit: (String) -> Unit = {},
     onOpenAll: () -> Unit = {},
-    modifier: Modifier = Modifier,
 ) {
     val working = sets.filter { !it.isWarmup }
     val done = working.size
@@ -408,8 +408,8 @@ internal fun FocusRestStrip(
     fraction: Float,
     onPlus: () -> Unit,
     onSkip: () -> Unit,
-    onClock: () -> Unit = {},
     modifier: Modifier = Modifier,
+    onClock: () -> Unit = {},
 ) {
     val shape = RoundedCornerShape(Radius.md)
     Column(
