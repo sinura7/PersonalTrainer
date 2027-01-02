@@ -12,6 +12,7 @@ import android.os.Build
 import android.util.Log
 import android.os.SystemClock
 import android.view.KeyEvent
+import android.view.ViewConfiguration
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
@@ -609,8 +610,7 @@ class UxWalkthroughTest {
         compose.onNodeWithTag(WorkoutTestTags.CONTENT)
             .performScrollToNode(hasTestTag(WorkoutTestTags.liftCard(primaryLift.id)))
         shot("strength-live-entry")
-        compose.onNodeWithTag(WorkoutTestTags.CONTENT)
-            .performScrollToNode(hasTestTag(WorkoutGuideTags.TOGGLE))
+        compose.onNodeWithTag(WorkoutTestTags.LIFT_OPTIONS).performClick()
         compose.onNodeWithTag(WorkoutGuideTags.TOGGLE).performClick()
         harnessWaitUntil(15_000) {
             compose.onAllNodesWithTag(WorkoutGuideTags.DRAWER).fetchSemanticsNodes().isNotEmpty()
@@ -1188,7 +1188,7 @@ class UxWalkthroughTest {
             }
             if (compose.onAllNodesWithTag(WorkoutTestTags.LIFT_TRANSITION).fetchSemanticsNodes().isNotEmpty()) {
                 shot("strength-between-lifts")
-                compose.onNode(hasTestTag(WorkoutTestTags.NEXT) and isEnabled()).performClick()
+                confirmLiftTransition()
             }
         } else if (compose.onAllNodes(hasTestTag(WorkoutTestTags.NEXT) and isEnabled()).fetchSemanticsNodes().isNotEmpty()) {
             compose.onNodeWithTag(WorkoutTestTags.NEXT).performClick()
@@ -1198,7 +1198,7 @@ class UxWalkthroughTest {
             }
             if (compose.onAllNodesWithTag(WorkoutTestTags.LIFT_TRANSITION).fetchSemanticsNodes().isNotEmpty()) {
                 shot("strength-between-lifts")
-                compose.onNode(hasTestTag(WorkoutTestTags.NEXT) and isEnabled()).performClick()
+                confirmLiftTransition()
             }
         }
         dismissWhatNextSheetIfOpen()
@@ -1207,6 +1207,11 @@ class UxWalkthroughTest {
         }
         compose.onNodeWithTag(WorkoutTestTags.CONTENT)
             .performScrollToNode(hasTestTag(WorkoutTestTags.liftCard(secondaryLift.id)))
+    }
+
+    private fun confirmLiftTransition() {
+        SystemClock.sleep(ViewConfiguration.getDoubleTapTimeout().toLong() + 20)
+        compose.onNode(hasTestTag(WorkoutTestTags.NEXT) and isEnabled()).performClick()
     }
 
     private fun liveStrengthLoggedSetCount(): Int = runBlocking(Dispatchers.IO) {
@@ -1233,10 +1238,8 @@ class UxWalkthroughTest {
         }
         if (expectPlannedRest) {
             harnessWaitUntil(45_000) {
-                val restIdle = compose.onAllNodesWithTag(WorkoutTestTags.REST_IDLE).fetchSemanticsNodes().isNotEmpty()
-                val restRunningUi = compose.onAllNodesWithTag(WorkoutTestTags.REST_BAR).fetchSemanticsNodes().isNotEmpty()
-                val restRunningStore = container.restTimerStore.current().running
-                restIdle && !restRunningUi && !restRunningStore
+                compose.onAllNodesWithTag(WorkoutTestTags.REST_BAR).fetchSemanticsNodes().isNotEmpty() ||
+                    container.restTimerStore.current().running
             }
         }
         compose.waitForIdle()

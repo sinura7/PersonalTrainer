@@ -14,6 +14,7 @@ app/src/androidTest/java/com/sinura/personaltrainer/ui/workout/ActiveWorkoutJour
 app/src/androidTest/java/com/sinura/personaltrainer/ui/workout/ActiveWorkoutJourneyInstrumentedTest.kt | SystemClock.sleep(750) | fixed settle before layout read; candidate for removal | 1
 app/src/androidTest/java/com/sinura/personaltrainer/ui/workout/ConnectedWorkoutJourneyInstrumentedTest.kt | SystemClock.sleep(750) | fixed settle before hero read; candidate for removal | 1
 app/src/androidTest/java/com/sinura/personaltrainer/ui/workout/ConnectedWorkoutJourneyInstrumentedTest.kt | SystemClock.sleep(50) | bounded poll loops (two call sites); candidate for idle/sync API | 2
+app/src/androidTest/java/com/sinura/personaltrainer/ui/walkthrough/UxWalkthroughTest.kt | SystemClock.sleep(ViewConfiguration.getDoubleTapTimeout().toLong() + 20) | double-tap spacing before the second Next tap | 1
 app/src/androidTest/java/com/sinura/personaltrainer/ui/workout/WorkoutCompletionJourneyInstrumentedTest.kt | SystemClock.sleep(android.view.ViewConfiguration.getDoubleTapTimeout().toLong() + 20) | double-tap spacing; two journeys same pattern | 2
 app/src/androidTest/java/com/sinura/personaltrainer/ui/workout/WorkoutCompletionLayoutInstrumentedTest.kt | SystemClock.sleep(750) | fixed settle before screenshot | 1
 app/src/androidTest/java/com/sinura/personaltrainer/ui/workout/WorkoutEntryJourneyInstrumentedTest.kt | while (resources.configuration.fontScale != expected && SystemClock.elapsedRealtime() < deadline) SystemClock.sleep(50) | bounded fontScale poll with deadline | 1
