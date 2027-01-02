@@ -954,7 +954,8 @@ class UxWalkthroughTest {
         awaitLoggedSetRestSurface(setNumber = 2)
         skipRestIfVisible()
         dismissWhatNextSheetIfOpen()
-        performHarnessClickOnTag(com.sinura.personaltrainer.ui.components.GymTags.CHIP)
+        compose.onNodeWithTag(WorkoutTestTags.LIFT_OPTIONS).performClick()
+        compose.onNodeWithText("Change gym").performClick()
         harnessWaitUntil(30_000) {
             compose.onAllNodes(hasTestTag(com.sinura.personaltrainer.ui.components.GymTags.MOVE_SHEET))
                 .fetchSemanticsNodes().isNotEmpty()
