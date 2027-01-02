@@ -566,10 +566,13 @@ class WorkoutEntryJourneyInstrumentedTest {
         pickEffort()
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).performClick()
         awaitSets(1)
-        compose.waitUntil(15_000) { fixture.vm.whatNextVisible.value }
-        compose.onNodeWithTag(WorkoutTestTags.WHAT_NEXT_SHEET).assertIsDisplayed()
+        compose.waitUntil(15_000) {
+            fixture.vm.primaryAction.value.kind == WorkoutPrimaryKind.FINISH
+        }
         compose.onNodeWithTag(WorkoutTestTags.DOCK_FINISH).assertIsDisplayed()
-        compose.onNodeWithTag(WorkoutTestTags.WHAT_NEXT_ADD_SET).assertIsDisplayed()
+        compose.onNodeWithTag(WorkoutTestTags.CONTENT)
+            .performScrollToNode(hasTestTag(WorkoutTestTags.ANOTHER_SET))
+        compose.onNodeWithTag(WorkoutTestTags.ANOTHER_SET).assertIsDisplayed()
     }
 
     @Test fun switcherNamesProgressAndRequiresConfirmationToInterruptTimingAtLargeText() {

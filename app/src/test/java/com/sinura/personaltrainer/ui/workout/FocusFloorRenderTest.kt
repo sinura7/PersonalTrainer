@@ -278,9 +278,12 @@ class FocusFloorRenderTest {
             dialog?.draw(canvas)
             out
         }
-        val dir = File("/agent/repos/PersonalTrainer/artifacts/floor-focus").apply { mkdirs() }
+        val dir = File("build/floor-focus").apply { mkdirs() }
         FileOutputStream(File(dir, "$name.png")).use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        val published = File("/opt/cursor/artifacts/floor-focus").apply { mkdirs() }
-        FileOutputStream(File(published, "$name.png")).use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        val publishedRoot = File("/opt/cursor/artifacts")
+        if (publishedRoot.isDirectory || publishedRoot.mkdirs()) {
+            val published = File(publishedRoot, "floor-focus").apply { mkdirs() }
+            FileOutputStream(File(published, "$name.png")).use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
     }
 }

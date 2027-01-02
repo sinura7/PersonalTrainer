@@ -1192,6 +1192,14 @@ class UxWalkthroughTest {
             }
         } else if (compose.onAllNodes(hasTestTag(WorkoutTestTags.NEXT) and isEnabled()).fetchSemanticsNodes().isNotEmpty()) {
             compose.onNodeWithTag(WorkoutTestTags.NEXT).performClick()
+            harnessWaitUntil(30_000) {
+                compose.onAllNodesWithTag(WorkoutTestTags.LIFT_TRANSITION).fetchSemanticsNodes().isNotEmpty() ||
+                    compose.onAllNodes(hasTestTag(WorkoutTestTags.SET_ENTRY)).fetchSemanticsNodes().isNotEmpty()
+            }
+            if (compose.onAllNodesWithTag(WorkoutTestTags.LIFT_TRANSITION).fetchSemanticsNodes().isNotEmpty()) {
+                shot("strength-between-lifts")
+                compose.onNode(hasTestTag(WorkoutTestTags.NEXT) and isEnabled()).performClick()
+            }
         }
         dismissWhatNextSheetIfOpen()
         harnessWaitUntil(30_000) {
