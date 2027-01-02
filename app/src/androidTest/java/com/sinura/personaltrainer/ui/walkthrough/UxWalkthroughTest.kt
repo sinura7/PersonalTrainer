@@ -940,11 +940,12 @@ class UxWalkthroughTest {
         dismissWhatNextSheetIfOpen()
         compose.onNodeWithTag(WorkoutTestTags.CONTENT)
             .performScrollToNode(hasTestTag(WorkoutTestTags.SET_ENTRY))
+        val majorMacHint = hasText("At Major Mac:", substring = true) or
+            hasContentDescription("At Major Mac:", substring = true)
         harnessWaitUntil(15_000) {
-            compose.onAllNodes(hasText("At Major Mac:", substring = true))
-                .fetchSemanticsNodes().isNotEmpty() &&
-                compose.onAllNodesWithText("0 kg", substring = true)
-                    .fetchSemanticsNodes().isEmpty()
+            compose.onAllNodes(majorMacHint).fetchSemanticsNodes().isNotEmpty() &&
+                compose.onAllNodes(hasText("New at this gym, enter the load"))
+                    .fetchSemanticsNodes().isNotEmpty()
         }
         shot("live-machine-new-here")
         compose.onNodeWithTag(WorkoutTestTags.CONTENT)

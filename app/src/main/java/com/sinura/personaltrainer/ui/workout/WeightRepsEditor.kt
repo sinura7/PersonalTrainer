@@ -527,7 +527,13 @@ private fun HeroNumeral(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (inlineLabel) {
-                        Column(modifier = Modifier.width(labelWidth).clearAndSetSemantics { }) {
+                        Column(
+                            modifier = Modifier.width(labelWidth).clearAndSetSemantics {
+                                // The field name stays decorative. The other-gym caption is
+                                // the load hint, so TalkBack and the walkthrough still hear it.
+                                if (caption != null) contentDescription = caption
+                            },
+                        ) {
                             Text(
                                 text = checkNotNull(fieldLabel),
                                 style = InstrumentType.body,
