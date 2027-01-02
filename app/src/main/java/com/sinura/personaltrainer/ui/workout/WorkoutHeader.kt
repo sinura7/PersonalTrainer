@@ -26,8 +26,6 @@ import com.sinura.personaltrainer.domain.ProgressSegment
 import com.sinura.personaltrainer.domain.ProgressSegmentState
 import com.sinura.personaltrainer.domain.WorkoutProgress
 import com.sinura.personaltrainer.domain.WorkoutProgressCalculator
-import com.sinura.personaltrainer.domain.Gym
-import com.sinura.personaltrainer.ui.components.GymChip
 import com.sinura.personaltrainer.ui.components.ScreenHeader
 import com.sinura.personaltrainer.ui.components.TemperIcons
 import com.sinura.personaltrainer.ui.theme.InstrumentType
@@ -36,9 +34,9 @@ import com.sinura.personaltrainer.ui.theme.Metrics
 import com.sinura.personaltrainer.ui.theme.Pit
 import com.sinura.personaltrainer.ui.theme.Radius
 import com.sinura.personaltrainer.ui.theme.Surface3
+import com.sinura.personaltrainer.ui.theme.TextPrimary
 import com.sinura.personaltrainer.ui.theme.TextSecondary
 import com.sinura.personaltrainer.ui.theme.Volt
-import com.sinura.personaltrainer.ui.theme.VoltDim
 
 /**
  * Session chrome: back, the routine's name, where the session stands, and overflow.
@@ -54,9 +52,8 @@ internal fun WorkoutHeader(
     onExit: () -> Unit,
     overflow: (@Composable () -> Unit)? = null,
     focused: Boolean = false,
-    sessionGym: Gym? = null,
-    gymMissing: Boolean = false,
-    onGymChip: (() -> Unit)? = null,
+    elapsed: String? = null,
+    exerciseDone: Boolean = false,
 ) {
     val largeText = LogLoopScale.stackEntryWells(LocalDensity.current.fontScale)
     val titleLines = if (compact || largeText) 1 else 2
@@ -85,31 +82,39 @@ internal fun WorkoutHeader(
             },
             titleMaxLines = titleLines,
             titleModifier = if (planAsTitle) progressLine("$routineName. $spoken") else Modifier,
-            subtitle = headline.takeIf { focused && !compact && !largeText && it.isNotBlank() },
-            subtitleModifier = progressLine(spoken),
+            subtitle = elapsed.takeIf { !compact } ?: headline.takeIf { focused && !compact && !largeText && it.isNotBlank() },
+            subtitleModifier = if (focused || elapsed != null) Modifier else progressLine(spoken),
             contentPadding = PaddingValues(start = Metrics.space2, end = Metrics.space2),
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = Metrics.control),
             trailing = {
-                if (onGymChip != null) {
-                    GymChip(
-                        gym = sessionGym,
-                        onClick = onGymChip,
-                        missingGym = gymMissing,
-                    )
-                }
                 overflow?.invoke()
             },
         )
         if (headline.isNotBlank() && !planAsTitle) {
-            if (focused && !largeText) {
+            if (focused && !compact) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = Metrics.space2 + Metrics.touchMin, end = Metrics.gutter),
+                        .padding(horizontal = Metrics.gutter),
                     verticalArrangement = Arrangement.spacedBy(Metrics.space2),
                 ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().then(progressLine(spoken)),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Text(
+                            FocusFloorCopy.exerciseLine(progress.exerciseNumber, progress.exerciseCount, exerciseDone),
+                            style = InstrumentType.caption,
+                            color = TextSecondary,
+                        )
+                        Text(
+                            FocusFloorCopy.setsDoneLine(progress.setsDone, progress.setsPlanned),
+                            style = InstrumentType.caption,
+                            color = TextSecondary,
+                        )
+                    }
                     WorkoutProgressBar(segments = progress.segments)
                 }
             } else {
@@ -143,7 +148,7 @@ internal fun WorkoutProgressBar(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(Metrics.progressTrack)
+            .height(Metrics.space2)
             .testTag(WorkoutTestTags.PROGRESS_BAR)
             .clearAndSetSemantics { },
         horizontalArrangement = Arrangement.spacedBy(Metrics.space1),
@@ -151,7 +156,7 @@ internal fun WorkoutProgressBar(
         segments.forEach { segment ->
             val track = when (segment.state) {
                 ProgressSegmentState.DONE -> Volt
-                ProgressSegmentState.CURRENT -> VoltDim
+                ProgressSegmentState.CURRENT -> TextPrimary
                 ProgressSegmentState.UPCOMING -> Surface3
             }
             val fill = when (segment.state) {

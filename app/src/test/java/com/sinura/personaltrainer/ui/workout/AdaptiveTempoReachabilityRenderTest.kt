@@ -152,9 +152,9 @@ class AdaptiveTempoReachabilityRenderTest {
             rec != null && abs(vm.uiState.value.draft.weightKg - rec.nextWeightKg) > EPSILON
         }
         val manualDraft = vm.uiState.value.draft
-        reveal(WorkoutTestTags.MICRO_REC_WHY, "why-relocation")
+        reveal(WorkoutTestTags.TEMPO_LINE, "why-relocation")
         assertCardPlacement(inline = true)
-        compose.onNodeWithTag(WorkoutTestTags.MICRO_REC_WHY).assertIsEnabled().performClick()
+        compose.onNodeWithTag(WorkoutTestTags.TEMPO_LINE).assertIsEnabled().performClick()
         compose.onNodeWithTag(WorkoutTestTags.TEMPO_WHY_SHEET).assertIsDisplayed()
         capture("why-relocation", "inline-why-open")
         observeWhy("inline-why-open")
@@ -240,7 +240,7 @@ class AdaptiveTempoReachabilityRenderTest {
 
         val rec = checkNotNull(vm.microRec.value)
         assertTrue("the synthetic manual draft differs from the advice", abs(rec.nextWeightKg - vm.uiState.value.draft.weightKg) > EPSILON)
-        reveal(WorkoutTestTags.MICRO_REC_WHY, profile)
+        reveal(WorkoutTestTags.TEMPO_LINE, profile)
         assertCardPlacement(inline)
         openWhy(profile, "apply-before-touch")
         assertWhyActionReachable(WorkoutTestTags.TEMPO_WHY_USE, 64f).assertIsEnabled().performClick()
@@ -260,8 +260,8 @@ class AdaptiveTempoReachabilityRenderTest {
     }
 
     private fun openWhy(profile: String, stage: String) {
-        reveal(WorkoutTestTags.MICRO_REC_WHY, profile)
-        compose.onNodeWithTag(WorkoutTestTags.MICRO_REC_WHY).assertIsEnabled().performClick()
+        reveal(WorkoutTestTags.TEMPO_LINE, profile)
+        compose.onNodeWithTag(WorkoutTestTags.TEMPO_LINE).assertIsEnabled().performClick()
         compose.onNodeWithTag(WorkoutTestTags.TEMPO_WHY_SHEET).assertIsDisplayed()
         observeWhy(stage, profile)
     }
@@ -343,18 +343,18 @@ class AdaptiveTempoReachabilityRenderTest {
             hasAnyAncestor(hasTestTag(WorkoutTestTags.FLOOR_DOCK))
         val inlineTempo = compose.onAllNodesWithTag(WorkoutTestTags.TEMPO_LINE).fetchSemanticsNodes().isNotEmpty()
         // Apply and Why live on the dock suggestion cloud during rest; on the log path they sit in content.
-        if (tag != WorkoutTestTags.MICRO_REC_APPLY && tag != WorkoutTestTags.MICRO_REC_WHY ||
+        if (tag != WorkoutTestTags.MICRO_REC_APPLY && tag != WorkoutTestTags.TEMPO_LINE ||
             (compose.onAllNodes(dockCoach).fetchSemanticsNodes().isEmpty() && !inlineTempo)
         ) {
             compose.onNodeWithTag(WorkoutTestTags.CONTENT).performScrollToNode(hasTestTag(tag))
             compose.waitForIdle()
         }
         if (compose.onAllNodes(dockCoach).fetchSemanticsNodes().isNotEmpty() &&
-            (tag == WorkoutTestTags.MICRO_REC_APPLY || tag == WorkoutTestTags.MICRO_REC_WHY)
+            (tag == WorkoutTestTags.MICRO_REC_APPLY || tag == WorkoutTestTags.TEMPO_LINE)
         ) {
             return assertFullyVisibleInWindow(node, tag)
         }
-        if (inlineTempo && tag == WorkoutTestTags.MICRO_REC_WHY) {
+        if (inlineTempo && tag == WorkoutTestTags.TEMPO_LINE) {
             compose.onNodeWithTag(WorkoutTestTags.CONTENT).performScrollToNode(hasTestTag(WorkoutTestTags.TEMPO_LINE))
             compose.waitForIdle()
         }

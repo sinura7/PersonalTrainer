@@ -48,6 +48,8 @@ import com.sinura.personaltrainer.domain.FloorTimerCue
 import com.sinura.personaltrainer.domain.FloorTimerSurface
 import com.sinura.personaltrainer.domain.HoldTimerUiState
 import com.sinura.personaltrainer.domain.HoldWork
+import com.sinura.personaltrainer.domain.KinobodyLongTermPlanSeed
+import com.sinura.personaltrainer.domain.KinobodyRpt
 import com.sinura.personaltrainer.domain.LiftEntryReadiness
 import com.sinura.personaltrainer.domain.PendingLiftSwitch
 import com.sinura.personaltrainer.domain.SetStopwatchUiState
@@ -2594,13 +2596,21 @@ class ActiveWorkoutViewModel internal constructor(
                     weightKg = values.weightKg, reps = values.reps,
                 )
             }
+            if (!command.editing && !values.isWarmup) {
+                applyRptBackoff(command.exerciseId, values.weightKg, result.workingOrdinal)
+            }
             if (command.editing) return
             val complete = !values.isWarmup && WorkoutAdvance.liftComplete(
                 result.workingOrdinal, result.targetSets, wantAnother = false,
             )
             cancelPendingRest()
+            val hasNextLift = session.value?.exercises?.let { lifts ->
+                val index = lifts.indexOfFirst { it.exercise.id == command.exerciseId }
+                index >= 0 && index < lifts.lastIndex
+            } == true
             val startRest = RestTimer.shouldStartAfterLog(values.isWarmup, result.workingOrdinal, result.targetSets) ||
-                RestTimer.shouldStartAfterExtra(values.isWarmup, result.workingOrdinal, result.targetSets)
+                RestTimer.shouldStartAfterExtra(values.isWarmup, result.workingOrdinal, result.targetSets) ||
+                (complete && hasNextLift)
             if (startRest) {
                 scheduleRestAfterReceipt(RestPrescription.seconds(
                     reasonCode = microRec.value?.reasonCode ?: SetMicroRecCalculator.QUALITY,
@@ -2611,7 +2621,7 @@ class ActiveWorkoutViewModel internal constructor(
             }
             // The lift is complete after its last planned set and after any extra set: offer
             // What next again so Next lift and Finish stay one tap away while an extra rest runs.
-            if (complete) openWhatNext()
+            // Focus floor keeps Next on the dock and the next-exercise card. What next stays closed.
         } catch (failure: Exception) {
             AppLog.w(TAG, "Set saved; subsequent workout feedback failed", failure)
             error.fail(source = ERR_LOAD, message = "Set saved. Timer or feedback could not update.")
@@ -3115,19 +3125,7 @@ class ActiveWorkoutViewModel internal constructor(
     }
 
     private fun maybeOpenTempoCoachSheet() {
-        val tip = tempoCoachTip.value as? TempoCoachTip.NextSet ?: return
-        if (!tip.rec.showApply || tip.rec.previewOnly) return
-        val unit = weightUnit.value
-        if (tip.rec.isApplied(
-                weightKg = draft.value.weightKg,
-                reps = draft.value.reps,
-                rpe = draft.value.rpe,
-                unit = unit,
-            )
-        ) {
-            return
-        }
-        tempoCoachSheetVisible.value = true
+        // Focus floor keeps coaching to the quiet line. The next-set sheet stays closed.
     }
 
     /** Flushes the debounce tail: leaving must not drop the words typed in the last 400 ms. */
@@ -3327,6 +3325,16 @@ class ActiveWorkoutViewModel internal constructor(
             writeDraftLocked()
         }
         if (nudge) privateDrafts.nudge()
+    }
+
+    private fun applyRptBackoff(exerciseId: String, loggedKg: Double, workingLogged: Int) {
+        val nextReps = FocusFloorCopy.nextRptReps(exerciseId, workingLogged) ?: return
+        val spec = KinobodyLongTermPlanSeed.specMatching(exerciseId) ?: return
+        if (spec.rpt.isEmpty() || loggedKg <= 0.0) return
+        val nextKg = KinobodyRpt.roundLoad(loggedKg * KinobodyRpt.BACKOFF_FACTOR, weightUnit.value)
+        draft.value = draft.value.copy(weightKg = nextKg, reps = nextReps, isWarmup = false, rpe = null)
+        draftDirty.value = true
+        persistDraft()
     }
 
     private fun persistDraft() {

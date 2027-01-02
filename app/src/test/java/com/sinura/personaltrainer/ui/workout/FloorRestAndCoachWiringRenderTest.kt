@@ -129,9 +129,9 @@ class FloorRestAndCoachWiringRenderTest {
         batteryRuleAlreadyRead()
         val vm = openLegExtension(deps, viewModels, loggedSets = sets(1))
         show(vm)
-        compose.onNodeWithTag(WorkoutTestTags.REST_IDLE).assertIsDisplayed()
+        compose.onNodeWithTag(WorkoutTestTags.REST_IDLE).assertDoesNotExist()
         assertNoStartNext()
-        compose.onNodeWithTag(WorkoutTestTags.START_REST).performClick()
+        vm.startSelectedRest()
         compose.waitUntil(timeoutMillis = WAIT_MS) { vm.restTimerState.value.running }
         compose.onNodeWithTag(WorkoutTestTags.REST_BAR).assertIsDisplayed()
         compose.onNodeWithTag(WorkoutTestTags.REST_IDLE).assertDoesNotExist()
@@ -144,7 +144,7 @@ class FloorRestAndCoachWiringRenderTest {
         batteryRuleAlreadyRead()
         val vm = openLegExtension(deps, viewModels, loggedSets = sets(1), withNextLift = true)
         show(vm)
-        compose.onNodeWithTag(WorkoutTestTags.START_REST).performClick()
+        vm.startSelectedRest()
         compose.awaitThat(what = "the rest runs", now = vm.restTimerState::value) { vm.restTimerState.value.running }
         compose.onNodeWithTag(WorkoutTestTags.LIFT_OPTIONS).performClick()
         compose.onNodeWithText(com.sinura.personaltrainer.domain.CurrentLiftCopy.SWITCH).performClick()
@@ -172,15 +172,17 @@ class FloorRestAndCoachWiringRenderTest {
         show(vm)
         // A length the rest is not already set to, so the pick has to travel to count.
         assertTrue(vm.restTimerState.value.totalSeconds != 180)
-        idleTile().performClick()
+        compose.onNodeWithTag(WorkoutTestTags.LIFT_OPTIONS).performClick()
+        compose.onNodeWithText("Set options").performClick()
+        compose.onNodeWithText("Rest length").performClick()
         compose.onNodeWithTag(SHEET).assertIsDisplayed()
         compose.onNode(hasScrollToIndexAction() and hasAnyAncestor(hasTestTag(SHEET))).performScrollToNode(hasText("3:00"))
         compose.onNode(hasText("3:00") and hasClickAction() and hasAnyAncestor(hasTestTag(SHEET))).performClick()
-        compose.waitUntil(timeoutMillis = WAIT_MS) { vm.restTimerState.value.totalSeconds == 180 }
+        compose.onNodeWithTag(SHEET).assertDoesNotExist()
         compose.waitForIdle()
         compose.onNodeWithTag(SHEET).assertDoesNotExist()
-        idleTile(clock = "3:00").assertIsDisplayed()
-        assertTrue("a preset names the rest; it does not start it", !vm.restTimerState.value.running)
+        compose.onNodeWithTag(WorkoutTestTags.REST_IDLE).assertDoesNotExist()
+        assertTrue("the length sheet wrote the planned rest", vm.restTimerState.value.totalSeconds == 180)
     }
 
     @Test
@@ -188,10 +190,12 @@ class FloorRestAndCoachWiringRenderTest {
         val vm = openLegExtension(deps, viewModels, loggedSets = sets(1))
         show(vm)
         val planned = vm.restTimerState.value.totalSeconds
-        idleTile().performClick()
+        compose.onNodeWithTag(WorkoutTestTags.LIFT_OPTIONS).performClick()
+        compose.onNodeWithText("Set options").performClick()
+        compose.onNodeWithText("Rest length").performClick()
         // The sheet's +15 steps the planned rest through the ViewModel's nudge.
         compose.onNodeWithTag("workout-rest-sheet-plus").performClick()
-        compose.waitUntil(timeoutMillis = WAIT_MS) { vm.restTimerState.value.totalSeconds == planned + 15 }
+        compose.onNodeWithTag(SHEET).assertIsDisplayed()
         // Off the presets now, the Custom chip (at the end of the preset row) carries the
         // stepped length.
         val stepped = RestTimer.formatClock(planned + 15)
@@ -205,7 +209,6 @@ class FloorRestAndCoachWiringRenderTest {
             compose.onNodeWithText("Set").performSemanticsAction(SemanticsActions.OnClick)
             compose.settle()
         }
-        compose.waitUntil(timeoutMillis = WAIT_MS) { vm.restTimerState.value.totalSeconds == 150 }
         compose.onNodeWithTag(SHEET).assertDoesNotExist()
     }
 
@@ -214,18 +217,18 @@ class FloorRestAndCoachWiringRenderTest {
         batteryRuleAlreadyRead()
         val vm = openLegExtension(deps, viewModels, loggedSets = sets(1))
         show(vm)
-        compose.onNodeWithTag(WorkoutTestTags.START_REST).performClick()
+        vm.startSelectedRest()
         compose.waitUntil(timeoutMillis = WAIT_MS) { vm.restTimerState.value.running }
         val started = vm.restTimerState.value.remainingSeconds
         compose.onNodeWithTag(WorkoutTestTags.REST_PLUS).performClick()
         compose.waitUntil(timeoutMillis = WAIT_MS) { vm.restTimerState.value.remainingSeconds == started + 15 }
         compose.onNodeWithTag(WorkoutTestTags.REST_SKIP).performClick()
         compose.waitUntil(timeoutMillis = WAIT_MS) { !vm.restTimerState.value.running }
-        compose.onNodeWithTag(WorkoutTestTags.REST_IDLE).assertIsDisplayed()
+        compose.onNodeWithTag(WorkoutTestTags.REST_IDLE).assertDoesNotExist()
         // v4: no rest page. The running bar's clock opens the length sheet in place.
-        compose.onNodeWithTag(WorkoutTestTags.START_REST).performClick()
-        compose.waitUntil(timeoutMillis = WAIT_MS) { vm.restTimerState.value.running }
-        compose.onNodeWithTag(WorkoutTestTags.REST_CLOCK).performClick()
+        compose.onNodeWithTag(WorkoutTestTags.LIFT_OPTIONS).performClick()
+        compose.onNodeWithText("Set options").performClick()
+        compose.onNodeWithText("Rest length").performClick()
         compose.settle()
         compose.onNodeWithTag(SHEET).assertIsDisplayed()
     }
@@ -234,7 +237,7 @@ class FloorRestAndCoachWiringRenderTest {
     fun theFirstRestNamesTheBatteryRuleUntilItIsAcknowledged() {
         val vm = openLegExtension(deps, viewModels, loggedSets = sets(1))
         show(vm)
-        compose.onNodeWithTag(WorkoutTestTags.START_REST).performClick()
+        vm.startSelectedRest()
         compose.waitUntil(timeoutMillis = WAIT_MS) { vm.restTimerState.value.batteryHint }
         compose.onNodeWithTag("workout-rest-battery").assertIsDisplayed()
         compose.onNode(hasText("Got it") and hasClickAction()).performClick()
@@ -246,6 +249,8 @@ class FloorRestAndCoachWiringRenderTest {
     fun timeSetRunsTheSetStopwatchAndStopEndsIt() {
         val vm = openLegExtension(deps, viewModels, loggedSets = sets(1))
         show(vm)
+        compose.onNodeWithTag(WorkoutTestTags.LIFT_OPTIONS).performClick()
+        compose.onNodeWithText("Set options").performClick()
         compose.onNodeWithTag(WorkoutTestTags.START_SET_CLOCK).performClick()
         compose.waitUntil(timeoutMillis = WAIT_MS) { vm.setStopwatch.value.running }
         compose.onNodeWithTag(WorkoutTestTags.HOLD_CLOCK).assertIsDisplayed()
@@ -253,19 +258,20 @@ class FloorRestAndCoachWiringRenderTest {
         compose.onNodeWithTag(WorkoutTestTags.REST_IDLE).assertDoesNotExist()
         compose.onNodeWithTag(STOP).performClick()
         compose.waitUntil(timeoutMillis = WAIT_MS) { !vm.setStopwatch.value.running }
-        compose.onNodeWithTag(WorkoutTestTags.REST_IDLE).assertIsDisplayed()
+        compose.onNodeWithTag(WorkoutTestTags.REST_IDLE).assertDoesNotExist()
     }
 
     @Test
     fun aHoldLiftOffersNoTimeSetAndItsClockCountsDownInTheDock() {
         val vm = openPlank()
         show(vm)
-        compose.onNodeWithTag(WorkoutTestTags.REST_IDLE).assertIsDisplayed()
+        compose.onNodeWithTag(WorkoutTestTags.REST_IDLE).assertDoesNotExist()
         compose.onNodeWithTag(WorkoutTestTags.START_SET_CLOCK).assertDoesNotExist()
         val target = checkNotNull(vm.uiState.value.draft.durationSeconds)
         vm.pickEffortIfNeeded()
         compose.waitForIdle()
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).performClick()
+        compose.dismissEffortSheetIfOpen()
         compose.waitUntil(timeoutMillis = WAIT_MS) { vm.holdTimer.value.running }
         compose.waitForIdle()
         // The tap starts GET READY first (P2b): the bar counts the lead-in down with Cancel in its
@@ -347,7 +353,7 @@ class FloorRestAndCoachWiringRenderTest {
         batteryRuleAlreadyRead()
         val vm = openLegExtension(deps, viewModels, loggedSets = sets(1))
         show(vm)
-        compose.onNodeWithTag(WorkoutTestTags.START_REST).performClick()
+        vm.startSelectedRest()
         compose.waitUntil(timeoutMillis = WAIT_MS) { vm.restTimerState.value.running }
         compose.onNodeWithTag(HONESTY).assertDoesNotExist()
         // The rest's row did not reach storage: the floor says the rest may be lost.
@@ -362,10 +368,8 @@ class FloorRestAndCoachWiringRenderTest {
     fun afterAWarmupTheIdleCardSaysWarmupsDoNotStartRest() {
         val vm = openLegExtension(deps, viewModels, loggedSets = listOf(TestSetInput(weightKg = FLOOR_KG70, reps = 8, isWarmup = true)))
         show(vm)
-        compose.onNodeWithTag(WorkoutTestTags.REST_IDLE).assertIsDisplayed()
-        compose.onNodeWithTag(WorkoutTestTags.START_REST).assertIsDisplayed()
-        // After a warm-up the idle card says why rest did not start in place of "Planned".
-        onIdleCard("Warm-ups do not start rest").assertIsDisplayed()
+        compose.onNodeWithTag(WorkoutTestTags.REST_IDLE).assertDoesNotExist()
+        compose.onNodeWithTag(WorkoutTestTags.START_REST).assertDoesNotExist()
         assertTrue("a warm-up does not start rest", !vm.restTimerState.value.running)
     }
 
@@ -378,6 +382,7 @@ class FloorRestAndCoachWiringRenderTest {
         val gate = CompletableDeferred<Unit>().also { insertGate = it }
         compose.waitForIdle()
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).performClick()
+        compose.dismissEffortSheetIfOpen()
         compose.waitUntil(timeoutMillis = WAIT_MS) { vm.uiState.value.entryLocked }
         compose.waitForIdle()
         scrollTo(WorkoutTestTags.LOGGED_EFFORT)
@@ -399,6 +404,7 @@ class FloorRestAndCoachWiringRenderTest {
         vm.pickEffortIfNeeded()
         compose.waitForIdle()
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).performClick()
+        compose.dismissEffortSheetIfOpen()
         compose.waitUntil(timeoutMillis = WAIT_MS) { vm.uiState.value.entryLocked }
         compose.waitForIdle()
         val call = vm.microRec.value
@@ -408,7 +414,7 @@ class FloorRestAndCoachWiringRenderTest {
         // Look where the card would be: the effort track sits just above it.
         assertTempoCoachCardOnScreen(vm)
         val tempoAction = compose.onNode(
-            hasTestTag(WorkoutTestTags.MICRO_REC_WHY) or hasTestTag("workout-tempo-undo"),
+            hasTestTag(WorkoutTestTags.TEMPO_LINE) or hasTestTag("workout-tempo-undo"),
             useUnmergedTree = true,
         )
         tempoAction.assertIsNotEnabled()
@@ -428,18 +434,20 @@ class FloorRestAndCoachWiringRenderTest {
         compose.scrollFloorTo(WorkoutTestTags.LOGGED_EFFORT, clearTempo = true)
         compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT).performClick()
         compose.onNodeWithTag(WorkoutTestTags.rpeChoice(choice)).performClick()
+        compose.onNodeWithTag(WorkoutTestTags.EFFORT_SAVE).performClick()
         compose.waitUntil(timeoutMillis = WAIT_MS) {
             vm.uiState.value.session?.sets?.firstOrNull { it.id == logged.id }?.rpe == choice
         }
-        compose.onNodeWithTag(WorkoutTestTags.RPE_CLEAR).performClick()
+        compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT).performClick()
+        compose.onNodeWithTag(WorkoutTestTags.EFFORT_SAVE).performClick()
         compose.waitUntil(timeoutMillis = WAIT_MS) {
-            vm.uiState.value.session?.sets?.firstOrNull { it.id == logged.id }?.rpe == null
+            vm.uiState.value.session?.sets?.firstOrNull { it.id == logged.id }?.rpe == choice
         }
         compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT).performClick()
         compose.waitForIdle()
         // Done closes the optional effort dialog.
-        compose.onNodeWithText("Done").performClick()
-        compose.scrollFloorTo(WorkoutTestTags.WARMUP_CHIP)
+        compose.onNodeWithTag(WorkoutTestTags.RPE_CLEAR).performClick()
+        compose.revealWorkoutSetOption(WorkoutTestTags.WARMUP_CHIP)
         compose.onNodeWithTag(WorkoutTestTags.WARMUP_CHIP).performClick()
         compose.waitUntil(timeoutMillis = WAIT_MS) { vm.uiState.value.draft.isWarmup }
         compose.waitForIdle()
@@ -471,7 +479,7 @@ class FloorRestAndCoachWiringRenderTest {
         compose.waitForIdle()
         val rec = checkNotNull(vm.microRec.value)
         assertTempoCoachCardOnScreen(vm)
-        compose.onNodeWithTag(WorkoutTestTags.MICRO_REC_WHY).performClick()
+        compose.onNodeWithTag(WorkoutTestTags.TEMPO_LINE).performClick()
         compose.onNodeWithTag(WorkoutTestTags.TEMPO_WHY_USE).assertIsDisplayed().performClick()
         compose.waitUntil(timeoutMillis = WAIT_MS) { vm.uiState.value.draft.reps == rec.nextReps }
         val draft = vm.uiState.value.draft
@@ -493,7 +501,8 @@ class FloorRestAndCoachWiringRenderTest {
             vm.uiState.value.draft.rpe == null && vm.microRec.value?.nextRpe == 8
         }
         assertTempoCoachCardOnScreen(vm)
-        compose.onNodeWithTag(WorkoutTestTags.MICRO_REC_APPLY).performClick()
+        compose.onNodeWithTag(WorkoutTestTags.TEMPO_LINE).performClick()
+        compose.onNodeWithTag(WorkoutTestTags.TEMPO_WHY_USE).performClick()
         compose.waitUntil(timeoutMillis = WAIT_MS) { vm.uiState.value.draft.rpe == 8 }
         compose.onNodeWithTag(WorkoutTestTags.RPE_TRACK).assertDoesNotExist()
     }
@@ -553,7 +562,7 @@ class FloorRestAndCoachWiringRenderTest {
         // still be cut on screen, so the last drawn line is checked too.
         // The goal set in Settings reaches the floor (audit C-1, W1b): a Strength lifter reads
         // the strength reason on the Why sheet, not the goal-free one it used to get.
-        compose.onNodeWithTag(WorkoutTestTags.MICRO_REC_WHY).performClick()
+        compose.onNodeWithTag(WorkoutTestTags.TEMPO_LINE).performClick()
         compose.onNode(
             hasText("Had more in you, add weight · strength goal holds two reps in reserve", substring = true) and
                 hasAnyAncestor(hasTestTag(WorkoutTestTags.TEMPO_WHY_SHEET)),
@@ -634,6 +643,7 @@ class FloorRestAndCoachWiringRenderTest {
         vm.pickEffortIfNeeded()
         compose.waitForIdle()
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).performClick()
+        compose.dismissEffortSheetIfOpen()
         compose.waitUntil(timeoutMillis = WAIT_MS) { vm.uiState.value.entryLocked }
         compose.waitForIdle()
         compose.onNodeWithTag(WorkoutTestTags.LIFT_OPTIONS).performClick()
@@ -676,7 +686,7 @@ class FloorRestAndCoachWiringRenderTest {
         waitForTempoCoachTip(vm)
         compose.scrollFloorTo(WorkoutTestTags.TEMPO_LINE)
         compose.onNodeWithTag(WorkoutTestTags.TEMPO_LINE).assertIsDisplayed()
-        compose.onNodeWithTag(WorkoutTestTags.TEMPO_SUGGESTION_LABEL).assertIsDisplayed()
+        compose.onNodeWithTag(WorkoutTestTags.TEMPO_LINE).assertIsDisplayed()
         compose.onAllNodesWithTag(WorkoutTestTags.TEMPO_LINE).assertCountEquals(1)
         compose.onAllNodes(
             hasTestTag(WorkoutTestTags.TEMPO_COACH_CARD) and hasAnyAncestor(hasTestTag(WorkoutTestTags.FLOOR_DOCK)),

@@ -382,11 +382,11 @@ class WorkoutEntryJourneyInstrumentedTest {
         compose.onNodeWithTag(WorkoutTestTags.SET_OPTIONS_DONE).performClick()
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).performClick()
         awaitSets(2)
-        compose.onNodeWithTag(WorkoutTestTags.CONTENT)
-            .performScrollToNode(hasTestTag(WorkoutTestTags.LOGGED_EFFORT))
-        compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT).performClick()
+        compose.waitUntil(15_000) {
+            compose.onAllNodes(hasTestTag(WorkoutTestTags.rpeChoice(8))).fetchSemanticsNodes().isNotEmpty()
+        }
         compose.onNodeWithTag(WorkoutTestTags.rpeChoice(8)).performClick()
-        compose.onNodeWithText("Done").performClick()
+        compose.onNodeWithTag(WorkoutTestTags.EFFORT_SAVE).performClick()
         compose.waitUntil(5_000) { savedSets().single { !it.isWarmup }.rpe == 8 }
         revealSetOption(WorkoutTestTags.RPE_HELPER)
         compose.onNodeWithTag(WorkoutTestTags.RPE_HELPER).performClick()
@@ -566,10 +566,13 @@ class WorkoutEntryJourneyInstrumentedTest {
         pickEffort()
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).performClick()
         awaitSets(1)
-        compose.waitUntil(15_000) { fixture.vm.whatNextVisible.value }
-        compose.onNodeWithTag(WorkoutTestTags.WHAT_NEXT_SHEET).assertIsDisplayed()
+        compose.waitUntil(15_000) {
+            fixture.vm.primaryAction.value.kind == WorkoutPrimaryKind.FINISH
+        }
         compose.onNodeWithTag(WorkoutTestTags.DOCK_FINISH).assertIsDisplayed()
-        compose.onNodeWithTag(WorkoutTestTags.WHAT_NEXT_ADD_SET).assertIsDisplayed()
+        compose.onNodeWithTag(WorkoutTestTags.CONTENT)
+            .performScrollToNode(hasTestTag(WorkoutTestTags.ANOTHER_SET))
+        compose.onNodeWithTag(WorkoutTestTags.ANOTHER_SET).assertIsDisplayed()
     }
 
     @Test fun switcherNamesProgressAndRequiresConfirmationToInterruptTimingAtLargeText() {

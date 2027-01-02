@@ -399,6 +399,16 @@ internal fun ComposeContentTestRule.showWorkoutScreen(
     waitForIdle()
 }
 
+/** The effort sheet opens after a log. Skip it when the test is about the floor underneath. */
+internal fun ComposeContentTestRule.dismissEffortSheetIfOpen() {
+    if (onAllNodesWithTag(WorkoutTestTags.EFFORT_SAVE).fetchSemanticsNodes().isEmpty()) return
+    onNodeWithTag(WorkoutTestTags.RPE_CLEAR).performClick()
+    waitUntil(timeoutMillis = FLOOR_WAIT_MS) {
+        onAllNodesWithTag(WorkoutTestTags.EFFORT_SAVE).fetchSemanticsNodes().isEmpty()
+    }
+    waitForIdle()
+}
+
 /**
  * A [FeltView] on this rule's activity, hung off its window and stamping each haptic with the
  * screen clock's time, for a test to hand [showWorkoutScreen] as the screen's view.

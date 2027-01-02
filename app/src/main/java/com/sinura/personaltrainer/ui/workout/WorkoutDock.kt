@@ -93,6 +93,7 @@ internal data class WorkoutDockState(
     val keepingEntry: Boolean = false,
     /** v4 V4: the inline rest bar owns rest, so the companion hides the dock rest card. */
     val restImmersion: Boolean = false,
+    val hideFocusIdleRest: Boolean = false,
     /** v4 V4: bumped by the rest bar's clock to open the duration sheet. */
     val restDurationRequest: Int = 0,
     /** What-next sheet owns Next / Finish; hide the dock duplicate. */
@@ -211,7 +212,25 @@ internal fun WorkoutDock(
                 onStop = events.onStopSetClock.takeIf { timer.stopwatchRunning && !holdActive },
                 modifier = Modifier.fillMaxWidth(),
             )
-            FloorTimedMode.REST_IDLE,
+            FloorTimedMode.REST_IDLE -> {
+                if (!restImmersion && !state.hideFocusIdleRest) {
+                    RestTimerCard(
+                        remainingSeconds = timer.restRemainingSeconds,
+                        totalSeconds = timer.restTotalSeconds,
+                        restSourceTag = timer.restSourceTag,
+                        running = timer.restRunning,
+                        completedTimerId = timer.restCompletedTimerId,
+                        afterWarmup = timer.afterWarmup,
+                        offerSetClock = timer.offerSetClock,
+                        onSkip = events.onSkipRest,
+                        onStart = events.onStartRest,
+                        onNudge = events.onNudgeRest,
+                        onEditDuration = { durationSheet = true },
+                        onStartSetClock = events.onStartSetClock,
+                        focused = true,
+                    )
+                }
+            }
             FloorTimedMode.REST_RUNNING,
             FloorTimedMode.REST_COMPLETE,
             -> {
@@ -246,11 +265,12 @@ internal fun WorkoutDock(
             modifier = Modifier.heightIn(min = Metrics.touchMin).testTag(WorkoutTestTags.COMPANION_CLOCK),
         ) { Text(clockLabel, style = InstrumentType.caption, color = TextPrimary) }
     }
+    val companionEmpty = restImmersion && !contextVisible && state.undoMessage.isNullOrBlank()
     val companion: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = Metrics.logFloorTimerRow)
+                    .then(if (companionEmpty) Modifier else Modifier.heightIn(min = Metrics.logFloorTimerRow))
                     .testTag(WorkoutTestTags.TIMER_ROW),
             ) {
                 when {
@@ -319,7 +339,7 @@ internal fun WorkoutDock(
                                 )
                             }
                         }
-                        if (timer.show) clockButton()
+                        if (timer.show && !state.hideFocusIdleRest) clockButton()
                     }
                     completeDock -> Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -337,7 +357,7 @@ internal fun WorkoutDock(
                                 Text("Add another set", style = InstrumentType.bodyStrong, color = TextSecondary)
                             }
                         }
-                        if (timer.show) clockButton()
+                        if (timer.show && !state.hideFocusIdleRest) clockButton()
                     }
                     timer.show && timer.hideIdleRest && !timedActive -> TextButton(
                         onClick = { durationSheet = true },
@@ -349,9 +369,10 @@ internal fun WorkoutDock(
             }
     }
     PinnedDock(
+        modifier = if (companionEmpty) Modifier.testTag(WorkoutTestTags.TIMER_ROW) else Modifier,
         hairline = false,
-        verticalPadding = Metrics.space2,
-        prelude = companion,
+        verticalPadding = Metrics.space1,
+        prelude = companion.takeUnless { companionEmpty },
         volt = {
             if (state.hideAdvancePrimary && completeDock) {
                 Unit

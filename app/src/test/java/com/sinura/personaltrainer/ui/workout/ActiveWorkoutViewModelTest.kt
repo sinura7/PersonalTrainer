@@ -1458,9 +1458,9 @@ class ActiveWorkoutViewModelTest {
         vm.awaitEntryUnlocked()
         vm.logSetAndSettle()
         awaitSession(fixture.session.id) { it.sets.size == 2 }
-        // The lift is done and no rest follows its last set, so the one still running ends
-        // rather than counting on to an alarm (audit W2a review; nothing held this before).
-        awaitRestStopped()
+        // Focus floor keeps rest running after a lift's last set when another lift remains,
+        // so the next-exercise card still has a clock. The last lift of the session still ends rest.
+        awaitRestRunning()
         assertEquals(SQUAT, vm.uiState.value.selectedExerciseId)
     }
 

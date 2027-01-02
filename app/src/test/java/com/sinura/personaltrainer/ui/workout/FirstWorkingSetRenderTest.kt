@@ -386,6 +386,7 @@ class FirstWorkingSetRenderTest {
         vm.pickEffortIfNeeded()
         compose.waitForIdle()
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).performClick()
+        compose.dismissEffortSheetIfOpen()
         compose.waitUntil(timeoutMillis = WAIT_MS) { vm.uiState.value.session?.sets?.size == sets }
         compose.waitForIdle()
     }

@@ -12,6 +12,7 @@ import android.os.Build
 import android.util.Log
 import android.os.SystemClock
 import android.view.KeyEvent
+import android.view.ViewConfiguration
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
@@ -609,8 +610,10 @@ class UxWalkthroughTest {
         compose.onNodeWithTag(WorkoutTestTags.CONTENT)
             .performScrollToNode(hasTestTag(WorkoutTestTags.liftCard(primaryLift.id)))
         shot("strength-live-entry")
-        compose.onNodeWithTag(WorkoutTestTags.CONTENT)
-            .performScrollToNode(hasTestTag(WorkoutGuideTags.TOGGLE))
+        openLiftOverflow()
+        harnessWaitUntil(15_000) {
+            compose.onAllNodesWithTag(WorkoutGuideTags.TOGGLE).fetchSemanticsNodes().isNotEmpty()
+        }
         compose.onNodeWithTag(WorkoutGuideTags.TOGGLE).performClick()
         harnessWaitUntil(15_000) {
             compose.onAllNodesWithTag(WorkoutGuideTags.DRAWER).fetchSemanticsNodes().isNotEmpty()
@@ -933,16 +936,17 @@ class UxWalkthroughTest {
             .performScrollToNode(hasTestTag(WorkoutTestTags.liftCard(primaryLift.id)))
         logWorkingSet(weightKg = 60.0, reps = 5, rpe = 7)
         advanceToNextExerciseIfShown()
-        dismissWhatNextSheetIfOpen()
         harnessWaitUntil(30_000) {
             compose.onAllNodes(hasTestTag(WorkoutTestTags.liftCard(secondaryLift.id))).fetchSemanticsNodes().isNotEmpty()
         }
-        dismissWhatNextSheetIfOpen()
+        compose.onNodeWithTag(WorkoutTestTags.CONTENT)
+            .performScrollToNode(hasTestTag(WorkoutTestTags.SET_ENTRY))
+        val majorMacHint = hasText("At Major Mac:", substring = true) or
+            hasContentDescription("At Major Mac:", substring = true)
         harnessWaitUntil(15_000) {
-            compose.onAllNodes(hasText("At Major Mac:", substring = true))
-                .fetchSemanticsNodes().isNotEmpty() &&
-                compose.onAllNodesWithText("0 kg", substring = true)
-                    .fetchSemanticsNodes().isEmpty()
+            compose.onAllNodes(majorMacHint).fetchSemanticsNodes().isNotEmpty() &&
+                compose.onAllNodes(hasText("New at this gym, enter the load"))
+                    .fetchSemanticsNodes().isNotEmpty()
         }
         shot("live-machine-new-here")
         compose.onNodeWithTag(WorkoutTestTags.CONTENT)
@@ -950,8 +954,11 @@ class UxWalkthroughTest {
         logWorkingSet(weightKg = 50.0, reps = 10, rpe = 8)
         awaitLoggedSetRestSurface(setNumber = 2)
         skipRestIfVisible()
-        dismissWhatNextSheetIfOpen()
-        performHarnessClickOnTag(com.sinura.personaltrainer.ui.components.GymTags.CHIP)
+        openLiftOverflow()
+        harnessWaitUntil(15_000) {
+            compose.onAllNodesWithText("Change gym").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithText("Change gym").performClick()
         harnessWaitUntil(30_000) {
             compose.onAllNodes(hasTestTag(com.sinura.personaltrainer.ui.components.GymTags.MOVE_SHEET))
                 .fetchSemanticsNodes().isNotEmpty()
@@ -1123,24 +1130,16 @@ class UxWalkthroughTest {
             compose.onAllNodes(hasTestTag(WorkoutTestTags.LOG_SET) and isEnabled()).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).performClick()
-        // Effort is optional and lives on the logged chip. The floor keeps the
-        // entry wells on screen after a save, so bring the history row back
-        // before looking for that chip. Wider chips can also sit past the
-        // right edge of the row until the row itself scrolls.
-        harnessWaitUntil(15_000) {
-            revealLoggedEffortChip()
-            compose.onAllNodesWithTag(WorkoutTestTags.LOGGED_EFFORT).fetchSemanticsNodes().isNotEmpty()
-        }
-        compose.onNodeWithTag(WorkoutTestTags.LOGGED_EFFORT).performClick()
+        // The set is saved first. The effort sheet then opens on its own.
         harnessWaitUntil(15_000) {
             compose.onAllNodesWithTag(WorkoutTestTags.rpeChoice(rpe)).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag(WorkoutTestTags.rpeChoice(rpe)).performClick()
-        compose.onNodeWithText("Done").performClick()
+        compose.onNodeWithTag(WorkoutTestTags.EFFORT_SAVE).performClick()
         harnessWaitUntil(15_000) {
             compose.onAllNodesWithTag(WorkoutTestTags.rpeChoice(rpe)).fetchSemanticsNodes().isEmpty()
         }
-        // Do not waitForIdle here: ROW_SETTLE_MS auto-starts rest; idle wait can miss REST_IDLE.
+        // Do not waitForIdle here: ROW_SETTLE_MS auto-starts rest on the Focus floor strip.
     }
 
     private fun revealLoggedEffortChip() {
@@ -1150,11 +1149,9 @@ class UxWalkthroughTest {
                     .performScrollToNode(hasTestTag(WorkoutTestTags.SET_HISTORY))
             }
         }
-        if (compose.onAllNodesWithTag(WorkoutTestTags.LOGGED_EFFORT).fetchSemanticsNodes().isEmpty() &&
-            compose.onAllNodesWithTag("workout-set-pill-row").fetchSemanticsNodes().isNotEmpty()
-        ) {
+        if (compose.onAllNodesWithTag(WorkoutTestTags.LOGGED_EFFORT).fetchSemanticsNodes().isEmpty()) {
             runCatching {
-                compose.onNodeWithTag("workout-set-pill-row")
+                compose.onNodeWithTag(WorkoutTestTags.SET_HISTORY)
                     .performScrollToNode(hasTestTag(WorkoutTestTags.LOGGED_EFFORT))
             }
         }
@@ -1172,36 +1169,30 @@ class UxWalkthroughTest {
         compose.onNodeWithText("Set").performClick()
     }
 
-    private fun dismissWhatNextSheetIfOpen() {
-        if (compose.onAllNodesWithTag(WorkoutTestTags.WHAT_NEXT_SHEET).fetchSemanticsNodes().isEmpty()) return
-        val primary = hasTestTag(WorkoutTestTags.NEXT) or hasTestTag(WorkoutTestTags.DOCK_FINISH)
-        compose.onNode(primary, useUnmergedTree = true).performClick()
+    private fun openLiftOverflow() {
         harnessWaitUntil(15_000) {
-            compose.onAllNodesWithTag(WorkoutTestTags.WHAT_NEXT_SHEET).fetchSemanticsNodes().isEmpty()
+            compose.onAllNodesWithTag(WorkoutTestTags.LIFT_OPTIONS).fetchSemanticsNodes().isNotEmpty()
         }
+        compose.onNodeWithTag(WorkoutTestTags.LIFT_OPTIONS).performClick()
         compose.waitForIdle()
     }
 
     private fun advanceToNextExerciseIfShown() {
         harnessWaitUntil(30_000) {
-            compose.onAllNodesWithTag(WorkoutTestTags.WHAT_NEXT_SHEET).fetchSemanticsNodes().isNotEmpty() ||
-                compose.onAllNodes(hasTestTag(WorkoutTestTags.NEXT) and isEnabled()).fetchSemanticsNodes().isNotEmpty() ||
+            compose.onAllNodes(hasTestTag(WorkoutTestTags.NEXT) and isEnabled()).fetchSemanticsNodes().isNotEmpty() ||
                 compose.onAllNodes(hasTestTag(WorkoutTestTags.DOCK_FINISH) and isEnabled()).fetchSemanticsNodes().isNotEmpty()
         }
-        if (compose.onAllNodesWithTag(WorkoutTestTags.WHAT_NEXT_SHEET).fetchSemanticsNodes().isNotEmpty()) {
+        if (compose.onAllNodes(hasTestTag(WorkoutTestTags.NEXT) and isEnabled()).fetchSemanticsNodes().isNotEmpty()) {
             compose.onNodeWithTag(WorkoutTestTags.NEXT).performClick()
             harnessWaitUntil(30_000) {
                 compose.onAllNodesWithTag(WorkoutTestTags.LIFT_TRANSITION).fetchSemanticsNodes().isNotEmpty() ||
-                    compose.onAllNodesWithTag(WorkoutTestTags.WHAT_NEXT_SHEET).fetchSemanticsNodes().isEmpty()
+                    compose.onAllNodes(hasTestTag(WorkoutTestTags.SET_ENTRY)).fetchSemanticsNodes().isNotEmpty()
             }
             if (compose.onAllNodesWithTag(WorkoutTestTags.LIFT_TRANSITION).fetchSemanticsNodes().isNotEmpty()) {
                 shot("strength-between-lifts")
-                compose.onNode(hasTestTag(WorkoutTestTags.NEXT) and isEnabled()).performClick()
+                confirmLiftTransition()
             }
-        } else if (compose.onAllNodes(hasTestTag(WorkoutTestTags.NEXT) and isEnabled()).fetchSemanticsNodes().isNotEmpty()) {
-            compose.onNodeWithTag(WorkoutTestTags.NEXT).performClick()
         }
-        dismissWhatNextSheetIfOpen()
         harnessWaitUntil(30_000) {
             compose.onAllNodes(hasTestTag(WorkoutTestTags.SET_ENTRY)).fetchSemanticsNodes().isNotEmpty()
         }
@@ -1209,19 +1200,23 @@ class UxWalkthroughTest {
             .performScrollToNode(hasTestTag(WorkoutTestTags.liftCard(secondaryLift.id)))
     }
 
+    private fun confirmLiftTransition() {
+        SystemClock.sleep(ViewConfiguration.getDoubleTapTimeout().toLong() + 20)
+        compose.onNode(hasTestTag(WorkoutTestTags.NEXT) and isEnabled()).performClick()
+    }
+
     private fun liveStrengthLoggedSetCount(): Int = runBlocking(Dispatchers.IO) {
         val session = container.workoutRepository.getInProgress() ?: return@runBlocking 0
         container.workoutRepository.getSession(session.id)?.sets?.size ?: 0
     }
 
-    /** Gym flow 10: rest may skip REST_IDLE and auto-start before the strict idle gate passes. */
+    /** Focus floor hides the idle rest card; planned rest appears as the running strip. */
     private fun awaitLoggedSetRestSurface(setNumber: Int) {
         harnessWaitUntil(45_000) {
             liveStrengthLoggedSetCount() >= setNumber
         }
         harnessWaitUntil(45_000) {
-            compose.onAllNodesWithTag(WorkoutTestTags.REST_IDLE).fetchSemanticsNodes().isNotEmpty() ||
-                compose.onAllNodesWithTag(WorkoutTestTags.REST_BAR).fetchSemanticsNodes().isNotEmpty() ||
+            compose.onAllNodesWithTag(WorkoutTestTags.REST_BAR).fetchSemanticsNodes().isNotEmpty() ||
                 container.restTimerStore.current().running
         }
         compose.waitForIdle()
@@ -1233,10 +1228,8 @@ class UxWalkthroughTest {
         }
         if (expectPlannedRest) {
             harnessWaitUntil(45_000) {
-                val restIdle = compose.onAllNodesWithTag(WorkoutTestTags.REST_IDLE).fetchSemanticsNodes().isNotEmpty()
-                val restRunningUi = compose.onAllNodesWithTag(WorkoutTestTags.REST_BAR).fetchSemanticsNodes().isNotEmpty()
-                val restRunningStore = container.restTimerStore.current().running
-                restIdle && !restRunningUi && !restRunningStore
+                compose.onAllNodesWithTag(WorkoutTestTags.REST_BAR).fetchSemanticsNodes().isNotEmpty() ||
+                    container.restTimerStore.current().running
             }
         }
         compose.waitForIdle()
@@ -1246,7 +1239,6 @@ class UxWalkthroughTest {
         harnessWaitUntil(45_000) {
             val restRunningStore = container.restTimerStore.current().running
             compose.onAllNodesWithTag(WorkoutTestTags.REST_BAR).fetchSemanticsNodes().isNotEmpty() &&
-                compose.onAllNodesWithTag(WorkoutTestTags.REST_IDLE).fetchSemanticsNodes().isEmpty() &&
                 restRunningStore
         }
         compose.waitForIdle()
@@ -1270,6 +1262,8 @@ class UxWalkthroughTest {
             compose.mainClock.advanceTimeBy(1_000)
             if (compose.onAllNodesWithTag(WorkoutTestTags.REST_SKIP).fetchSemanticsNodes().isNotEmpty()) {
                 compose.onNodeWithTag(WorkoutTestTags.REST_SKIP).performClick()
+            } else if (compose.onAllNodesWithText("Skip rest").fetchSemanticsNodes().isNotEmpty()) {
+                compose.onNodeWithText("Skip rest").performClick()
             } else if (compose.onAllNodesWithText(RestNudgeCopy.SKIP).fetchSemanticsNodes().isNotEmpty()) {
                 compose.onNodeWithText(RestNudgeCopy.SKIP).performClick()
             }
@@ -1280,7 +1274,10 @@ class UxWalkthroughTest {
     }
 
     private fun openSwapPicker() {
-        compose.onNodeWithTag(WorkoutTestTags.LIFT_OPTIONS).performClick()
+        openLiftOverflow()
+        harnessWaitUntil(15_000) {
+            compose.onAllNodesWithText(CurrentLiftCopy.SWAP).fetchSemanticsNodes().isNotEmpty()
+        }
         compose.onNodeWithText(CurrentLiftCopy.SWAP).performSemanticsAction(SemanticsActions.OnClick) { it() }
         harnessWaitUntil(30_000) {
             compose.onAllNodes(hasTestTag("picker-search")).fetchSemanticsNodes().isNotEmpty()
@@ -1736,7 +1733,7 @@ class UxWalkthroughTest {
         }
         if (compose.onAllNodesWithTag(WorkoutTestTags.SET_ENTRY).fetchSemanticsNodes().isNotEmpty()) {
             val openedOverflow =
-                runCatching { compose.onNodeWithTag(WorkoutTestTags.LIFT_OPTIONS).performClick() }.isSuccess
+                runCatching { openLiftOverflow() }.isSuccess
             if (openedOverflow) {
                 runCatching { compose.onNodeWithText(EndWorkoutCopy.HEADER_DISCARD).performClick() }
                 runCatching { compose.onNodeWithText("Discard").performClick() }

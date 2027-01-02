@@ -91,19 +91,16 @@ internal fun LiftOverflowMenu(
     liftId: String,
     canEdit: Boolean,
     onSwap: () -> Unit,
-    onRemove: () -> Unit,
-    onNotes: () -> Unit,
-    onSummary: () -> Unit,
     onSwitch: () -> Unit,
-    /** The lift's own screen, also on its picture; here too so a menu reader finds it. */
-    onDetails: () -> Unit,
-    onSkip: () -> Unit = {},
-    enabled: Boolean = true,
     onSetOptions: (() -> Unit)? = null,
+    onNotes: (() -> Unit)? = null,
+    enabled: Boolean = true,
     showDiscardWorkout: Boolean = false,
     onDiscardWorkout: () -> Unit = {},
     canFinish: Boolean = false,
     onFinish: () -> Unit = {},
+    onGuide: (() -> Unit)? = null,
+    onChangeGym: (() -> Unit)? = null,
 ) {
     var menuOpen by rememberSaveable(liftId) { mutableStateOf(false) }
     LaunchedEffect(enabled) { if (!enabled) menuOpen = false }
@@ -122,36 +119,55 @@ internal fun LiftOverflowMenu(
             )
         }
         InstrumentMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-            onSetOptions?.let { open ->
+            InstrumentMenuItem(
+                spokenLabel = CurrentLiftCopy.SWAP,
+                leadingIcon = OutlinedMarks.PlaylistAdd,
+                enabled = canEdit,
+                onClick = {
+                    menuOpen = false
+                    onSwap()
+                },
+                text = {
+                    Column {
+                        Text(CurrentLiftCopy.SWAP, style = InstrumentType.bodyStrong, color = TextPrimary)
+                        if (!canEdit) {
+                            Text(CurrentLiftCopy.EDIT_BLOCKED_REASON, style = InstrumentType.caption, color = TextSecondary)
+                        }
+                    }
+                },
+            )
+            onGuide?.let { open ->
                 InstrumentMenuItem(
-                    spokenLabel = "Set options",
-                    leadingIcon = TemperIcons.Edit,
+                    spokenLabel = "Workout guide",
+                    leadingIcon = TemperIcons.Body,
                     onClick = { menuOpen = false; open() },
+                    modifier = Modifier.testTag(WorkoutGuideTags.TOGGLE),
                 )
             }
             InstrumentMenuItem(
-                spokenLabel = CurrentLiftCopy.SWITCH,
+                spokenLabel = "Switch exercise",
                 leadingIcon = TemperIcons.ChevronDown,
                 onClick = { menuOpen = false; onSwitch() },
             )
             InstrumentMenuItem(
-                spokenLabel = CurrentLiftCopy.DETAILS_SPOKEN,
-                leadingIcon = TemperIcons.Body,
-                onClick = { menuOpen = false; onDetails() },
+                spokenLabel = "Set options",
+                leadingIcon = TemperIcons.Edit,
+                onClick = { menuOpen = false; onSetOptions?.invoke() },
             )
-            InstrumentMenuItem(
-                spokenLabel = "Session summary",
-                leadingIcon = TemperIcons.History,
-                onClick = { menuOpen = false; onSummary() },
-            )
-            InstrumentMenuItem(
-                spokenLabel = CurrentLiftCopy.SESSION_NOTES,
-                leadingIcon = TemperIcons.Log,
-                onClick = {
-                    menuOpen = false
-                    onNotes()
-                },
-            )
+            onNotes?.let { open ->
+                InstrumentMenuItem(
+                    spokenLabel = CurrentLiftCopy.SESSION_NOTES,
+                    leadingIcon = TemperIcons.Log,
+                    onClick = { menuOpen = false; open() },
+                )
+            }
+            onChangeGym?.let { open ->
+                InstrumentMenuItem(
+                    spokenLabel = "Change gym",
+                    leadingIcon = TemperIcons.Body,
+                    onClick = { menuOpen = false; open() },
+                )
+            }
             if (canFinish) {
                 InstrumentMenuItem(
                     spokenLabel = LogBarCopy.FINISH_WORKOUT,
@@ -163,65 +179,6 @@ internal fun LiftOverflowMenu(
                     modifier = Modifier.testTag(WorkoutTestTags.FINISH),
                 )
             }
-            InstrumentMenuItem(
-                spokenLabel = CurrentLiftCopy.SKIP,
-                leadingIcon = TemperIcons.Chevron,
-                onClick = {
-                    menuOpen = false
-                    onSkip()
-                },
-            )
-            InstrumentMenuItem(
-                spokenLabel = CurrentLiftCopy.SWAP,
-                leadingIcon = OutlinedMarks.PlaylistAdd,
-                enabled = canEdit,
-                onClick = {
-                    menuOpen = false
-                    onSwap()
-                },
-                text = {
-                    Column {
-                        Text(
-                            CurrentLiftCopy.SWAP,
-                            style = InstrumentType.bodyStrong,
-                            color = TextPrimary,
-                        )
-                        if (!canEdit) {
-                            Text(
-                                CurrentLiftCopy.EDIT_BLOCKED_REASON,
-                                style = InstrumentType.caption,
-                                color = TextSecondary,
-                            )
-                        }
-                    }
-                },
-            )
-            InstrumentMenuItem(
-                spokenLabel = CurrentLiftCopy.REMOVE,
-                leadingIcon = TemperIcons.Delete,
-                iconTint = Danger,
-                enabled = canEdit,
-                onClick = {
-                    menuOpen = false
-                    onRemove()
-                },
-                text = {
-                    Column {
-                        Text(
-                            CurrentLiftCopy.REMOVE,
-                            style = InstrumentType.bodyStrong,
-                            color = Danger,
-                        )
-                        if (!canEdit) {
-                            Text(
-                                CurrentLiftCopy.EDIT_BLOCKED_REASON,
-                                style = InstrumentType.caption,
-                                color = TextSecondary,
-                            )
-                        }
-                    }
-                },
-            )
             if (showDiscardWorkout) {
                 InstrumentMenuItem(
                     spokenLabel = EndWorkoutCopy.HEADER_DISCARD,

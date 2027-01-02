@@ -75,14 +75,19 @@ class WorkoutCompletionJourneyInstrumentedTest {
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).performClick()
         awaitSets(1)
         // Next needs a tap, and the commit names where it goes.
-        compose.waitUntil(15_000) { fixture.vm.whatNextVisible.value }
-        compose.onNodeWithTag(WorkoutTestTags.WHAT_NEXT_SHEET).assertIsDisplayed()
-        compose.onNodeWithTag(WorkoutTestTags.WHAT_NEXT_ADD_SET).performClick()
+        compose.waitUntil(15_000) {
+            fixture.vm.primaryAction.value.kind == WorkoutPrimaryKind.NEXT_EXERCISE
+        }
+        compose.onNodeWithTag(WorkoutTestTags.CONTENT)
+            .performScrollToNode(hasTestTag(WorkoutTestTags.ANOTHER_SET))
+        compose.onNodeWithTag(WorkoutTestTags.ANOTHER_SET).assertIsDisplayed().performClick()
         pickEffort()
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).performClick()
         awaitSets(2)
         assertTrue(session().sets.all { it.exerciseId == first })
-        compose.waitUntil(15_000) { fixture.vm.whatNextVisible.value }
+        compose.waitUntil(15_000) {
+            fixture.vm.primaryAction.value.kind == WorkoutPrimaryKind.NEXT_EXERCISE
+        }
         compose.onNodeWithTag(WorkoutTestTags.NEXT).performClick()
         compose.waitUntil(15_000) { fixture.vm.liftTransitionNextId.value == next.id }
         compose.onNodeWithTag(WorkoutTestTags.LIFT_TRANSITION).assertIsDisplayed()
@@ -96,7 +101,9 @@ class WorkoutCompletionJourneyInstrumentedTest {
         pickEffort()
         compose.onNodeWithTag(WorkoutTestTags.LOG_SET).performClick()
         awaitSets(3)
-        compose.waitUntil(15_000) { fixture.vm.whatNextVisible.value }
+        compose.waitUntil(15_000) {
+            fixture.vm.primaryAction.value.kind == WorkoutPrimaryKind.FINISH
+        }
         compose.onNodeWithTag(WorkoutTestTags.DOCK_FINISH).assertIsDisplayed().performClick()
         compose.onNodeWithTag(WorkoutTestTags.FINISH_SHEET).assertIsDisplayed()
         assertFalse(session().isFinished)

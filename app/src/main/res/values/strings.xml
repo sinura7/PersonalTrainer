@@ -58,14 +58,9 @@
     <string name="workout_readiness_draft_resumed">Draft resumed. %1$s</string>
     <string name="next_title">What next?</string>
     <string name="next_add_set">Add another set</string>
-    <string name="next_add_set_sub">%1$s again</string>
     <string name="next_swap">Swap this lift</string>
-    <string name="next_swap_sub">Same muscles: %1$s</string>
     <string name="next_skip">Skip to a different lift</string>
-    <string name="next_skip_sub" tools:ignore="PluralsCandidate">Pick from the %1$d left</string>
     <string name="next_edit">Edit a saved set</string>
-    <string name="next_lift_cta">Next: %1$s</string>
-    <string name="next_finish_cta">Finish workout</string>
     <string name="next_planned_done">Planned sets complete</string>
     <string name="between_kicker" tools:ignore="PluralsCandidate">Lift %1$d of %2$d complete</string>
     <string name="between_title">%1$s done</string>

@@ -73,6 +73,7 @@ fun WorkoutGuideDrawer(
     onToggle: () -> Unit,
     modifier: Modifier = Modifier,
     gym: Gym? = null,
+    showCard: Boolean = true,
 ) {
     val guide = WorkoutGuideCatalog.guideFor(exercise)
     val gymId = gym?.id ?: LocalExerciseGymId.current
@@ -94,45 +95,47 @@ fun WorkoutGuideDrawer(
         }
     }
 
-    GymCard(
-        modifier = modifier
-            .fillMaxWidth()
-            .testTag(WorkoutGuideTags.TOGGLE),
-        onClick = onToggle,
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(Metrics.space3),
-            verticalAlignment = Alignment.CenterVertically,
+    if (showCard) {
+        GymCard(
+            modifier = modifier
+                .fillMaxWidth()
+                .testTag(WorkoutGuideTags.TOGGLE),
+            onClick = onToggle,
         ) {
-            if (keyedArtwork(exercise.imageKey) != null) {
-                Box(
-                    modifier = Modifier
-                        .size(ThumbSize.row)
-                        .clip(RoundedCornerShape(Radius.xs))
-                        .background(MoveKitStudio),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    CatalogStillThumb(
-                        imageKey = exercise.imageKey,
-                        exerciseId = exercise.id,
-                        modifier = Modifier.fillMaxSize(),
-                        framed = false,
-                        fill = true,
-                        contentScale = ContentScale.Fit,
-                        trimLetterbox = true,
-                    )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(Metrics.space3),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (keyedArtwork(exercise.imageKey) != null) {
+                    Box(
+                        modifier = Modifier
+                            .size(ThumbSize.row)
+                            .clip(RoundedCornerShape(Radius.xs))
+                            .background(MoveKitStudio),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        CatalogStillThumb(
+                            imageKey = exercise.imageKey,
+                            exerciseId = exercise.id,
+                            modifier = Modifier.fillMaxSize(),
+                            framed = false,
+                            fill = true,
+                            contentScale = ContentScale.Fit,
+                            trimLetterbox = true,
+                        )
+                    }
                 }
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Metrics.space1)) {
+                    Text("Workout guide", style = InstrumentType.bodyStrong, color = TextPrimary)
+                    Text("Setup, form cues, tempo", style = InstrumentType.caption, color = TextSecondary)
+                }
+                Text(
+                    if (expanded) "Hide" else "Show",
+                    style = InstrumentType.caption,
+                    color = TextSecondary,
+                )
             }
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Metrics.space1)) {
-                Text("Workout guide", style = InstrumentType.bodyStrong, color = TextPrimary)
-                Text("Setup, form cues, tempo", style = InstrumentType.caption, color = TextSecondary)
-            }
-            Text(
-                if (expanded) "Hide" else "Show",
-                style = InstrumentType.caption,
-                color = TextSecondary,
-            )
         }
     }
     if (expanded) {

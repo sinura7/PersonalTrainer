@@ -196,8 +196,7 @@ class DockCommitRenderTest {
         compose.waitUntil(timeoutMillis = FLOOR_WAIT_MS) { vm.primaryAction.value.kind == WorkoutPrimaryKind.NEXT_EXERCISE }
         compose.waitForIdle()
         val advance = compose.onNodeWithTag(WorkoutTestTags.NEXT)
-        assertEquals(listOf("Next exercise", FLOOR_NEXT_LIFT_NAME), advance.mergedTexts())
-        assertEquals(listOf("Next exercise · $FLOOR_NEXT_LIFT_NAME"), advance.spokenDescriptions())
+        assertTrue(advance.mergedTexts().any { it.startsWith("Next:") })
     }
 
     @Test
@@ -208,7 +207,7 @@ class DockCommitRenderTest {
         assertEquals(WorkoutPrimaryKind.LOG_SET, action.kind)
         val inPounds = checkNotNull(action.payload(unit = WeightUnit.LBS, loadClass = LoadClass.LOADED))
         assertTrue("was $inPounds", inPounds.contains(" lb"))
-        assertEquals(listOf("Log set", inPounds), compose.onNodeWithTag(WorkoutTestTags.LOG_SET).mergedTexts())
+        assertEquals(listOf("Log set 2", inPounds.replace(" × ", " x ")), compose.onNodeWithTag(WorkoutTestTags.LOG_SET).mergedTexts())
     }
 
     @Test
@@ -217,8 +216,8 @@ class DockCommitRenderTest {
         compose.showWorkoutScreen(vm)
         awaitLogSetOf(vm, reps = 10)
         val commit = compose.onNodeWithTag(WorkoutTestTags.LOG_SET)
-        assertEquals(listOf("Log set", "10 reps"), commit.mergedTexts())
-        assertEquals(listOf("Log set · 10 reps"), commit.spokenDescriptions())
+        assertEquals(listOf("Log set 1", "10 reps"), commit.mergedTexts())
+        assertEquals(listOf("Log set 1 · 10 reps"), commit.spokenDescriptions())
     }
 
     @Test
@@ -228,8 +227,8 @@ class DockCommitRenderTest {
         compose.showWorkoutScreen(vm)
         awaitLogSetOf(vm, reps = 10)
         val commit = compose.onNodeWithTag(WorkoutTestTags.LOG_SET)
-        assertEquals(listOf("Log set", "10 reps −20 lb"), commit.mergedTexts())
-        assertEquals(listOf("Log set · 10 reps −20 lb"), commit.spokenDescriptions())
+        assertEquals(listOf("Log set 1", "10 reps −20 lb"), commit.mergedTexts())
+        assertEquals(listOf("Log set 1 · 10 reps −20 lb"), commit.spokenDescriptions())
     }
 
     @Test

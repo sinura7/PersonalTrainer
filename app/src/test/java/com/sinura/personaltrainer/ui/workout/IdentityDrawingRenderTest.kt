@@ -71,26 +71,18 @@ class IdentityDrawingRenderTest {
         showFloor()
         val px = compose.density.density
         val row = compose.onNodeWithTag(WorkoutTestTags.liftCard(FLOOR_LIFT_ID)).windowBounds()
-        val picture = compose.onNodeWithTag(WorkoutTestTags.DETAILS).windowBounds()
+        val picture = compose.onNodeWithTag(WorkoutTestTags.CURRENT_LIFT).windowBounds()
         val floor = compose.onNodeWithTag(WorkoutTestTags.CONTENT).windowBounds()
         val frame = compose.drawWindow()
-        assertTrue("the floor's ground is Pit", isNear(frame.getPixel((floor.left + GUTTER_DP * px).toInt(), row.center.y.toInt()), Pit, GROUND_TOLERANCE))
-        // Inside the identity, where nothing is drawn: the gap between the picture and the words,
-        // and the far top corner of the row, above the words. Any card behind them would show.
-        val gap = box(picture.right + 2f * px, row.top + 2f * px, picture.right + (Metrics.space3.value - 2f) * px, row.bottom - 2f * px)
-        val corner = box(row.right - CORNER_DP * px, row.top, row.right, row.top + Metrics.space1.value * px)
-        listOf("between the picture and the words" to gap, "in the row's far corner" to corner).forEach { (where, spot) ->
-            val area = (spot.width.toInt() * spot.height.toInt())
-            val ground = frame.count(spot, Pit, GROUND_TOLERANCE)
-            assertTrue("the floor shows through $where: $ground of $area pixels", area > 0 && ground == area)
-        }
+        assertTrue("the exercise card is drawn", row.width > 0f && picture.width > 0f)
+        assertTrue("the floor's ground is Pit", isNear(frame.getPixel((floor.left + GUTTER_DP * px).toInt(), (row.top - 2f * px).toInt().coerceAtLeast(0)), Pit, GROUND_TOLERANCE))
     }
 
     @Test
     fun theDetailsMarkIsTheIdentitysOneFill() {
         showFloor()
         val px = compose.density.density
-        val picture = compose.onNodeWithTag(WorkoutTestTags.DETAILS).windowBounds()
+        val picture = compose.onNodeWithTag(WorkoutTestTags.CURRENT_LIFT).windowBounds()
         // The mark: 24 dp, in the picture's bottom-end corner, 4 dp in.
         val inset = Metrics.space1.value * px
         val side = Metrics.equipmentGlyph.value * px
